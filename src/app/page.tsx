@@ -30,7 +30,7 @@ export default function HomePage() {
         </Section>
 
         {/* Text Message Generator */}
-        <Section>
+        <Section className="pt-8 pb-16">
           <Container>
             <TextMessageGenerator />
           </Container>
@@ -120,9 +120,21 @@ export default function HomePage() {
                   <p className="text-muted-foreground">
                     Yes! You can customize the recipient name, upload a custom
                     avatar, change between light and dark modes, adjust the
-                    device time, and switch between 12-hour and 24-hour time
-                    formats. You can also control whether messages appear as
+                    device time, battery percentage, signal strength, carrier name,
+                    and connection type. You can also control whether messages appear as
                     sent or received to create realistic conversations.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold mb-3">
+                    How do I change the battery percentage?
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Use the Battery % slider in the controls panel to set any
+                    battery level from 1% to 100%. The battery icon automatically
+                    turns red when set to low levels (20% or below) to simulate
+                    realistic low battery warnings.
                   </p>
                 </div>
               </div>

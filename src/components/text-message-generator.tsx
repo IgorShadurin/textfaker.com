@@ -4,12 +4,13 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Download, Trash2, Plus, RotateCcw } from "lucide-react";
+import { Download, Trash2, Plus, RotateCcw, Send, Camera, Mic } from "lucide-react";
 import {
   downloadElementAsImage,
   validateElementForCapture,
   generateTimestampFilename,
 } from "@/lib/download-utils";
+import { BatteryIcon, SignalIcon, WifiIcon } from "@/components/ui/phone-icons";
 
 interface Message {
   id: string;
@@ -31,6 +32,10 @@ const defaultFormData = {
   deviceTime: "9:41",
   timeFormat: "12" as "12" | "24",
   mode: "light" as "light" | "dark",
+  batteryPercent: 100,
+  signalStrength: 4,
+  carrier: "Sprint",
+  connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none",
 };
 
 const defaultMessages: Message[] = [
@@ -82,6 +87,10 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const [deviceTime, setDeviceTime] = useState(defaultFormData.deviceTime);
   const [timeFormat, setTimeFormat] = useState<"12" | "24">(defaultFormData.timeFormat);
   const [mode, setMode] = useState<"light" | "dark">(defaultFormData.mode);
+  const [batteryPercent, setBatteryPercent] = useState(defaultFormData.batteryPercent);
+  const [signalStrength, setSignalStrength] = useState(defaultFormData.signalStrength);
+  const [carrier, setCarrier] = useState(defaultFormData.carrier);
+  const [connectionType, setConnectionType] = useState<"LTE" | "4G" | "3G" | "WiFi" | "1x" | "none">(defaultFormData.connectionType);
   const [messages, setMessages] = useState<Message[]>(defaultMessages);
   const [newMessageText, setNewMessageText] = useState("");
   const [newMessageSender, setNewMessageSender] = useState<"sent" | "received">("received");
@@ -96,6 +105,10 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setDeviceTime(savedData.deviceTime);
     setTimeFormat(savedData.timeFormat);
     setMode(savedData.mode);
+    if (savedData.batteryPercent !== undefined) setBatteryPercent(savedData.batteryPercent);
+    if (savedData.signalStrength !== undefined) setSignalStrength(savedData.signalStrength);
+    if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
+    if (savedData.connectionType !== undefined) setConnectionType(savedData.connectionType);
   }, []);
 
   // Save form data whenever it changes
@@ -105,8 +118,12 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       deviceTime,
       timeFormat,
       mode,
+      batteryPercent,
+      signalStrength,
+      carrier,
+      connectionType,
     });
-  }, [recipientName, deviceTime, timeFormat, mode]);
+  }, [recipientName, deviceTime, timeFormat, mode, batteryPercent, signalStrength, carrier, connectionType]);
 
   /**
    * Adds a new message to the conversation
@@ -140,6 +157,10 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setDeviceTime(defaultFormData.deviceTime);
     setTimeFormat(defaultFormData.timeFormat);
     setMode(defaultFormData.mode);
+    setBatteryPercent(defaultFormData.batteryPercent);
+    setSignalStrength(defaultFormData.signalStrength);
+    setCarrier(defaultFormData.carrier);
+    setConnectionType(defaultFormData.connectionType);
     setMessages(defaultMessages);
     setNewMessageText("");
     setNewMessageSender("received");
@@ -250,6 +271,46 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
           />
         </div>
 
+        {/* Messages List */}
+        <div>
+          <label className="block text-sm font-medium mb-2">Messages</label>
+          <div className="space-y-2 max-h-40 overflow-y-auto border border-gray-200 rounded-md p-2">
+            {messages.length === 0 ? (
+              <p className="text-xs text-gray-500 text-center py-4">
+                No messages yet. Add your first message below.
+              </p>
+            ) : (
+              messages.map((message) => (
+                <div
+                  key={message.id}
+                  className="flex items-start gap-2 p-2 bg-gray-50 rounded text-xs"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge
+                        variant={message.isSent ? "default" : "secondary"}
+                        className="text-xs px-1 py-0"
+                      >
+                        {message.isSent ? "You" : recipientName}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-gray-700">{message.text}</p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => removeMessage(message.id)}
+                    className="h-6 w-6 p-0"
+                    title="Delete message"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </Button>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+
         {/* Message Input */}
         <div>
           <label className="block text-sm font-medium mb-2">
@@ -334,6 +395,69 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
           </select>
         </div>
 
+        {/* Battery Percentage */}
+        <div>
+          <label className="block text-sm font-medium mb-2">Battery %</label>
+          <input
+            type="range"
+            min="1"
+            max="100"
+            value={batteryPercent}
+            onChange={(e) => setBatteryPercent(Number(e.target.value))}
+            className="w-full"
+          />
+          <div className="flex justify-between text-xs text-gray-500 mt-1">
+            <span>1%</span>
+            <span className="font-medium">{batteryPercent}%</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        {/* Carrier Settings */}
+        <div>
+          <label className="block text-sm font-medium mb-2">Carrier</label>
+          <input
+            type="text"
+            value={carrier}
+            onChange={(e) => setCarrier(e.target.value)}
+            className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Sprint"
+          />
+        </div>
+
+        {/* Signal Strength */}
+        <div>
+          <label className="block text-sm font-medium mb-2">Signal Strength</label>
+          <select
+            value={signalStrength}
+            onChange={(e) => setSignalStrength(Number(e.target.value))}
+            className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value={0}>No Signal</option>
+            <option value={1}>Weak (1 bar)</option>
+            <option value={2}>Fair (2 bars)</option>
+            <option value={3}>Good (3 bars)</option>
+            <option value={4}>Excellent (4 bars)</option>
+          </select>
+        </div>
+
+        {/* Connection Type */}
+        <div>
+          <label className="block text-sm font-medium mb-2">Connection</label>
+          <select
+            value={connectionType}
+            onChange={(e) => setConnectionType(e.target.value as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none")}
+            className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="LTE">LTE</option>
+            <option value="4G">4G</option>
+            <option value="3G">3G</option>
+            <option value="WiFi">WiFi</option>
+            <option value="1x">1x</option>
+            <option value="none">No Connection</option>
+          </select>
+        </div>
+
         {/* Reset Button */}
         <div>
           <Button
@@ -347,61 +471,25 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
           </Button>
         </div>
 
-        {/* Messages List */}
-        <div>
-          <label className="block text-sm font-medium mb-2">Messages</label>
-          <div className="space-y-2 max-h-40 overflow-y-auto border border-gray-200 rounded-md p-2">
-            {messages.length === 0 ? (
-              <p className="text-xs text-gray-500 text-center py-4">
-                No messages yet. Add your first message above.
-              </p>
-            ) : (
-              messages.map((message) => (
-                <div
-                  key={message.id}
-                  className="flex items-start gap-2 p-2 bg-gray-50 rounded text-xs"
-                >
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Badge
-                        variant={message.isSent ? "default" : "secondary"}
-                        className="text-xs px-1 py-0"
-                      >
-                        {message.isSent ? "You" : recipientName}
-                      </Badge>
-                    </div>
-                    <p className="text-xs text-gray-700">{message.text}</p>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeMessage(message.id)}
-                    className="h-6 w-6 p-0"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </Button>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+
       </div>
 
       {/* Preview Panel */}
       <div className="flex flex-1 flex-col justify-center gap-3">
-        {/* Download Button - positioned above iPhone */}
-        <div className="flex justify-center">
-          <Button
-            onClick={handleDownload}
-            disabled={isDownloading || messages.length === 0}
-            className="px-6"
-          >
-            <Download className="w-4 h-4 mr-2" />
-            {isDownloading ? "Downloading..." : "Download"}
-          </Button>
-        </div>
+        <div className="flex items-start gap-6">
+          {/* Download Button - positioned to the left */}
+          <div className="flex flex-col gap-2 pt-8">
+            <Button
+              onClick={handleDownload}
+              disabled={isDownloading || messages.length === 0}
+              className="px-6"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              {isDownloading ? "Downloading..." : "Download"}
+            </Button>
+          </div>
 
-        <div className="relative mx-auto">
+          <div className="relative mx-auto">
           <div
             id="message-preview"
             ref={previewRef}
@@ -418,15 +506,17 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             >
               <div className="flex justify-between items-center text-sm font-medium">
                 <span>{deviceTime}</span>
-                <div className="flex items-center gap-1">
-                  <div className="flex gap-1">
-                    <div className="w-1 h-1 bg-current rounded-full"></div>
-                    <div className="w-1 h-1 bg-current rounded-full"></div>
-                    <div className="w-1 h-1 bg-current rounded-full"></div>
-                  </div>
-                  <div className="w-6 h-3 border border-current rounded-sm ml-2">
-                    <div className="w-full h-full bg-current rounded-sm"></div>
-                  </div>
+                <div className="flex items-center gap-2">
+                  {connectionType === "WiFi" ? (
+                    <WifiIcon className="w-3 h-3" />
+                  ) : (
+                    <div className="flex items-center gap-1">
+                      <SignalIcon strength={signalStrength} className="w-3 h-3" />
+                      <span className="text-xs font-medium">{carrier}</span>
+                      <span className="text-xs">{connectionType}</span>
+                    </div>
+                  )}
+                  <BatteryIcon percentage={batteryPercent} className="w-5 h-3" />
                 </div>
               </div>
             </div>
@@ -503,6 +593,24 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
               ))}
             </div>
 
+            {/* iPhone-style Message Input */}
+            <div className={`px-4 py-3 border-t ${mode === "dark" ? "border-gray-700 bg-gray-900" : "border-gray-200 bg-gray-50"}`}>
+              <div className="flex items-center gap-3">
+                <div className="flex-1">
+                  <div className={`flex items-center rounded-full px-4 py-2 ${mode === "dark" ? "bg-gray-800 border-gray-600" : "bg-white border-gray-300"} border`}>
+                    <Camera className="w-5 h-5 text-gray-400 mr-3" />
+                    <span className={`flex-1 text-sm ${mode === "dark" ? "text-gray-300" : "text-gray-500"}`}>
+                      Message
+                    </span>
+                    <Mic className="w-5 h-5 text-gray-400 ml-3" />
+                  </div>
+                </div>
+                <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                  <Send className="w-4 h-4 text-white" />
+                </div>
+              </div>
+            </div>
+
             {/* Footer */}
             <div
               className={`px-4 py-2 text-center ${
@@ -523,6 +631,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
           </div>
 
           
+          </div>
         </div>
 
         <p className="text-sm text-gray-500 text-center">
