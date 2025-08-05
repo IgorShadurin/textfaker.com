@@ -30,10 +30,10 @@ export const metadata: Metadata = {
       "Learn how TextFaker protects your privacy and handles your data. Our comprehensive privacy policy covers all aspects of data security and user privacy.",
     images: [
       {
-              url: "https://textfaker.com/textfaker-og-image.png",
-      width: 1200,
-      height: 630,
-      alt: "TextFaker Privacy Policy - Data Protection",
+        url: "https://textfaker.com/textfaker-og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "TextFaker Privacy Policy - Data Protection",
         type: "image/png",
       },
     ],
@@ -84,14 +84,14 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-2xl font-semibold">Introduction</h2>
               <p>
-                At TextFaker, we take your privacy seriously. This Privacy Policy
-                explains how we collect, use, disclose, and safeguard your
-                information when you visit our website and use our free fake
-                text message generator service.
+                At TextFaker, we take your privacy seriously. This Privacy
+                Policy explains how we collect, use, disclose, and safeguard
+                your information when you visit our website and use our free
+                fake text message generator service.
               </p>
               <p>
-                By using TextFaker, you consent to the data practices described in
-                this Privacy Policy. If you do not agree with the practices
+                By using TextFaker, you consent to the data practices described
+                in this Privacy Policy. If you do not agree with the practices
                 described here, please do not use our services.
               </p>
             </section>
@@ -102,18 +102,20 @@ export default function PrivacyPage() {
               <ul className="list-disc pl-5 space-y-2">
                 <li>
                   <strong>Website Usage:</strong> TextFaker operates entirely in
-                  your browser and does not require account registration. We do not
-                  collect or store any personal information or content you create.
+                  your browser and does not require account registration. We do
+                  not collect or store any personal information or content you
+                  create.
                 </li>
                 <li>
-                  <strong>Generated Content:</strong> All text message content you
-                  create is generated and processed entirely in your browser. We do
-                  not store, access, or transmit any of your generated content.
+                  <strong>Generated Content:</strong> All text message content
+                  you create is generated and processed entirely in your
+                  browser. We do not store, access, or transmit any of your
+                  generated content.
                 </li>
                 <li>
-                  <strong>Usage Data:</strong> We may collect basic analytics about
-                  website usage to improve our service, but no personal or content
-                  data is included.
+                  <strong>Usage Data:</strong> We may collect basic analytics
+                  about website usage to improve our service, but no personal or
+                  content data is included.
                 </li>
                 <li>
                   <strong>Device Information:</strong> We may collect
@@ -141,7 +143,8 @@ export default function PrivacyPage() {
             <section>
               <h2 className="text-2xl font-semibold">Content Handling</h2>
               <p>
-                Your privacy is paramount to us. Here&apos;s how TextFaker handles content:
+                Your privacy is paramount to us. Here&apos;s how TextFaker
+                handles content:
               </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>
@@ -249,8 +252,8 @@ export default function PrivacyPage() {
               <p>
                 TextFaker is not intended for use by children under 13. Since we
                 do not collect personal information, this policy is more about
-                content appropriateness. Parents should supervise children&apos;s use
-                to ensure generated content is appropriate.
+                content appropriateness. Parents should supervise
+                children&apos;s use to ensure generated content is appropriate.
               </p>
             </section>
 

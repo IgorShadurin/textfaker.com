@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 /**
  * iPhone status bar icons
@@ -35,14 +35,7 @@ export function BatteryIcon({ percentage, className = "" }: BatteryIconProps) {
         rx="0.5"
         fill={fillColor}
       />
-      <rect
-        x="21.5"
-        y="4.5"
-        width="2"
-        height="3"
-        rx="0.5"
-        fill={fillColor}
-      />
+      <rect x="21.5" y="4.5" width="2" height="3" rx="0.5" fill={fillColor} />
     </svg>
   );
 }
@@ -96,9 +89,25 @@ export function WifiIcon({ className = "" }: { className?: string }) {
 export function CameraIcon({ className = "" }: { className?: string }) {
   return (
     <svg width="24" height="18" viewBox="0 0 24 18" className={className}>
-      <rect x="2" y="4" width="20" height="12" rx="2" fill="none" stroke="#007AFF" strokeWidth="2"/>
-      <rect x="8" y="1" width="8" height="3" rx="1" fill="#007AFF"/>
-      <circle cx="12" cy="10" r="3" fill="none" stroke="#007AFF" strokeWidth="2"/>
+      <rect
+        x="2"
+        y="4"
+        width="20"
+        height="12"
+        rx="2"
+        fill="none"
+        stroke="#007AFF"
+        strokeWidth="2"
+      />
+      <rect x="8" y="1" width="8" height="3" rx="1" fill="#007AFF" />
+      <circle
+        cx="12"
+        cy="10"
+        r="3"
+        fill="none"
+        stroke="#007AFF"
+        strokeWidth="2"
+      />
     </svg>
   );
 }
@@ -117,8 +126,15 @@ export function BluetoothIcon({ className = "" }: { className?: string }) {
 export function DoNotDisturbIcon({ className = "" }: { className?: string }) {
   return (
     <svg width="10" height="10" viewBox="0 0 10 10" className={className}>
-      <circle cx="5" cy="5" r="4" fill="none" stroke="#000000" strokeWidth="1"/>
-      <rect x="2.5" y="4.5" width="5" height="1" fill="#000000"/>
+      <circle
+        cx="5"
+        cy="5"
+        r="4"
+        fill="none"
+        stroke="#000000"
+        strokeWidth="1"
+      />
+      <rect x="2.5" y="4.5" width="5" height="1" fill="#000000" />
     </svg>
   );
 }

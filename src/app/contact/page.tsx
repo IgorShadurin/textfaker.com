@@ -122,8 +122,8 @@ export default function ContactPage() {
                       <div>
                         <h3 className="text-lg font-medium mb-1">Support</h3>
                         <p className="text-muted-foreground">
-                          Questions about TextFaker? We&apos;re here to help with
-                          any issues or feature requests.
+                          Questions about TextFaker? We&apos;re here to help
+                          with any issues or feature requests.
                         </p>
                       </div>
                     </div>

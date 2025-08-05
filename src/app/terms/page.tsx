@@ -94,21 +94,22 @@ export default function TermsPage() {
             <section>
               <h2 className="text-2xl font-semibold">Description of Service</h2>
               <p>
-                TextFaker is a free fake text message generator that helps
-                users create realistic text message mockups for various purposes
-                including content creation, education, and entertainment. Our service
-                allows you to generate convincing fake iPhone and Android text
-                message conversations.
+                TextFaker is a free fake text message generator that helps users
+                create realistic text message mockups for various purposes
+                including content creation, education, and entertainment. Our
+                service allows you to generate convincing fake iPhone and
+                Android text message conversations.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold">Service Usage</h2>
               <p>
-                TextFaker does not require user accounts or registration. The service
-                operates entirely in your browser without storing any personal data
-                or generated content on our servers. You can use the service
-                immediately without providing any personal information.
+                TextFaker does not require user accounts or registration. The
+                service operates entirely in your browser without storing any
+                personal data or generated content on our servers. You can use
+                the service immediately without providing any personal
+                information.
               </p>
             </section>
 
@@ -121,10 +122,12 @@ export default function TermsPage() {
                   or violates any laws
                 </li>
                 <li>
-                  Create content that promotes hate speech, harassment, or discrimination
+                  Create content that promotes hate speech, harassment, or
+                  discrimination
                 </li>
                 <li>
-                  Use the service for fraudulent, deceptive, or malicious purposes
+                  Use the service for fraudulent, deceptive, or malicious
+                  purposes
                 </li>
                 <li>
                   Create content intended to deceive others for harmful purposes
@@ -134,10 +137,12 @@ export default function TermsPage() {
                   security
                 </li>
                 <li>
-                  Use automated systems to access the service without authorization
+                  Use automated systems to access the service without
+                  authorization
                 </li>
                 <li>
-                  Use the service in a way that could damage our reputation or services
+                  Use the service in a way that could damage our reputation or
+                  services
                 </li>
               </ul>
             </section>
@@ -147,30 +152,31 @@ export default function TermsPage() {
                 Content and Intellectual Property
               </h2>
               <p>
-                <strong>Your Content:</strong> You retain all rights to the
-                text message content you create using TextFaker. No personal data
-                or content is stored on our servers - everything is generated
+                <strong>Your Content:</strong> You retain all rights to the text
+                message content you create using TextFaker. No personal data or
+                content is stored on our servers - everything is generated
                 locally in your browser.
               </p>
               <p>
-                <strong>Generated Content:</strong> You own the fake text message
-                images you create and download through our service. You are responsible
-                for using this content ethically and legally.
+                <strong>Generated Content:</strong> You own the fake text
+                message images you create and download through our service. You
+                are responsible for using this content ethically and legally.
               </p>
               <p>
-                <strong>Our Content:</strong> All aspects of TextFaker, including
-                our technology, interface, and branding, are protected by
-                intellectual property laws and remain our exclusive property.
+                <strong>Our Content:</strong> All aspects of TextFaker,
+                including our technology, interface, and branding, are protected
+                by intellectual property laws and remain our exclusive property.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold">Free Service</h2>
               <p>
-                TextFaker is provided as a free service. There are no subscription
-                fees, hidden costs, or premium features. We reserve the right to
-                introduce optional premium features in the future, but the core
-                text message generation functionality will remain free.
+                TextFaker is provided as a free service. There are no
+                subscription fees, hidden costs, or premium features. We reserve
+                the right to introduce optional premium features in the future,
+                but the core text message generation functionality will remain
+                free.
               </p>
             </section>
 
@@ -178,9 +184,9 @@ export default function TermsPage() {
               <h2 className="text-2xl font-semibold">Service Availability</h2>
               <p>
                 While we strive to maintain high service availability, we cannot
-                guarantee uninterrupted access to TextFaker. We may need to perform
-                maintenance, updates, or address technical issues that could
-                temporarily affect service availability.
+                guarantee uninterrupted access to TextFaker. We may need to
+                perform maintenance, updates, or address technical issues that
+                could temporarily affect service availability.
               </p>
             </section>
 
@@ -198,10 +204,10 @@ export default function TermsPage() {
                 Disclaimers and Limitations
               </h2>
               <p>
-                <strong>Service Disclaimer:</strong> TextFaker is provided &quot;as
-                is&quot; without warranties of any kind. We do not guarantee
-                that the service will meet your specific requirements or be
-                error-free.
+                <strong>Service Disclaimer:</strong> TextFaker is provided
+                &quot;as is&quot; without warranties of any kind. We do not
+                guarantee that the service will meet your specific requirements
+                or be error-free.
               </p>
               <p>
                 <strong>Limitation of Liability:</strong> In no event shall
@@ -219,10 +225,12 @@ export default function TermsPage() {
               <ul className="list-disc pl-5 space-y-2">
                 <li>Your access to the service may be restricted</li>
                 <li>
-                  Since no content is stored on our servers, there is nothing
-                  to delete
+                  Since no content is stored on our servers, there is nothing to
+                  delete
                 </li>
-                <li>These terms will no longer apply to your use of the service</li>
+                <li>
+                  These terms will no longer apply to your use of the service
+                </li>
               </ul>
             </section>
 
@@ -230,8 +238,8 @@ export default function TermsPage() {
               <h2 className="text-2xl font-semibold">Changes to Terms</h2>
               <p>
                 We reserve the right to modify these terms at any time. We will
-                notify users of material changes through the service or our website.
-                Continued use of TextFaker after changes constitutes
+                notify users of material changes through the service or our
+                website. Continued use of TextFaker after changes constitutes
                 acceptance of the new terms.
               </p>
             </section>

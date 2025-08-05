@@ -390,7 +390,9 @@ export async function copyElementToClipboard(
     console.error("Error with html2canvas clipboard:", error);
     // Try modern-screenshot first (best quality)
     try {
-      console.log("Trying clipboard with modern-screenshot for high quality...");
+      console.log(
+        "Trying clipboard with modern-screenshot for high quality..."
+      );
       await copyWithModernScreenshot(elementId);
       return;
     } catch (modernError) {
