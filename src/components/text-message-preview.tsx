@@ -66,42 +66,53 @@ export function TextMessagePreview({
           ref={previewRef}
           className={`w-72 ${
             mode === "dark" ? "bg-black" : "bg-white"
-          } rounded-3xl shadow-xl overflow-hidden border border-gray-200`}
+          } rounded-[32px] shadow-2xl overflow-hidden ${
+            mode === "dark"
+              ? "border border-gray-800"
+              : "border border-gray-300"
+          }`}
           style={{ height: "520px" }}
         >
           {/* iPhone Status Bar */}
           <div
-            className={`px-6 py-3 ${
+            className={`px-5 py-2.5 ${
               mode === "dark" ? "text-white" : "text-black"
             }`}
           >
-            <div className="flex justify-between items-center text-sm font-medium">
-              <span>{deviceTime}</span>
-              <div className="flex items-center gap-2">
+            <div className="flex justify-between items-center text-sm font-semibold">
+              <span className="tracking-tight">{deviceTime}</span>
+              <div className="flex items-center gap-1.5">
                 {connectionType === "WiFi" ? (
-                  <WifiIcon className="w-3 h-3" />
+                  <WifiIcon className="w-3.5 h-3.5" />
                 ) : (
-                  <div className="flex items-center gap-1">
-                    <SignalIcon strength={signalStrength} className="w-3 h-3" />
-                    <span className="text-xs font-medium">{carrier}</span>
-                    <span className="text-xs">{connectionType}</span>
+                  <div className="flex items-center gap-0.5">
+                    <SignalIcon
+                      strength={signalStrength}
+                      className="w-3.5 h-3.5"
+                    />
+                    <span className="text-xs font-medium tracking-tight">
+                      {carrier}
+                    </span>
+                    <span className="text-xs font-medium tracking-tight">
+                      {connectionType}
+                    </span>
                   </div>
                 )}
-                <BatteryIcon percentage={batteryPercent} className="w-5 h-3" />
+                <BatteryIcon percentage={batteryPercent} className="w-6 h-3" />
               </div>
             </div>
           </div>
 
           {/* Chat Header */}
           <div
-            className={`px-4 py-3 border-b ${
+            className={`px-4 py-2.5 border-b ${
               mode === "dark"
                 ? "border-gray-800 bg-gray-900"
                 : "border-gray-200 bg-gray-50"
             }`}
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-medium text-sm">
+              <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-semibold text-sm">
                 {recipientAvatar ? (
                   <Image
                     src={recipientAvatar}
@@ -111,12 +122,12 @@ export function TextMessagePreview({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span>{recipientName.charAt(0)}</span>
+                  <span>{recipientName.charAt(0).toUpperCase()}</span>
                 )}
               </div>
               <div>
                 <h4
-                  className={`font-medium text-sm ${
+                  className={`font-semibold text-base ${
                     mode === "dark" ? "text-white" : "text-gray-900"
                   }`}
                 >
@@ -128,7 +139,7 @@ export function TextMessagePreview({
 
           {/* Messages */}
           <div
-            className={`flex-1 p-4 space-y-3 overflow-y-auto ${
+            className={`flex-1 px-4 py-2 space-y-2 overflow-y-auto ${
               mode === "dark" ? "bg-black" : "bg-white"
             }`}
             style={{ height: "380px" }}
@@ -140,20 +151,20 @@ export function TextMessagePreview({
                   message.isSent ? "justify-end" : "justify-start"
                 }`}
               >
-                <div className="max-w-[70%]">
+                <div className="max-w-[75%]">
                   <div
-                    className={`px-3 py-2 rounded-2xl text-sm ${
+                    className={`px-4 py-2 text-sm leading-relaxed ${
                       message.isSent
-                        ? "bg-blue-500 text-white rounded-br-md"
+                        ? "bg-blue-500 text-white rounded-[18px] rounded-br-[6px]"
                         : mode === "dark"
-                        ? "bg-gray-800 text-white rounded-bl-md"
-                        : "bg-gray-200 text-gray-900 rounded-bl-md"
+                        ? "bg-gray-800 text-white rounded-[18px] rounded-bl-[6px]"
+                        : "bg-gray-200 text-gray-900 rounded-[18px] rounded-bl-[6px]"
                     }`}
                   >
                     <p className="whitespace-pre-wrap">{message.text}</p>
                   </div>
                   <p
-                    className={`text-xs mt-1 ${
+                    className={`text-xs mt-1 px-1 ${
                       mode === "dark" ? "text-gray-400" : "text-gray-500"
                     } ${message.isSent ? "text-right" : "text-left"}`}
                   >
@@ -166,53 +177,53 @@ export function TextMessagePreview({
 
           {/* iPhone-style Message Input */}
           <div
-            className={`px-4 py-3 border-t ${
+            className={`px-4 py-2.5 border-t ${
               mode === "dark"
                 ? "border-gray-700 bg-gray-900"
                 : "border-gray-200 bg-gray-50"
             }`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <div className="flex-1">
                 <div
-                  className={`flex items-center rounded-full px-4 py-2 ${
+                  className={`flex items-center rounded-full px-4 py-2.5 ${
                     mode === "dark"
                       ? "bg-gray-800 border-gray-600"
                       : "bg-white border-gray-300"
                   } border`}
                 >
-                  <Camera className="w-5 h-5 text-gray-400 mr-3" />
+                  <Camera className="w-4 h-4 text-gray-400 mr-2" />
                   <span
                     className={`flex-1 text-sm ${
-                      mode === "dark" ? "text-gray-300" : "text-gray-500"
+                      mode === "dark" ? "text-gray-400" : "text-gray-500"
                     }`}
                   >
                     Message
                   </span>
-                  <Mic className="w-5 h-5 text-gray-400 ml-3" />
+                  <Mic className="w-4 h-4 text-gray-400 ml-2" />
                 </div>
               </div>
               <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                <Send className="w-4 h-4 text-white" />
+                <Send className="w-3.5 h-3.5 text-white" />
               </div>
             </div>
           </div>
 
           {/* Footer */}
           <div
-            className={`px-4 py-2 text-center ${
-              mode === "dark" ? "text-gray-400" : "text-gray-500"
+            className={`px-4 py-1 text-center ${
+              mode === "dark" ? "text-gray-600" : "text-gray-400"
             }`}
           >
             <div className="flex items-center justify-center gap-1">
               <Image
                 src="/textfaker-logo.png"
                 alt="TextFaker"
-                width={12}
-                height={12}
-                className="w-3 h-3 object-contain"
+                width={8}
+                height={8}
+                className="w-2 h-2 object-contain opacity-70"
               />
-              <p className="text-xs">Made with TextFaker</p>
+              <p className="text-[10px] opacity-70">Made with TextFaker</p>
             </div>
           </div>
         </div>

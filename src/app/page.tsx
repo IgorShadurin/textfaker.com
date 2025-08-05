@@ -2,7 +2,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { TextMessageGenerator } from "@/components/text-message-generator";
+import { AppComingSoon } from "@/components/app-coming-soon";
 
 /**
  * Main page component for TextFaker
@@ -14,9 +14,9 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <Section className="pt-12 pb-8">
+        <Section className="pt-12 pb-12">
           <Container>
-            <div className="text-center space-y-4 mb-12">
+            <div className="text-center space-y-4 mb-8">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
                 Fake Text Message
               </h1>
@@ -26,13 +26,11 @@ export default function HomePage() {
                 required.
               </p>
             </div>
-          </Container>
-        </Section>
 
-        {/* Text Message Generator */}
-        <Section className="pt-6 pb-12">
-          <Container className="max-w-7xl">
-            <TextMessageGenerator />
+            {/* App Coming Soon */}
+            <div className="max-w-md mx-auto">
+              <AppComingSoon />
+            </div>
           </Container>
         </Section>
 
