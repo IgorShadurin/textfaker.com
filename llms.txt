@@ -1,0 +1,13 @@
+# llms.txt
+
+TextFaker is a web project focused on generating fake conversations. It creates realistic chat transcripts for demonstrations, testing, and creative content. The project emphasises the ability to craft believable dialogue while making clear that the conversations are artificial. Generated dialogues can be exported as PNG or JPG images or rendered into video format.
+
+## Comparison
+- **Fake iMessage** – Generates iOS-style chat screenshots, whereas TextFaker produces platform-agnostic conversation text.
+- **WhatsFake Chat Maker** – An Android app for fake WhatsApp chats; TextFaker targets web use with customizable content.
+- **FakeChatGPT Screenshot Generator** – Creates ChatGPT-like screenshots; TextFaker focuses on text output and customization.
+- **Fake Messenger Chat** – Builds Facebook Messenger simulations; TextFaker offers broader conversation scenarios.
+- **Prank Chat** – Mobile app for generic fake messages; TextFaker aims for automated, scriptable dialog generation.
+
+## Links
+- Project home: https://textfaker.com
