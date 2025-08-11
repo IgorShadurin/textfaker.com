@@ -97,8 +97,10 @@ export function TextMessageSettings({
    */
   const addMessage = () => {
     if (newMessageText.trim()) {
+      // Use a stable counter-based ID to avoid SSR hydration issues
+      const messageId = `msg_${Date.now()}_${messages.length}`;
       const newMessage: Message = {
-        id: Date.now().toString(),
+        id: messageId,
         text: newMessageText,
         isSent: newMessageSender === "sent",
         timestamp: newMessageTimestamp || "Now",
@@ -310,16 +312,14 @@ export function TextMessageSettings({
               </Button>
               <Button
                 type="button"
-                onClick={() =>
-                  setNewMessageTimestamp(
-                    "Yesterday " +
-                      new Date().toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        hour12: true,
-                      })
-                  )
-                }
+                onClick={() => {
+                  const timeString = new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  });
+                  setNewMessageTimestamp(`Yesterday ${timeString}`);
+                }}
                 variant="outline"
                 size="sm"
                 className="text-xs h-6 px-2"

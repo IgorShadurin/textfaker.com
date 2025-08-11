@@ -555,9 +555,9 @@ export function TextMessagePreview({
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-2 md:p-6">
-      <div className="relative flex flex-col items-start gap-4">
-        {/* Download Button - conditionally shown */}
+    <div className="flex flex-1 flex-col gap-2 md:gap-4 md:bg-gray-100 md:dark:bg-gray-800 md:rounded-2xl md:p-6">
+      <div className="relative flex flex-col items-start gap-2 md:gap-4">
+        {/* Top Download Button - conditionally shown */}
         {showDownloadButton && (
           <div className="flex items-start justify-center lg:justify-end w-full">
             <Button
@@ -572,6 +572,20 @@ export function TextMessagePreview({
         )}
 
         <div className="flex justify-center w-full">{phoneComponent}</div>
+
+        {/* Bottom Download Button - Mobile only */}
+        {showDownloadButton && (
+          <div className="flex items-start justify-center w-full md:hidden">
+            <Button
+              onClick={onDownload}
+              disabled={isDownloading || messages.length === 0}
+              className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              {isDownloading ? "Downloading..." : "Download"}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

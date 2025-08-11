@@ -144,6 +144,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     "received"
   );
   const [newMessageTimestamp, setNewMessageTimestamp] = useState("");
+  const [isHydrated, setIsHydrated] = useState(false);
 
   /**
    * Generates a current timestamp in the format "Today HH:MM AM/PM"
@@ -184,8 +185,15 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     isSent: false,
   });
 
-  // Load saved data on component mount
+  // Initialize hydrated flag first
   React.useEffect(() => {
+    setIsHydrated(true);
+  }, []);
+
+  // Load saved data and initialize timestamp only after hydration
+  React.useEffect(() => {
+    if (!isHydrated) return;
+
     const savedData = loadFormData();
     setRecipientName(savedData.recipientName);
     setDeviceTime(savedData.deviceTime);
@@ -194,12 +202,10 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
     if (savedData.connectionType !== undefined)
       setConnectionType(savedData.connectionType);
-  }, []);
 
-  // Initialize timestamp on component mount
-  React.useEffect(() => {
+    // Initialize timestamp only after hydration to prevent SSR mismatch
     setNewMessageTimestamp(generateCurrentTimestamp());
-  }, []);
+  }, [isHydrated]);
 
   // Save form data whenever it changes
   React.useEffect(() => {
@@ -466,30 +472,41 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
               </Button>
             </div>
 
-            <TextMessageSettings
-              recipientName={recipientName}
-              setRecipientName={setRecipientName}
-              recipientAvatar={recipientAvatar}
-              setRecipientAvatar={setRecipientAvatar}
-              deviceTime={deviceTime}
-              setDeviceTime={setDeviceTime}
-              timeFormat={timeFormat}
-              setTimeFormat={setTimeFormat}
-              carrier={carrier}
-              setCarrier={setCarrier}
-              connectionType={connectionType}
-              setConnectionType={setConnectionType}
-              messages={messages}
-              setMessages={setMessages}
-              newMessageText={newMessageText}
-              setNewMessageText={setNewMessageText}
-              newMessageSender={newMessageSender}
-              setNewMessageSender={setNewMessageSender}
-              newMessageTimestamp={newMessageTimestamp}
-              setNewMessageTimestamp={setNewMessageTimestamp}
-              fileInputRef={fileInputRef}
-              resetToDefaults={resetToDefaults}
-            />
+            {/* Settings Form - Only render after hydration to prevent SSR mismatch */}
+            {isHydrated ? (
+              <TextMessageSettings
+                recipientName={recipientName}
+                setRecipientName={setRecipientName}
+                recipientAvatar={recipientAvatar}
+                setRecipientAvatar={setRecipientAvatar}
+                deviceTime={deviceTime}
+                setDeviceTime={setDeviceTime}
+                timeFormat={timeFormat}
+                setTimeFormat={setTimeFormat}
+                carrier={carrier}
+                setCarrier={setCarrier}
+                connectionType={connectionType}
+                setConnectionType={setConnectionType}
+                messages={messages}
+                setMessages={setMessages}
+                newMessageText={newMessageText}
+                setNewMessageText={setNewMessageText}
+                newMessageSender={newMessageSender}
+                setNewMessageSender={setNewMessageSender}
+                newMessageTimestamp={newMessageTimestamp}
+                setNewMessageTimestamp={setNewMessageTimestamp}
+                fileInputRef={fileInputRef}
+                resetToDefaults={resetToDefaults}
+              />
+            ) : (
+              <div className="space-y-4 animate-pulse">
+                <div className="h-20 bg-gray-200 rounded-lg"></div>
+                <div className="h-12 bg-gray-200 rounded-lg"></div>
+                <div className="h-12 bg-gray-200 rounded-lg"></div>
+                <div className="h-12 bg-gray-200 rounded-lg"></div>
+                <div className="h-32 bg-gray-200 rounded-lg"></div>
+              </div>
+            )}
           </div>
         </div>
       </div>
