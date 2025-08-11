@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Download, Send } from "lucide-react";
 import { BatteryIcon, SignalIcon, WifiIcon } from "@/components/ui/phone-icons";
 import { calculateIPhoneDimensions } from "@/lib/utils";
-import { getIMessageSizing, type DeviceKey } from "@/lib/imessage-sizes";
+import {
+  getIMessageSizing,
+  type DeviceKey,
+  IMESSAGE_COLORS,
+} from "@/lib/imessage-sizes";
 
 interface Message {
   id: string;
@@ -185,11 +189,11 @@ export function TextMessagePreview({
               height={sizingConfig ? sizingConfig.header.avatar.size : 32}
               className="w-full h-full object-cover"
             />
-                      ) : (
-              <span style={{ fontSize: sizingConfig ? "1.17rem" : "0.875rem" }}>
-                {recipientName.charAt(0).toUpperCase()}
-              </span>
-            )}
+          ) : (
+            <span style={{ fontSize: sizingConfig ? "1.17rem" : "0.875rem" }}>
+              {recipientName.charAt(0).toUpperCase()}
+            </span>
+          )}
         </div>
 
         {/* Back Arrow - Absolute Position */}
@@ -215,7 +219,9 @@ export function TextMessagePreview({
           >
             <path
               d="M10.5 19.5L1.5 10.5L10.5 1.5"
-              stroke={sizingConfig ? sizingConfig.header.backArrow.color : "#007aff"}
+              stroke={
+                sizingConfig ? sizingConfig.header.backArrow.color : "#007aff"
+              }
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -240,15 +246,15 @@ export function TextMessagePreview({
             className="font-semibold"
             style={
               sizingConfig
-                ? { 
-                    color: "#323232",
+                ? {
+                    color: sizingConfig?.colors?.contactName ?? "#323232",
                     lineHeight: 1,
                     margin: 0,
                     padding: 0,
                     fontSize: "0.64rem", // 40% smaller than text-base (1rem) - was 20%, now additional 20%
                     whiteSpace: "nowrap", // Prevent text wrapping
                   }
-                : { 
+                : {
                     color: mode === "dark" ? "white" : "black",
                     lineHeight: 1,
                     margin: 0,
@@ -260,7 +266,7 @@ export function TextMessagePreview({
           >
             {recipientName}
           </h4>
-          
+
           {/* Right Arrow Icon */}
           <svg
             width="5"
@@ -317,7 +323,8 @@ export function TextMessagePreview({
               top: `${sizingConfig.inputArea.textInput.top}px`,
               left: `${sizingConfig.inputArea.textInput.left}px`,
               width: `${sizingConfig.inputArea.textInput.width}px`,
-              backgroundColor: "#ffffff",
+              backgroundColor:
+                sizingConfig?.colors?.textInputBackground ?? "#ffffff",
               borderColor: mode === "dark" ? "#6b7280" : "#d1d5db",
             }}
           >
@@ -328,15 +335,15 @@ export function TextMessagePreview({
             >
               Text Message • SMS
             </span>
-            <svg 
-              className="ml-2" 
-              style={{ 
-                color: "#b4b8bf",
+            <svg
+              className="ml-2"
+              style={{
+                color: IMESSAGE_COLORS.MICROPHONE_ICON,
                 height: "16px",
                 width: "auto",
-                maxHeight: "16px"
-              }} 
-              viewBox="0 0 1024 1024" 
+                maxHeight: "16px",
+              }}
+              viewBox="0 0 1024 1024"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
               preserveAspectRatio="xMidYMid meet"
@@ -373,8 +380,13 @@ export function TextMessagePreview({
               <div
                 className="px-4 py-2 text-sm leading-relaxed rounded-[18px]"
                 style={{
-                  backgroundColor: message.isSent ? "#34c859" : "#e9e9eb",
-                  color: message.isSent ? "#ffffff" : "#232324",
+                  backgroundColor: message.isSent
+                    ? sizingConfig?.colors?.sentMessageBackground ?? "#34c859"
+                    : sizingConfig?.colors?.receivedMessageBackground ??
+                      "#e9e9eb",
+                  color: message.isSent
+                    ? sizingConfig?.colors?.sentMessageText ?? "#ffffff"
+                    : sizingConfig?.colors?.receivedMessageText ?? "#232324",
                   borderBottomRightRadius: message.isSent ? "6px" : "18px",
                   borderBottomLeftRadius: message.isSent ? "18px" : "6px",
                 }}
@@ -382,8 +394,10 @@ export function TextMessagePreview({
                 <p className="whitespace-pre-wrap">{message.text}</p>
               </div>
               <p
-                className={`text-xs mt-1 px-1 ${message.isSent ? "text-right" : "text-left"}`}
-                style={{ color: "#232324" }}
+                className={`text-xs mt-1 px-1 ${
+                  message.isSent ? "text-right" : "text-left"
+                }`}
+                style={{ color: sizingConfig?.colors?.timestamp ?? "#232324" }}
               >
                 {message.timestamp}
               </p>
@@ -418,22 +432,22 @@ export function TextMessagePreview({
                 >
                   Text Message • SMS
                 </span>
-                <svg 
-              className="ml-2" 
-              style={{ 
-                color: "#b4b8bf",
-                height: "16px",
-                width: "auto",
-                maxHeight: "16px"
-              }} 
-              viewBox="0 0 1024 1024" 
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <path d="M512 672c70.4 0 128-57.6 128-128V224c0-70.4-57.6-128-128-128s-128 57.6-128 128v320c0 70.4 57.6 128 128 128z" />
-              <path d="M704 384c-15.4 0-28 12.6-28 28v138c0 90.4-73.6 164-164 164s-164-73.6-164-164v-138c0-15.4-12.6-28-28-28s-28 12.6-28 28v138c0 111.8 83.8 204.4 192 218.2V872h-72c-15.4 0-28 12.6-28 28s12.6 28 28 28h200c15.4 0 28-12.6 28-28s-12.6-28-28-28h-72v-103.8c108.2-13.8 192-106.4 192-218.2v-138c0-15.4-12.6-28-28-28z" />
-            </svg>
+                <svg
+                  className="ml-2"
+                  style={{
+                    color: IMESSAGE_COLORS.MICROPHONE_ICON,
+                    height: "16px",
+                    width: "auto",
+                    maxHeight: "16px",
+                  }}
+                  viewBox="0 0 1024 1024"
+                  fill="currentColor"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <path d="M512 672c70.4 0 128-57.6 128-128V224c0-70.4-57.6-128-128-128s-128 57.6-128 128v320c0 70.4 57.6 128 128 128z" />
+                  <path d="M704 384c-15.4 0-28 12.6-28 28v138c0 90.4-73.6 164-164 164s-164-73.6-164-164v-138c0-15.4-12.6-28-28-28s-28 12.6-28 28v138c0 111.8 83.8 204.4 192 218.2V872h-72c-15.4 0-28 12.6-28 28s12.6 28 28 28h200c15.4 0 28-12.6 28-28s-12.6-28-28-28h-72v-103.8c108.2-13.8 192-106.4 192-218.2v-138c0-15.4-12.6-28-28-28z" />
+                </svg>
               </div>
             </div>
             <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">

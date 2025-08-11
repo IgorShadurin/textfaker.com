@@ -226,3 +226,10 @@ export function getIMessageSizing(deviceKey: DeviceKey): IMessageSizing {
 export function getAvailableDevices(): DeviceKey[] {
   return Object.keys(iMessageSizes) as DeviceKey[];
 }
+
+/**
+ * Common color constants used across iMessage components
+ */
+export const IMESSAGE_COLORS = {
+  MICROPHONE_ICON: "#b4b8bf",
+} as const;

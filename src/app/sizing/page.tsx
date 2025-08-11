@@ -157,7 +157,8 @@ export default function SizingPage() {
                       fontFamily: "monospace",
                     }}
                   >
-                    X: {mousePosition.x}px | Right: {mousePosition.xFromRight}px | Y: {mousePosition.y}px
+                    X: {mousePosition.x}px | Right: {mousePosition.xFromRight}px
+                    | Y: {mousePosition.y}px
                   </div>
                 )}
 
