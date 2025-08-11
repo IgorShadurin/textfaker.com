@@ -48,7 +48,19 @@ export function TextMessagePreview({
 }: TextMessagePreviewProps) {
   return (
     <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-6">
-      <div className="relative flex flex-col lg:flex-row items-start justify-between gap-4 lg:gap-0">
+      <div className="relative flex flex-col items-start gap-4">
+        {/* Download Button - positioned on the top right on desktop, center on mobile */}
+        <div className="flex items-start justify-center lg:justify-end w-full">
+          <Button
+            onClick={onDownload}
+            disabled={isDownloading || messages.length === 0}
+            className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
+          >
+            <Download className="w-4 h-4 mr-2" />
+            {isDownloading ? "Downloading..." : "Download"}
+          </Button>
+        </div>
+
         <div className="flex justify-center flex-1 w-full lg:w-auto">
           <div
             id="message-preview"
@@ -221,17 +233,7 @@ export function TextMessagePreview({
           </div>
         </div>
 
-        {/* Download Button - positioned on the top right on desktop, center on mobile */}
-        <div className="flex items-start justify-center lg:justify-end pt-2 lg:pt-2 w-full lg:w-auto">
-          <Button
-            onClick={onDownload}
-            disabled={isDownloading || messages.length === 0}
-            className="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
-          >
-            <Download className="w-4 h-4 mr-2" />
-            {isDownloading ? "Downloading..." : "Download"}
-          </Button>
-        </div>
+        {/** Bottom**/}
       </div>
     </div>
   );

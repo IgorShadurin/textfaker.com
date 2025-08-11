@@ -1,0 +1,376 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Trash2, Plus, RotateCcw } from "lucide-react";
+
+interface Message {
+  id: string;
+  text: string;
+  isSent: boolean;
+  timestamp: string;
+}
+
+interface TextMessageSettingsProps {
+  recipientName: string;
+  setRecipientName: (value: string) => void;
+  recipientAvatar: string | null;
+  setRecipientAvatar: (value: string | null) => void;
+  deviceTime: string;
+  setDeviceTime: (value: string) => void;
+  timeFormat: "12" | "24";
+  setTimeFormat: (value: "12" | "24") => void;
+  mode: "light" | "dark";
+  setMode: (value: "light" | "dark") => void;
+  batteryPercent: number;
+  setBatteryPercent: (value: number) => void;
+  signalStrength: number;
+  setSignalStrength: (value: number) => void;
+  carrier: string;
+  setCarrier: (value: string) => void;
+  connectionType: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none";
+  setConnectionType: (
+    value: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none"
+  ) => void;
+  messages: Message[];
+  setMessages: (value: Message[]) => void;
+  newMessageText: string;
+  setNewMessageText: (value: string) => void;
+  newMessageSender: "sent" | "received";
+  setNewMessageSender: (value: "sent" | "received") => void;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
+  resetToDefaults: () => void;
+}
+
+/**
+ * Text Message Settings Component
+ * Contains all the controls and settings for the text message generator
+ */
+export function TextMessageSettings({
+  recipientName,
+  setRecipientName,
+  recipientAvatar,
+  setRecipientAvatar,
+  deviceTime,
+  setDeviceTime,
+  timeFormat,
+  setTimeFormat,
+  mode,
+  setMode,
+  batteryPercent,
+  setBatteryPercent,
+  signalStrength,
+  setSignalStrength,
+  carrier,
+  setCarrier,
+  connectionType,
+  setConnectionType,
+  messages,
+  setMessages,
+  newMessageText,
+  setNewMessageText,
+  newMessageSender,
+  setNewMessageSender,
+  fileInputRef,
+  resetToDefaults,
+}: TextMessageSettingsProps) {
+  /**
+   * Handles avatar file upload
+   */
+  const handleAvatarUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setRecipientAvatar(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  /**
+   * Removes the current avatar
+   */
+  const removeAvatar = () => {
+    setRecipientAvatar(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  /**
+   * Adds a new message to the conversation
+   */
+  const addMessage = () => {
+    if (newMessageText.trim()) {
+      const newMessage: Message = {
+        id: Date.now().toString(),
+        text: newMessageText,
+        isSent: newMessageSender === "sent",
+        timestamp: "Now",
+      };
+      setMessages([...messages, newMessage]);
+      setNewMessageText("");
+    }
+  };
+
+  /**
+   * Removes a message from the conversation
+   */
+  const removeMessage = (id: string) => {
+    setMessages(messages.filter((msg) => msg.id !== id));
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Recipient Avatar */}
+      <div>
+        <label className="block text-sm font-medium mb-2">
+          Recipient Avatar
+        </label>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+            {recipientAvatar ? (
+              <Image
+                src={recipientAvatar}
+                alt="Avatar"
+                width={40}
+                height={40}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span className="text-gray-500 text-xs">No image</span>
+            )}
+          </div>
+          <div className="flex gap-2">
+            <Button
+              onClick={() => fileInputRef.current?.click()}
+              variant="outline"
+              size="sm"
+            >
+              Upload
+            </Button>
+            {recipientAvatar && (
+              <Button onClick={removeAvatar} variant="outline" size="sm">
+                Remove
+              </Button>
+            )}
+          </div>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleAvatarUpload}
+            className="hidden"
+          />
+        </div>
+      </div>
+
+      {/* Recipient Name */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Recipient Name</label>
+        <input
+          type="text"
+          value={recipientName}
+          onChange={(e) => setRecipientName(e.target.value)}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter recipient name"
+        />
+      </div>
+
+      {/* Device Time */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Device Time</label>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={deviceTime}
+            onChange={(e) => setDeviceTime(e.target.value)}
+            className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="9:41"
+          />
+          <select
+            value={timeFormat}
+            onChange={(e) => setTimeFormat(e.target.value as "12" | "24")}
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="12">12h</option>
+            <option value="24">24h</option>
+          </select>
+        </div>
+      </div>
+
+      {/* Mode */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Mode</label>
+        <div className="flex gap-2">
+          <Button
+            onClick={() => setMode("light")}
+            variant={mode === "light" ? "default" : "outline"}
+            size="sm"
+          >
+            Light
+          </Button>
+          <Button
+            onClick={() => setMode("dark")}
+            variant={mode === "dark" ? "default" : "outline"}
+            size="sm"
+          >
+            Dark
+          </Button>
+        </div>
+      </div>
+
+      {/* Battery Percent */}
+      <div>
+        <label className="block text-sm font-medium mb-2">
+          Battery: {batteryPercent}%
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={batteryPercent}
+          onChange={(e) => setBatteryPercent(Number(e.target.value))}
+          className="w-full"
+        />
+      </div>
+
+      {/* Signal Strength */}
+      <div>
+        <label className="block text-sm font-medium mb-2">
+          Signal Strength: {signalStrength}/4
+        </label>
+        <input
+          type="range"
+          min="0"
+          max="4"
+          value={signalStrength}
+          onChange={(e) => setSignalStrength(Number(e.target.value))}
+          className="w-full"
+        />
+      </div>
+
+      {/* Carrier */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Carrier</label>
+        <input
+          type="text"
+          value={carrier}
+          onChange={(e) => setCarrier(e.target.value)}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Sprint"
+        />
+      </div>
+
+      {/* Connection Type */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Connection</label>
+        <select
+          value={connectionType}
+          onChange={(e) =>
+            setConnectionType(
+              e.target.value as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none"
+            )
+          }
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="LTE">LTE</option>
+          <option value="4G">4G</option>
+          <option value="3G">3G</option>
+          <option value="WiFi">WiFi</option>
+          <option value="1x">1x</option>
+          <option value="none">None</option>
+        </select>
+      </div>
+
+      {/* Messages */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Messages</label>
+        <div className="space-y-2 max-h-60 overflow-y-auto">
+          {messages.map((message) => (
+            <div
+              key={message.id}
+              className={`p-3 rounded-lg border ${
+                message.isSent ? "bg-blue-50 border-blue-200" : "bg-gray-50"
+              }`}
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <Badge
+                  variant={message.isSent ? "default" : "secondary"}
+                  className="text-xs"
+                >
+                  {message.isSent ? "Sent" : "Received"}
+                </Badge>
+                <span className="text-xs text-gray-500">
+                  {message.timestamp}
+                </span>
+                <Button
+                  onClick={() => removeMessage(message.id)}
+                  variant="ghost"
+                  size="sm"
+                  className="ml-auto p-1 h-6 w-6"
+                >
+                  <Trash2 className="w-3 h-3" />
+                </Button>
+              </div>
+              <p className="text-sm">{message.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Add Message */}
+      <div>
+        <label className="block text-sm font-medium mb-2">Add Message</label>
+        <div className="space-y-2">
+          <textarea
+            value={newMessageText}
+            onChange={(e) => setNewMessageText(e.target.value)}
+            placeholder="Type your message here..."
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+            rows={3}
+          />
+          <div className="flex gap-2">
+            <div className="relative">
+              <select
+                value={newMessageSender}
+                onChange={(e) =>
+                  setNewMessageSender(e.target.value as "sent" | "received")
+                }
+                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="received">Received</option>
+                <option value="sent">Sent</option>
+              </select>
+            </div>
+            <Button
+              onClick={addMessage}
+              disabled={!newMessageText.trim()}
+              size="sm"
+              className="flex items-center gap-1"
+            >
+              <Plus className="w-4 h-4" />
+              Add Message
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Reset Button */}
+      <div>
+        <Button
+          onClick={resetToDefaults}
+          variant="outline"
+          size="sm"
+          className="w-full text-xs"
+        >
+          <RotateCcw className="w-4 h-4 mr-1" />
+          Reset to Defaults
+        </Button>
+      </div>
+    </div>
+  );
+}
