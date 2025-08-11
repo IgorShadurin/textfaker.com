@@ -84,10 +84,10 @@ export const metadata: Metadata = {
       "Generate realistic fake text messages for iPhone and Android. Perfect for content creation, mockups, and educational purposes. Free and easy to use.",
     images: [
       {
-        url: "https://textfaker.com/textfaker-og-image.png",
+        url: "https://textfaker.com/preview-og.png",
         width: 1200,
         height: 630,
-        alt: "TextFaker - Fake Text Message Generator",
+        alt: "TextFaker - Fake Text Message Generator Preview",
         type: "image/png",
       },
     ],
@@ -101,10 +101,10 @@ export const metadata: Metadata = {
       "Create realistic fake text messages with our free generator. Perfect for content creation and mockups.",
     images: [
       {
-        url: "https://textfaker.com/textfaker-og-image.png",
-        alt: "TextFaker - Fake Text Message Generator",
+        url: "https://textfaker.com/preview-twitter.png",
+        alt: "TextFaker - Fake Text Message Generator Preview",
         width: 1200,
-        height: 630,
+        height: 600,
       },
     ],
   },
@@ -112,9 +112,15 @@ export const metadata: Metadata = {
     // LinkedIn specific tags
     "linkedin:owner": "TextFaker",
 
+    // Reddit and general social media optimization
+    "og:image": "https://textfaker.com/preview-og.png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": "TextFaker - Fake Text Message Generator Preview",
+
     // Pinterest tags
     "pinterest:rich_pin": "true",
-    "pinterest:media": "https://textfaker.com/textfaker-og-image.png",
+    "pinterest:media": "https://textfaker.com/preview-og.png",
 
     // Discord/Telegram optimization
     "theme-color": "#3b82f6",
