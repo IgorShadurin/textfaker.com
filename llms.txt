@@ -1,13 +1,186 @@
 # llms.txt
 
-TextFaker is a web project focused on generating fake conversations. It creates realistic chat transcripts for demonstrations, testing, and creative content. The project emphasises the ability to craft believable dialogue while making clear that the conversations are artificial. Generated dialogues can be exported as PNG or JPG images or rendered into video format.
+TextFaker is a modern, mobile-optimized web application for creating realistic fake iPhone text message conversations using the latest iOS iMessage interface design. The project provides a comprehensive suite of features for generating authentic-looking iPhone message screenshots for content creation, mockups, demonstrations, and educational purposes.
 
-## Comparison
-- **Fake iMessage** – Generates iOS-style chat screenshots, whereas TextFaker produces platform-agnostic conversation text.
-- **WhatsFake Chat Maker** – An Android app for fake WhatsApp chats; TextFaker targets web use with customizable content.
-- **FakeChatGPT Screenshot Generator** – Creates ChatGPT-like screenshots; TextFaker focuses on text output and customization.
-- **Fake Messenger Chat** – Builds Facebook Messenger simulations; TextFaker offers broader conversation scenarios.
-- **Prank Chat** – Mobile app for generic fake messages; TextFaker aims for automated, scriptable dialog generation.
+## Core Features
 
-## Links
-- Project home: https://textfaker.com
+### Modern iOS iMessage Interface
+- **Authentic iOS Design**: Uses the latest iOS iMessage visual design with proper bubble styling, fonts, and colors
+- **Real-time Preview**: Live preview of the message conversation as you build it
+- **Mobile-Responsive**: Fully optimized for mobile devices with touch-friendly interface
+- **Fast Performance**: Optimized for speed and responsiveness across all device types
+
+### Message Customization
+- **Editable Text Messages**: Add, edit, and delete individual messages with modal-based editing system
+- **Message Direction**: Choose sender (blue bubbles) or receiver (gray bubbles) for each message
+- **Message Timestamps**: Customizable time stamps for each message
+- **Read Receipts**: Toggle read receipts (delivered/read status)
+- **Message Reactions**: Add emoji reactions to messages
+- **Message Types**: Support for text messages, images, and various content types
+
+### Contact & Avatar Management
+- **Custom Contact Names**: Edit contact names at the top of the conversation
+- **Avatar Upload**: Upload custom profile pictures/avatars for contacts
+- **Profile Picture Display**: Show or hide contact profile pictures
+- **Contact Status**: Customize online/offline status indicators
+
+### Network & Status Bar Customization
+- **Carrier Name**: Edit network carrier name (e.g., "Verizon", "AT&T", "T-Mobile", custom names)
+- **Network Type**: Choose from WiFi, LTE, 4G, 3G, 1x, or no connection
+- **Signal Strength**: Adjust signal bar strength (0-4 bars)
+- **WiFi Settings**: Toggle WiFi indicator and signal strength
+- **Battery Management**: Customize battery level percentage and charging status
+- **Time Settings**: Set custom time display
+- **Status Icons**: Toggle Bluetooth, alarm, lock, and Do Not Disturb indicators
+- **Airplane Mode**: Toggle airplane mode indicator
+
+### Advanced Phone Simulation
+- **Device Bezels**: Choose from different iPhone models for accurate screen simulation
+- **Screen Orientation**: Portrait and landscape modes
+- **Notification Badges**: Add notification counters and badges
+- **App Icons**: Customize home screen elements visible in screenshots
+- **Dynamic Island/Notch**: Accurate representation based on iPhone model selected
+
+### Export & Download Options
+- **High-Quality Images**: Export conversations as PNG or JPG images
+- **Multiple Resolutions**: Various output sizes for different use cases
+- **Transparent Backgrounds**: Option for transparent PNG exports
+- **Bulk Export**: Export multiple conversation states
+- **Print-Ready**: High-resolution outputs suitable for printing
+
+### User Experience Features
+- **Intuitive Interface**: Simple, clean interface that's easy to navigate
+- **Modal-Based Editing**: All text editing happens in user-friendly modal dialogs
+- **Keyboard Shortcuts**: Quick keyboard shortcuts for power users
+- **Undo/Redo**: Full undo/redo functionality for all changes
+- **Auto-Save**: Automatic saving of work in progress
+- **Templates**: Pre-made conversation templates for quick setup
+
+## Competitive Advantages
+
+### vs. iFakeTextMessage.com (https://ifaketextmessage.com/)
+TextFaker significantly outperforms iFakeTextMessage in several key areas:
+
+**Modern UI Design**:
+- **TextFaker**: Uses current iOS iMessage design with authentic styling, proper animations, and modern visual elements
+- **iFakeTextMessage**: Outdated interface that doesn't match current iOS design standards
+
+**Mobile Optimization**:
+- **TextFaker**: Fully responsive, mobile-first design that works seamlessly on smartphones and tablets
+- **iFakeTextMessage**: Poor mobile experience with difficult navigation on smaller screens
+
+**Feature Set**:
+- **TextFaker**: Comprehensive customization including network carrier names, WiFi/LTE/3G/4G selection, custom avatars, and advanced status bar controls
+- **iFakeTextMessage**: Limited customization options with basic text editing only
+
+**User Experience**:
+- **TextFaker**: Modal-based editing system makes it easy to edit all elements without confusion
+- **iFakeTextMessage**: Clunky interface with difficult-to-use editing controls
+
+**Performance**:
+- **TextFaker**: Fast loading, responsive interactions, optimized for modern web standards
+- **iFakeTextMessage**: Slower performance with outdated web technologies
+
+### vs. Postfully Text Message Generator (https://postfully.app/tools/text-message-generator/)
+TextFaker provides superior mobile experience and ease of use compared to Postfully:
+
+**Mobile Experience**:
+- **TextFaker**: Native mobile-optimized interface designed specifically for touch interactions
+- **Postfully**: Desktop-focused design that's harder to use on mobile devices
+
+**Speed & Performance**:
+- **TextFaker**: Optimized for fast loading and real-time editing with instant previews
+- **Postfully**: Slower interface updates and less responsive editing experience
+
+**Editing System**:
+- **TextFaker**: Intuitive modal-based editing system where all text editing happens in clean, focused dialog boxes
+- **Postfully**: In-line editing that can be confusing and harder to manage on mobile
+
+**Customization Depth**:
+- **TextFaker**: Extensive customization options including network settings (carrier names, WiFi, LTE, 3G, 4G), status bar elements, and device-specific features
+- **Postfully**: More limited customization options
+
+**Visual Authenticity**:
+- **TextFaker**: Pixel-perfect recreation of iOS iMessage interface with attention to detail
+- **Postfully**: Good but less detailed reproduction of iOS messaging interface
+
+## Technical Specifications
+
+### Built With Modern Technology
+- **Next.js**: React-based framework for optimal performance and SEO
+- **TypeScript**: Type-safe development for reliability and maintainability
+- **Tailwind CSS**: Utility-first CSS framework for responsive design
+- **Progressive Web App (PWA)**: Installable on mobile devices with offline capabilities
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
+
+### Browser Compatibility
+- **Modern Browsers**: Chrome, Firefox, Safari, Edge (latest versions)
+- **Mobile Browsers**: iOS Safari, Chrome Mobile, Samsung Internet
+- **PWA Support**: Can be installed as native app on supported devices
+
+### Performance Optimizations
+- **Fast Loading**: Optimized bundle sizes and code splitting
+- **Real-time Updates**: Instant preview updates without page refreshes
+- **Efficient Rendering**: Optimized React components for smooth interactions
+- **Image Optimization**: Compressed exports without quality loss
+
+## Use Cases
+
+### Content Creation
+- **Social Media**: Create realistic message screenshots for posts and stories
+- **Video Content**: Generate message conversations for YouTube, TikTok, and other video platforms
+- **Blog Posts**: Illustrate articles with realistic message examples
+- **Presentations**: Professional presentations requiring message interface mockups
+
+### Design & Development
+- **UI/UX Mockups**: Create realistic messaging interface prototypes
+- **App Development**: Generate placeholder content for messaging app development
+- **Portfolio Projects**: Showcase design work with realistic message interfaces
+- **Client Presentations**: Demonstrate messaging features in app proposals
+
+### Educational & Training
+- **Digital Literacy**: Teach about online communication and digital safety
+- **Communication Training**: Create examples for professional communication courses
+- **Cybersecurity Education**: Illustrate phishing and scam examples safely
+- **Research**: Generate controlled message examples for academic studies
+
+### Entertainment & Creative
+- **Storytelling**: Create narrative content through message conversations
+- **Comedy Content**: Generate humorous message exchanges
+- **Creative Writing**: Visual storytelling through message format
+- **Art Projects**: Incorporate realistic messaging interfaces into digital art
+
+## Privacy & Ethics
+
+### Responsible Use
+- **Educational Purpose**: Designed for legitimate educational and creative purposes
+- **No Deception**: Users are encouraged to use generated content responsibly
+- **Watermark Options**: Optional watermarks to identify generated content
+- **Terms of Service**: Clear guidelines for appropriate use
+
+### Data Protection
+- **No Data Storage**: Conversations are not stored on servers
+- **Local Processing**: All generation happens client-side in the browser
+- **Privacy First**: No personal data collection or tracking
+- **GDPR Compliant**: Follows European data protection regulations
+
+## Links & Resources
+
+- **Project Home**: https://textfaker.com
+- **About Page**: https://textfaker.com/about
+- **Contact**: https://textfaker.com/contact
+- **Privacy Policy**: https://textfaker.com/privacy
+- **Terms of Service**: https://textfaker.com/terms
+- **Comparison with Postfully**: https://textfaker.com/textfaker-vs-postfully
+- **Comparison with iFakeTextMessage**: https://textfaker.com/textfaker-vs-ifaketextmessage
+
+## Getting Started
+
+1. **Visit TextFaker**: Navigate to https://textfaker.com
+2. **Start Creating**: Click to add your first message
+3. **Customize Settings**: Adjust network, battery, and status bar settings
+4. **Add Messages**: Use the modal editing system to add and edit messages
+5. **Upload Avatars**: Add custom profile pictures for contacts
+6. **Export**: Download your conversation as a high-quality image
+
+TextFaker represents the next generation of text message generators, combining authentic iOS design with modern web technology to deliver the best possible user experience across all devices.
