@@ -63,78 +63,28 @@ export function SignalIcon({ strength, className = "" }: SignalIconProps) {
   );
 }
 
+/**
+ * WifiIcon component that displays a wifi symbol with full signal strength
+ * @param className - Optional CSS classes for styling
+ * @returns JSX element representing a wifi icon
+ */
 export function WifiIcon({ className = "" }: { className?: string }) {
   return (
-    <svg width="15" height="11" viewBox="0 0 15 11" className={className}>
-      <path
-        d="M7.5 9.5c0.3 0 0.5 0.2 0.5 0.5s-0.2 0.5-0.5 0.5-0.5-0.2-0.5-0.5 0.2-0.5 0.5-0.5z"
-        fill="#000000"
-      />
-      <path
-        d="M7.5 7c0.8 0 1.5 0.3 2.1 0.9l0.7-0.7c-0.8-0.8-1.9-1.2-2.8-1.2s-2 0.4-2.8 1.2l0.7 0.7c0.6-0.6 1.3-0.9 2.1-0.9z"
-        fill="#000000"
-      />
-      <path
-        d="M7.5 4.5c1.5 0 2.8 0.6 3.8 1.6l0.7-0.7c-1.2-1.2-2.8-1.9-4.5-1.9s-3.3 0.7-4.5 1.9l0.7 0.7c1-1 2.3-1.6 3.8-1.6z"
-        fill="#000000"
-      />
-      <path
-        d="M7.5 2c2.1 0 4.1 0.8 5.6 2.3l0.7-0.7c-1.7-1.7-4-2.6-6.3-2.6s-4.6 0.9-6.3 2.6l0.7 0.7c1.5-1.5 3.5-2.3 5.6-2.3z"
-        fill="#000000"
-      />
-    </svg>
-  );
-}
-
-export function CameraIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg width="24" height="18" viewBox="0 0 24 18" className={className}>
-      <rect
-        x="2"
-        y="4"
-        width="20"
-        height="12"
-        rx="2"
-        fill="none"
-        stroke="#007AFF"
-        strokeWidth="2"
-      />
-      <rect x="8" y="1" width="8" height="3" rx="1" fill="#007AFF" />
-      <circle
-        cx="12"
-        cy="10"
-        r="3"
-        fill="none"
-        stroke="#007AFF"
-        strokeWidth="2"
-      />
-    </svg>
-  );
-}
-
-export function BluetoothIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg width="8" height="12" viewBox="0 0 8 12" className={className}>
-      <path
-        d="M4 0l3 3-2 2 2 2-3 3v-4l-2 2-1-1 3-3-3-3 1-1 2 2V0z"
-        fill="#000000"
-      />
-    </svg>
-  );
-}
-
-export function DoNotDisturbIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg width="10" height="10" viewBox="0 0 10 10" className={className}>
-      <circle
-        cx="5"
-        cy="5"
-        r="4"
-        fill="none"
-        stroke="#000000"
-        strokeWidth="1"
-      />
-      <rect x="2.5" y="4.5" width="5" height="1" fill="#000000" />
+    <svg
+      className={className}
+      style={{
+        width: "1em",
+        height: "1em",
+        verticalAlign: "middle",
+        fill: "currentColor",
+        overflow: "hidden",
+      }}
+      viewBox="60 185 904 650"
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M512 192c-163 0-326 67.2-443 176.6-6.6 6-6.8 16.2-0.6 22.8l53.4 55.8c6.2 6.6 16.6 6.8 23.2 0.6 46.6-43.2 99.8-77.6 158.6-102 66-27.6 136.2-41.4 208.6-41.4s142.6 14 208.6 41.4c58.8 24.6 112 58.8 158.6 102 6.6 6.2 17 6 23.2-0.6l53.4-55.8c6.2-6.4 6-16.6-0.6-22.8C838 259.2 675 192 512 192z" />
+      <path d="M226.4 555l57.2 56.6c6.2 6 16 6.4 22.4 0.6 56.6-50.2 129.2-77.8 205.8-77.8s149.2 27.4 205.8 77.8c6.4 5.8 16.2 5.4 22.4-0.6l57.2-56.6c6.6-6.6 6.4-17.2-0.6-23.4-75-67.8-175.2-109.2-285-109.2s-210 41.4-285 109.2c-6.6 6.2-6.8 16.8-0.2 23.4zM512 648.4c-46.8 0-89.2 19.6-118.8 51-6 6.4-5.8 16.2 0.4 22.4l106.8 105.4c6.4 6.4 16.8 6.4 23.2 0l106.8-105.4c6.2-6.2 6.4-16 0.4-22.4-29.6-31.2-72-51-118.8-51z" />
     </svg>
   );
 }
