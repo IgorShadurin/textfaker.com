@@ -10,7 +10,11 @@ import { getIMessageSizing } from "@/lib/imessage-sizes";
  * Shows the actual TextMessagePreview component for debugging dimensions and coordinates
  */
 export default function SizingPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0, xFromRight: 0 });
+  const [mousePosition, setMousePosition] = useState({
+    x: 0,
+    y: 0,
+    xFromRight: 0,
+  });
   const [isHovering, setIsHovering] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -222,8 +226,14 @@ export default function SizingPage() {
                       {sizingConfig.header.positions.networkGroup.top})
                     </div>
                     <div>
-                      Contact: ({sizingConfig.header.positions.contact.left},{" "}
-                      {sizingConfig.header.positions.contact.top})
+                      Avatar: (centered,{" "}
+                      {sizingConfig.header.positions.contact.top}) -{" "}
+                      {sizingConfig.header.avatar.size}x
+                      {sizingConfig.header.avatar.size}
+                    </div>
+                    <div>
+                      Name: (centered,{" "}
+                      {sizingConfig.header.positions.contactName.top})
                     </div>
                     <div>Input Area: {sizingConfig.inputArea.height}px</div>
                   </div>

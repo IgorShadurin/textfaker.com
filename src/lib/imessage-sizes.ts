@@ -12,6 +12,12 @@ export interface IMessageHeaderConfig {
   borderWidth: number;
   /** Bottom border color */
   borderColor: string;
+  /** Avatar styling specifications */
+  avatar: {
+    size: number; // Width and height in pixels
+    gradientTop: string; // Top gradient color
+    gradientBottom: string; // Bottom gradient color
+  };
   /** Absolute positions for header elements */
   positions: {
     /** Time position */
@@ -24,8 +30,13 @@ export interface IMessageHeaderConfig {
       top: number;
       right: number; // Distance from right edge of container
     };
-    /** Contact info position */
+    /** Contact avatar position */
     contact: {
+      top: number;
+      left: number;
+    };
+    /** Contact name position */
+    contactName: {
       top: number;
       left: number;
     };
@@ -71,6 +82,11 @@ const iPhone16ProSizing: IMessageSizing = {
     backgroundColor: "#f7f6f7",
     borderWidth: 1,
     borderColor: "#dcdcdc",
+    avatar: {
+      size: 49, // 49x49 pixels
+      gradientTop: "#a4aab7",
+      gradientBottom: "#858a94",
+    },
     positions: {
       time: {
         top: 25,
@@ -81,8 +97,12 @@ const iPhone16ProSizing: IMessageSizing = {
         right: 34, // Distance from right edge
       },
       contact: {
-        top: 70, // Current approximate position - will be measured later
-        left: 16,
+        top: 62, // Avatar position
+        left: 16, // This will be calculated to center horizontally
+      },
+      contactName: {
+        top: 116, // Name position
+        left: 16, // This will be calculated to center horizontally
       },
     },
   },

@@ -156,40 +156,73 @@ export function TextMessagePreview({
           <BatteryIcon percentage={batteryPercent} className="w-6 h-3" />
         </div>
 
-        {/* Contact Info - Absolute Position */}
+        {/* Contact Avatar - Absolute Position */}
         <div
-          className="absolute flex items-center gap-3"
+          className="absolute rounded-full flex items-center justify-center overflow-hidden text-white font-semibold text-sm"
           style={
             sizingConfig
               ? {
                   top: `${sizingConfig.header.positions.contact.top}px`,
-                  left: `${sizingConfig.header.positions.contact.left}px`,
+                  left: `calc(50% - ${sizingConfig.header.avatar.size / 2}px)`, // Horizontally centered
+                  width: `${sizingConfig.header.avatar.size}px`,
+                  height: `${sizingConfig.header.avatar.size}px`,
+                  background: `linear-gradient(to bottom, ${sizingConfig.header.avatar.gradientTop}, ${sizingConfig.header.avatar.gradientBottom})`,
                 }
-              : { top: "45px", left: "16px" } // Fallback position
+              : {
+                  top: "45px",
+                  left: "16px",
+                  width: "32px",
+                  height: "32px",
+                  backgroundColor: "#blue-500",
+                } // Fallback
           }
         >
-          <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-semibold text-sm">
-            {recipientAvatar ? (
-              <Image
-                src={recipientAvatar}
-                alt="Avatar"
-                width={32}
-                height={32}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <span>{recipientName.charAt(0).toUpperCase()}</span>
-            )}
-          </div>
-          <div>
-            <h4
-              className={`font-semibold text-base ${
-                mode === "dark" ? "text-white" : "text-black"
-              }`}
-            >
-              {recipientName}
-            </h4>
-          </div>
+          {recipientAvatar ? (
+            <Image
+              src={recipientAvatar}
+              alt="Avatar"
+              width={sizingConfig ? sizingConfig.header.avatar.size : 32}
+              height={sizingConfig ? sizingConfig.header.avatar.size : 32}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span>{recipientName.charAt(0).toUpperCase()}</span>
+          )}
+        </div>
+
+        {/* Contact Name - Absolute Position */}
+        <div
+          className="absolute text-center"
+          style={
+            sizingConfig
+              ? {
+                  top: `${sizingConfig.header.positions.contactName.top}px`,
+                  left: "50%",
+                  transform: "translateX(-50%)", // Horizontally centered
+                }
+              : { top: "85px", left: "50%", transform: "translateX(-50%)" } // Fallback
+          }
+        >
+          <h4
+            className="font-semibold text-base"
+            style={
+              sizingConfig
+                ? { 
+                    color: "#323232",
+                    lineHeight: 1,
+                    margin: 0,
+                    padding: 0,
+                  }
+                : { 
+                    color: mode === "dark" ? "white" : "black",
+                    lineHeight: 1,
+                    margin: 0,
+                    padding: 0,
+                  }
+            }
+          >
+            {recipientName}
+          </h4>
         </div>
       </div>
 
