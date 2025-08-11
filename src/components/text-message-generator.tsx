@@ -62,6 +62,10 @@ const defaultMessages: Message[] = [
  */
 function loadFormData() {
   try {
+    // Check if we're in the browser environment
+    if (typeof window === "undefined") {
+      return defaultFormData; // Return default during SSR
+    }
     const saved = localStorage.getItem("textMessageFormData");
     return saved
       ? { ...defaultFormData, ...JSON.parse(saved) }
@@ -77,6 +81,10 @@ function loadFormData() {
  */
 function saveFormData(data: typeof defaultFormData) {
   try {
+    // Check if we're in the browser environment
+    if (typeof window === "undefined") {
+      return; // Skip saving during SSR
+    }
     localStorage.setItem("textMessageFormData", JSON.stringify(data));
   } catch (error) {
     console.error("Error saving form data:", error);
@@ -88,6 +96,10 @@ function saveFormData(data: typeof defaultFormData) {
  */
 function loadEditModeState(): boolean {
   try {
+    // Check if we're in the browser environment
+    if (typeof window === "undefined") {
+      return true; // Default to true during SSR
+    }
     const saved = localStorage.getItem("textMessageEditMode");
     return saved ? JSON.parse(saved) : true; // Default to true (edit mode enabled)
   } catch (error) {
@@ -101,6 +113,10 @@ function loadEditModeState(): boolean {
  */
 function saveEditModeState(isEditMode: boolean) {
   try {
+    // Check if we're in the browser environment
+    if (typeof window === "undefined") {
+      return; // Skip saving during SSR
+    }
     localStorage.setItem("textMessageEditMode", JSON.stringify(isEditMode));
   } catch (error) {
     console.error("Error saving edit mode state:", error);

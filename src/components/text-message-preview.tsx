@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Download, Send } from "lucide-react";
@@ -78,6 +78,22 @@ export function TextMessagePreview({
 }: TextMessagePreviewProps) {
   // Get sizing configuration
   const sizingConfig = getIMessageSizing(deviceConfig);
+
+  // Hook to detect mobile screen size
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    // Check on mount
+    checkMobile();
+
+    // Add resize listener
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   // Current width: w-96 = 384px (24rem in Tailwind) or from sizing config
   const PREVIEW_WIDTH = sizingConfig ? sizingConfig.device.width : 384; // pixels
@@ -374,7 +390,9 @@ export function TextMessagePreview({
             style={{
               top: `${sizingConfig.inputArea.textInput.top}px`,
               left: `${sizingConfig.inputArea.textInput.left}px`,
-              width: `${sizingConfig.inputArea.textInput.width}px`,
+              width: isMobile
+                ? `calc(100% - ${sizingConfig.inputArea.textInput.left}px - ${sizingConfig.inputArea.attachIcon.left}px)`
+                : `${sizingConfig.inputArea.textInput.width}px`,
               backgroundColor:
                 sizingConfig?.colors?.textInputBackground ?? "#ffffff",
               borderColor: mode === "dark" ? "#6b7280" : "#d1d5db",
