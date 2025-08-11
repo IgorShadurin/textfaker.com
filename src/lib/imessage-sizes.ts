@@ -149,12 +149,12 @@ const iPhone16ProSizing: IMessageSizing = {
     },
   },
   messageArea: {
-    // Calculated: 835 - 135 (total header) - 46 (inputArea) = 654px
-    height: 654,
+    // Calculated: 835 - 135 (total header) - 41 (inputArea) = 659px
+    height: 659,
     backgroundColor: "#ffffff",
   },
   inputArea: {
-    height: 46, // Reduced by 8px (was 54)
+    height: 41, // Reduced by 5px more (was 46)
     backgroundColor: "#f7f6f7",
     borderWidth: 1,
     borderColor: "#dcdcdc",
@@ -163,7 +163,7 @@ const iPhone16ProSizing: IMessageSizing = {
       left: 13,
     },
     textInput: {
-      top: 760, // Position from top of component
+      top: 755, // Position from top of component (moved up by 5px due to input height reduction)
       left: 57,
       width: 312,
     },
