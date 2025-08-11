@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Download, Send, Camera, Mic } from "lucide-react";
 import { BatteryIcon, SignalIcon, WifiIcon } from "@/components/ui/phone-icons";
+import { calculateIPhoneDimensions } from "@/lib/utils";
 
 interface Message {
   id: string;
@@ -46,6 +47,12 @@ export function TextMessagePreview({
   onDownload,
   previewRef,
 }: TextMessagePreviewProps) {
+  // Current width: w-96 = 384px (24rem in Tailwind)
+  const PREVIEW_WIDTH = 384; // pixels
+  
+  // Calculate dimensions using helper function
+  const { previewHeight, messagesHeight } = calculateIPhoneDimensions(PREVIEW_WIDTH);
+
   return (
     <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-6">
       <div className="relative flex flex-col items-start gap-4">
@@ -65,14 +72,14 @@ export function TextMessagePreview({
           <div
             id="message-preview"
             ref={previewRef}
-            className={`w-72 ${
+            className={`w-96 ${
               mode === "dark" ? "bg-black" : "bg-white"
             } rounded-[32px] shadow-2xl overflow-hidden ${
               mode === "dark"
                 ? "border border-gray-800"
                 : "border border-gray-300"
             }`}
-            style={{ height: "520px" }}
+            style={{ height: `${previewHeight}px` }}
           >
             {/* iPhone Status Bar */}
             <div
@@ -146,7 +153,7 @@ export function TextMessagePreview({
               className={`flex-1 px-4 py-2 space-y-2 overflow-y-auto ${
                 mode === "dark" ? "bg-black" : "bg-white"
               }`}
-              style={{ height: "380px" }}
+              style={{ height: `${messagesHeight}px` }}
             >
               {messages.map((message) => (
                 <div
