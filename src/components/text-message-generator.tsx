@@ -26,7 +26,7 @@ interface TextMessageGeneratorProps {
  */
 const defaultFormData = {
   recipientName: "Contact",
-  deviceTime: "9:41",
+  deviceTime: "8:26",
   timeFormat: "12" as "12" | "24",
   mode: "light" as "light" | "dark",
   batteryPercent: 100,
