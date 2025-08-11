@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "types:check": "tsc --noEmit",
+    "lint:check": "npm run lint",
+    "format:check": "prettier -c \"src/**/*.{ts,tsx,css,md}\"",
+    "test": "echo \"No tests configured\" && exit 0"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",

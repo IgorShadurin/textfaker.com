@@ -2,7 +2,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { AppComingSoon } from "@/components/app-coming-soon";
+import { TextMessageGenerator } from "@/components/text-message-generator";
 
 /**
  * Main page component for TextFaker
@@ -27,9 +27,9 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* App Coming Soon */}
-            <div className="max-w-md mx-auto">
-              <AppComingSoon />
+            {/* App */}
+            <div className="mx-auto">
+              <TextMessageGenerator className="flex-col md:flex-row px-4" />
             </div>
           </Container>
         </Section>
