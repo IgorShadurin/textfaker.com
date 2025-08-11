@@ -22,7 +22,7 @@ interface Message {
 interface TextMessagePreviewProps {
   mode: "light" | "dark";
   deviceTime: string;
-  connectionType: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none";
+  connectionType: "LTE" | "4G" | "3G" | "WiFi";
 
   carrier: string;
 

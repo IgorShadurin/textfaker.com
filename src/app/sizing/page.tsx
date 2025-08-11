@@ -25,9 +25,8 @@ export default function SizingPage() {
   const defaultFormData = {
     recipientName: "Contact",
     deviceTime: "8:26",
-    mode: "light" as const,
 
-    carrier: "Sprint",
+    carrier: "Verizon",
     connectionType: "LTE" as const,
   };
 
@@ -162,7 +161,7 @@ export default function SizingPage() {
                 )}
 
                 <TextMessagePreview
-                  mode={defaultFormData.mode}
+                  mode="light"
                   deviceTime={defaultFormData.deviceTime}
                   connectionType={defaultFormData.connectionType}
                   carrier={defaultFormData.carrier}

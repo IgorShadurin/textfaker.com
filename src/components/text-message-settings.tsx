@@ -22,15 +22,11 @@ interface TextMessageSettingsProps {
   setDeviceTime: (value: string) => void;
   timeFormat: "12" | "24";
   setTimeFormat: (value: "12" | "24") => void;
-  mode: "light" | "dark";
-  setMode: (value: "light" | "dark") => void;
 
   carrier: string;
   setCarrier: (value: string) => void;
-  connectionType: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none";
-  setConnectionType: (
-    value: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none"
-  ) => void;
+  connectionType: "LTE" | "4G" | "3G" | "WiFi";
+  setConnectionType: (value: "LTE" | "4G" | "3G" | "WiFi") => void;
   messages: Message[];
   setMessages: (value: Message[]) => void;
   newMessageText: string;
@@ -54,8 +50,6 @@ export function TextMessageSettings({
   setDeviceTime,
   timeFormat,
   setTimeFormat,
-  mode,
-  setMode,
 
   carrier,
   setCarrier,
@@ -196,27 +190,6 @@ export function TextMessageSettings({
         </div>
       </div>
 
-      {/* Mode */}
-      <div>
-        <label className="block text-sm font-medium mb-2">Mode</label>
-        <div className="flex gap-2">
-          <Button
-            onClick={() => setMode("light")}
-            variant={mode === "light" ? "default" : "outline"}
-            size="sm"
-          >
-            Light
-          </Button>
-          <Button
-            onClick={() => setMode("dark")}
-            variant={mode === "dark" ? "default" : "outline"}
-            size="sm"
-          >
-            Dark
-          </Button>
-        </div>
-      </div>
-
       {/* Carrier */}
       <div>
         <label className="block text-sm font-medium mb-2">Carrier</label>
@@ -225,7 +198,7 @@ export function TextMessageSettings({
           value={carrier}
           onChange={(e) => setCarrier(e.target.value)}
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Sprint"
+          placeholder="Verizon"
         />
       </div>
 
@@ -235,9 +208,7 @@ export function TextMessageSettings({
         <select
           value={connectionType}
           onChange={(e) =>
-            setConnectionType(
-              e.target.value as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none"
-            )
+            setConnectionType(e.target.value as "LTE" | "4G" | "3G" | "WiFi")
           }
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
@@ -245,8 +216,6 @@ export function TextMessageSettings({
           <option value="4G">4G</option>
           <option value="3G">3G</option>
           <option value="WiFi">WiFi</option>
-          <option value="1x">1x</option>
-          <option value="none">None</option>
         </select>
       </div>
 

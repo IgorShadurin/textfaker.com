@@ -28,10 +28,9 @@ const defaultFormData = {
   recipientName: "Contact",
   deviceTime: "8:26",
   timeFormat: "12" as "12" | "24",
-  mode: "light" as "light" | "dark",
 
-  carrier: "Sprint",
-  connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none",
+  carrier: "Verizon",
+  connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi",
 };
 
 const defaultMessages: Message[] = [
@@ -85,11 +84,10 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const [timeFormat, setTimeFormat] = useState<"12" | "24">(
     defaultFormData.timeFormat
   );
-  const [mode, setMode] = useState<"light" | "dark">(defaultFormData.mode);
 
   const [carrier, setCarrier] = useState(defaultFormData.carrier);
   const [connectionType, setConnectionType] = useState<
-    "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none"
+    "LTE" | "4G" | "3G" | "WiFi"
   >(defaultFormData.connectionType);
   const [messages, setMessages] = useState<Message[]>(defaultMessages);
   const [newMessageText, setNewMessageText] = useState("");
@@ -106,7 +104,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setRecipientName(savedData.recipientName);
     setDeviceTime(savedData.deviceTime);
     setTimeFormat(savedData.timeFormat);
-    setMode(savedData.mode);
 
     if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
     if (savedData.connectionType !== undefined)
@@ -119,12 +116,11 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       recipientName,
       deviceTime,
       timeFormat,
-      mode,
 
       carrier,
       connectionType,
     });
-  }, [recipientName, deviceTime, timeFormat, mode, carrier, connectionType]);
+  }, [recipientName, deviceTime, timeFormat, carrier, connectionType]);
 
   /**
    * Handles downloading the preview as an image
@@ -157,7 +153,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setRecipientAvatar(null);
     setDeviceTime(defaultFormData.deviceTime);
     setTimeFormat(defaultFormData.timeFormat);
-    setMode(defaultFormData.mode);
 
     setCarrier(defaultFormData.carrier);
     setConnectionType(defaultFormData.connectionType);
@@ -183,8 +178,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             setDeviceTime={setDeviceTime}
             timeFormat={timeFormat}
             setTimeFormat={setTimeFormat}
-            mode={mode}
-            setMode={setMode}
             carrier={carrier}
             setCarrier={setCarrier}
             connectionType={connectionType}
@@ -203,7 +196,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
         {/* Preview Panel */}
         <div className="w-full lg:w-1/2">
           <TextMessagePreview
-            mode={mode}
+            mode="light"
             deviceTime={deviceTime}
             connectionType={connectionType}
             carrier={carrier}
