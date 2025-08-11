@@ -43,6 +43,18 @@ export default function SizingPage() {
       isSent: true,
       timestamp: "Today 3:57 PM",
     },
+    {
+      id: "3",
+      text: "I just used this to convince my mom I'm actually productive 😅",
+      isSent: false,
+      timestamp: "Today 3:58 PM",
+    },
+    {
+      id: "4",
+      text: "Plot twist: she's using it too to fake being proud of me 🤣",
+      isSent: true,
+      timestamp: "Today 3:59 PM",
+    },
   ];
 
   // Mock download function for debug page
