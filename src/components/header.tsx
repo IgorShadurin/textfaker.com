@@ -41,7 +41,7 @@ export function Header() {
           <div className="flex items-center gap-6 md:gap-10">
             <Link href="/" className="flex items-center space-x-2">
               <Image
-                src="/textfaker-logo.png"
+                src="/bubbles-32.png"
                 alt="Fake Text Message"
                 width={32}
                 height={32}

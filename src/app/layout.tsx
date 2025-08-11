@@ -13,8 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Fake Text Message | Free Fake Text Messages Generator",
+  title: "Fake Text Message | Free Fake Text Messages Generator",
   description:
     "Fake Text Message creates realistic iPhone chats on iMessage for free. Customize the avatar, contact name, and messages. Creators use it for pranks, SMM, and videos.",
   keywords: [
@@ -169,7 +168,7 @@ function StructuredData() {
         url: "https://textfaker.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://textfaker.com/textfaker-logo.png",
+          url: "https://textfaker.com/bubbles-512.png",
           width: 512,
           height: 512,
         },
