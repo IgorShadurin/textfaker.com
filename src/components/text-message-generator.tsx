@@ -138,12 +138,12 @@ function saveEditModeState(isEditMode: boolean) {
 export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   // All state management
   const [recipientName, setRecipientName] = useState(
-    defaultFormData.recipientName
+    defaultFormData.recipientName,
   );
   const [recipientAvatar, setRecipientAvatar] = useState<string | null>(null);
   const [deviceTime, setDeviceTime] = useState(defaultFormData.deviceTime);
   const [timeFormat, setTimeFormat] = useState<"12" | "24">(
-    defaultFormData.timeFormat
+    defaultFormData.timeFormat,
   );
 
   const [carrier, setCarrier] = useState(defaultFormData.carrier);
@@ -153,7 +153,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const [messages, setMessages] = useState<Message[]>(defaultMessages);
   const [newMessageText, setNewMessageText] = useState("");
   const [newMessageSender, setNewMessageSender] = useState<"sent" | "received">(
-    "received"
+    "received",
   );
   const [newMessageTimestamp, setNewMessageTimestamp] = useState("");
   const [isHydrated, setIsHydrated] = useState(false);
@@ -243,6 +243,14 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     if (!previewRef.current) return;
 
     setIsDownloading(true);
+
+    fetch("/api/telegram-notify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ type: "download" }),
+    }).catch((err) => console.error("Download notify error:", err));
 
     // Temporarily disable edit mode to prevent borders from rendering
     const originalEditMode = isEditMode;
@@ -335,7 +343,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       | "messageText"
       | "messageTimestamp",
     currentValue: string,
-    messageId?: string
+    messageId?: string,
   ) => {
     setEditingField({ type, value: currentValue, messageId });
     setEditModalOpen(true);
@@ -363,8 +371,8 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             messages.map((msg) =>
               msg.id === editingField.messageId
                 ? { ...msg, text: newValue }
-                : msg
-            )
+                : msg,
+            ),
           );
         }
         break;
@@ -374,8 +382,8 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             messages.map((msg) =>
               msg.id === editingField.messageId
                 ? { ...msg, timestamp: newValue }
-                : msg
-            )
+                : msg,
+            ),
           );
         }
         break;
@@ -678,14 +686,14 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
               {editingField?.type === "recipientName"
                 ? "Contact Name"
                 : editingField?.type === "deviceTime"
-                ? "Device Time"
-                : editingField?.type === "carrier"
-                ? "Carrier"
-                : editingField?.type === "messageText"
-                ? "Message Text"
-                : editingField?.type === "messageTimestamp"
-                ? "Message Timestamp"
-                : "Field"}
+                  ? "Device Time"
+                  : editingField?.type === "carrier"
+                    ? "Carrier"
+                    : editingField?.type === "messageText"
+                      ? "Message Text"
+                      : editingField?.type === "messageTimestamp"
+                        ? "Message Timestamp"
+                        : "Field"}
             </DialogTitle>
           </DialogHeader>
 
@@ -708,7 +716,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
                   setEditingField(
                     editingField
                       ? { ...editingField, value: e.target.value }
-                      : null
+                      : null,
                   )
                 }
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -716,12 +724,12 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
                   editingField?.type === "recipientName"
                     ? "Enter contact name..."
                     : editingField?.type === "deviceTime"
-                    ? "Enter time (e.g., 8:26)..."
-                    : editingField?.type === "carrier"
-                    ? "Enter carrier name..."
-                    : editingField?.type === "messageTimestamp"
-                    ? "Enter timestamp (e.g., Today 3:45 PM)..."
-                    : "Enter value..."
+                      ? "Enter time (e.g., 8:26)..."
+                      : editingField?.type === "carrier"
+                        ? "Enter carrier name..."
+                        : editingField?.type === "messageTimestamp"
+                          ? "Enter timestamp (e.g., Today 3:45 PM)..."
+                          : "Enter value..."
                 }
               />
             )}

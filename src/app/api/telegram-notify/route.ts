@@ -5,19 +5,27 @@ import { NextRequest, NextResponse } from "next/server";
  */
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { message, timestamp, userAgent } = body;
+    const { email, message = "", type = "contact" } = await request.json();
 
-    // Get IP address from request headers
+    const timestamp = new Date().toISOString();
+    const userAgent = request.headers.get("user-agent") || "Unknown";
     const ipAddress = getClientIP(request);
 
-    // TODO: Add your Telegram notification code here
-    // Replace this section with the code you'll provide
+    let text: string;
+    if (type === "download") {
+      text = "📥 Download event";
+    } else {
+      text = `📬 New contact message\nEmail: ${email}\nMessage: ${message}`;
+      if (message.includes("?")) {
+        text += "\n\n❓ This is a question.";
+      }
+    }
+
+    const fullMessage = `${text}\n\n🕐 Time: ${timestamp}\n🌐 IP Address: ${ipAddress}\n🖥️ User Agent: ${userAgent}`;
+
     const telegramResult = await sendTelegramMessage({
-      message,
-      timestamp,
-      userAgent,
-      ipAddress,
+      text: fullMessage,
+      disableNotification: type === "download",
     });
 
     return NextResponse.json({ success: true, result: telegramResult });
@@ -25,7 +33,7 @@ export async function POST(request: NextRequest) {
     console.error("Telegram notification error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to send notification" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -61,15 +69,11 @@ function getClientIP(request: NextRequest): string {
  * TODO: Replace with your actual Telegram implementation
  */
 async function sendTelegramMessage({
-  message,
-  timestamp,
-  userAgent,
-  ipAddress,
+  text,
+  disableNotification = false,
 }: {
-  message: string;
-  timestamp: string;
-  userAgent: string;
-  ipAddress: string;
+  text: string;
+  disableNotification?: boolean;
 }) {
   // Placeholder - replace with your Telegram code
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
@@ -78,8 +82,6 @@ async function sendTelegramMessage({
   if (!botToken || !chatId) {
     throw new Error("Telegram credentials not configured");
   }
-
-  const fullMessage = `${message}\n\n🕐 Time: ${timestamp}\n🌐 IP Address: ${ipAddress}\n🖥️ User Agent: ${userAgent}`;
 
   // TODO: Add your specific Telegram API call here
   const response = await fetch(
@@ -91,10 +93,11 @@ async function sendTelegramMessage({
       },
       body: JSON.stringify({
         chat_id: chatId,
-        text: fullMessage,
+        text,
         parse_mode: "HTML",
+        disable_notification: disableNotification,
       }),
-    }
+    },
   );
 
   if (!response.ok) {
