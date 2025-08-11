@@ -202,7 +202,7 @@ export function TextMessagePreview({
                         mode === "dark" ? "text-gray-400" : "text-gray-500"
                       }`}
                     >
-                      Message
+                      Text Message • SMS
                     </span>
                     <Mic className="w-4 h-4 text-gray-400 ml-2" />
                   </div>
