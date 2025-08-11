@@ -10,7 +10,7 @@ import { getIMessageSizing } from "@/lib/imessage-sizes";
  * Shows the actual TextMessagePreview component for debugging dimensions and coordinates
  */
 export default function SizingPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0, xFromRight: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -55,7 +55,8 @@ export default function SizingPage() {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = Math.round(event.clientX - rect.left);
     const y = Math.round(event.clientY - rect.top);
-    setMousePosition({ x, y });
+    const xFromRight = Math.round(rect.width - x);
+    setMousePosition({ x, y, xFromRight });
   };
 
   /**
@@ -102,6 +103,9 @@ export default function SizingPage() {
                   <span className="text-blue-600 dark:text-blue-400 font-semibold">
                     X: {mousePosition.x}px
                   </span>
+                  <span className="text-purple-600 dark:text-purple-400 font-semibold">
+                    X from right: {mousePosition.xFromRight}px
+                  </span>
                   <span className="text-green-600 dark:text-green-400 font-semibold">
                     Y: {mousePosition.y}px
                   </span>
@@ -113,6 +117,9 @@ export default function SizingPage() {
                   </span>
                   <span className="text-blue-600 dark:text-blue-400 font-semibold">
                     X: 0px
+                  </span>
+                  <span className="text-purple-600 dark:text-purple-400 font-semibold">
+                    X from right: 0px
                   </span>
                   <span className="text-green-600 dark:text-green-400 font-semibold">
                     Y: 0px

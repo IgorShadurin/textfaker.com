@@ -19,10 +19,10 @@ export interface IMessageHeaderConfig {
       top: number;
       left: number;
     };
-    /** Network info group (signal + carrier + connection + battery) position */
+    /** Network info group (signal + carrier + connection + battery) position from right edge */
     networkGroup: {
       top: number;
-      right: number;
+      right: number; // Distance from right edge of container
     };
     /** Contact info position */
     contact: {
@@ -73,12 +73,12 @@ const iPhone16ProSizing: IMessageSizing = {
     borderColor: "#dcdcdc",
     positions: {
       time: {
-        top: 20, // Current approximate position - will be measured later
-        left: 20,
+        top: 25,
+        left: 49,
       },
       networkGroup: {
-        top: 20, // Current approximate position - will be measured later
-        right: 20,
+        top: 25,
+        right: 34, // Distance from right edge
       },
       contact: {
         top: 70, // Current approximate position - will be measured later
