@@ -158,7 +158,7 @@ export function TextMessagePreview({
 
         {/* Contact Avatar - Absolute Position */}
         <div
-          className="absolute rounded-full flex items-center justify-center overflow-hidden text-white font-semibold text-sm"
+          className="absolute rounded-full flex items-center justify-center overflow-hidden text-white font-semibold"
           style={
             sizingConfig
               ? {
@@ -185,9 +185,11 @@ export function TextMessagePreview({
               height={sizingConfig ? sizingConfig.header.avatar.size : 32}
               className="w-full h-full object-cover"
             />
-          ) : (
-            <span>{recipientName.charAt(0).toUpperCase()}</span>
-          )}
+                      ) : (
+              <span style={{ fontSize: sizingConfig ? "1.17rem" : "0.875rem" }}>
+                {recipientName.charAt(0).toUpperCase()}
+              </span>
+            )}
         </div>
 
         {/* Back Arrow - Absolute Position */}
@@ -221,9 +223,9 @@ export function TextMessagePreview({
           </svg>
         </div>
 
-        {/* Contact Name - Absolute Position */}
+        {/* Contact Name with Right Arrow - Absolute Position */}
         <div
-          className="absolute text-center"
+          className="absolute flex items-center justify-center"
           style={
             sizingConfig
               ? {
@@ -243,7 +245,7 @@ export function TextMessagePreview({
                     lineHeight: 1,
                     margin: 0,
                     padding: 0,
-                    fontSize: "0.8rem", // 20% smaller than text-base (1rem)
+                    fontSize: "0.64rem", // 40% smaller than text-base (1rem) - was 20%, now additional 20%
                   }
                 : { 
                     color: mode === "dark" ? "white" : "black",
@@ -256,6 +258,24 @@ export function TextMessagePreview({
           >
             {recipientName}
           </h4>
+          
+          {/* Right Arrow Icon */}
+          <svg
+            width="5"
+            height="8"
+            viewBox="0 0 5 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ marginLeft: "3px", marginTop: "2px" }}
+          >
+            <path
+              d="M1 1L4 4L1 7"
+              stroke="#ceced0"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
         {/* Attach Icon - Positioned absolutely within main container */}
@@ -307,7 +327,7 @@ export function TextMessagePreview({
             >
               Message
             </span>
-            <Mic className="w-4 h-4 text-gray-400 ml-2" />
+            <Mic className="w-4 h-4 ml-2" style={{ color: "#b4b8bf" }} />
           </div>
         )}
       </div>
@@ -335,20 +355,19 @@ export function TextMessagePreview({
           >
             <div className="max-w-[75%]">
               <div
-                className={`px-4 py-2 text-sm leading-relaxed ${
-                  message.isSent
-                    ? "bg-blue-500 text-white rounded-[18px] rounded-br-[6px]"
-                    : mode === "dark"
-                    ? "bg-gray-800 text-white rounded-[18px] rounded-bl-[6px]"
-                    : "bg-gray-200 text-gray-900 rounded-[18px] rounded-bl-[6px]"
-                }`}
+                className="px-4 py-2 text-sm leading-relaxed rounded-[18px]"
+                style={{
+                  backgroundColor: message.isSent ? "#34c859" : "#e9e9eb",
+                  color: message.isSent ? "#ffffff" : "#232324",
+                  borderBottomRightRadius: message.isSent ? "6px" : "18px",
+                  borderBottomLeftRadius: message.isSent ? "18px" : "6px",
+                }}
               >
                 <p className="whitespace-pre-wrap">{message.text}</p>
               </div>
               <p
-                className={`text-xs mt-1 px-1 ${
-                  mode === "dark" ? "text-gray-400" : "text-gray-500"
-                } ${message.isSent ? "text-right" : "text-left"}`}
+                className={`text-xs mt-1 px-1 ${message.isSent ? "text-right" : "text-left"}`}
+                style={{ color: "#232324" }}
               >
                 {message.timestamp}
               </p>
@@ -384,7 +403,7 @@ export function TextMessagePreview({
                 >
                   Message
                 </span>
-                <Mic className="w-4 h-4 text-gray-400 ml-2" />
+                <Mic className="w-4 h-4 ml-2" style={{ color: "#b4b8bf" }} />
               </div>
             </div>
             <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
