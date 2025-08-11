@@ -33,6 +33,8 @@ interface TextMessageSettingsProps {
   setNewMessageText: (value: string) => void;
   newMessageSender: "sent" | "received";
   setNewMessageSender: (value: "sent" | "received") => void;
+  newMessageTimestamp: string;
+  setNewMessageTimestamp: (value: string) => void;
   fileInputRef: React.RefObject<HTMLInputElement | null>;
   resetToDefaults: () => void;
 }
@@ -61,6 +63,8 @@ export function TextMessageSettings({
   setNewMessageText,
   newMessageSender,
   setNewMessageSender,
+  newMessageTimestamp,
+  setNewMessageTimestamp,
   fileInputRef,
   resetToDefaults,
 }: TextMessageSettingsProps) {
@@ -97,11 +101,26 @@ export function TextMessageSettings({
         id: Date.now().toString(),
         text: newMessageText,
         isSent: newMessageSender === "sent",
-        timestamp: "Now",
+        timestamp: newMessageTimestamp || "Now",
       };
       setMessages([...messages, newMessage]);
       setNewMessageText("");
+      // Reset timestamp to current time for next message
+      setNewMessageTimestamp(generateCurrentTimestamp());
     }
+  };
+
+  /**
+   * Generates a current timestamp in the format "Today HH:MM AM/PM"
+   */
+  const generateCurrentTimestamp = () => {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+    return `Today ${timeString}`;
   };
 
   /**
@@ -266,6 +285,53 @@ export function TextMessageSettings({
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
             rows={3}
           />
+          <div>
+            <label className="block text-xs font-medium mb-1 text-gray-600">
+              Timestamp
+            </label>
+            <input
+              type="text"
+              value={newMessageTimestamp}
+              onChange={(e) => setNewMessageTimestamp(e.target.value)}
+              placeholder="Today 3:45 PM"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+            />
+            <div className="flex gap-1 mt-1">
+              <Button
+                type="button"
+                onClick={() =>
+                  setNewMessageTimestamp(generateCurrentTimestamp())
+                }
+                variant="outline"
+                size="sm"
+                className="text-xs h-6 px-2"
+              >
+                Now
+              </Button>
+              <Button
+                type="button"
+                onClick={() =>
+                  setNewMessageTimestamp(
+                    "Yesterday " +
+                      new Date().toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: true,
+                      })
+                  )
+                }
+                variant="outline"
+                size="sm"
+                className="text-xs h-6 px-2"
+              >
+                Yesterday
+              </Button>
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              Enter manually or use format: &quot;Today 3:45 PM&quot;,
+              &quot;Yesterday 2:30 PM&quot;, etc.
+            </div>
+          </div>
           <div className="flex gap-2">
             <div className="relative">
               <select

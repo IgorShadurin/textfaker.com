@@ -94,6 +94,21 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const [newMessageSender, setNewMessageSender] = useState<"sent" | "received">(
     "received"
   );
+  const [newMessageTimestamp, setNewMessageTimestamp] = useState("");
+
+  /**
+   * Generates a current timestamp in the format "Today HH:MM AM/PM"
+   */
+  const generateCurrentTimestamp = () => {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+    return `Today ${timeString}`;
+  };
+
   const [isDownloading, setIsDownloading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -108,6 +123,11 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
     if (savedData.connectionType !== undefined)
       setConnectionType(savedData.connectionType);
+  }, []);
+
+  // Initialize timestamp on component mount
+  React.useEffect(() => {
+    setNewMessageTimestamp(generateCurrentTimestamp());
   }, []);
 
   // Save form data whenever it changes
@@ -159,6 +179,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setMessages(defaultMessages);
     setNewMessageText("");
     setNewMessageSender("received");
+    setNewMessageTimestamp(generateCurrentTimestamp());
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -188,6 +209,8 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             setNewMessageText={setNewMessageText}
             newMessageSender={newMessageSender}
             setNewMessageSender={setNewMessageSender}
+            newMessageTimestamp={newMessageTimestamp}
+            setNewMessageTimestamp={setNewMessageTimestamp}
             fileInputRef={fileInputRef}
             resetToDefaults={resetToDefaults}
           />
