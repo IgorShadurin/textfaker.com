@@ -61,7 +61,7 @@ export function TextMessagePreview({
           </Button>
         </div>
 
-        <div className="flex justify-center flex-1 w-full lg:w-auto">
+        <div className="flex justify-center w-full">
           <div
             id="message-preview"
             ref={previewRef}

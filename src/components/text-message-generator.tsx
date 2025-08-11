@@ -158,7 +158,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
         throw new Error("Invalid element for capture");
       }
 
-      const filename = generateTimestampFilename("text-message");
+      const filename = generateTimestampFilename("textfaker.com");
       await downloadElementAsImage(elementId, filename);
     } catch (error) {
       console.error("Download failed:", error);
