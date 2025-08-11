@@ -21,7 +21,8 @@ export default function HomePage() {
                 Fake Text Message
               </h1>
               <p className="text-s md:text-xl text-muted-foreground max-w-3xl mx-auto">
-                Create custom fake text messages for your content creation. Free to use.
+                Create custom fake text messages for your content creation. Free
+                to use.
               </p>
             </div>
 

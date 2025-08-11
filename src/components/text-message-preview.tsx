@@ -48,185 +48,190 @@ export function TextMessagePreview({
 }: TextMessagePreviewProps) {
   return (
     <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-6">
-      <div className="relative flex justify-center">
-        <div
-          id="message-preview"
-          ref={previewRef}
-          className={`w-72 ${
-            mode === "dark" ? "bg-black" : "bg-white"
-          } rounded-[32px] shadow-2xl overflow-hidden ${
-            mode === "dark"
-              ? "border border-gray-800"
-              : "border border-gray-300"
-          }`}
-          style={{ height: "520px" }}
-        >
-          {/* iPhone Status Bar */}
+      <div className="relative flex flex-col lg:flex-row items-start justify-between gap-4 lg:gap-0">
+        <div className="flex justify-center flex-1 w-full lg:w-auto">
           <div
-            className={`px-5 py-2.5 ${
-              mode === "dark" ? "text-white" : "text-black"
+            id="message-preview"
+            ref={previewRef}
+            className={`w-72 ${
+              mode === "dark" ? "bg-black" : "bg-white"
+            } rounded-[32px] shadow-2xl overflow-hidden ${
+              mode === "dark"
+                ? "border border-gray-800"
+                : "border border-gray-300"
             }`}
+            style={{ height: "520px" }}
           >
-            <div className="flex justify-between items-center text-sm font-semibold">
-              <span className="tracking-tight">{deviceTime}</span>
-              <div className="flex items-center gap-1.5">
-                {connectionType === "WiFi" ? (
-                  <WifiIcon className="w-3.5 h-3.5" />
-                ) : (
-                  <div className="flex items-center gap-0.5">
-                    <SignalIcon
-                      strength={signalStrength}
-                      className="w-3.5 h-3.5"
-                    />
-                    <span className="text-xs font-medium tracking-tight">
-                      {carrier}
-                    </span>
-                    <span className="text-xs font-medium tracking-tight">
-                      {connectionType}
-                    </span>
-                  </div>
-                )}
-                <BatteryIcon percentage={batteryPercent} className="w-6 h-3" />
+            {/* iPhone Status Bar */}
+            <div
+              className={`px-5 py-2.5 ${
+                mode === "dark" ? "text-white" : "text-black"
+              }`}
+            >
+              <div className="flex justify-between items-center text-sm font-semibold">
+                <span className="tracking-tight">{deviceTime}</span>
+                <div className="flex items-center gap-1.5">
+                  {connectionType === "WiFi" ? (
+                    <WifiIcon className="w-3.5 h-3.5" />
+                  ) : (
+                    <div className="flex items-center gap-0.5">
+                      <SignalIcon
+                        strength={signalStrength}
+                        className="w-3.5 h-3.5"
+                      />
+                      <span className="text-xs font-medium tracking-tight">
+                        {carrier}
+                      </span>
+                      <span className="text-xs font-medium tracking-tight">
+                        {connectionType}
+                      </span>
+                    </div>
+                  )}
+                  <BatteryIcon
+                    percentage={batteryPercent}
+                    className="w-6 h-3"
+                  />
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Chat Header */}
-          <div
-            className={`px-4 py-2.5 border-b ${
-              mode === "dark"
-                ? "border-gray-800 bg-gray-900"
-                : "border-gray-200 bg-gray-50"
-            }`}
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-semibold text-sm">
-                {recipientAvatar ? (
-                  <Image
-                    src={recipientAvatar}
-                    alt="Avatar"
-                    width={32}
-                    height={32}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span>{recipientName.charAt(0).toUpperCase()}</span>
-                )}
+            {/* Chat Header */}
+            <div
+              className={`px-4 py-2.5 border-b ${
+                mode === "dark"
+                  ? "border-gray-800 bg-gray-900"
+                  : "border-gray-200 bg-gray-50"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-semibold text-sm">
+                  {recipientAvatar ? (
+                    <Image
+                      src={recipientAvatar}
+                      alt="Avatar"
+                      width={32}
+                      height={32}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span>{recipientName.charAt(0).toUpperCase()}</span>
+                  )}
+                </div>
+                <div>
+                  <h4
+                    className={`font-semibold text-base ${
+                      mode === "dark" ? "text-white" : "text-gray-900"
+                    }`}
+                  >
+                    {recipientName}
+                  </h4>
+                </div>
               </div>
-              <div>
-                <h4
-                  className={`font-semibold text-base ${
-                    mode === "dark" ? "text-white" : "text-gray-900"
+            </div>
+
+            {/* Messages */}
+            <div
+              className={`flex-1 px-4 py-2 space-y-2 overflow-y-auto ${
+                mode === "dark" ? "bg-black" : "bg-white"
+              }`}
+              style={{ height: "380px" }}
+            >
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex ${
+                    message.isSent ? "justify-end" : "justify-start"
                   }`}
                 >
-                  {recipientName}
-                </h4>
-              </div>
-            </div>
-          </div>
-
-          {/* Messages */}
-          <div
-            className={`flex-1 px-4 py-2 space-y-2 overflow-y-auto ${
-              mode === "dark" ? "bg-black" : "bg-white"
-            }`}
-            style={{ height: "380px" }}
-          >
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`flex ${
-                  message.isSent ? "justify-end" : "justify-start"
-                }`}
-              >
-                <div className="max-w-[75%]">
-                  <div
-                    className={`px-4 py-2 text-sm leading-relaxed ${
-                      message.isSent
-                        ? "bg-blue-500 text-white rounded-[18px] rounded-br-[6px]"
-                        : mode === "dark"
-                        ? "bg-gray-800 text-white rounded-[18px] rounded-bl-[6px]"
-                        : "bg-gray-200 text-gray-900 rounded-[18px] rounded-bl-[6px]"
-                    }`}
-                  >
-                    <p className="whitespace-pre-wrap">{message.text}</p>
+                  <div className="max-w-[75%]">
+                    <div
+                      className={`px-4 py-2 text-sm leading-relaxed ${
+                        message.isSent
+                          ? "bg-blue-500 text-white rounded-[18px] rounded-br-[6px]"
+                          : mode === "dark"
+                          ? "bg-gray-800 text-white rounded-[18px] rounded-bl-[6px]"
+                          : "bg-gray-200 text-gray-900 rounded-[18px] rounded-bl-[6px]"
+                      }`}
+                    >
+                      <p className="whitespace-pre-wrap">{message.text}</p>
+                    </div>
+                    <p
+                      className={`text-xs mt-1 px-1 ${
+                        mode === "dark" ? "text-gray-400" : "text-gray-500"
+                      } ${message.isSent ? "text-right" : "text-left"}`}
+                    >
+                      {message.timestamp}
+                    </p>
                   </div>
-                  <p
-                    className={`text-xs mt-1 px-1 ${
-                      mode === "dark" ? "text-gray-400" : "text-gray-500"
-                    } ${message.isSent ? "text-right" : "text-left"}`}
-                  >
-                    {message.timestamp}
-                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          {/* iPhone-style Message Input */}
-          <div
-            className={`px-4 py-2.5 border-t ${
-              mode === "dark"
-                ? "border-gray-700 bg-gray-900"
-                : "border-gray-200 bg-gray-50"
-            }`}
-          >
-            <div className="flex items-center gap-2">
-              <div className="flex-1">
-                <div
-                  className={`flex items-center rounded-full px-4 py-2.5 ${
-                    mode === "dark"
-                      ? "bg-gray-800 border-gray-600"
-                      : "bg-white border-gray-300"
-                  } border`}
-                >
-                  <Camera className="w-4 h-4 text-gray-400 mr-2" />
-                  <span
-                    className={`flex-1 text-sm ${
-                      mode === "dark" ? "text-gray-400" : "text-gray-500"
-                    }`}
+            {/* iPhone-style Message Input */}
+            <div
+              className={`px-4 py-2.5 border-t ${
+                mode === "dark"
+                  ? "border-gray-700 bg-gray-900"
+                  : "border-gray-200 bg-gray-50"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <div className="flex-1">
+                  <div
+                    className={`flex items-center rounded-full px-4 py-2.5 ${
+                      mode === "dark"
+                        ? "bg-gray-800 border-gray-600"
+                        : "bg-white border-gray-300"
+                    } border`}
                   >
-                    Message
-                  </span>
-                  <Mic className="w-4 h-4 text-gray-400 ml-2" />
+                    <Camera className="w-4 h-4 text-gray-400 mr-2" />
+                    <span
+                      className={`flex-1 text-sm ${
+                        mode === "dark" ? "text-gray-400" : "text-gray-500"
+                      }`}
+                    >
+                      Message
+                    </span>
+                    <Mic className="w-4 h-4 text-gray-400 ml-2" />
+                  </div>
                 </div>
-              </div>
-              <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                <Send className="w-3.5 h-3.5 text-white" />
+                <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                  <Send className="w-3.5 h-3.5 text-white" />
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Footer */}
-          <div
-            className={`px-4 py-1 text-center ${
-              mode === "dark" ? "text-gray-600" : "text-gray-400"
-            }`}
-          >
-            <div className="flex items-center justify-center gap-1">
-              <Image
-                src="/textfaker-logo.png"
-                alt="TextFaker"
-                width={8}
-                height={8}
-                className="w-2 h-2 object-contain opacity-70"
-              />
-              <p className="text-[10px] opacity-70">Made with TextFaker</p>
+            {/* Footer */}
+            <div
+              className={`px-4 py-1 text-center ${
+                mode === "dark" ? "text-gray-600" : "text-gray-400"
+              }`}
+            >
+              <div className="flex items-center justify-center gap-1">
+                <Image
+                  src="/textfaker-logo.png"
+                  alt="TextFaker"
+                  width={8}
+                  height={8}
+                  className="w-2 h-2 object-contain opacity-70"
+                />
+                <p className="text-[10px] opacity-70">Made with TextFaker</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Download Button - positioned on the left */}
-      <div className="flex justify-start">
-        <Button
+        {/* Download Button - positioned on the top right on desktop, center on mobile */}
+        <div className="flex items-start justify-center lg:justify-end pt-2 lg:pt-2 w-full lg:w-auto">
+          <Button
             onClick={onDownload}
             disabled={isDownloading || messages.length === 0}
             className="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
-        >
-          <Download className="w-4 h-4 mr-2" />
-          {isDownloading ? "Downloading..." : "Download"}
-        </Button>
+          >
+            <Download className="w-4 h-4 mr-2" />
+            {isDownloading ? "Downloading..." : "Download"}
+          </Button>
+        </div>
       </div>
     </div>
   );
