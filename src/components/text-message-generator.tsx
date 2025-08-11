@@ -30,7 +30,7 @@ const defaultFormData = {
   timeFormat: "12" as "12" | "24",
   mode: "light" as "light" | "dark",
   batteryPercent: 100,
-  signalStrength: 4,
+
   carrier: "Sprint",
   connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none",
 };
@@ -90,9 +90,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const [batteryPercent, setBatteryPercent] = useState(
     defaultFormData.batteryPercent
   );
-  const [signalStrength, setSignalStrength] = useState(
-    defaultFormData.signalStrength
-  );
+
   const [carrier, setCarrier] = useState(defaultFormData.carrier);
   const [connectionType, setConnectionType] = useState<
     "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none"
@@ -115,8 +113,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setMode(savedData.mode);
     if (savedData.batteryPercent !== undefined)
       setBatteryPercent(savedData.batteryPercent);
-    if (savedData.signalStrength !== undefined)
-      setSignalStrength(savedData.signalStrength);
+
     if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
     if (savedData.connectionType !== undefined)
       setConnectionType(savedData.connectionType);
@@ -130,7 +127,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       timeFormat,
       mode,
       batteryPercent,
-      signalStrength,
+
       carrier,
       connectionType,
     });
@@ -140,7 +137,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     timeFormat,
     mode,
     batteryPercent,
-    signalStrength,
+
     carrier,
     connectionType,
   ]);
@@ -178,7 +175,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setTimeFormat(defaultFormData.timeFormat);
     setMode(defaultFormData.mode);
     setBatteryPercent(defaultFormData.batteryPercent);
-    setSignalStrength(defaultFormData.signalStrength);
+
     setCarrier(defaultFormData.carrier);
     setConnectionType(defaultFormData.connectionType);
     setMessages(defaultMessages);
@@ -207,8 +204,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             setMode={setMode}
             batteryPercent={batteryPercent}
             setBatteryPercent={setBatteryPercent}
-            signalStrength={signalStrength}
-            setSignalStrength={setSignalStrength}
             carrier={carrier}
             setCarrier={setCarrier}
             connectionType={connectionType}
@@ -230,7 +225,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             mode={mode}
             deviceTime={deviceTime}
             connectionType={connectionType}
-            signalStrength={signalStrength}
             carrier={carrier}
             batteryPercent={batteryPercent}
             recipientName={recipientName}

@@ -40,29 +40,6 @@ export function BatteryIcon({ percentage, className = "" }: BatteryIconProps) {
   );
 }
 
-interface SignalIconProps {
-  strength: number; // 0-4
-  className?: string;
-}
-
-export function SignalIcon({ strength, className = "" }: SignalIconProps) {
-  return (
-    <svg width="17" height="11" viewBox="0 0 17 11" className={className}>
-      {[0, 1, 2, 3].map((bar) => (
-        <rect
-          key={bar}
-          x={bar * 4}
-          y={10 - (bar + 1) * 2}
-          width="3"
-          height={(bar + 1) * 2}
-          rx="0.5"
-          fill={bar < strength ? "#000000" : "#c7c7cc"}
-        />
-      ))}
-    </svg>
-  );
-}
-
 /**
  * WifiIcon component that displays a wifi symbol with full signal strength
  * @param className - Optional CSS classes for styling

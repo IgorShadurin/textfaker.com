@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Download, Send } from "lucide-react";
-import { BatteryIcon, SignalIcon, WifiIcon } from "@/components/ui/phone-icons";
+import { BatteryIcon, WifiIcon } from "@/components/ui/phone-icons";
 import { calculateIPhoneDimensions } from "@/lib/utils";
 import {
   getIMessageSizing,
@@ -23,7 +23,7 @@ interface TextMessagePreviewProps {
   mode: "light" | "dark";
   deviceTime: string;
   connectionType: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none";
-  signalStrength: number;
+
   carrier: string;
   batteryPercent: number;
   recipientName: string;
@@ -48,7 +48,6 @@ export function TextMessagePreview({
   mode,
   deviceTime,
   connectionType,
-  signalStrength,
   carrier,
   batteryPercent,
   recipientName,
@@ -148,7 +147,14 @@ export function TextMessagePreview({
             <WifiIcon className="w-3.5 h-3.5" />
           ) : (
             <div className="flex items-center gap-0.5">
-              <SignalIcon strength={signalStrength} className="w-3.5 h-3.5" />
+              <Image
+                src="/network-bar-4.png"
+                alt="Signal strength"
+                width={17}
+                height={12}
+                className="h-3"
+                style={{ maxHeight: "12px" }}
+              />
               <span className="text-xs font-medium tracking-tight">
                 {carrier}
               </span>

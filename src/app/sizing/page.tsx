@@ -27,7 +27,7 @@ export default function SizingPage() {
     deviceTime: "8:26",
     mode: "light" as const,
     batteryPercent: 100,
-    signalStrength: 4,
+
     carrier: "Sprint",
     connectionType: "LTE" as const,
   };
@@ -166,7 +166,6 @@ export default function SizingPage() {
                   mode={defaultFormData.mode}
                   deviceTime={defaultFormData.deviceTime}
                   connectionType={defaultFormData.connectionType}
-                  signalStrength={defaultFormData.signalStrength}
                   carrier={defaultFormData.carrier}
                   batteryPercent={defaultFormData.batteryPercent}
                   recipientName={defaultFormData.recipientName}

@@ -26,8 +26,7 @@ interface TextMessageSettingsProps {
   setMode: (value: "light" | "dark") => void;
   batteryPercent: number;
   setBatteryPercent: (value: number) => void;
-  signalStrength: number;
-  setSignalStrength: (value: number) => void;
+
   carrier: string;
   setCarrier: (value: string) => void;
   connectionType: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none";
@@ -61,8 +60,7 @@ export function TextMessageSettings({
   setMode,
   batteryPercent,
   setBatteryPercent,
-  signalStrength,
-  setSignalStrength,
+
   carrier,
   setCarrier,
   connectionType,
@@ -234,21 +232,6 @@ export function TextMessageSettings({
           max="100"
           value={batteryPercent}
           onChange={(e) => setBatteryPercent(Number(e.target.value))}
-          className="w-full"
-        />
-      </div>
-
-      {/* Signal Strength */}
-      <div>
-        <label className="block text-sm font-medium mb-2">
-          Signal Strength: {signalStrength}/4
-        </label>
-        <input
-          type="range"
-          min="0"
-          max="4"
-          value={signalStrength}
-          onChange={(e) => setSignalStrength(Number(e.target.value))}
           className="w-full"
         />
       </div>
