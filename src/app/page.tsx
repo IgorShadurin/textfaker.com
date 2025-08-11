@@ -28,7 +28,7 @@ export default function HomePage() {
 
             {/* App */}
             <div className="mx-auto">
-              <TextMessageGenerator className="px-4" />
+              <TextMessageGenerator />
             </div>
           </Container>
         </Section>

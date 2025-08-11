@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Download, Send } from "lucide-react";
 import { WifiIcon } from "@/components/ui/phone-icons";
+import { EditableItem } from "@/components/ui/editable-item";
 import { calculateIPhoneDimensions } from "@/lib/utils";
 import {
   getIMessageSizing,
@@ -38,6 +39,18 @@ interface TextMessagePreviewProps {
   showWrapper?: boolean;
   // Device sizing configuration
   deviceConfig?: DeviceKey;
+  // Inline editing props
+  isEditMode?: boolean;
+  onEdit?: (
+    type:
+      | "recipientName"
+      | "deviceTime"
+      | "carrier"
+      | "messageText"
+      | "messageTimestamp",
+    currentValue: string,
+    messageId?: string
+  ) => void;
 }
 
 /**
@@ -60,6 +73,8 @@ export function TextMessagePreview({
   showDownloadButton = true,
   showWrapper = true,
   deviceConfig = "iphone-16-pro",
+  isEditMode = false,
+  onEdit,
 }: TextMessagePreviewProps) {
   // Get sizing configuration
   const sizingConfig = getIMessageSizing(deviceConfig);
@@ -114,9 +129,7 @@ export function TextMessagePreview({
       >
         {/* Time - Absolute Position */}
         <div
-          className={`absolute text-sm font-semibold tracking-tight ${
-            mode === "dark" ? "text-white" : "text-black"
-          }`}
+          className="absolute"
           style={
             sizingConfig
               ? {
@@ -126,7 +139,20 @@ export function TextMessagePreview({
               : { top: "12px", left: "20px" } // Fallback position
           }
         >
-          {deviceTime}
+          <EditableItem
+            isEditMode={isEditMode}
+            isDownloading={isDownloading}
+            onClick={() => onEdit?.("deviceTime", deviceTime)}
+            className="inline-block"
+          >
+            <span
+              className={`text-sm font-semibold tracking-tight ${
+                mode === "dark" ? "text-white" : "text-black"
+              }`}
+            >
+              {deviceTime}
+            </span>
+          </EditableItem>
         </div>
 
         {/* Network Group (Signal + Carrier + Connection + Battery) - Absolute Position */}
@@ -155,9 +181,16 @@ export function TextMessagePreview({
                 className="h-3"
                 style={{ maxHeight: "12px" }}
               />
-              <span className="text-xs font-medium tracking-tight">
-                {carrier}
-              </span>
+              <EditableItem
+                isEditMode={isEditMode}
+                isDownloading={isDownloading}
+                onClick={() => onEdit?.("carrier", carrier)}
+                className="inline-block"
+              >
+                <span className="text-xs font-medium tracking-tight">
+                  {carrier}
+                </span>
+              </EditableItem>
               <span className="text-xs font-medium tracking-tight">
                 {connectionType}
               </span>
@@ -254,48 +287,55 @@ export function TextMessagePreview({
               : { top: "85px", left: "50%", transform: "translateX(-50%)" } // Fallback
           }
         >
-          <h4
-            className="font-semibold"
-            style={
-              sizingConfig
-                ? {
-                    color: sizingConfig?.colors?.contactName ?? "#323232",
-                    lineHeight: 1,
-                    margin: 0,
-                    padding: 0,
-                    fontSize: "0.64rem", // 40% smaller than text-base (1rem) - was 20%, now additional 20%
-                    whiteSpace: "nowrap", // Prevent text wrapping
-                  }
-                : {
-                    color: mode === "dark" ? "white" : "black",
-                    lineHeight: 1,
-                    margin: 0,
-                    padding: 0,
-                    fontSize: "1rem",
-                    whiteSpace: "nowrap", // Prevent text wrapping
-                  }
-            }
+          <EditableItem
+            isEditMode={isEditMode}
+            isDownloading={isDownloading}
+            onClick={() => onEdit?.("recipientName", recipientName)}
+            className="inline-flex items-center"
           >
-            {recipientName}
-          </h4>
+            <h4
+              className="font-semibold"
+              style={
+                sizingConfig
+                  ? {
+                      color: sizingConfig?.colors?.contactName ?? "#323232",
+                      lineHeight: 1,
+                      margin: 0,
+                      padding: 0,
+                      fontSize: "0.64rem", // 40% smaller than text-base (1rem) - was 20%, now additional 20%
+                      whiteSpace: "nowrap", // Prevent text wrapping
+                    }
+                  : {
+                      color: mode === "dark" ? "white" : "black",
+                      lineHeight: 1,
+                      margin: 0,
+                      padding: 0,
+                      fontSize: "1rem",
+                      whiteSpace: "nowrap", // Prevent text wrapping
+                    }
+              }
+            >
+              {recipientName}
+            </h4>
 
-          {/* Right Arrow Icon */}
-          <svg
-            width="5"
-            height="8"
-            viewBox="0 0 5 8"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            style={{ marginLeft: "3px", marginTop: "2px" }}
-          >
-            <path
-              d="M1 1L4 4L1 7"
-              stroke="#ceced0"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+            {/* Right Arrow Icon */}
+            <svg
+              width="5"
+              height="8"
+              viewBox="0 0 5 8"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              style={{ marginLeft: "3px", marginTop: "2px" }}
+            >
+              <path
+                d="M1 1L4 4L1 7"
+                stroke="#ceced0"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </EditableItem>
         </div>
 
         {/* Attach Icon - Positioned absolutely within main container */}
@@ -389,30 +429,50 @@ export function TextMessagePreview({
             }`}
           >
             <div className="max-w-[75%]">
-              <div
-                className="px-4 py-2 text-sm leading-relaxed rounded-[18px]"
-                style={{
-                  backgroundColor: message.isSent
-                    ? sizingConfig?.colors?.sentMessageBackground ?? "#34c859"
-                    : sizingConfig?.colors?.receivedMessageBackground ??
-                      "#e9e9eb",
-                  color: message.isSent
-                    ? sizingConfig?.colors?.sentMessageText ?? "#ffffff"
-                    : sizingConfig?.colors?.receivedMessageText ?? "#232324",
-                  borderBottomRightRadius: message.isSent ? "6px" : "18px",
-                  borderBottomLeftRadius: message.isSent ? "18px" : "6px",
-                }}
+              <EditableItem
+                isEditMode={isEditMode}
+                isDownloading={isDownloading}
+                onClick={() =>
+                  onEdit?.("messageText", message.text, message.id)
+                }
+                className="mb-1"
               >
-                <p className="whitespace-pre-wrap">{message.text}</p>
-              </div>
-              <p
-                className={`text-xs mt-1 px-1 ${
-                  message.isSent ? "text-right" : "text-left"
-                }`}
-                style={{ color: sizingConfig?.colors?.timestamp ?? "#232324" }}
+                <div
+                  className="px-4 py-2 text-sm leading-relaxed rounded-[18px]"
+                  style={{
+                    backgroundColor: message.isSent
+                      ? sizingConfig?.colors?.sentMessageBackground ?? "#34c859"
+                      : sizingConfig?.colors?.receivedMessageBackground ??
+                        "#e9e9eb",
+                    color: message.isSent
+                      ? sizingConfig?.colors?.sentMessageText ?? "#ffffff"
+                      : sizingConfig?.colors?.receivedMessageText ?? "#232324",
+                    borderBottomRightRadius: message.isSent ? "6px" : "18px",
+                    borderBottomLeftRadius: message.isSent ? "18px" : "6px",
+                  }}
+                >
+                  <p className="whitespace-pre-wrap">{message.text}</p>
+                </div>
+              </EditableItem>
+              <EditableItem
+                isEditMode={isEditMode}
+                isDownloading={isDownloading}
+                onClick={() =>
+                  onEdit?.("messageTimestamp", message.timestamp, message.id)
+                }
+                className="inline-block"
               >
-                {message.timestamp}
-              </p>
+                <p
+                  className={`text-xs mt-1 px-1 ${
+                    message.isSent ? "text-right" : "text-left"
+                  }`}
+                  style={{
+                    color: sizingConfig?.colors?.timestamp ?? "#232324",
+                  }}
+                >
+                  {message.timestamp}
+                </p>
+              </EditableItem>
             </div>
           </div>
         ))}
@@ -477,7 +537,7 @@ export function TextMessagePreview({
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-6">
+    <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-2 md:p-6">
       <div className="relative flex flex-col items-start gap-4">
         {/* Download Button - conditionally shown */}
         {showDownloadButton && (

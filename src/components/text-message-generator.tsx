@@ -8,6 +8,15 @@ import {
 } from "@/lib/download-utils";
 import { TextMessagePreview } from "@/components/text-message-preview";
 import { TextMessageSettings } from "@/components/text-message-settings";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Edit3, Save, X, Plus } from "lucide-react";
 
 interface Message {
   id: string;
@@ -74,6 +83,30 @@ function saveFormData(data: typeof defaultFormData) {
   }
 }
 
+/**
+ * Loads edit mode state from localStorage
+ */
+function loadEditModeState(): boolean {
+  try {
+    const saved = localStorage.getItem("textMessageEditMode");
+    return saved ? JSON.parse(saved) : true; // Default to true (edit mode enabled)
+  } catch (error) {
+    console.error("Error loading edit mode state:", error);
+    return true; // Default to true on error
+  }
+}
+
+/**
+ * Saves edit mode state to localStorage
+ */
+function saveEditModeState(isEditMode: boolean) {
+  try {
+    localStorage.setItem("textMessageEditMode", JSON.stringify(isEditMode));
+  } catch (error) {
+    console.error("Error saving edit mode state:", error);
+  }
+}
+
 export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   // All state management
   const [recipientName, setRecipientName] = useState(
@@ -113,6 +146,28 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
+  // Inline editing states
+  const [isEditMode, setIsEditMode] = useState(() => loadEditModeState());
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editingField, setEditingField] = useState<{
+    type:
+      | "recipientName"
+      | "deviceTime"
+      | "carrier"
+      | "messageText"
+      | "messageTimestamp";
+    value: string;
+    messageId?: string;
+  } | null>(null);
+
+  // Add message modal states
+  const [addMessageModalOpen, setAddMessageModalOpen] = useState(false);
+  const [newMessageForm, setNewMessageForm] = useState({
+    text: "",
+    timestamp: "",
+    isSent: false,
+  });
+
   // Load saved data on component mount
   React.useEffect(() => {
     const savedData = loadFormData();
@@ -142,6 +197,11 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     });
   }, [recipientName, deviceTime, timeFormat, carrier, connectionType]);
 
+  // Save edit mode state whenever it changes
+  React.useEffect(() => {
+    saveEditModeState(isEditMode);
+  }, [isEditMode]);
+
   /**
    * Handles downloading the preview as an image
    */
@@ -149,7 +209,69 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     if (!previewRef.current) return;
 
     setIsDownloading(true);
+
+    // Temporarily disable edit mode to prevent borders from rendering
+    const originalEditMode = isEditMode;
+    setIsEditMode(false);
+
+    // Add a temporary CSS class to hide all edit borders during download
+    const tempStyle = document.createElement("style");
+    tempStyle.textContent = `
+      /* Hide all editable item borders during download */
+      [data-editable-item="true"] {
+        border: none !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      
+      /* Override Tailwind border classes */
+      [data-editable-item="true"].border-2 {
+        border-width: 0 !important;
+      }
+      
+      [data-editable-item="true"].border-dashed {
+        border-style: none !important;
+      }
+      
+      [data-editable-item="true"].border-blue-400 {
+        border-color: transparent !important;
+      }
+      
+      [data-editable-item="true"].rounded-md {
+        border-radius: 0 !important;
+      }
+      
+      /* Hide hover effects */
+      [data-editable-item="true"]:hover {
+        border: none !important;
+        background: transparent !important;
+        border-color: transparent !important;
+      }
+      
+      /* Hide group hover effects */
+      [data-editable-item="true"].group:hover {
+        border: none !important;
+        background: transparent !important;
+      }
+      
+      /* Hide edit indicator icons */
+      [data-editable-item="true"] .absolute {
+        display: none !important;
+      }
+      
+      /* Force all children to have no borders */
+      [data-editable-item="true"] * {
+        border: none !important;
+        outline: none !important;
+      }
+    `;
+    document.head.appendChild(tempStyle);
+
     try {
+      // Small delay to ensure DOM updates are applied
+      await new Promise((resolve) => setTimeout(resolve, 200));
+
       const elementId = "message-preview";
       if (!validateElementForCapture(elementId)) {
         throw new Error("Invalid element for capture");
@@ -161,8 +283,106 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       console.error("Download failed:", error);
       alert("Failed to download image. Please try again.");
     } finally {
+      // Clean up: remove the temporary style and restore edit mode
+      document.head.removeChild(tempStyle);
+      setIsEditMode(originalEditMode);
       setIsDownloading(false);
     }
+  };
+
+  /**
+   * Handles opening the edit modal for a specific field
+   */
+  const handleEdit = (
+    type:
+      | "recipientName"
+      | "deviceTime"
+      | "carrier"
+      | "messageText"
+      | "messageTimestamp",
+    currentValue: string,
+    messageId?: string
+  ) => {
+    setEditingField({ type, value: currentValue, messageId });
+    setEditModalOpen(true);
+  };
+
+  /**
+   * Handles saving edited values
+   */
+  const handleSaveEdit = (newValue: string) => {
+    if (!editingField) return;
+
+    switch (editingField.type) {
+      case "recipientName":
+        setRecipientName(newValue);
+        break;
+      case "deviceTime":
+        setDeviceTime(newValue);
+        break;
+      case "carrier":
+        setCarrier(newValue);
+        break;
+      case "messageText":
+        if (editingField.messageId) {
+          setMessages(
+            messages.map((msg) =>
+              msg.id === editingField.messageId
+                ? { ...msg, text: newValue }
+                : msg
+            )
+          );
+        }
+        break;
+      case "messageTimestamp":
+        if (editingField.messageId) {
+          setMessages(
+            messages.map((msg) =>
+              msg.id === editingField.messageId
+                ? { ...msg, timestamp: newValue }
+                : msg
+            )
+          );
+        }
+        break;
+    }
+
+    setEditModalOpen(false);
+    setEditingField(null);
+  };
+
+  /**
+   * Handles opening the add message modal
+   */
+  const handleOpenAddMessage = () => {
+    setNewMessageForm({
+      text: "",
+      timestamp: generateCurrentTimestamp(),
+      isSent: false,
+    });
+    setAddMessageModalOpen(true);
+  };
+
+  /**
+   * Handles saving a new message from the modal
+   */
+  const handleSaveNewMessage = () => {
+    if (!newMessageForm.text.trim()) return;
+
+    const newMessage: Message = {
+      id: Date.now().toString(),
+      text: newMessageForm.text,
+      isSent: newMessageForm.isSent,
+      timestamp: newMessageForm.timestamp || generateCurrentTimestamp(),
+    };
+
+    setMessages([...messages, newMessage]);
+    setAddMessageModalOpen(false);
+    setNewMessageForm({
+      text: "",
+      timestamp: "",
+      isSent: false,
+    });
   };
 
   /**
@@ -187,33 +407,56 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
 
   return (
     <div className={`${className}`}>
-      <div className="flex flex-col lg:flex-row gap-6 w-3/4 mx-auto">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 w-full md:w-3/4 md:mx-auto">
         {/* Settings Panel */}
         <div className="w-full lg:w-1/2">
-          <TextMessageSettings
-            recipientName={recipientName}
-            setRecipientName={setRecipientName}
-            recipientAvatar={recipientAvatar}
-            setRecipientAvatar={setRecipientAvatar}
-            deviceTime={deviceTime}
-            setDeviceTime={setDeviceTime}
-            timeFormat={timeFormat}
-            setTimeFormat={setTimeFormat}
-            carrier={carrier}
-            setCarrier={setCarrier}
-            connectionType={connectionType}
-            setConnectionType={setConnectionType}
-            messages={messages}
-            setMessages={setMessages}
-            newMessageText={newMessageText}
-            setNewMessageText={setNewMessageText}
-            newMessageSender={newMessageSender}
-            setNewMessageSender={setNewMessageSender}
-            newMessageTimestamp={newMessageTimestamp}
-            setNewMessageTimestamp={setNewMessageTimestamp}
-            fileInputRef={fileInputRef}
-            resetToDefaults={resetToDefaults}
-          />
+          <div className="space-y-4">
+            {/* Edit Mode Toggle */}
+            <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border">
+              <div>
+                <h3 className="font-semibold text-sm">Inline Editing</h3>
+                <p className="text-xs text-gray-600">
+                  {isEditMode
+                    ? "Click on highlighted elements in the preview to edit them"
+                    : "Enable inline editing to click on preview elements directly"}
+                </p>
+              </div>
+              <Button
+                onClick={() => setIsEditMode(!isEditMode)}
+                variant={isEditMode ? "default" : "outline"}
+                size="sm"
+                className="flex items-center gap-2"
+              >
+                <Edit3 className="w-4 h-4" />
+                {isEditMode ? "Exit Edit" : "Enable Edit"}
+              </Button>
+            </div>
+
+            <TextMessageSettings
+              recipientName={recipientName}
+              setRecipientName={setRecipientName}
+              recipientAvatar={recipientAvatar}
+              setRecipientAvatar={setRecipientAvatar}
+              deviceTime={deviceTime}
+              setDeviceTime={setDeviceTime}
+              timeFormat={timeFormat}
+              setTimeFormat={setTimeFormat}
+              carrier={carrier}
+              setCarrier={setCarrier}
+              connectionType={connectionType}
+              setConnectionType={setConnectionType}
+              messages={messages}
+              setMessages={setMessages}
+              newMessageText={newMessageText}
+              setNewMessageText={setNewMessageText}
+              newMessageSender={newMessageSender}
+              setNewMessageSender={setNewMessageSender}
+              newMessageTimestamp={newMessageTimestamp}
+              setNewMessageTimestamp={setNewMessageTimestamp}
+              fileInputRef={fileInputRef}
+              resetToDefaults={resetToDefaults}
+            />
+          </div>
         </div>
 
         {/* Preview Panel */}
@@ -229,9 +472,235 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             isDownloading={isDownloading}
             onDownload={handleDownload}
             previewRef={previewRef}
+            isEditMode={isEditMode}
+            onEdit={handleEdit}
           />
         </div>
       </div>
+
+      {/* Floating Add Message Button - only visible in edit mode */}
+      {isEditMode && !isDownloading && (
+        <div className="fixed bottom-6 right-6 z-50">
+          <Button
+            onClick={handleOpenAddMessage}
+            className="h-14 w-14 rounded-full bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl transition-all duration-200"
+            size="sm"
+          >
+            <Plus className="w-6 h-6 text-white" />
+            <span className="sr-only">Add Message</span>
+          </Button>
+        </div>
+      )}
+
+      {/* Add Message Modal */}
+      <Dialog open={addMessageModalOpen} onOpenChange={setAddMessageModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Add New Message</DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            {/* Message Text */}
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Message Text
+              </label>
+              <textarea
+                value={newMessageForm.text}
+                onChange={(e) =>
+                  setNewMessageForm({ ...newMessageForm, text: e.target.value })
+                }
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                rows={4}
+                placeholder="Type your message here..."
+              />
+            </div>
+
+            {/* Timestamp */}
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Timestamp
+              </label>
+              <input
+                type="text"
+                value={newMessageForm.timestamp}
+                onChange={(e) =>
+                  setNewMessageForm({
+                    ...newMessageForm,
+                    timestamp: e.target.value,
+                  })
+                }
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Today 3:45 PM"
+              />
+              <div className="flex gap-1 mt-2">
+                <Button
+                  type="button"
+                  onClick={() =>
+                    setNewMessageForm({
+                      ...newMessageForm,
+                      timestamp: generateCurrentTimestamp(),
+                    })
+                  }
+                  variant="outline"
+                  size="sm"
+                  className="text-xs h-7 px-2"
+                >
+                  Now
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() =>
+                    setNewMessageForm({
+                      ...newMessageForm,
+                      timestamp:
+                        "Yesterday " +
+                        new Date().toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          hour12: true,
+                        }),
+                    })
+                  }
+                  variant="outline"
+                  size="sm"
+                  className="text-xs h-7 px-2"
+                >
+                  Yesterday
+                </Button>
+              </div>
+            </div>
+
+            {/* Message Type */}
+            <div>
+              <label className="block text-sm font-medium mb-2">
+                Message Type
+              </label>
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  onClick={() =>
+                    setNewMessageForm({ ...newMessageForm, isSent: false })
+                  }
+                  variant={!newMessageForm.isSent ? "default" : "outline"}
+                  size="sm"
+                  className="flex-1"
+                >
+                  Received
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() =>
+                    setNewMessageForm({ ...newMessageForm, isSent: true })
+                  }
+                  variant={newMessageForm.isSent ? "default" : "outline"}
+                  size="sm"
+                  className="flex-1"
+                >
+                  Sent
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setAddMessageModalOpen(false)}
+              className="flex items-center gap-2"
+            >
+              <X className="w-4 h-4" />
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSaveNewMessage}
+              disabled={!newMessageForm.text.trim()}
+              className="flex items-center gap-2"
+            >
+              <Save className="w-4 h-4" />
+              Add Message
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Modal */}
+      <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>
+              Edit{" "}
+              {editingField?.type === "recipientName"
+                ? "Contact Name"
+                : editingField?.type === "deviceTime"
+                ? "Device Time"
+                : editingField?.type === "carrier"
+                ? "Carrier"
+                : editingField?.type === "messageText"
+                ? "Message Text"
+                : editingField?.type === "messageTimestamp"
+                ? "Message Timestamp"
+                : "Field"}
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            {editingField?.type === "messageText" ? (
+              <textarea
+                value={editingField.value}
+                onChange={(e) =>
+                  setEditingField({ ...editingField, value: e.target.value })
+                }
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                rows={4}
+                placeholder="Enter message text..."
+              />
+            ) : (
+              <input
+                type="text"
+                value={editingField?.value || ""}
+                onChange={(e) =>
+                  setEditingField(
+                    editingField
+                      ? { ...editingField, value: e.target.value }
+                      : null
+                  )
+                }
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder={
+                  editingField?.type === "recipientName"
+                    ? "Enter contact name..."
+                    : editingField?.type === "deviceTime"
+                    ? "Enter time (e.g., 8:26)..."
+                    : editingField?.type === "carrier"
+                    ? "Enter carrier name..."
+                    : editingField?.type === "messageTimestamp"
+                    ? "Enter timestamp (e.g., Today 3:45 PM)..."
+                    : "Enter value..."
+                }
+              />
+            )}
+          </div>
+
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setEditModalOpen(false)}
+              className="flex items-center gap-2"
+            >
+              <X className="w-4 h-4" />
+              Cancel
+            </Button>
+            <Button
+              onClick={() => handleSaveEdit(editingField?.value || "")}
+              className="flex items-center gap-2"
+            >
+              <Save className="w-4 h-4" />
+              Save
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
