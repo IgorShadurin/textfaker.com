@@ -42,12 +42,12 @@ export function Header() {
             <Link href="/" className="flex items-center space-x-2">
               <Image
                 src="/textfaker-logo.png"
-                alt="TextFaker"
+                alt="Fake Text Message"
                 width={32}
                 height={32}
                 className="w-8 h-8 object-contain"
               />
-              <span className="text-xl font-bold">TextFaker</span>
+              <span className="text-xl font-bold">Fake Text Message</span>
             </Link>
             <nav className="hidden gap-6 md:flex">
               <Link

@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title:
-    "TextFaker: Fake Text Message Generator | Create Realistic iPhone Text Messages",
+    "Fake Text Message | Free Fake Text Messages Generator",
   description:
-    "Create realistic fake text messages with our free text message generator. Perfect for iPhone text message mockups, pranks, and content creation. No signup required.",
+    "Fake Text Message creates realistic iPhone chats on iMessage for free. Customize the avatar, contact name, and messages. Creators use it for pranks, SMM, and videos.",
   keywords: [
     "fake text message",
     "fake text message iphone",
