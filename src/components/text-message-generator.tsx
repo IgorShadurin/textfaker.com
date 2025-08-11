@@ -29,7 +29,6 @@ const defaultFormData = {
   deviceTime: "8:26",
   timeFormat: "12" as "12" | "24",
   mode: "light" as "light" | "dark",
-  batteryPercent: 100,
 
   carrier: "Sprint",
   connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none",
@@ -87,9 +86,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     defaultFormData.timeFormat
   );
   const [mode, setMode] = useState<"light" | "dark">(defaultFormData.mode);
-  const [batteryPercent, setBatteryPercent] = useState(
-    defaultFormData.batteryPercent
-  );
 
   const [carrier, setCarrier] = useState(defaultFormData.carrier);
   const [connectionType, setConnectionType] = useState<
@@ -111,8 +107,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setDeviceTime(savedData.deviceTime);
     setTimeFormat(savedData.timeFormat);
     setMode(savedData.mode);
-    if (savedData.batteryPercent !== undefined)
-      setBatteryPercent(savedData.batteryPercent);
 
     if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
     if (savedData.connectionType !== undefined)
@@ -126,21 +120,11 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       deviceTime,
       timeFormat,
       mode,
-      batteryPercent,
 
       carrier,
       connectionType,
     });
-  }, [
-    recipientName,
-    deviceTime,
-    timeFormat,
-    mode,
-    batteryPercent,
-
-    carrier,
-    connectionType,
-  ]);
+  }, [recipientName, deviceTime, timeFormat, mode, carrier, connectionType]);
 
   /**
    * Handles downloading the preview as an image
@@ -174,7 +158,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setDeviceTime(defaultFormData.deviceTime);
     setTimeFormat(defaultFormData.timeFormat);
     setMode(defaultFormData.mode);
-    setBatteryPercent(defaultFormData.batteryPercent);
 
     setCarrier(defaultFormData.carrier);
     setConnectionType(defaultFormData.connectionType);
@@ -202,8 +185,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             setTimeFormat={setTimeFormat}
             mode={mode}
             setMode={setMode}
-            batteryPercent={batteryPercent}
-            setBatteryPercent={setBatteryPercent}
             carrier={carrier}
             setCarrier={setCarrier}
             connectionType={connectionType}
@@ -226,7 +207,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             deviceTime={deviceTime}
             connectionType={connectionType}
             carrier={carrier}
-            batteryPercent={batteryPercent}
             recipientName={recipientName}
             recipientAvatar={recipientAvatar}
             messages={messages}

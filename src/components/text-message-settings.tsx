@@ -24,8 +24,6 @@ interface TextMessageSettingsProps {
   setTimeFormat: (value: "12" | "24") => void;
   mode: "light" | "dark";
   setMode: (value: "light" | "dark") => void;
-  batteryPercent: number;
-  setBatteryPercent: (value: number) => void;
 
   carrier: string;
   setCarrier: (value: string) => void;
@@ -58,8 +56,6 @@ export function TextMessageSettings({
   setTimeFormat,
   mode,
   setMode,
-  batteryPercent,
-  setBatteryPercent,
 
   carrier,
   setCarrier,
@@ -219,21 +215,6 @@ export function TextMessageSettings({
             Dark
           </Button>
         </div>
-      </div>
-
-      {/* Battery Percent */}
-      <div>
-        <label className="block text-sm font-medium mb-2">
-          Battery: {batteryPercent}%
-        </label>
-        <input
-          type="range"
-          min="0"
-          max="100"
-          value={batteryPercent}
-          onChange={(e) => setBatteryPercent(Number(e.target.value))}
-          className="w-full"
-        />
       </div>
 
       {/* Carrier */}

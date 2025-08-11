@@ -26,7 +26,6 @@ export default function SizingPage() {
     recipientName: "Contact",
     deviceTime: "8:26",
     mode: "light" as const,
-    batteryPercent: 100,
 
     carrier: "Sprint",
     connectionType: "LTE" as const,
@@ -167,7 +166,6 @@ export default function SizingPage() {
                   deviceTime={defaultFormData.deviceTime}
                   connectionType={defaultFormData.connectionType}
                   carrier={defaultFormData.carrier}
-                  batteryPercent={defaultFormData.batteryPercent}
                   recipientName={defaultFormData.recipientName}
                   recipientAvatar={null}
                   messages={defaultMessages}

@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Download, Send } from "lucide-react";
-import { BatteryIcon, WifiIcon } from "@/components/ui/phone-icons";
+import { WifiIcon } from "@/components/ui/phone-icons";
 import { calculateIPhoneDimensions } from "@/lib/utils";
 import {
   getIMessageSizing,
@@ -25,7 +25,7 @@ interface TextMessagePreviewProps {
   connectionType: "LTE" | "4G" | "3G" | "WiFi" | "1x" | "none";
 
   carrier: string;
-  batteryPercent: number;
+
   recipientName: string;
   recipientAvatar: string | null;
   messages: Message[];
@@ -49,7 +49,7 @@ export function TextMessagePreview({
   deviceTime,
   connectionType,
   carrier,
-  batteryPercent,
+
   recipientName,
   recipientAvatar,
   messages,
@@ -163,7 +163,13 @@ export function TextMessagePreview({
               </span>
             </div>
           )}
-          <BatteryIcon percentage={batteryPercent} className="w-6 h-3" />
+          <Image
+            src="/battery.svg"
+            alt="Battery"
+            width={25}
+            height={12}
+            className="w-6 h-3"
+          />
         </div>
 
         {/* Contact Avatar - Absolute Position */}

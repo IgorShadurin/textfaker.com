@@ -5,41 +5,6 @@ import React from "react";
  * Based on iOS design patterns
  */
 
-interface BatteryIconProps {
-  percentage: number;
-  className?: string;
-}
-
-export function BatteryIcon({ percentage, className = "" }: BatteryIconProps) {
-  const isLow = percentage <= 20;
-  const fillColor = isLow ? "#ff3b30" : "#000000";
-  const fillWidth = Math.max(2, (percentage / 100) * 19);
-
-  return (
-    <svg width="25" height="12" viewBox="0 0 25 12" className={className}>
-      <rect
-        x="0"
-        y="2"
-        width="21"
-        height="8"
-        rx="1.5"
-        fill="none"
-        stroke={fillColor}
-        strokeWidth="1"
-      />
-      <rect
-        x="2"
-        y="3.5"
-        width={fillWidth}
-        height="5"
-        rx="0.5"
-        fill={fillColor}
-      />
-      <rect x="21.5" y="4.5" width="2" height="3" rx="0.5" fill={fillColor} />
-    </svg>
-  );
-}
-
 /**
  * WifiIcon component that displays a wifi symbol with full signal strength
  * @param className - Optional CSS classes for styling
