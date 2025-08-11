@@ -138,7 +138,7 @@ export default function SizingPage() {
             <div className="relative">
               {/* Real TextMessagePreview Component - No Borders for Debug */}
               <div
-                className="cursor-crosshair"
+                className="cursor-crosshair relative"
                 onMouseMove={handleMouseMove}
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
@@ -146,6 +146,21 @@ export default function SizingPage() {
                   filter: "drop-shadow(0 25px 25px rgb(0 0 0 / 0.15))",
                 }}
               >
+                {/* Floating Coordinate Tooltip */}
+                {isHovering && (
+                  <div
+                    className="absolute pointer-events-none bg-black text-white text-xs px-2 py-1 rounded shadow-lg z-50"
+                    style={{
+                      left: `${mousePosition.x + 10}px`,
+                      top: `${mousePosition.y - 30}px`,
+                      fontSize: "11px",
+                      fontFamily: "monospace",
+                    }}
+                  >
+                    X: {mousePosition.x}px | Right: {mousePosition.xFromRight}px | Y: {mousePosition.y}px
+                  </div>
+                )}
+
                 <TextMessagePreview
                   mode={defaultFormData.mode}
                   deviceTime={defaultFormData.deviceTime}

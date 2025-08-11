@@ -357,27 +357,17 @@ export function TextMessagePreview({
         ))}
       </div>
 
-      {/* iPhone-style Message Input */}
-      <div
-        className={`relative border-t ${
-          mode === "dark"
-            ? "bg-black border-gray-700"
-            : "bg-white border-gray-200"
-        }`}
-        style={
-          sizingConfig
-            ? {
-                height: `${sizingConfig.inputArea.height}px`,
-                backgroundColor: sizingConfig.inputArea.backgroundColor,
-                borderTopWidth: `${sizingConfig.inputArea.borderWidth}px`,
-                borderTopColor: sizingConfig.inputArea.borderColor,
-              }
-            : { minHeight: "54px" } // Fallback
-        }
-      >
-        {!sizingConfig && (
-          // Fallback for non-sizing mode
-          <div className="flex items-center gap-2 h-full px-4 py-2.5">
+      {/* iPhone-style Message Input - Only render when NOT using sizing config */}
+      {!sizingConfig && (
+        <div
+          className={`px-4 py-2.5 border-t ${
+            mode === "dark"
+              ? "bg-black border-gray-700"
+              : "bg-white border-gray-200"
+          }`}
+          style={{ minHeight: "54px" }}
+        >
+          <div className="flex items-center gap-2 h-full">
             <div className="flex-1">
               <div
                 className={`flex items-center rounded-full px-4 py-2.5 ${
@@ -401,8 +391,8 @@ export function TextMessagePreview({
               <Send className="w-3.5 h-3.5 text-white" />
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 

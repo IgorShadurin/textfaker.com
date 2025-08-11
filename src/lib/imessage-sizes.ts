@@ -149,12 +149,12 @@ const iPhone16ProSizing: IMessageSizing = {
     },
   },
   messageArea: {
-    // Calculated: 835 - 135 (total header) - 54 (inputArea) = 646px
-    height: 646,
+    // Calculated: 835 - 135 (total header) - 46 (inputArea) = 654px
+    height: 654,
     backgroundColor: "#ffffff",
   },
   inputArea: {
-    height: 54,
+    height: 46, // Reduced by 8px (was 54)
     backgroundColor: "#f7f6f7",
     borderWidth: 1,
     borderColor: "#dcdcdc",
