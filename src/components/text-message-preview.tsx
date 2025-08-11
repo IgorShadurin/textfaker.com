@@ -47,9 +47,9 @@ export function TextMessagePreview({
   previewRef,
 }: TextMessagePreviewProps) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-4">
-      {/* Download Button - positioned on top of preview */}
-      <div className="flex justify-center">
+    <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-6">
+      {/* Download Button - positioned on the left */}
+      <div className="flex justify-start">
         <Button
           onClick={onDownload}
           disabled={isDownloading || messages.length === 0}
@@ -60,7 +60,7 @@ export function TextMessagePreview({
         </Button>
       </div>
 
-      <div className="relative">
+      <div className="relative flex justify-center">
         <div
           id="message-preview"
           ref={previewRef}

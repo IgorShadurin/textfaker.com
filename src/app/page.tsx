@@ -29,7 +29,7 @@ export default function HomePage() {
 
             {/* App */}
             <div className="mx-auto">
-              <TextMessageGenerator className="flex-col md:flex-row px-4" />
+              <TextMessageGenerator className="px-4" />
             </div>
           </Container>
         </Section>
