@@ -14,16 +14,14 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <Section className="pt-12 pb-12">
+        <Section className="pt-6 pb-12">
           <Container>
             <div className="text-center space-y-4 mb-8">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
                 Fake Text Message
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-                Create custom fake text messages for your content creation,
-                stories, and educational purposes. Free to use, no email
-                required.
+              <p className="text-s md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                Create custom fake text messages for your content creation. Free to use.
               </p>
             </div>
 
