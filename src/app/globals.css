@@ -205,3 +205,11 @@
   background: #2563eb;
   box-shadow: 0 0 4px 0 #555;
 }
+
+/* iOS system font for iMessage preview authenticity */
+.ios-system-font {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

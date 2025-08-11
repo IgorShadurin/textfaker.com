@@ -111,7 +111,7 @@ export function TextMessagePreview({
     <div
       id="message-preview"
       ref={previewRef}
-      className={`${sizingConfig ? "" : "w-96"} ${
+      className={`ios-system-font ${sizingConfig ? "" : "w-96"} ${
         mode === "dark" ? "bg-black" : "bg-white"
       } ${showBorders ? "rounded-[32px]" : ""} shadow-2xl overflow-hidden ${
         showBorders
