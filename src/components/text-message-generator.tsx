@@ -159,7 +159,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       }
 
       const filename = generateTimestampFilename("textfaker.com");
-      await downloadElementAsImage(elementId, filename);
+      await downloadElementAsImage(elementId, filename, { removeBorder: true });
     } catch (error) {
       console.error("Download failed:", error);
       alert("Failed to download image. Please try again.");

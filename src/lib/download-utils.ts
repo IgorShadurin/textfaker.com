@@ -6,32 +6,57 @@ import { domToPng, domToBlob } from "modern-screenshot";
  * Downloads an element as an image using modern-screenshot (best quality)
  * @param elementId - The ID of the element to capture
  * @param filename - The filename for the downloaded image
+ * @param removeBorder - Whether to remove border during capture
  */
 async function downloadWithModernScreenshot(
   elementId: string,
-  filename: string = "fake-text-message.png"
+  filename: string = "fake-text-message.png",
+  removeBorder: boolean = false
 ): Promise<void> {
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error(`Element with ID "${elementId}" not found`);
   }
 
-  const dataUrl = await domToPng(element, {
-    scale: 3, // 3x scale for high DPI
-    quality: 1,
-    backgroundColor: "#ffffff",
-    style: {
-      margin: "0",
-      padding: "0",
-    },
-  });
+  // Store original styles if we need to remove them
+  const originalBorder = removeBorder ? element.style.border : null;
+  const originalBorderRadius = removeBorder ? element.style.borderRadius : null;
+  
+  if (removeBorder) {
+    element.style.border = "none";
+    element.style.borderRadius = "0";
+  }
 
-  const link = document.createElement("a");
-  link.download = filename;
-  link.href = dataUrl;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  try {
+    const dataUrl = await domToPng(element, {
+      scale: 3, // 3x scale for high DPI
+      quality: 1,
+      backgroundColor: "#ffffff",
+      style: {
+        margin: "0",
+        padding: "0",
+        border: removeBorder ? "none" : undefined,
+        borderRadius: removeBorder ? "0" : undefined,
+      },
+    });
+
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = dataUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } finally {
+    // Restore original styles
+    if (removeBorder) {
+      if (originalBorder !== null) {
+        element.style.border = originalBorder;
+      }
+      if (originalBorderRadius !== null) {
+        element.style.borderRadius = originalBorderRadius;
+      }
+    }
+  }
 }
 
 /**
@@ -81,12 +106,13 @@ export async function downloadElementAsImage(
     backgroundColor?: string;
     width?: number;
     height?: number;
+    removeBorder?: boolean;
   } = {}
 ): Promise<void> {
   // Try modern-screenshot first for best quality
   try {
     console.log("Using modern-screenshot for highest quality...");
-    await downloadWithModernScreenshot(elementId, filename);
+    await downloadWithModernScreenshot(elementId, filename, options.removeBorder);
     return;
   } catch (modernError) {
     console.error("Error with modern-screenshot:", modernError);

@@ -220,23 +220,7 @@ export function TextMessagePreview({
               </div>
             </div>
 
-            {/* Footer */}
-            <div
-              className={`px-4 py-1 text-center ${
-                mode === "dark" ? "text-gray-600" : "text-gray-400"
-              }`}
-            >
-              <div className="flex items-center justify-center gap-1">
-                <Image
-                  src="/textfaker-logo.png"
-                  alt="TextFaker"
-                  width={8}
-                  height={8}
-                  className="w-2 h-2 object-contain opacity-70"
-                />
-                <p className="text-[10px] opacity-70">Made with TextFaker</p>
-              </div>
-            </div>
+            
           </div>
         </div>
 
