@@ -148,7 +148,7 @@ export function TextMessagePreview({
           ) : (
             <div className="flex items-center gap-0.5">
               <Image
-                src="/network-bar-4.png"
+                src="/network-bar-new.svg"
                 alt="Signal strength"
                 width={17}
                 height={12}
