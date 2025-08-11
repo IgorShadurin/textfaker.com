@@ -408,8 +408,26 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   return (
     <div className={`${className}`}>
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 w-full md:w-3/4 md:mx-auto">
-        {/* Settings Panel */}
-        <div className="w-full lg:w-1/2">
+        {/* Preview Panel - First on mobile, second on desktop */}
+        <div className="w-full lg:w-1/2 order-1 lg:order-2">
+          <TextMessagePreview
+            mode="light"
+            deviceTime={deviceTime}
+            connectionType={connectionType}
+            carrier={carrier}
+            recipientName={recipientName}
+            recipientAvatar={recipientAvatar}
+            messages={messages}
+            isDownloading={isDownloading}
+            onDownload={handleDownload}
+            previewRef={previewRef}
+            isEditMode={isEditMode}
+            onEdit={handleEdit}
+          />
+        </div>
+
+        {/* Settings Panel - Second on mobile, first on desktop */}
+        <div className="w-full lg:w-1/2 order-2 lg:order-1">
           <div className="space-y-4">
             {/* Edit Mode Toggle */}
             <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border">
@@ -457,24 +475,6 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
               resetToDefaults={resetToDefaults}
             />
           </div>
-        </div>
-
-        {/* Preview Panel */}
-        <div className="w-full lg:w-1/2">
-          <TextMessagePreview
-            mode="light"
-            deviceTime={deviceTime}
-            connectionType={connectionType}
-            carrier={carrier}
-            recipientName={recipientName}
-            recipientAvatar={recipientAvatar}
-            messages={messages}
-            isDownloading={isDownloading}
-            onDownload={handleDownload}
-            previewRef={previewRef}
-            isEditMode={isEditMode}
-            onEdit={handleEdit}
-          />
         </div>
       </div>
 

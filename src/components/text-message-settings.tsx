@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Plus, RotateCcw } from "lucide-react";
+import { Trash2, Plus, RotateCcw, User } from "lucide-react";
 
 interface Message {
   id: string;
@@ -148,7 +148,7 @@ export function TextMessageSettings({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-gray-500 text-xs">No image</span>
+              <User className="w-5 h-5 text-gray-400" />
             )}
           </div>
           <div className="flex gap-2">
