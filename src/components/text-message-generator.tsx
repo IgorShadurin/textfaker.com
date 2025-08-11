@@ -430,7 +430,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
         <div className="w-full lg:w-1/2 order-2 lg:order-1">
           <div className="space-y-4">
             {/* Edit Mode Toggle */}
-            <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-0 p-4 bg-gray-50 rounded-lg border">
               <div>
                 <h3 className="font-semibold text-sm">Inline Editing</h3>
                 <p className="text-xs text-gray-600">
@@ -443,7 +443,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
                 onClick={() => setIsEditMode(!isEditMode)}
                 variant={isEditMode ? "default" : "outline"}
                 size="sm"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 self-start sm:self-auto"
               >
                 <Edit3 className="w-4 h-4" />
                 {isEditMode ? "Exit Edit" : "Enable Edit"}
