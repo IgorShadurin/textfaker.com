@@ -61,6 +61,22 @@ export interface IMessageHeaderConfig {
   };
 }
 
+export interface IMessageColors {
+  /** Message bubble colors */
+  sentMessageBackground: string;
+  sentMessageText: string;
+  receivedMessageBackground: string;
+  receivedMessageText: string;
+  /** Timestamp color */
+  timestamp: string;
+  /** Contact name color */
+  contactName: string;
+  /** Microphone icon color */
+  microphoneIcon: string;
+  /** Text input background */
+  textInputBackground: string;
+}
+
 export interface IMessageSizing {
   /** Overall device dimensions */
   device: {
@@ -71,6 +87,8 @@ export interface IMessageSizing {
   };
   /** Header configuration including time, network, battery, contact - TOTAL HEIGHT 135px */
   header: IMessageHeaderConfig;
+  /** Color configuration */
+  colors: IMessageColors;
   /** Message area configuration */
   messageArea: {
     /** Calculated height (total - header - inputArea) */
@@ -147,6 +165,16 @@ const iPhone16ProSizing: IMessageSizing = {
         left: 16,
       },
     },
+  },
+  colors: {
+    sentMessageBackground: "#34c859",
+    sentMessageText: "#ffffff",
+    receivedMessageBackground: "#e9e9eb",
+    receivedMessageText: "#232324",
+    timestamp: "#a5a5a8",
+    contactName: "#323232",
+    microphoneIcon: "#b4b8bf",
+    textInputBackground: "#ffffff",
   },
   messageArea: {
     // Calculated: 835 - 135 (total header) - 41 (inputArea) = 659px
