@@ -190,6 +190,37 @@ export function TextMessagePreview({
           )}
         </div>
 
+        {/* Back Arrow - Absolute Position */}
+        <div
+          className="absolute flex items-center justify-center"
+          style={
+            sizingConfig
+              ? {
+                  top: `${sizingConfig.header.positions.backArrow.top}px`,
+                  left: `${sizingConfig.header.positions.backArrow.left}px`,
+                  width: `${sizingConfig.header.backArrow.width}px`,
+                  height: `${sizingConfig.header.backArrow.height}px`,
+                }
+              : { top: "60px", left: "16px", width: "12px", height: "21px" } // Fallback
+          }
+        >
+          <svg
+            width={sizingConfig ? sizingConfig.header.backArrow.width : 12}
+            height={sizingConfig ? sizingConfig.header.backArrow.height : 21}
+            viewBox="0 0 12 21"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M10.5 19.5L1.5 10.5L10.5 1.5"
+              stroke={sizingConfig ? sizingConfig.header.backArrow.color : "#007aff"}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
         {/* Contact Name - Absolute Position */}
         <div
           className="absolute text-center"
@@ -204,7 +235,7 @@ export function TextMessagePreview({
           }
         >
           <h4
-            className="font-semibold text-base"
+            className="font-semibold"
             style={
               sizingConfig
                 ? { 
@@ -212,18 +243,73 @@ export function TextMessagePreview({
                     lineHeight: 1,
                     margin: 0,
                     padding: 0,
+                    fontSize: "0.8rem", // 20% smaller than text-base (1rem)
                   }
                 : { 
                     color: mode === "dark" ? "white" : "black",
                     lineHeight: 1,
                     margin: 0,
                     padding: 0,
+                    fontSize: "1rem",
                   }
             }
           >
             {recipientName}
           </h4>
         </div>
+
+        {/* Attach Icon - Positioned absolutely within main container */}
+        {sizingConfig && (
+          <div
+            className="absolute rounded-full flex items-center justify-center"
+            style={{
+              top: `${sizingConfig.inputArea.attachIcon.top}px`,
+              left: `${sizingConfig.inputArea.attachIcon.left}px`,
+              width: `${sizingConfig.header.attachIcon.size}px`,
+              height: `${sizingConfig.header.attachIcon.size}px`,
+              backgroundColor: sizingConfig.header.attachIcon.backgroundColor,
+            }}
+          >
+            <svg
+              width={sizingConfig.header.attachIcon.plusSize}
+              height={sizingConfig.header.attachIcon.plusSize}
+              viewBox="0 0 13 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6.5 1V12M1 6.5H12"
+                stroke={sizingConfig.header.attachIcon.plusColor}
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        )}
+
+        {/* Text Input - Positioned absolutely within main container */}
+        {sizingConfig && (
+          <div
+            className="absolute flex items-center rounded-full px-4 py-2.5 border"
+            style={{
+              top: `${sizingConfig.inputArea.textInput.top}px`,
+              left: `${sizingConfig.inputArea.textInput.left}px`,
+              width: `${sizingConfig.inputArea.textInput.width}px`,
+              backgroundColor: "#ffffff",
+              borderColor: mode === "dark" ? "#6b7280" : "#d1d5db",
+            }}
+          >
+            <Camera className="w-4 h-4 text-gray-400 mr-2" />
+            <span
+              className={`flex-1 text-sm ${
+                mode === "dark" ? "text-gray-400" : "text-gray-500"
+              }`}
+            >
+              Message
+            </span>
+            <Mic className="w-4 h-4 text-gray-400 ml-2" />
+          </div>
+        )}
       </div>
 
       {/* Messages */}
@@ -273,7 +359,7 @@ export function TextMessagePreview({
 
       {/* iPhone-style Message Input */}
       <div
-        className={`px-4 py-2.5 border-t ${
+        className={`relative border-t ${
           mode === "dark"
             ? "bg-black border-gray-700"
             : "bg-white border-gray-200"
@@ -286,33 +372,36 @@ export function TextMessagePreview({
                 borderTopWidth: `${sizingConfig.inputArea.borderWidth}px`,
                 borderTopColor: sizingConfig.inputArea.borderColor,
               }
-            : {}
+            : { minHeight: "54px" } // Fallback
         }
       >
-        <div className="flex items-center gap-2 h-full">
-          <div className="flex-1">
-            <div
-              className={`flex items-center rounded-full px-4 py-2.5 ${
-                mode === "dark"
-                  ? "bg-gray-800 border-gray-600"
-                  : "bg-white border-gray-300"
-              } border`}
-            >
-              <Camera className="w-4 h-4 text-gray-400 mr-2" />
-              <span
-                className={`flex-1 text-sm ${
-                  mode === "dark" ? "text-gray-400" : "text-gray-500"
-                }`}
+        {!sizingConfig && (
+          // Fallback for non-sizing mode
+          <div className="flex items-center gap-2 h-full px-4 py-2.5">
+            <div className="flex-1">
+              <div
+                className={`flex items-center rounded-full px-4 py-2.5 ${
+                  mode === "dark"
+                    ? "bg-gray-800 border-gray-600"
+                    : "bg-white border-gray-300"
+                } border`}
               >
-                Message
-              </span>
-              <Mic className="w-4 h-4 text-gray-400 ml-2" />
+                <Camera className="w-4 h-4 text-gray-400 mr-2" />
+                <span
+                  className={`flex-1 text-sm ${
+                    mode === "dark" ? "text-gray-400" : "text-gray-500"
+                  }`}
+                >
+                  Message
+                </span>
+                <Mic className="w-4 h-4 text-gray-400 ml-2" />
+              </div>
+            </div>
+            <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+              <Send className="w-3.5 h-3.5 text-white" />
             </div>
           </div>
-          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-            <Send className="w-3.5 h-3.5 text-white" />
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

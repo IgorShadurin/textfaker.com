@@ -18,6 +18,19 @@ export interface IMessageHeaderConfig {
     gradientTop: string; // Top gradient color
     gradientBottom: string; // Bottom gradient color
   };
+  /** Back arrow icon specifications */
+  backArrow: {
+    width: number;
+    height: number;
+    color: string;
+  };
+  /** Attach icon specifications */
+  attachIcon: {
+    size: number; // Width and height in pixels
+    backgroundColor: string;
+    plusColor: string;
+    plusSize: number;
+  };
   /** Absolute positions for header elements */
   positions: {
     /** Time position */
@@ -37,6 +50,11 @@ export interface IMessageHeaderConfig {
     };
     /** Contact name position */
     contactName: {
+      top: number;
+      left: number;
+    };
+    /** Back arrow position */
+    backArrow: {
       top: number;
       left: number;
     };
@@ -65,6 +83,15 @@ export interface IMessageSizing {
     backgroundColor: string;
     borderWidth: number;
     borderColor: string;
+    attachIcon: {
+      top: number;
+      left: number;
+    };
+    textInput: {
+      top: number;
+      left: number;
+      width: number;
+    };
   };
 }
 
@@ -87,6 +114,17 @@ const iPhone16ProSizing: IMessageSizing = {
       gradientTop: "#a4aab7",
       gradientBottom: "#858a94",
     },
+    backArrow: {
+      width: 12,
+      height: 21,
+      color: "#007aff",
+    },
+    attachIcon: {
+      size: 33, // 33x33 pixels
+      backgroundColor: "#e8e9eb",
+      plusColor: "#7d7f85",
+      plusSize: 13, // 13x13 pixels
+    },
     positions: {
       time: {
         top: 25,
@@ -104,6 +142,10 @@ const iPhone16ProSizing: IMessageSizing = {
         top: 116, // Name position
         left: 16, // This will be calculated to center horizontally
       },
+      backArrow: {
+        top: 74,
+        left: 16,
+      },
     },
   },
   messageArea: {
@@ -116,6 +158,15 @@ const iPhone16ProSizing: IMessageSizing = {
     backgroundColor: "#f7f6f7",
     borderWidth: 1,
     borderColor: "#dcdcdc",
+    attachIcon: {
+      top: 761, // Position from top of component
+      left: 13,
+    },
+    textInput: {
+      top: 760, // Position from top of component
+      left: 57,
+      width: 312,
+    },
   },
 };
 
