@@ -41,7 +41,7 @@ export function EditableItem({
             "cursor-pointer",
             "group",
           ],
-        className
+        className,
       )}
       onClick={handleClick}
       data-editable-item="true"

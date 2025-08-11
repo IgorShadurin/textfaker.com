@@ -18,7 +18,7 @@ export function Header() {
    */
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string
+    targetId: string,
   ) => {
     // Only handle smooth scrolling if we're on the home page
     if (window.location.pathname === "/") {

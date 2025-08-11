@@ -207,7 +207,7 @@ export function getGradientHighlight(name: GradientHighlightName): string {
  */
 export function getCombinedStyle(
   gradientName: GradientName,
-  highlightName: GradientHighlightName
+  highlightName: GradientHighlightName,
 ): string {
   const gradient = getGradientStyle(gradientName);
   const highlight = getGradientHighlight(highlightName);

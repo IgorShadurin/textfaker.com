@@ -49,7 +49,7 @@ interface TextMessagePreviewProps {
       | "messageText"
       | "messageTimestamp",
     currentValue: string,
-    messageId?: string
+    messageId?: string,
   ) => void;
 }
 
@@ -459,12 +459,14 @@ export function TextMessagePreview({
                   className="px-4 py-2 text-sm leading-relaxed rounded-[18px]"
                   style={{
                     backgroundColor: message.isSent
-                      ? sizingConfig?.colors?.sentMessageBackground ?? "#34c859"
-                      : sizingConfig?.colors?.receivedMessageBackground ??
-                        "#e9e9eb",
+                      ? (sizingConfig?.colors?.sentMessageBackground ??
+                        "#34c859")
+                      : (sizingConfig?.colors?.receivedMessageBackground ??
+                        "#e9e9eb"),
                     color: message.isSent
-                      ? sizingConfig?.colors?.sentMessageText ?? "#ffffff"
-                      : sizingConfig?.colors?.receivedMessageText ?? "#232324",
+                      ? (sizingConfig?.colors?.sentMessageText ?? "#ffffff")
+                      : (sizingConfig?.colors?.receivedMessageText ??
+                        "#232324"),
                     borderBottomRightRadius: message.isSent ? "6px" : "18px",
                     borderBottomLeftRadius: message.isSent ? "18px" : "6px",
                   }}

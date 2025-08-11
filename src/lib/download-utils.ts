@@ -11,7 +11,7 @@ import { domToPng, domToBlob } from "modern-screenshot";
 async function downloadWithModernScreenshot(
   elementId: string,
   filename: string = "fake-text-message.png",
-  removeBorder: boolean = false
+  removeBorder: boolean = false,
 ): Promise<void> {
   const element = document.getElementById(elementId);
   if (!element) {
@@ -66,7 +66,7 @@ async function downloadWithModernScreenshot(
  */
 async function downloadWithDomToImage(
   elementId: string,
-  filename: string = "fake-text-message.png"
+  filename: string = "fake-text-message.png",
 ): Promise<void> {
   const element = document.getElementById(elementId);
   if (!element) {
@@ -107,7 +107,7 @@ export async function downloadElementAsImage(
     width?: number;
     height?: number;
     removeBorder?: boolean;
-  } = {}
+  } = {},
 ): Promise<void> {
   // Try modern-screenshot first for best quality
   try {
@@ -115,7 +115,7 @@ export async function downloadElementAsImage(
     await downloadWithModernScreenshot(
       elementId,
       filename,
-      options.removeBorder
+      options.removeBorder,
     );
     return;
   } catch (modernError) {
@@ -219,7 +219,7 @@ export async function downloadElementAsImage(
     } catch (fallbackError) {
       console.error("Error with dom-to-image fallback:", fallbackError);
       throw new Error(
-        "Failed to download image with all methods. Please try again."
+        "Failed to download image with all methods. Please try again.",
       );
     }
   }
@@ -230,7 +230,7 @@ export async function downloadElementAsImage(
  * @param elements - Array of element IDs and their corresponding filenames
  */
 export async function downloadMultipleElements(
-  elements: Array<{ elementId: string; filename: string }>
+  elements: Array<{ elementId: string; filename: string }>,
 ): Promise<void> {
   try {
     for (const { elementId, filename } of elements) {
@@ -317,7 +317,7 @@ export async function copyElementToClipboard(
   elementId: string,
   options: {
     backgroundColor?: string;
-  } = {}
+  } = {},
 ): Promise<void> {
   try {
     const element = document.getElementById(elementId);
@@ -402,7 +402,7 @@ export async function copyElementToClipboard(
           if (blob) resolve(blob);
         },
         "image/png",
-        1.0
+        1.0,
       );
     });
 
@@ -421,7 +421,7 @@ export async function copyElementToClipboard(
     // Try modern-screenshot first (best quality)
     try {
       console.log(
-        "Trying clipboard with modern-screenshot for high quality..."
+        "Trying clipboard with modern-screenshot for high quality...",
       );
       await copyWithModernScreenshot(elementId);
       return;
@@ -435,10 +435,10 @@ export async function copyElementToClipboard(
       } catch (fallbackError) {
         console.error(
           "Error with dom-to-image clipboard fallback:",
-          fallbackError
+          fallbackError,
         );
         throw new Error(
-          "Failed to copy to clipboard with all methods. Please try downloading instead."
+          "Failed to copy to clipboard with all methods. Please try downloading instead.",
         );
       }
     }
@@ -474,7 +474,7 @@ export function validateElementForCapture(elementId: string): boolean {
  */
 export function generateTimestampFilename(
   prefix: string = "fake-text-message",
-  extension: string = "png"
+  extension: string = "png",
 ): string {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
   return `${prefix}-${timestamp}.${extension}`;

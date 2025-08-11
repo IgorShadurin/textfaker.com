@@ -39,7 +39,7 @@ export function DiscountBadge({
       className={cn(
         "bg-green-500 text-white font-bold rounded-full flex items-center gap-1",
         sizeClasses[size],
-        className
+        className,
       )}
     >
       {showIcon && <Zap className={iconSizes[size]} />}

@@ -58,7 +58,18 @@ export default function SizingPage() {
   ];
 
   // Mock download function for debug page
-  const handleDownload = () => {
+  const handleDownload = async () => {
+    try {
+      await fetch("/api/telegram-notify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ type: "download" }),
+      });
+    } catch (err) {
+      console.error("Download notify error:", err);
+    }
     console.log("Download clicked in debug mode");
   };
 
