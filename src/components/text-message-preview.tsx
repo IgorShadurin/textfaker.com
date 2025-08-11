@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Download, Send, Camera, Mic } from "lucide-react";
+import { Download, Send } from "lucide-react";
 import { BatteryIcon, SignalIcon, WifiIcon } from "@/components/ui/phone-icons";
 import { calculateIPhoneDimensions } from "@/lib/utils";
 import { getIMessageSizing, type DeviceKey } from "@/lib/imessage-sizes";
@@ -246,6 +246,7 @@ export function TextMessagePreview({
                     margin: 0,
                     padding: 0,
                     fontSize: "0.64rem", // 40% smaller than text-base (1rem) - was 20%, now additional 20%
+                    whiteSpace: "nowrap", // Prevent text wrapping
                   }
                 : { 
                     color: mode === "dark" ? "white" : "black",
@@ -253,6 +254,7 @@ export function TextMessagePreview({
                     margin: 0,
                     padding: 0,
                     fontSize: "1rem",
+                    whiteSpace: "nowrap", // Prevent text wrapping
                   }
             }
           >
@@ -319,15 +321,29 @@ export function TextMessagePreview({
               borderColor: mode === "dark" ? "#6b7280" : "#d1d5db",
             }}
           >
-            <Camera className="w-4 h-4 text-gray-400 mr-2" />
             <span
               className={`flex-1 text-sm ${
                 mode === "dark" ? "text-gray-400" : "text-gray-500"
               }`}
             >
-              Message
+              Text Message • SMS
             </span>
-            <Mic className="w-4 h-4 ml-2" style={{ color: "#b4b8bf" }} />
+            <svg 
+              className="ml-2" 
+              style={{ 
+                color: "#b4b8bf",
+                height: "16px",
+                width: "auto",
+                maxHeight: "16px"
+              }} 
+              viewBox="0 0 1024 1024" 
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <path d="M512 672c70.4 0 128-57.6 128-128V224c0-70.4-57.6-128-128-128s-128 57.6-128 128v320c0 70.4 57.6 128 128 128z" />
+              <path d="M704 384c-15.4 0-28 12.6-28 28v138c0 90.4-73.6 164-164 164s-164-73.6-164-164v-138c0-15.4-12.6-28-28-28s-28 12.6-28 28v138c0 111.8 83.8 204.4 192 218.2V872h-72c-15.4 0-28 12.6-28 28s12.6 28 28 28h200c15.4 0 28-12.6 28-28s-12.6-28-28-28h-72v-103.8c108.2-13.8 192-106.4 192-218.2v-138c0-15.4-12.6-28-28-28z" />
+            </svg>
           </div>
         )}
       </div>
@@ -395,15 +411,29 @@ export function TextMessagePreview({
                     : "bg-white border-gray-300"
                 } border`}
               >
-                <Camera className="w-4 h-4 text-gray-400 mr-2" />
                 <span
                   className={`flex-1 text-sm ${
                     mode === "dark" ? "text-gray-400" : "text-gray-500"
                   }`}
                 >
-                  Message
+                  Text Message • SMS
                 </span>
-                <Mic className="w-4 h-4 ml-2" style={{ color: "#b4b8bf" }} />
+                <svg 
+              className="ml-2" 
+              style={{ 
+                color: "#b4b8bf",
+                height: "16px",
+                width: "auto",
+                maxHeight: "16px"
+              }} 
+              viewBox="0 0 1024 1024" 
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <path d="M512 672c70.4 0 128-57.6 128-128V224c0-70.4-57.6-128-128-128s-128 57.6-128 128v320c0 70.4 57.6 128 128 128z" />
+              <path d="M704 384c-15.4 0-28 12.6-28 28v138c0 90.4-73.6 164-164 164s-164-73.6-164-164v-138c0-15.4-12.6-28-28-28s-28 12.6-28 28v138c0 111.8 83.8 204.4 192 218.2V872h-72c-15.4 0-28 12.6-28 28s12.6 28 28 28h200c15.4 0 28-12.6 28-28s-12.6-28-28-28h-72v-103.8c108.2-13.8 192-106.4 192-218.2v-138c0-15.4-12.6-28-28-28z" />
+            </svg>
               </div>
             </div>
             <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
