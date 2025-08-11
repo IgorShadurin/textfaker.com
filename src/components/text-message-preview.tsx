@@ -48,18 +48,6 @@ export function TextMessagePreview({
 }: TextMessagePreviewProps) {
   return (
     <div className="flex flex-1 flex-col gap-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-6">
-      {/* Download Button - positioned on the left */}
-      <div className="flex justify-start">
-        <Button
-          onClick={onDownload}
-          disabled={isDownloading || messages.length === 0}
-          className="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
-        >
-          <Download className="w-4 h-4 mr-2" />
-          {isDownloading ? "Downloading..." : "Download"}
-        </Button>
-      </div>
-
       <div className="relative flex justify-center">
         <div
           id="message-preview"
@@ -229,9 +217,17 @@ export function TextMessagePreview({
         </div>
       </div>
 
-      <p className="text-xs text-gray-400 text-center mt-2">
-        Preview is scrollable
-      </p>
+      {/* Download Button - positioned on the left */}
+      <div className="flex justify-start">
+        <Button
+            onClick={onDownload}
+            disabled={isDownloading || messages.length === 0}
+            className="px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
+        >
+          <Download className="w-4 h-4 mr-2" />
+          {isDownloading ? "Downloading..." : "Download"}
+        </Button>
+      </div>
     </div>
   );
 }
