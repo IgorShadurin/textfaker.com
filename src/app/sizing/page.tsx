@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import { PageLayout } from "@/components/page-layout";
 import { TextMessagePreview } from "@/components/text-message-preview";
-import { calculateIPhoneDimensions } from "@/lib/utils";
+import { getIMessageSizing } from "@/lib/imessage-sizes";
 
 /**
  * Sizing Debug Page
@@ -14,13 +14,21 @@ export default function SizingPage() {
   const [isHovering, setIsHovering] = useState(false);
   const previewRef = useRef<HTMLDivElement>(null);
 
-  // Calculate dimensions for w-96 (384px)
-  const PREVIEW_WIDTH = 384;
-  const { previewHeight, messagesHeight } =
-    calculateIPhoneDimensions(PREVIEW_WIDTH);
+  // Get sizing configuration for iPhone 16 Pro
+  const sizingConfig = getIMessageSizing("iphone-16-pro");
 
-  // Sample data for the preview component
-  const sampleMessages = [
+  // Use EXACT same default data as TextMessageGenerator component from main page
+  const defaultFormData = {
+    recipientName: "Contact",
+    deviceTime: "8:26",
+    mode: "light" as const,
+    batteryPercent: 100,
+    signalStrength: 4,
+    carrier: "Sprint",
+    connectionType: "LTE" as const,
+  };
+
+  const defaultMessages = [
     {
       id: "1",
       text: "Hey! Check out this amazing text message generator 🎉",
@@ -29,7 +37,7 @@ export default function SizingPage() {
     },
     {
       id: "2",
-      text: "Wow, this looks so realistic! Perfect for debugging 📱",
+      text: "Wow, this looks so realistic! Perfect for my content creation 📱",
       isSent: true,
       timestamp: "Today 3:57 PM",
     },
@@ -77,9 +85,9 @@ export default function SizingPage() {
               Debugging iPhone preview dimensions and coordinates
             </p>
             <div className="flex flex-wrap gap-4 lg:gap-8 text-sm text-gray-500 dark:text-gray-400">
-              <span>Width: {PREVIEW_WIDTH}px (w-96)</span>
-              <span>Height: {previewHeight}px (calculated)</span>
-              <span>Ratio: 2.174 (iPhone 1206×2622)</span>
+              <span>Config Width: {sizingConfig.device.width}px (384px)</span>
+              <span>Config Height: {sizingConfig.device.height}px (835px)</span>
+              <span>Header Height: {sizingConfig.header.height}px</span>
             </div>
           </div>
 
@@ -128,21 +136,22 @@ export default function SizingPage() {
                 }}
               >
                 <TextMessagePreview
-                  mode="light"
-                  deviceTime="8:26"
-                  connectionType="LTE"
-                  signalStrength={4}
-                  carrier="Sprint"
-                  batteryPercent={100}
-                  recipientName="Contact"
+                  mode={defaultFormData.mode}
+                  deviceTime={defaultFormData.deviceTime}
+                  connectionType={defaultFormData.connectionType}
+                  signalStrength={defaultFormData.signalStrength}
+                  carrier={defaultFormData.carrier}
+                  batteryPercent={defaultFormData.batteryPercent}
+                  recipientName={defaultFormData.recipientName}
                   recipientAvatar={null}
-                  messages={sampleMessages}
+                  messages={defaultMessages}
                   isDownloading={false}
                   onDownload={handleDownload}
                   previewRef={previewRef}
                   showBorders={false}
                   showDownloadButton={false}
                   showWrapper={false}
+                  deviceConfig="iphone-16-pro"
                 />
               </div>
 
@@ -153,7 +162,7 @@ export default function SizingPage() {
                     <div className="font-semibold text-purple-600 dark:text-purple-400">
                       Height
                     </div>
-                    <div>{previewHeight}px</div>
+                    <div>{sizingConfig.device.height}px</div>
                   </div>
                 </div>
               </div>
@@ -164,7 +173,7 @@ export default function SizingPage() {
                     <div className="font-semibold text-purple-600 dark:text-purple-400">
                       Width
                     </div>
-                    <div>{PREVIEW_WIDTH}px</div>
+                    <div>{sizingConfig.device.width}px</div>
                   </div>
                 </div>
               </div>
@@ -183,21 +192,24 @@ export default function SizingPage() {
                     Dimensions
                   </h3>
                   <div className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <div>Width: {PREVIEW_WIDTH}px (w-96)</div>
-                    <div>Height: {previewHeight}px (calculated)</div>
-                    <div>Messages Area: {messagesHeight}px</div>
+                    <div>Width: {sizingConfig.device.width}px (config)</div>
+                    <div>Height: {sizingConfig.device.height}px (config)</div>
+                    <div>
+                      Messages Area: {sizingConfig.messageArea.height}px
+                    </div>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-semibold text-gray-700 dark:text-gray-200">
-                    iPhone Ratio
+                    iPhone 16 Pro Config
                   </h3>
                   <div className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <div>Original: 1206 × 2622px</div>
-                    <div>Aspect Ratio: 2.174</div>
+                    <div>Total Header: {sizingConfig.header.height}px</div>
                     <div>
-                      Scaled: {PREVIEW_WIDTH} × {previewHeight}px
+                      Status Bar: {sizingConfig.header.statusBarHeight}px
                     </div>
+                    <div>Contact: {sizingConfig.header.chatHeaderHeight}px</div>
+                    <div>Input Area: {sizingConfig.inputArea.height}px</div>
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -205,8 +217,8 @@ export default function SizingPage() {
                     Component
                   </h3>
                   <div className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <div>✓ Real TextMessagePreview</div>
-                    <div>✓ No borders (debug mode)</div>
+                    <div>✓ Using iMessage sizing config</div>
+                    <div>✓ iPhone 16 Pro dimensions</div>
                     <div>✓ Coordinate tracking</div>
                   </div>
                 </div>

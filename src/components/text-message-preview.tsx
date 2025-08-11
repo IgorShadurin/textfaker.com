@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Download, Send, Camera, Mic } from "lucide-react";
 import { BatteryIcon, SignalIcon, WifiIcon } from "@/components/ui/phone-icons";
 import { calculateIPhoneDimensions } from "@/lib/utils";
+import { getIMessageSizing, type DeviceKey } from "@/lib/imessage-sizes";
 
 interface Message {
   id: string;
@@ -31,6 +32,8 @@ interface TextMessagePreviewProps {
   showBorders?: boolean;
   showDownloadButton?: boolean;
   showWrapper?: boolean;
+  // Device sizing configuration
+  deviceConfig?: DeviceKey;
 }
 
 /**
@@ -53,37 +56,56 @@ export function TextMessagePreview({
   showBorders = true,
   showDownloadButton = true,
   showWrapper = true,
+  deviceConfig = "iphone-16-pro"
 }: TextMessagePreviewProps) {
-  // Current width: w-96 = 384px (24rem in Tailwind)
-  const PREVIEW_WIDTH = 384; // pixels
+  // Get sizing configuration
+  const sizingConfig = getIMessageSizing(deviceConfig);
 
-  // Calculate dimensions using helper function
-  const { previewHeight, messagesHeight } =
-    calculateIPhoneDimensions(PREVIEW_WIDTH);
+  // Current width: w-96 = 384px (24rem in Tailwind) or from sizing config
+  const PREVIEW_WIDTH = sizingConfig ? sizingConfig.device.width : 384; // pixels
+
+  // Calculate dimensions using helper function or sizing config
+  const { previewHeight, messagesHeight } = sizingConfig
+    ? {
+        previewHeight: sizingConfig.device.height,
+        messagesHeight: sizingConfig.messageArea.height,
+      }
+    : calculateIPhoneDimensions(PREVIEW_WIDTH);
 
   // Phone component JSX
   const phoneComponent = (
     <div
       id="message-preview"
       ref={previewRef}
-      className={`w-96 ${mode === "dark" ? "bg-black" : "bg-white"} ${
-        showBorders ? "rounded-[32px]" : ""
-      } shadow-2xl overflow-hidden ${
+      className={`${sizingConfig ? "" : "w-96"} ${
+        mode === "dark" ? "bg-black" : "bg-white"
+      } ${showBorders ? "rounded-[32px]" : ""} shadow-2xl overflow-hidden ${
         showBorders
           ? mode === "dark"
             ? "border border-gray-800"
             : "border border-gray-300"
           : ""
       }`}
-      style={{ height: `${previewHeight}px` }}
+      style={{
+        height: `${previewHeight}px`,
+        width: sizingConfig ? `${sizingConfig.device.width}px` : undefined,
+      }}
     >
       {/* iPhone Status Bar */}
       <div
         className={`px-5 py-2.5 ${
           mode === "dark" ? "text-white" : "text-black"
         }`}
+        style={
+          sizingConfig
+            ? {
+                height: `${sizingConfig.header.statusBarHeight}px`,
+                backgroundColor: sizingConfig.header.backgroundColor,
+              }
+            : {}
+        }
       >
-        <div className="flex justify-between items-center text-sm font-semibold">
+        <div className="flex justify-between items-center text-sm font-semibold h-full">
           <span className="tracking-tight">{deviceTime}</span>
           <div className="flex items-center gap-1.5">
             {connectionType === "WiFi" ? (
@@ -111,8 +133,18 @@ export function TextMessagePreview({
             ? "bg-black border-gray-700"
             : "bg-white border-gray-200"
         }`}
+        style={
+          sizingConfig
+            ? {
+                height: `${sizingConfig.header.chatHeaderHeight}px`,
+                backgroundColor: sizingConfig.header.backgroundColor,
+                borderBottomWidth: `${sizingConfig.header.borderWidth}px`,
+                borderBottomColor: sizingConfig.header.borderColor,
+              }
+            : {}
+        }
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 h-full">
           <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-semibold text-sm">
             {recipientAvatar ? (
               <Image
@@ -143,7 +175,14 @@ export function TextMessagePreview({
         className={`flex-1 px-4 py-2 space-y-2 overflow-y-auto ${
           mode === "dark" ? "bg-black" : "bg-white"
         }`}
-        style={{ height: `${messagesHeight}px` }}
+        style={
+          sizingConfig
+            ? {
+                height: `${sizingConfig.messageArea.height}px`,
+                backgroundColor: sizingConfig.messageArea.backgroundColor,
+              }
+            : { height: `${messagesHeight}px` }
+        }
       >
         {messages.map((message) => (
           <div
@@ -183,8 +222,18 @@ export function TextMessagePreview({
             ? "bg-black border-gray-700"
             : "bg-white border-gray-200"
         }`}
+        style={
+          sizingConfig
+            ? {
+                height: `${sizingConfig.inputArea.height}px`,
+                backgroundColor: sizingConfig.inputArea.backgroundColor,
+                borderTopWidth: `${sizingConfig.inputArea.borderWidth}px`,
+                borderTopColor: sizingConfig.inputArea.borderColor,
+              }
+            : {}
+        }
       >
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 h-full">
           <div className="flex-1">
             <div
               className={`flex items-center rounded-full px-4 py-2.5 ${
