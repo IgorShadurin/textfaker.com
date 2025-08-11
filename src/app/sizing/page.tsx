@@ -204,11 +204,20 @@ export default function SizingPage() {
                     iPhone 16 Pro Config
                   </h3>
                   <div className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <div>Total Header: {sizingConfig.header.height}px</div>
+                    <div>Header: {sizingConfig.header.height}px</div>
                     <div>
-                      Status Bar: {sizingConfig.header.statusBarHeight}px
+                      Time: ({sizingConfig.header.positions.time.left},{" "}
+                      {sizingConfig.header.positions.time.top})
                     </div>
-                    <div>Contact: {sizingConfig.header.chatHeaderHeight}px</div>
+                    <div>
+                      Network: (
+                      {sizingConfig.header.positions.networkGroup.right},{" "}
+                      {sizingConfig.header.positions.networkGroup.top})
+                    </div>
+                    <div>
+                      Contact: ({sizingConfig.header.positions.contact.left},{" "}
+                      {sizingConfig.header.positions.contact.top})
+                    </div>
                     <div>Input Area: {sizingConfig.inputArea.height}px</div>
                   </div>
                 </div>

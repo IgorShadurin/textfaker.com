@@ -56,7 +56,7 @@ export function TextMessagePreview({
   showBorders = true,
   showDownloadButton = true,
   showWrapper = true,
-  deviceConfig = "iphone-16-pro"
+  deviceConfig = "iphone-16-pro",
 }: TextMessagePreviewProps) {
   // Get sizing configuration
   const sizingConfig = getIMessageSizing(deviceConfig);
@@ -91,44 +91,9 @@ export function TextMessagePreview({
         width: sizingConfig ? `${sizingConfig.device.width}px` : undefined,
       }}
     >
-      {/* iPhone Status Bar */}
+      {/* Header Container */}
       <div
-        className={`px-5 py-2.5 ${
-          mode === "dark" ? "text-white" : "text-black"
-        }`}
-        style={
-          sizingConfig
-            ? {
-                height: `${sizingConfig.header.statusBarHeight}px`,
-                backgroundColor: sizingConfig.header.backgroundColor,
-              }
-            : {}
-        }
-      >
-        <div className="flex justify-between items-center text-sm font-semibold h-full">
-          <span className="tracking-tight">{deviceTime}</span>
-          <div className="flex items-center gap-1.5">
-            {connectionType === "WiFi" ? (
-              <WifiIcon className="w-3.5 h-3.5" />
-            ) : (
-              <div className="flex items-center gap-0.5">
-                <SignalIcon strength={signalStrength} className="w-3.5 h-3.5" />
-                <span className="text-xs font-medium tracking-tight">
-                  {carrier}
-                </span>
-                <span className="text-xs font-medium tracking-tight">
-                  {connectionType}
-                </span>
-              </div>
-            )}
-            <BatteryIcon percentage={batteryPercent} className="w-6 h-3" />
-          </div>
-        </div>
-      </div>
-
-      {/* Chat Header */}
-      <div
-        className={`px-4 py-2.5 border-b ${
+        className={`relative border-b ${
           mode === "dark"
             ? "bg-black border-gray-700"
             : "bg-white border-gray-200"
@@ -136,15 +101,73 @@ export function TextMessagePreview({
         style={
           sizingConfig
             ? {
-                height: `${sizingConfig.header.chatHeaderHeight}px`,
+                height: `${sizingConfig.header.height}px`,
                 backgroundColor: sizingConfig.header.backgroundColor,
                 borderBottomWidth: `${sizingConfig.header.borderWidth}px`,
                 borderBottomColor: sizingConfig.header.borderColor,
               }
-            : {}
+            : { minHeight: "100px" } // Fallback for non-sizing mode
         }
       >
-        <div className="flex items-center gap-3 h-full">
+        {/* Time - Absolute Position */}
+        <div
+          className={`absolute text-sm font-semibold tracking-tight ${
+            mode === "dark" ? "text-white" : "text-black"
+          }`}
+          style={
+            sizingConfig
+              ? {
+                  top: `${sizingConfig.header.positions.time.top}px`,
+                  left: `${sizingConfig.header.positions.time.left}px`,
+                }
+              : { top: "12px", left: "20px" } // Fallback position
+          }
+        >
+          {deviceTime}
+        </div>
+
+        {/* Network Group (Signal + Carrier + Connection + Battery) - Absolute Position */}
+        <div
+          className={`absolute flex items-center gap-1.5 text-sm font-semibold ${
+            mode === "dark" ? "text-white" : "text-black"
+          }`}
+          style={
+            sizingConfig
+              ? {
+                  top: `${sizingConfig.header.positions.networkGroup.top}px`,
+                  right: `${sizingConfig.header.positions.networkGroup.right}px`,
+                }
+              : { top: "12px", right: "20px" } // Fallback position
+          }
+        >
+          {connectionType === "WiFi" ? (
+            <WifiIcon className="w-3.5 h-3.5" />
+          ) : (
+            <div className="flex items-center gap-0.5">
+              <SignalIcon strength={signalStrength} className="w-3.5 h-3.5" />
+              <span className="text-xs font-medium tracking-tight">
+                {carrier}
+              </span>
+              <span className="text-xs font-medium tracking-tight">
+                {connectionType}
+              </span>
+            </div>
+          )}
+          <BatteryIcon percentage={batteryPercent} className="w-6 h-3" />
+        </div>
+
+        {/* Contact Info - Absolute Position */}
+        <div
+          className="absolute flex items-center gap-3"
+          style={
+            sizingConfig
+              ? {
+                  top: `${sizingConfig.header.positions.contact.top}px`,
+                  left: `${sizingConfig.header.positions.contact.left}px`,
+                }
+              : { top: "45px", left: "16px" } // Fallback position
+          }
+        >
           <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center overflow-hidden text-white font-semibold text-sm">
             {recipientAvatar ? (
               <Image

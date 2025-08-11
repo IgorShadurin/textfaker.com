@@ -12,6 +12,24 @@ export interface IMessageHeaderConfig {
   borderWidth: number;
   /** Bottom border color */
   borderColor: string;
+  /** Absolute positions for header elements */
+  positions: {
+    /** Time position */
+    time: {
+      top: number;
+      left: number;
+    };
+    /** Network info group (signal + carrier + connection + battery) position */
+    networkGroup: {
+      top: number;
+      right: number;
+    };
+    /** Contact info position */
+    contact: {
+      top: number;
+      left: number;
+    };
+  };
 }
 
 export interface IMessageSizing {
@@ -23,12 +41,7 @@ export interface IMessageSizing {
     height: number;
   };
   /** Header configuration including time, network, battery, contact - TOTAL HEIGHT 135px */
-  header: IMessageHeaderConfig & {
-    /** Status bar height (time, battery, signal) within total header */
-    statusBarHeight: number;
-    /** Chat header height (contact info) within total header */
-    chatHeaderHeight: number;
-  };
+  header: IMessageHeaderConfig;
   /** Message area configuration */
   messageArea: {
     /** Calculated height (total - header - inputArea) */
@@ -54,12 +67,24 @@ const iPhone16ProSizing: IMessageSizing = {
     height: 835,
   },
   header: {
-    height: 135, // TOTAL header height including status bar AND contact info
+    height: 135, // TOTAL header height
     backgroundColor: "#f7f6f7",
     borderWidth: 1,
     borderColor: "#dcdcdc",
-    statusBarHeight: 65, // Status bar (time, battery, signal)
-    chatHeaderHeight: 70, // Contact info section
+    positions: {
+      time: {
+        top: 20, // Current approximate position - will be measured later
+        left: 20,
+      },
+      networkGroup: {
+        top: 20, // Current approximate position - will be measured later
+        right: 20,
+      },
+      contact: {
+        top: 70, // Current approximate position - will be measured later
+        left: 16,
+      },
+    },
   },
   messageArea: {
     // Calculated: 835 - 135 (total header) - 54 (inputArea) = 646px
