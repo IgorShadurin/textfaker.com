@@ -21,7 +21,7 @@ async function downloadWithModernScreenshot(
   // Store original styles if we need to remove them
   const originalBorder = removeBorder ? element.style.border : null;
   const originalBorderRadius = removeBorder ? element.style.borderRadius : null;
-  
+
   if (removeBorder) {
     element.style.border = "none";
     element.style.borderRadius = "0";
@@ -112,7 +112,11 @@ export async function downloadElementAsImage(
   // Try modern-screenshot first for best quality
   try {
     console.log("Using modern-screenshot for highest quality...");
-    await downloadWithModernScreenshot(elementId, filename, options.removeBorder);
+    await downloadWithModernScreenshot(
+      elementId,
+      filename,
+      options.removeBorder
+    );
     return;
   } catch (modernError) {
     console.error("Error with modern-screenshot:", modernError);
