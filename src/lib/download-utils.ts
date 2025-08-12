@@ -7,36 +7,66 @@ import { domToPng, domToBlob } from "modern-screenshot";
  * @param elementId - The ID of the element to capture
  * @param filename - The filename for the downloaded image
  * @param removeBorder - Whether to remove border during capture
+ * @param forceWidth - Optional width to force during capture
+ * @param forceHeight - Optional height to force during capture
  */
 async function downloadWithModernScreenshot(
   elementId: string,
   filename: string = "fake-text-message.png",
-  removeBorder: boolean = false
+  removeBorder: boolean = false,
+  forceWidth?: number,
+  forceHeight?: number
 ): Promise<void> {
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error(`Element with ID "${elementId}" not found`);
   }
 
-  // Store original styles if we need to remove them
+  // Store original styles to restore later
   const originalBorder = removeBorder ? element.style.border : null;
   const originalBorderRadius = removeBorder ? element.style.borderRadius : null;
+  const originalWidth = element.style.width;
+  const originalHeight = element.style.height;
+  const originalMinWidth = element.style.minWidth;
+  const originalMinHeight = element.style.minHeight;
+  const originalMaxWidth = element.style.maxWidth;
+  const originalMaxHeight = element.style.maxHeight;
 
+  // Apply temporary styles for capture
   if (removeBorder) {
     element.style.border = "none";
     element.style.borderRadius = "0";
   }
 
+  // Force specific dimensions if provided
+  if (forceWidth !== undefined) {
+    element.style.width = `${forceWidth}px`;
+    element.style.minWidth = `${forceWidth}px`;
+    element.style.maxWidth = `${forceWidth}px`;
+  }
+  if (forceHeight !== undefined) {
+    element.style.height = `${forceHeight}px`;
+    element.style.minHeight = `${forceHeight}px`;
+    element.style.maxHeight = `${forceHeight}px`;
+  }
+
   try {
+    // Small delay to ensure style changes are applied
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
     const dataUrl = await domToPng(element, {
       scale: 3, // 3x scale for high DPI
       quality: 1,
       backgroundColor: "#ffffff",
+      width: forceWidth,
+      height: forceHeight,
       style: {
         margin: "0",
         padding: "0",
         border: removeBorder ? "none" : undefined,
         borderRadius: removeBorder ? "0" : undefined,
+        width: forceWidth ? `${forceWidth}px` : undefined,
+        height: forceHeight ? `${forceHeight}px` : undefined,
       },
     });
 
@@ -47,7 +77,7 @@ async function downloadWithModernScreenshot(
     link.click();
     document.body.removeChild(link);
   } finally {
-    // Restore original styles
+    // Restore all original styles
     if (removeBorder) {
       if (originalBorder !== null) {
         element.style.border = originalBorder;
@@ -56,6 +86,13 @@ async function downloadWithModernScreenshot(
         element.style.borderRadius = originalBorderRadius;
       }
     }
+
+    element.style.width = originalWidth;
+    element.style.height = originalHeight;
+    element.style.minWidth = originalMinWidth;
+    element.style.minHeight = originalMinHeight;
+    element.style.maxWidth = originalMaxWidth;
+    element.style.maxHeight = originalMaxHeight;
   }
 }
 
@@ -115,7 +152,9 @@ export async function downloadElementAsImage(
     await downloadWithModernScreenshot(
       elementId,
       filename,
-      options.removeBorder
+      options.removeBorder,
+      options.width,
+      options.height
     );
     return;
   } catch (modernError) {
@@ -128,6 +167,26 @@ export async function downloadElementAsImage(
     const element = document.getElementById(elementId);
     if (!element) {
       throw new Error(`Element with ID "${elementId}" not found`);
+    }
+
+    // Store original styles to restore later
+    const originalWidth = element.style.width;
+    const originalHeight = element.style.height;
+    const originalMinWidth = element.style.minWidth;
+    const originalMinHeight = element.style.minHeight;
+    const originalMaxWidth = element.style.maxWidth;
+    const originalMaxHeight = element.style.maxHeight;
+
+    // Force specific dimensions if provided
+    if (options.width !== undefined) {
+      element.style.width = `${options.width}px`;
+      element.style.minWidth = `${options.width}px`;
+      element.style.maxWidth = `${options.width}px`;
+    }
+    if (options.height !== undefined) {
+      element.style.height = `${options.height}px`;
+      element.style.minHeight = `${options.height}px`;
+      element.style.maxHeight = `${options.height}px`;
     }
 
     // Create a temporary style element to override problematic CSS
@@ -188,6 +247,9 @@ export async function downloadElementAsImage(
 
     let canvas;
     try {
+      // Small delay to ensure style changes are applied
+      await new Promise((resolve) => setTimeout(resolve, 50));
+
       canvas = await html2canvas(element, {
         background: options.backgroundColor || "#ffffff",
         useCORS: true,
@@ -196,8 +258,15 @@ export async function downloadElementAsImage(
         height: options.height ? options.height * 2 : element.offsetHeight * 2,
       });
     } finally {
-      // Always remove the temporary style element
+      // Always remove the temporary style element and restore original styles
       document.head.removeChild(styleElement);
+
+      element.style.width = originalWidth;
+      element.style.height = originalHeight;
+      element.style.minWidth = originalMinWidth;
+      element.style.minHeight = originalMinHeight;
+      element.style.maxWidth = originalMaxWidth;
+      element.style.maxHeight = originalMaxHeight;
     }
 
     // Create download link
@@ -247,31 +316,74 @@ export async function downloadMultipleElements(
 /**
  * Copies an element to clipboard using modern-screenshot (best quality)
  * @param elementId - The ID of the element to capture
+ * @param forceWidth - Optional width to force during capture
+ * @param forceHeight - Optional height to force during capture
  */
-async function copyWithModernScreenshot(elementId: string): Promise<void> {
+async function copyWithModernScreenshot(
+  elementId: string,
+  forceWidth?: number,
+  forceHeight?: number
+): Promise<void> {
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error(`Element with ID "${elementId}" not found`);
   }
 
-  const blob = await domToBlob(element, {
-    scale: 3, // 3x scale for high DPI
-    quality: 1,
-    backgroundColor: "#ffffff",
-    style: {
-      margin: "0",
-      padding: "0",
-    },
-  });
+  // Store original styles to restore later
+  const originalWidth = element.style.width;
+  const originalHeight = element.style.height;
+  const originalMinWidth = element.style.minWidth;
+  const originalMinHeight = element.style.minHeight;
+  const originalMaxWidth = element.style.maxWidth;
+  const originalMaxHeight = element.style.maxHeight;
 
-  if (navigator.clipboard && window.ClipboardItem) {
-    await navigator.clipboard.write([
-      new ClipboardItem({
-        "image/png": blob,
-      }),
-    ]);
-  } else {
-    throw new Error("Clipboard API not supported");
+  // Force specific dimensions if provided
+  if (forceWidth !== undefined) {
+    element.style.width = `${forceWidth}px`;
+    element.style.minWidth = `${forceWidth}px`;
+    element.style.maxWidth = `${forceWidth}px`;
+  }
+  if (forceHeight !== undefined) {
+    element.style.height = `${forceHeight}px`;
+    element.style.minHeight = `${forceHeight}px`;
+    element.style.maxHeight = `${forceHeight}px`;
+  }
+
+  try {
+    // Small delay to ensure style changes are applied
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const blob = await domToBlob(element, {
+      scale: 3, // 3x scale for high DPI
+      quality: 1,
+      backgroundColor: "#ffffff",
+      width: forceWidth,
+      height: forceHeight,
+      style: {
+        margin: "0",
+        padding: "0",
+        width: forceWidth ? `${forceWidth}px` : undefined,
+        height: forceHeight ? `${forceHeight}px` : undefined,
+      },
+    });
+
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "image/png": blob,
+        }),
+      ]);
+    } else {
+      throw new Error("Clipboard API not supported");
+    }
+  } finally {
+    // Restore original styles
+    element.style.width = originalWidth;
+    element.style.height = originalHeight;
+    element.style.minWidth = originalMinWidth;
+    element.style.minHeight = originalMinHeight;
+    element.style.maxWidth = originalMaxWidth;
+    element.style.maxHeight = originalMaxHeight;
   }
 }
 
@@ -317,6 +429,8 @@ export async function copyElementToClipboard(
   elementId: string,
   options: {
     backgroundColor?: string;
+    width?: number;
+    height?: number;
   } = {}
 ): Promise<void> {
   try {
@@ -423,7 +537,7 @@ export async function copyElementToClipboard(
       console.log(
         "Trying clipboard with modern-screenshot for high quality..."
       );
-      await copyWithModernScreenshot(elementId);
+      await copyWithModernScreenshot(elementId, options.width, options.height);
       return;
     } catch (modernError) {
       console.error("Error with modern-screenshot clipboard:", modernError);

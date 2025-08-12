@@ -340,8 +340,18 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       const filename = generateTimestampFilename("textfaker.com");
       // Trigger notification in parallel (no filename is sent per requirements)
       notifyDownloadInBackground();
-      // Start actual download
-      await downloadElementAsImage(elementId, filename, { removeBorder: true });
+
+      // Define target dimensions for consistent high-quality output across all devices
+      // Using iPhone 16 Pro dimensions as the standard
+      const TARGET_WIDTH = 384; // iPhone 16 Pro width from sizing config
+      const TARGET_HEIGHT = 835; // iPhone 16 Pro height from sizing config
+
+      // Start actual download with forced dimensions
+      await downloadElementAsImage(elementId, filename, {
+        removeBorder: true,
+        width: TARGET_WIDTH,
+        height: TARGET_HEIGHT,
+      });
     } catch (error) {
       console.error("Download failed:", error);
       alert("Failed to download image. Please try again.");
