@@ -1,6 +1,7 @@
 import React from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Analytics } from "@vercel/analytics/next";
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -16,6 +17,7 @@ export function PageLayout({ children }: PageLayoutProps) {
       <Header />
       {children}
       <Footer />
+      <Analytics />
     </div>
   );
 }
