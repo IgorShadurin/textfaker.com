@@ -559,14 +559,14 @@ export function TextMessagePreview({
       <div className="relative flex flex-col items-start gap-2 md:gap-4">
         {/* Top Download Button - conditionally shown */}
         {showDownloadButton && (
-          <div className="flex items-start justify-center lg:justify-end w-full">
+          <div className="flex items-start justify-center lg:justify-end w-full mb-8 lg:mb-0">
             <Button
               onClick={onDownload}
               disabled={isDownloading || messages.length === 0}
               className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
             >
               <Download className="w-4 h-4 mr-2" />
-              {isDownloading ? "Downloading..." : "Download"}
+              {isDownloading ? "Downloading..." : "Download image"}
             </Button>
           </div>
         )}
