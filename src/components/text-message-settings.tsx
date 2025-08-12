@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trash2, Plus, RotateCcw, User } from "lucide-react";
+import { trackFeatureUsage } from "@/lib/analytics";
 
 interface Message {
   id: string;
@@ -77,6 +78,9 @@ export function TextMessageSettings({
       const reader = new FileReader();
       reader.onload = (e) => {
         setRecipientAvatar(e.target?.result as string);
+
+        // Track avatar upload
+        trackFeatureUsage("upload_avatar", "user_action");
       };
       reader.readAsDataURL(file);
     }
@@ -90,6 +94,9 @@ export function TextMessageSettings({
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+
+    // Track avatar removal
+    trackFeatureUsage("remove_avatar", "user_action");
   };
 
   /**
@@ -109,6 +116,9 @@ export function TextMessageSettings({
       setNewMessageText("");
       // Reset timestamp to current time for next message
       setNewMessageTimestamp(generateCurrentTimestamp());
+
+      // Track message addition from settings panel
+      trackFeatureUsage("add_message_settings", newMessageSender);
     }
   };
 
@@ -130,6 +140,9 @@ export function TextMessageSettings({
    */
   const removeMessage = (id: string) => {
     setMessages(messages.filter((msg) => msg.id !== id));
+
+    // Track message deletion
+    trackFeatureUsage("delete_message", "user_action");
   };
 
   return (

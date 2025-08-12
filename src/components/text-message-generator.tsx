@@ -6,6 +6,7 @@ import {
   validateElementForCapture,
   generateTimestampFilename,
 } from "@/lib/download-utils";
+import { trackDownload, trackFeatureUsage } from "@/lib/analytics";
 import { TextMessagePreview } from "@/components/text-message-preview";
 import { TextMessageSettings } from "@/components/text-message-settings";
 import { Button } from "@/components/ui/button";
@@ -352,6 +353,9 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
         width: TARGET_WIDTH,
         height: TARGET_HEIGHT,
       });
+
+      // Track successful download
+      trackDownload(filename, navigator.userAgent);
     } catch (error) {
       console.error("Download failed:", error);
       alert("Failed to download image. Please try again.");
@@ -420,6 +424,9 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
         break;
     }
 
+    // Track field edit
+    trackFeatureUsage("edit_field", editingField.type);
+
     setEditModalOpen(false);
     setEditingField(null);
   };
@@ -456,6 +463,12 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       timestamp: "",
       isSent: false,
     });
+
+    // Track message creation
+    trackFeatureUsage(
+      "add_message",
+      newMessageForm.isSent ? "sent" : "received"
+    );
   };
 
   /**
@@ -476,6 +489,9 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
+
+    // Track reset to defaults
+    trackFeatureUsage("reset_settings", "all");
   };
 
   return (
