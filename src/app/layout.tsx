@@ -184,7 +184,7 @@ function StructuredData() {
         foundingDate: "2025",
         contactPoint: {
           "@type": "ContactPoint",
-          email: "contact@textfaker.com",
+          email: "igor.shadurin@gmail.com",
           contactType: "customer service",
         },
       },
