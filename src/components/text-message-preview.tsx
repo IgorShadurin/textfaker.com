@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Download, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { WifiIcon } from "@/components/ui/phone-icons";
 import { EditableItem } from "@/components/ui/editable-item";
+import { DownloadButton } from "@/components/ui/download-button";
 import { calculateIPhoneDimensions } from "@/lib/utils";
 import {
   getIMessageSizing,
@@ -560,14 +560,11 @@ export function TextMessagePreview({
         {/* Top Download Button - conditionally shown */}
         {showDownloadButton && (
           <div className="flex items-start justify-center lg:justify-end w-full mb-8 lg:mb-0">
-            <Button
+            <DownloadButton
               onClick={onDownload}
-              disabled={isDownloading || messages.length === 0}
-              className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              {isDownloading ? "Downloading..." : "Download image"}
-            </Button>
+              isDownloading={isDownloading}
+              disabled={messages.length === 0}
+            />
           </div>
         )}
 
@@ -576,14 +573,11 @@ export function TextMessagePreview({
         {/* Bottom Download Button - Mobile only */}
         {showDownloadButton && (
           <div className="flex items-start justify-center w-full md:hidden">
-            <Button
+            <DownloadButton
               onClick={onDownload}
-              disabled={isDownloading || messages.length === 0}
-              className="w-full px-6 py-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              {isDownloading ? "Downloading..." : "Download"}
-            </Button>
+              isDownloading={isDownloading}
+              disabled={messages.length === 0}
+            />
           </div>
         )}
       </div>
