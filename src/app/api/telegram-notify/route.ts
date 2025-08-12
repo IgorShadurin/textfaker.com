@@ -6,21 +6,53 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { message, timestamp, userAgent } = body;
+    const { type } = body as { type: "download" | "contact" };
 
     // Get IP address from request headers
     const ipAddress = getClientIP(request);
 
-    // TODO: Add your Telegram notification code here
-    // Replace this section with the code you'll provide
-    const telegramResult = await sendTelegramMessage({
-      message,
-      timestamp,
-      userAgent,
-      ipAddress,
-    });
+    if (type === "download") {
+      const { userAgent } = body as {
+        userAgent: string;
+      };
 
-    return NextResponse.json({ success: true, result: telegramResult });
+      const result = await sendDownloadNotification({
+        timestamp: new Date().toISOString(),
+        userAgent: sanitizeUserAgent(userAgent),
+        ipAddress,
+      });
+      return NextResponse.json({ success: true, result });
+    }
+
+    if (type === "contact") {
+      const { message, email, userAgent } = body as {
+        message: string;
+        email?: string;
+        userAgent?: string;
+      };
+
+      // Validate message length 3..2000
+      if (!message || message.length < 3 || message.length > 2000) {
+        return NextResponse.json(
+          { success: false, error: "Invalid message length" },
+          { status: 400 }
+        );
+      }
+
+      const result = await sendContactNotification({
+        message,
+        email: email || "",
+        userAgent: sanitizeUserAgent(userAgent || ""),
+        ipAddress,
+        timestamp: new Date().toISOString(),
+      });
+      return NextResponse.json({ success: true, result });
+    }
+
+    return NextResponse.json(
+      { success: false, error: "Unsupported notification type" },
+      { status: 400 }
+    );
   } catch (error) {
     console.error("Telegram notification error:", error);
     return NextResponse.json(
@@ -57,42 +89,49 @@ function getClientIP(request: NextRequest): string {
 }
 
 /**
- * Function to send message to Telegram
- * TODO: Replace with your actual Telegram implementation
+ * Sanitize and cap user agent length to 300 characters
  */
-async function sendTelegramMessage({
-  message,
+function sanitizeUserAgent(userAgent?: string): string {
+  if (!userAgent) return "Unknown";
+  const trimmed = userAgent.trim();
+  return trimmed.length > 300 ? trimmed.slice(0, 300) : trimmed;
+}
+
+/**
+ * Send download notification (silent)
+ */
+async function sendDownloadNotification({
   timestamp,
   userAgent,
   ipAddress,
 }: {
-  message: string;
   timestamp: string;
   userAgent: string;
   ipAddress: string;
 }) {
-  // Placeholder - replace with your Telegram code
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-
   if (!botToken || !chatId) {
     throw new Error("Telegram credentials not configured");
   }
 
-  const fullMessage = `${message}\n\n🕐 Time: ${timestamp}\n🌐 IP Address: ${ipAddress}\n🖥️ User Agent: ${userAgent}`;
+  const text = [
+    "textfaker.com",
+    "📥 New image downloaded",
+    `🕐 Time: ${timestamp}`,
+    `🌐 IP: ${ipAddress}`,
+    `🖥️ Browser: ${userAgent}`,
+  ].join("\n");
 
-  // TODO: Add your specific Telegram API call here
   const response = await fetch(
     `https://api.telegram.org/bot${botToken}/sendMessage`,
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: fullMessage,
-        parse_mode: "HTML",
+        text,
+        disable_notification: true,
       }),
     }
   );
@@ -100,6 +139,58 @@ async function sendTelegramMessage({
   if (!response.ok) {
     throw new Error(`Telegram API error: ${response.status}`);
   }
+  return await response.json();
+}
 
+/**
+ * Send contact form notification (with sound)
+ */
+async function sendContactNotification({
+  message,
+  email,
+  userAgent,
+  ipAddress,
+  timestamp,
+}: {
+  message: string;
+  email: string;
+  userAgent: string;
+  ipAddress: string;
+  timestamp: string;
+}) {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!botToken || !chatId) {
+    throw new Error("Telegram credentials not configured");
+  }
+
+  const text = [
+    "textfaker.com",
+    "✉️ New contact form submission",
+    email ? `📧 Email: ${email}` : undefined,
+    `📝 Message:\n${message}`,
+    `🕐 Time: ${timestamp}`,
+    `🌐 IP: ${ipAddress}`,
+    `🖥️ Browser: ${userAgent}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const response = await fetch(
+    `https://api.telegram.org/bot${botToken}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        disable_notification: false,
+      }),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Telegram API error: ${response.status}`);
+  }
   return await response.json();
 }

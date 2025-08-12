@@ -62,15 +62,17 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/notify", {
+      const response = await fetch("/api/telegram-notify", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          type: "contact" as const,
           email: formData.email,
           message: formData.message,
-          type: "contact",
+          userAgent:
+            typeof navigator !== "undefined" ? navigator.userAgent : "",
         }),
       });
 

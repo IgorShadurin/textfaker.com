@@ -51,18 +51,11 @@ export function Header() {
             </Link>
             <nav className="hidden gap-6 md:flex">
               <Link
-                href="/#features"
+                href="/#faq"
                 className="text-sm font-medium transition-colors hover:text-foreground/80"
-                onClick={(e) => handleSmoothScroll(e, "#features")}
+                onClick={(e) => handleSmoothScroll(e, "#faq")}
               >
-                Features
-              </Link>
-              <Link
-                href="/#pricing"
-                className="text-sm font-medium transition-colors hover:text-foreground/80"
-                onClick={(e) => handleSmoothScroll(e, "#pricing")}
-              >
-                Pricing
+                FAQ
               </Link>
               <Link
                 href="/about"
@@ -98,18 +91,11 @@ export function Header() {
           <div className="border-t bg-background md:hidden">
             <div className="py-4 space-y-2">
               <Link
-                href="/#features"
+                href="/#faq"
                 className="block px-4 py-2 text-sm font-medium transition-colors hover:text-foreground/80"
-                onClick={(e) => handleSmoothScroll(e, "#features")}
+                onClick={(e) => handleSmoothScroll(e, "#faq")}
               >
-                Features
-              </Link>
-              <Link
-                href="/#pricing"
-                className="block px-4 py-2 text-sm font-medium transition-colors hover:text-foreground/80"
-                onClick={(e) => handleSmoothScroll(e, "#pricing")}
-              >
-                Pricing
+                FAQ
               </Link>
               <Link
                 href="/about"

@@ -34,7 +34,7 @@ export default function HomePage() {
         </Section>
 
         {/* FAQ Section */}
-        <Section className="py-16">
+        <Section id="faq" className="py-16">
           <Container>
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl font-bold text-center mb-12">

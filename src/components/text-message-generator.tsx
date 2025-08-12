@@ -302,6 +302,32 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     `;
     document.head.appendChild(tempStyle);
 
+    /**
+     * Sends a Telegram notification in the background without blocking UI
+     * @param filename - The downloaded file name
+     */
+    const notifyDownloadInBackground = (): void => {
+      try {
+        const payload = {
+          type: "download" as const,
+          userAgent:
+            typeof navigator !== "undefined" ? navigator.userAgent : "Unknown",
+        };
+        // Fire-and-forget; do not await and swallow errors
+        fetch("/api/telegram-notify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        }).catch(() => {
+          // Intentionally ignore to not affect UI
+        });
+      } catch (error) {
+        // Intentionally ignore to not affect UI
+        void error;
+      }
+    };
+
     try {
       // Small delay to ensure DOM updates are applied
       await new Promise((resolve) => setTimeout(resolve, 200));
@@ -312,6 +338,9 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       }
 
       const filename = generateTimestampFilename("textfaker.com");
+      // Trigger notification in parallel (no filename is sent per requirements)
+      notifyDownloadInBackground();
+      // Start actual download
       await downloadElementAsImage(elementId, filename, { removeBorder: true });
     } catch (error) {
       console.error("Download failed:", error);
