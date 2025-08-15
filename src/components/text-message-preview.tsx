@@ -6,6 +6,7 @@ import { Send } from "lucide-react";
 import { WifiIcon } from "@/components/ui/phone-icons";
 import { EditableItem } from "@/components/ui/editable-item";
 import { DownloadButton } from "@/components/ui/download-button";
+import { DownloadSequenceButton } from "@/components/ui/download-sequence-button";
 import { calculateIPhoneDimensions } from "@/lib/utils";
 import {
   getIMessageSizing,
@@ -32,6 +33,8 @@ interface TextMessagePreviewProps {
   messages: Message[];
   isDownloading: boolean;
   onDownload: () => void;
+  isDownloadingSequence: boolean;
+  onDownloadSequence: () => void;
   previewRef: React.RefObject<HTMLDivElement | null>;
   // Optional props for customization
   showBorders?: boolean;
@@ -68,6 +71,8 @@ export function TextMessagePreview({
   messages,
   isDownloading,
   onDownload,
+  isDownloadingSequence,
+  onDownloadSequence,
   previewRef,
   showBorders = true,
   showDownloadButton = true,
@@ -561,8 +566,8 @@ export function TextMessagePreview({
         {showDownloadButton && (
           <div className="flex items-start justify-center lg:justify-end w-full mb-8 lg:mb-0">
             <DownloadButton
-              onClick={onDownload}
-              isDownloading={isDownloading}
+  isDownloading={isDownloading || isDownloadingSequence}
+  isDownloading={isDownloading || isDownloadingSequence}
               disabled={messages.length === 0}
             />
           </div>
@@ -570,13 +575,18 @@ export function TextMessagePreview({
 
         <div className="flex justify-center w-full">{phoneComponent}</div>
 
-        {/* Bottom Download Button - Mobile only */}
+        {/* Bottom Download Buttons - Mobile only */}
         {showDownloadButton && (
-          <div className="flex items-start justify-center w-full md:hidden">
+          <div className="flex flex-col items-center justify-center w-full md:hidden gap-2 mt-4">
             <DownloadButton
               onClick={onDownload}
               isDownloading={isDownloading}
-              disabled={messages.length === 0}
+              disabled={messages.length === 0 || isDownloadingSequence}
+            />
+            <DownloadSequenceButton
+              onClick={onDownloadSequence}
+              isDownloading={isDownloadingSequence}
+              disabled={messages.length === 0 || isDownloading}
             />
           </div>
         )}

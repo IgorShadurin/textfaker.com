@@ -34,15 +34,6 @@ interface TextMessageGeneratorProps {
  * Text Message Generator Component
  * Main container that holds settings and preview components
  */
-const defaultFormData = {
-  recipientName: "Contact",
-  deviceTime: "8:26",
-  timeFormat: "12" as "12" | "24",
-
-  carrier: "Verizon",
-  connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi",
-};
-
 const defaultMessages: Message[] = [
   {
     id: "1",
@@ -70,19 +61,30 @@ const defaultMessages: Message[] = [
   },
 ];
 
+const defaultFormData = {
+  recipientName: "Contact",
+  deviceTime: "8:26",
+  timeFormat: "12" as "12" | "24",
+  carrier: "Verizon",
+  connectionType: "LTE" as "LTE" | "4G" | "3G" | "WiFi",
+  messages: defaultMessages,
+};
+
 /**
  * Loads saved form data from localStorage
  */
-function loadFormData() {
+function loadFormData(): typeof defaultFormData {
   try {
-    // Check if we're in the browser environment
-    if (typeof window === "undefined") {
-      return defaultFormData; // Return default during SSR
-    }
+    if (typeof window === "undefined") return defaultFormData;
     const saved = localStorage.getItem("textMessageFormData");
-    return saved
-      ? { ...defaultFormData, ...JSON.parse(saved) }
-      : defaultFormData;
+    if (!saved) return defaultFormData;
+
+    const parsed = JSON.parse(saved);
+    // Basic validation to ensure messages is an array
+    if (Array.isArray(parsed.messages)) {
+      return { ...defaultFormData, ...parsed };
+    }
+    return defaultFormData;
   } catch (error) {
     console.error("Error loading form data:", error);
     return defaultFormData;
@@ -94,10 +96,7 @@ function loadFormData() {
  */
 function saveFormData(data: typeof defaultFormData) {
   try {
-    // Check if we're in the browser environment
-    if (typeof window === "undefined") {
-      return; // Skip saving during SSR
-    }
+    if (typeof window === "undefined") return;
     localStorage.setItem("textMessageFormData", JSON.stringify(data));
   } catch (error) {
     console.error("Error saving form data:", error);
@@ -151,7 +150,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   const [connectionType, setConnectionType] = useState<
     "LTE" | "4G" | "3G" | "WiFi"
   >(defaultFormData.connectionType);
-  const [messages, setMessages] = useState<Message[]>(defaultMessages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [newMessageText, setNewMessageText] = useState("");
   const [newMessageSender, setNewMessageSender] = useState<"sent" | "received">(
     "received"
@@ -173,6 +172,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   };
 
   const [isDownloading, setIsDownloading] = useState(false);
+  const [isDownloadingSequence, setIsDownloadingSequence] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -211,10 +211,9 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     setRecipientName(savedData.recipientName);
     setDeviceTime(savedData.deviceTime);
     setTimeFormat(savedData.timeFormat);
-
-    if (savedData.carrier !== undefined) setCarrier(savedData.carrier);
-    if (savedData.connectionType !== undefined)
-      setConnectionType(savedData.connectionType);
+    setCarrier(savedData.carrier);
+    setConnectionType(savedData.connectionType);
+    setMessages(savedData.messages);
 
     // Initialize timestamp only after hydration to prevent SSR mismatch
     setNewMessageTimestamp(generateCurrentTimestamp());
@@ -226,11 +225,18 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       recipientName,
       deviceTime,
       timeFormat,
-
       carrier,
       connectionType,
+      messages,
     });
-  }, [recipientName, deviceTime, timeFormat, carrier, connectionType]);
+  }, [
+    recipientName,
+    deviceTime,
+    timeFormat,
+    carrier,
+    connectionType,
+    messages,
+  ]);
 
   // Save edit mode state whenever it changes
   React.useEffect(() => {
@@ -238,13 +244,10 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   }, [isEditMode]);
 
   /**
-   * Handles downloading the preview as an image
+   * Prepares the UI for download by hiding edit-related elements.
+   * @returns A function to be called to restore the UI.
    */
-  const handleDownload = async () => {
-    if (!previewRef.current) return;
-
-    setIsDownloading(true);
-
+  const prepareUiForDownload = () => {
     // Temporarily disable edit mode to prevent borders from rendering
     const originalEditMode = isEditMode;
     setIsEditMode(false);
@@ -252,118 +255,126 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
     // Add a temporary CSS class to hide all edit borders during download
     const tempStyle = document.createElement("style");
     tempStyle.textContent = `
-      /* Hide all editable item borders during download */
       [data-editable-item="true"] {
         border: none !important;
         background: transparent !important;
         border-radius: 0 !important;
         box-shadow: none !important;
       }
-      
-      /* Override Tailwind border classes */
-      [data-editable-item="true"].border-2 {
-        border-width: 0 !important;
-      }
-      
-      [data-editable-item="true"].border-dashed {
-        border-style: none !important;
-      }
-      
-      [data-editable-item="true"].border-blue-400 {
-        border-color: transparent !important;
-      }
-      
-      [data-editable-item="true"].rounded-md {
-        border-radius: 0 !important;
-      }
-      
-      /* Hide hover effects */
-      [data-editable-item="true"]:hover {
-        border: none !important;
-        background: transparent !important;
-        border-color: transparent !important;
-      }
-      
-      /* Hide group hover effects */
-      [data-editable-item="true"].group:hover {
-        border: none !important;
-        background: transparent !important;
-      }
-      
-      /* Hide edit indicator icons */
-      [data-editable-item="true"] .absolute {
-        display: none !important;
-      }
-      
-      /* Force all children to have no borders */
-      [data-editable-item="true"] * {
-        border: none !important;
-        outline: none !important;
-      }
+      [data-editable-item="true"].border-2 { border-width: 0 !important; }
+      [data-editable-item="true"].border-dashed { border-style: none !important; }
+      [data-editable-item="true"].border-blue-400 { border-color: transparent !important; }
+      [data-editable-item="true"].rounded-md { border-radius: 0 !important; }
+      [data-editable-item="true"]:hover { border: none !important; background: transparent !important; border-color: transparent !important; }
+      [data-editable-item="true"].group:hover { border: none !important; background: transparent !important; }
+      [data-editable-item="true"] .absolute { display: none !important; }
+      [data-editable-item="true"] * { border: none !important; outline: none !important; }
     `;
     document.head.appendChild(tempStyle);
 
-    /**
-     * Sends a Telegram notification in the background without blocking UI
-     * @param filename - The downloaded file name
-     */
-    const notifyDownloadInBackground = (): void => {
-      try {
-        const payload = {
-          type: "download" as const,
-          userAgent:
-            typeof navigator !== "undefined" ? navigator.userAgent : "Unknown",
-        };
-        // Fire-and-forget; do not await and swallow errors
-        fetch("/api/telegram-notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          keepalive: true,
-        }).catch(() => {
-          // Intentionally ignore to not affect UI
-        });
-      } catch (error) {
-        // Intentionally ignore to not affect UI
-        void error;
-      }
+    return () => {
+      document.head.removeChild(tempStyle);
+      setIsEditMode(originalEditMode);
     };
+  };
+
+  /**
+   * Sends a Telegram notification in the background.
+   */
+  const notifyDownloadInBackground = (type: "download" | "sequence") => {
+    try {
+      const payload = {
+        type,
+        userAgent:
+          typeof navigator !== "undefined" ? navigator.userAgent : "Unknown",
+      };
+      fetch("/api/telegram-notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (error) {
+      void error;
+    }
+  };
+
+  /**
+   * Downloads a single image of the current preview.
+   * @param filename - The base name for the file.
+   */
+  const downloadCurrentImage = async (filename: string) => {
+    const elementId = "message-preview";
+    if (!validateElementForCapture(elementId)) {
+      throw new Error("Invalid element for capture");
+    }
+
+    const TARGET_WIDTH = 384;
+    const TARGET_HEIGHT = 835;
+
+    await downloadElementAsImage(elementId, filename, {
+      removeBorder: true,
+      width: TARGET_WIDTH,
+      height: TARGET_HEIGHT,
+    });
+  };
+
+  /**
+   * Handles downloading the preview as a single image.
+   */
+  const handleDownload = async () => {
+    if (!previewRef.current) return;
+
+    setIsDownloading(true);
+    const restoreUi = prepareUiForDownload();
 
     try {
-      // Small delay to ensure DOM updates are applied
       await new Promise((resolve) => setTimeout(resolve, 200));
-
-      const elementId = "message-preview";
-      if (!validateElementForCapture(elementId)) {
-        throw new Error("Invalid element for capture");
-      }
-
       const filename = generateTimestampFilename("textfaker.com");
-      // Trigger notification in parallel (no filename is sent per requirements)
-      notifyDownloadInBackground();
-
-      // Define target dimensions for consistent high-quality output across all devices
-      // Using iPhone 16 Pro dimensions as the standard
-      const TARGET_WIDTH = 384; // iPhone 16 Pro width from sizing config
-      const TARGET_HEIGHT = 835; // iPhone 16 Pro height from sizing config
-
-      // Start actual download with forced dimensions
-      await downloadElementAsImage(elementId, filename, {
-        removeBorder: true,
-        width: TARGET_WIDTH,
-        height: TARGET_HEIGHT,
-      });
-
-      // Track successful download
+      notifyDownloadInBackground("download");
+      await downloadCurrentImage(filename);
       trackDownload(filename, navigator.userAgent);
     } catch (error) {
       console.error("Download failed:", error);
       alert("Failed to download image. Please try again.");
     } finally {
-      // Clean up: remove the temporary style and restore edit mode
-      document.head.removeChild(tempStyle);
-      setIsEditMode(originalEditMode);
+      restoreUi();
       setIsDownloading(false);
+    }
+  };
+
+  /**
+   * Handles downloading the conversation as a sequence of images.
+   */
+  const handleDownloadSequence = async () => {
+    if (!previewRef.current || messages.length === 0) return;
+
+    setIsDownloadingSequence(true);
+    const restoreUi = prepareUiForDownload();
+    const originalMessages = messages;
+
+    try {
+      notifyDownloadInBackground("sequence");
+      for (let i = 1; i <= originalMessages.length; i++) {
+        const partialMessages = originalMessages.slice(0, i);
+        setMessages(partialMessages);
+
+        // Wait for the DOM to update
+        await new Promise((resolve) => setTimeout(resolve, 200));
+
+        const filename = generateTimestampFilename(`textfaker.com-seq-${i}`);
+        await downloadCurrentImage(filename);
+        trackDownload(filename, navigator.userAgent, "sequence");
+      }
+    } catch (error) {
+      console.error("Sequence download failed:", error);
+      alert(
+        "Failed to download image sequence. Please try again."
+      );
+    } finally {
+      setMessages(originalMessages);
+      restoreUi();
+      setIsDownloadingSequence(false);
     }
   };
 
@@ -482,7 +493,14 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
 
     setCarrier(defaultFormData.carrier);
     setConnectionType(defaultFormData.connectionType);
-    setMessages(defaultMessages);
+    const defaultData = defaultFormData;
+    setRecipientName(defaultData.recipientName);
+    setRecipientAvatar(null);
+    setDeviceTime(defaultData.deviceTime);
+    setTimeFormat(defaultData.timeFormat);
+    setCarrier(defaultData.carrier);
+    setConnectionType(defaultData.connectionType);
+    setMessages(defaultData.messages);
     setNewMessageText("");
     setNewMessageSender("received");
     setNewMessageTimestamp(generateCurrentTimestamp());
@@ -509,6 +527,8 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             messages={messages}
             isDownloading={isDownloading}
             onDownload={handleDownload}
+            isDownloadingSequence={isDownloadingSequence}
+            onDownloadSequence={handleDownloadSequence}
             previewRef={previewRef}
             isEditMode={isEditMode}
             onEdit={handleEdit}
@@ -579,7 +599,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       </div>
 
       {/* Floating Add Message Button - only visible in edit mode */}
-      {isEditMode && !isDownloading && (
+      {isEditMode && !isDownloading && !isDownloadingSequence && (
         <div className="fixed bottom-6 right-6 z-50">
           <Button
             onClick={handleOpenAddMessage}
