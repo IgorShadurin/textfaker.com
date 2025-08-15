@@ -566,8 +566,8 @@ export function TextMessagePreview({
         {showDownloadButton && (
           <div className="flex items-start justify-center lg:justify-end w-full mb-8 lg:mb-0">
             <DownloadButton
-  isDownloading={isDownloading || isDownloadingSequence}
-  isDownloading={isDownloading || isDownloadingSequence}
+              onClick={onDownload}
+              isDownloading={isDownloading || isDownloadingSequence}
               disabled={messages.length === 0}
             />
           </div>
