@@ -48,10 +48,15 @@ export function trackPageView(pageTitle: string, pagePath: string): void {
  * @param filename - The name of the downloaded file
  * @param userAgent - The user's browser information
  */
-export function trackDownload(filename: string, userAgent?: string): void {
+export function trackDownload(
+  filename: string,
+  userAgent?: string,
+  type: "single" | "sequence" = "single"
+): void {
   trackEvent("download_image", {
     file_name: filename,
     user_agent: userAgent || "unknown",
+    download_type: type,
     event_category: "engagement",
     event_label: "text_message_image",
   });

@@ -182,6 +182,8 @@ export default function SizingPage() {
                   messages={defaultMessages}
                   isDownloading={false}
                   onDownload={handleDownload}
+                  isDownloadingSequence={false}
+                  onDownloadSequence={() => {}}
                   previewRef={previewRef}
                   showBorders={false}
                   showDownloadButton={false}
