@@ -32,6 +32,7 @@ interface TextMessagePreviewProps {
   messages: Message[];
   isDownloading: boolean;
   onDownload: () => void;
+  onDownloadSequence?: () => void;
   previewRef: React.RefObject<HTMLDivElement | null>;
   // Optional props for customization
   showBorders?: boolean;
@@ -68,6 +69,7 @@ export function TextMessagePreview({
   messages,
   isDownloading,
   onDownload,
+  onDownloadSequence,
   previewRef,
   showBorders = true,
   showDownloadButton = true,
@@ -81,6 +83,7 @@ export function TextMessagePreview({
 
   // Hook to detect mobile screen size
   const [isMobile, setIsMobile] = useState(false);
+  const [downloadSequence, setDownloadSequence] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -439,9 +442,10 @@ export function TextMessagePreview({
             : { height: `${messagesHeight}px` }
         }
       >
-        {messages.map((message) => (
+        {messages.map((message, index) => (
           <div
             key={message.id}
+            data-message-index={index}
             className={`flex ${
               message.isSent ? "justify-end" : "justify-start"
             }`}
@@ -559,9 +563,23 @@ export function TextMessagePreview({
       <div className="relative flex flex-col items-start gap-2 md:gap-4">
         {/* Top Download Button - conditionally shown */}
         {showDownloadButton && (
-          <div className="flex items-start justify-center lg:justify-end w-full mb-8 lg:mb-0">
+          <div className="flex items-center justify-center lg:justify-end w-full mb-8 lg:mb-0 gap-2">
+            <input
+              id="download-sequence-top"
+              type="checkbox"
+              className="mt-1"
+              checked={downloadSequence}
+              onChange={(e) => setDownloadSequence(e.target.checked)}
+            />
+            <label htmlFor="download-sequence-top" className="text-sm">
+              Sequence
+            </label>
             <DownloadButton
-              onClick={onDownload}
+              onClick={
+                downloadSequence && onDownloadSequence
+                  ? onDownloadSequence
+                  : onDownload
+              }
               isDownloading={isDownloading}
               disabled={messages.length === 0}
             />
@@ -572,9 +590,23 @@ export function TextMessagePreview({
 
         {/* Bottom Download Button - Mobile only */}
         {showDownloadButton && (
-          <div className="flex items-start justify-center w-full md:hidden">
+          <div className="flex items-center justify-center w-full md:hidden gap-2">
+            <input
+              id="download-sequence-bottom"
+              type="checkbox"
+              className="mt-1"
+              checked={downloadSequence}
+              onChange={(e) => setDownloadSequence(e.target.checked)}
+            />
+            <label htmlFor="download-sequence-bottom" className="text-sm">
+              Sequence
+            </label>
             <DownloadButton
-              onClick={onDownload}
+              onClick={
+                downloadSequence && onDownloadSequence
+                  ? onDownloadSequence
+                  : onDownload
+              }
               isDownloading={isDownloading}
               disabled={messages.length === 0}
             />

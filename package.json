@@ -10,7 +10,7 @@
     "types:check": "tsc --noEmit",
     "lint:check": "npm run lint",
     "format:check": "prettier -c \"src/**/*.{ts,tsx,css,md}\"",
-    "test": "echo \"No tests configured\" && exit 0"
+    "test": "vitest run --root src --environment node"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",
@@ -28,7 +28,8 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-icons": "^5.5.0",
-    "tailwind-merge": "^3.3.1"
+    "tailwind-merge": "^3.3.1",
+    "jszip": "^3.10.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -40,6 +41,7 @@
     "eslint-config-next": "15.4.2",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^2.1.1"
   }
 }

@@ -6,6 +6,7 @@ import {
   validateElementForCapture,
   generateTimestampFilename,
 } from "@/lib/download-utils";
+import { captureMessageSequence } from "@/lib/download-sequence";
 import { trackDownload, trackFeatureUsage } from "@/lib/analytics";
 import { TextMessagePreview } from "@/components/text-message-preview";
 import { TextMessageSettings } from "@/components/text-message-settings";
@@ -368,6 +369,96 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
   };
 
   /**
+   * Handles downloading a sequence of images for each message step
+   */
+  const handleDownloadSequence = async () => {
+    if (!previewRef.current) return;
+
+    setIsDownloading(true);
+
+    const originalEditMode = isEditMode;
+    setIsEditMode(false);
+
+    const tempStyle = document.createElement("style");
+    tempStyle.textContent = `
+      [data-editable-item="true"] {
+        border: none !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      [data-editable-item="true"].border-2 {
+        border-width: 0 !important;
+      }
+      [data-editable-item="true"].border-dashed {
+        border-style: none !important;
+      }
+      [data-editable-item="true"].border-blue-400 {
+        border-color: transparent !important;
+      }
+      [data-editable-item="true"].rounded-md {
+        border-radius: 0 !important;
+      }
+      [data-editable-item="true"]:hover {
+        border: none !important;
+        background: transparent !important;
+        border-color: transparent !important;
+      }
+      [data-editable-item="true"].group:hover {
+        border: none !important;
+        background: transparent !important;
+      }
+      [data-editable-item="true"] .absolute {
+        display: none !important;
+      }
+      [data-editable-item="true"] * {
+        border: none !important;
+        outline: none !important;
+      }
+    `;
+    document.head.appendChild(tempStyle);
+
+    const notifyDownloadInBackground = (): void => {
+      try {
+        const payload = {
+          type: "download" as const,
+          userAgent:
+            typeof navigator !== "undefined" ? navigator.userAgent : "Unknown",
+        };
+        fetch("/api/telegram-notify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        }).catch(() => {});
+      } catch (error) {
+        void error;
+      }
+    };
+
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      const elementId = "message-preview";
+      if (!validateElementForCapture(elementId)) {
+        throw new Error("Invalid element for capture");
+      }
+
+      const filename = generateTimestampFilename("textfaker.com");
+      notifyDownloadInBackground();
+
+      await captureMessageSequence(elementId, filename);
+      trackDownload(`${filename}.zip`, navigator.userAgent);
+    } catch (error) {
+      console.error("Sequence download failed:", error);
+      alert("Failed to download image sequence. Please try again.");
+    } finally {
+      document.head.removeChild(tempStyle);
+      setIsEditMode(originalEditMode);
+      setIsDownloading(false);
+    }
+  };
+
+  /**
    * Handles opening the edit modal for a specific field
    */
   const handleEdit = (
@@ -509,6 +600,7 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
             messages={messages}
             isDownloading={isDownloading}
             onDownload={handleDownload}
+            onDownloadSequence={handleDownloadSequence}
             previewRef={previewRef}
             isEditMode={isEditMode}
             onEdit={handleEdit}
