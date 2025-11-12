@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const DOWNLOAD_NOTIFICATIONS_ENABLED = isDownloadNotificationEnabled();
+
 /**
  * API Route to send Telegram notifications
  */
@@ -12,6 +14,13 @@ export async function POST(request: NextRequest) {
     const ipAddress = getClientIP(request);
 
     if (type === "download") {
+      if (!DOWNLOAD_NOTIFICATIONS_ENABLED) {
+        return NextResponse.json({
+          success: true,
+          result: "Download notifications disabled",
+        });
+      }
+
       const { userAgent } = body as {
         userAgent: string;
       };
@@ -95,6 +104,12 @@ function sanitizeUserAgent(userAgent?: string): string {
   if (!userAgent) return "Unknown";
   const trimmed = userAgent.trim();
   return trimmed.length > 300 ? trimmed.slice(0, 300) : trimmed;
+}
+
+function isDownloadNotificationEnabled(): boolean {
+  const value = process.env.TELEGRAM_NOTIFY_ON_DOWNLOAD;
+  if (!value) return false;
+  return ["true", "1", "yes"].includes(value.trim().toLowerCase());
 }
 
 /**
