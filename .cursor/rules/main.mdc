@@ -1,0 +1,10 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+When you complete all changes don't run format check and tests, after changes just run
+`npm run types:check && npm run format:check -- --write && npm run lint:check` and fix some errors if found.
+
+For any new task create todo list using MCP todo, with all deatails from the task.

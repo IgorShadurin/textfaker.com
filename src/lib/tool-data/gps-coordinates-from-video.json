@@ -1,0 +1,2289 @@
+{
+  "cardDescription": "Read GPS and location metadata from MOV, MP4, M4V, 3GP, AVI, MKV, WebM, MPEG, TS, and related videos in the browser, then copy coordinates and map links.",
+  "comparisons": [
+    {
+      "slug": "gps-coordinates-from-video-vs-exif-pro",
+      "competitorName": "EXIF.pro",
+      "competitorUrl": "https://exif.pro/",
+      "category": "Online metadata viewer",
+      "competitorType": "Browser-local web app",
+      "shortDescription": "Client-side EXIF and video metadata viewer for mixed image and video inspection.",
+      "ourSummary": "GPS Coordinates from Video is focused on reading video location metadata locally in the browser, then presenting latitude, longitude, map links, and missing-location explanations for MOV, MP4, M4V, 3GP, and similar files.",
+      "competitorSummary": "EXIF.pro is a broader client-side metadata viewer for images and videos. Its public page emphasizes no uploads, common image formats, common video formats, and video technical metadata such as duration, dimensions, frame rate, codecs, and container details.",
+      "conclusion": "Use GPS Coordinates from Video when the job is specifically to check whether a video exposes location coordinates. Use EXIF.pro when the user wants a broader mixed-media metadata viewer in a similar no-upload browser workflow.",
+      "ourBestFor": [
+        "Checking video GPS coordinates before sharing a phone or camera clip.",
+        "Opening map links from extracted latitude and longitude.",
+        "Explaining why a video has no usable GPS metadata."
+      ],
+      "competitorBestFor": [
+        "Inspecting general metadata across both photos and videos.",
+        "Checking video technical details such as codec, duration, and frame rate.",
+        "A client-side metadata workflow that is not limited to location."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Browser-local video metadata reading with no upload required.",
+          "competitorValue": "Official page states files never leave the device and processing is client-side.",
+          "takeaway": "Both fit privacy-sensitive local inspection workflows."
+        },
+        {
+          "aspect": "Primary focus",
+          "ourValue": "Purpose-built for video GPS and location coordinates.",
+          "competitorValue": "General EXIF and video metadata viewer for images and videos.",
+          "takeaway": "TextFaker can be more direct for location checks."
+        },
+        {
+          "aspect": "Video formats",
+          "ourValue": "Targets phone and camera videos such as MOV, MP4, M4V, 3GP, and similar QuickTime or ISO media files.",
+          "competitorValue": "Lists MP4, MOV, AVI, WebM, MKV, and FLV among video formats.",
+          "takeaway": "EXIF.pro has broader container variety, while TextFaker can optimize for mobile GPS metadata."
+        },
+        {
+          "aspect": "GPS presentation",
+          "ourValue": "Shows latitude, longitude, and map links when a location tag is present.",
+          "competitorValue": "Public copy highlights GPS for image metadata and video technical metadata, but not a dedicated video GPS map workflow.",
+          "takeaway": "TextFaker should win when the output must be coordinates and maps."
+        },
+        {
+          "aspect": "Missing metadata guidance",
+          "ourValue": "Can explain disabled camera location, stripped exports, social app removal, or unsupported timed GPS tracks.",
+          "competitorValue": "Shows extracted metadata but is not positioned around missing video GPS diagnosis.",
+          "takeaway": "A GPS-specific explanation layer is a useful differentiator."
+        },
+        {
+          "aspect": "Output style",
+          "ourValue": "Coordinate-first output with copyable values and links.",
+          "competitorValue": "Metadata-first report style for broad inspection.",
+          "takeaway": "TextFaker is simpler for non-technical users who only need the location."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "One-off privacy and location checks before sending or publishing a video.",
+          "competitorValue": "General media metadata review across photos and videos.",
+          "takeaway": "The tools overlap technically, but serve different intent."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "EXIF.pro is one of the closest browser-local alternatives because it avoids uploads and supports video files. The difference is intent: it is a broad metadata inspector, while GPS Coordinates from Video should reduce the workflow to location detection, map links, and plain-English status."
+          ],
+          "bullets": [
+            "Choose TextFaker for a fast video location answer.",
+            "Choose EXIF.pro for mixed media metadata browsing."
+          ]
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": [
+            "Both tools are compatible with sensitive files because the official EXIF.pro page claims local browser processing. TextFaker should make the same privacy model prominent and tie it directly to location privacy risk."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Video GPS Coverage",
+          "paragraphs": [
+            "The research sources show that video location may live in QuickTime metadata keys or ISO 6709 style values. TextFaker can be more opinionated by translating those raw values into coordinates and maps instead of simply listing metadata fields."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "User Clarity",
+          "paragraphs": [
+            "A dedicated TextFaker page can avoid showing a large metadata table first. That matters because many users only need to know whether a video contains a location and what that location is."
+          ],
+          "bullets": [
+            "Show coordinates first.",
+            "Keep raw metadata secondary.",
+            "Explain absent GPS clearly."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "EXIF.pro states that processing happens locally in the browser and files never leave the device.",
+        "EXIF.pro lists MP4, MOV, AVI, WebM, MKV, and FLV among supported video formats.",
+        "Apple and ExifTool references show that QuickTime video location can be stored in specific metadata keys rather than classic image EXIF fields."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-metadatag",
+      "competitorName": "MetadataG",
+      "competitorUrl": "https://www.metadatag.com/",
+      "category": "Online metadata viewer",
+      "competitorType": "Browser-local web app",
+      "shortDescription": "Browser-local file metadata extractor for images, audio, video, PDFs, and documents.",
+      "ourSummary": "GPS Coordinates from Video narrows the experience to video location metadata, coordinates, maps, privacy, and missing-GPS explanations.",
+      "competitorSummary": "MetadataG is a broad local-browser metadata viewer. Its page says files are not uploaded, supports video formats including MP4, M4V, MOV, MKV, AVI, WebM, MPEG, 3GP, WMV, FLV, TS, MTS, M2TS, and OGV, and offers metadata export formats.",
+      "conclusion": "MetadataG is broader and more export-oriented. TextFaker should be better for users who do not want to inspect every metadata field and only need the GPS answer from a video.",
+      "ourBestFor": [
+        "Reading video GPS coordinates without a large general metadata interface.",
+        "Getting map links from a MOV, MP4, M4V, or 3GP video.",
+        "Understanding whether missing location is normal for a copied, edited, or shared video."
+      ],
+      "competitorBestFor": [
+        "Inspecting metadata across many file types in one page.",
+        "Exporting metadata reports to formats such as JSON, PDF, HTML, or TXT.",
+        "Checking broad technical metadata beyond location."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Browser-local reading for location metadata.",
+          "competitorValue": "Official page states extraction happens directly in the browser and files are not uploaded.",
+          "takeaway": "Both can be positioned for private local inspection."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Video GPS coordinates and map links only.",
+          "competitorValue": "Images, audio, video, PDFs, and documents.",
+          "takeaway": "MetadataG is broader; TextFaker can be faster for one task."
+        },
+        {
+          "aspect": "Video format list",
+          "ourValue": "Common phone and camera video containers, especially MOV, MP4, M4V, and 3GP.",
+          "competitorValue": "Lists MP4, M4V, MOV, MKV, AVI, WebM, MPEG, 3GP, WMV, FLV, TS, MTS, M2TS, and OGV.",
+          "takeaway": "MetadataG has wider format breadth, while TextFaker can tune for location-bearing mobile videos."
+        },
+        {
+          "aspect": "GPS output",
+          "ourValue": "Coordinates, map links, and privacy interpretation are the main output.",
+          "competitorValue": "Public page emphasizes codec, resolution, frame rate, duration, and general embedded details for video.",
+          "takeaway": "TextFaker should make GPS easier to find."
+        },
+        {
+          "aspect": "Export",
+          "ourValue": "Likely copyable coordinate and map output, not a full metadata report.",
+          "competitorValue": "Offers metadata export as PDF, JSON, HTML, or TXT.",
+          "takeaway": "MetadataG is stronger for documentation; TextFaker is stronger for quick decisions."
+        },
+        {
+          "aspect": "Missing metadata",
+          "ourValue": "Explains absent coordinates and common causes.",
+          "competitorValue": "General metadata viewer behavior, not a video GPS diagnosis tool.",
+          "takeaway": "TextFaker can reduce confusion when no location exists."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Open a local video, check location, copy coordinates or map link.",
+          "competitorValue": "Open almost any file and browse or export many metadata fields.",
+          "takeaway": "The right choice depends on whether the user wants one answer or a full report."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "MetadataG is a strong adjacent tool because it is also browser-local. Its broader design means it is more useful for users who need a general metadata report, while TextFaker can specialize in a single video location question."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Output",
+          "paragraphs": [
+            "MetadataG supports export formats that are useful for documentation. TextFaker should instead prioritize immediately usable coordinate output: decimal latitude and longitude, map links, and a simple privacy status."
+          ],
+          "bullets": [
+            "TextFaker should keep location fields at the top.",
+            "Raw metadata can remain secondary."
+          ]
+        },
+        {
+          "title": "Format Coverage",
+          "paragraphs": [
+            "MetadataG lists more video containers than the proposed TextFaker scope. TextFaker can still compete by handling the most common phone and camera containers well and by explaining unsupported or non-location-bearing files."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The most defensible TextFaker angle is not broader metadata coverage. It is the clarity of a dedicated GPS-from-video tool with no upload, no install, and no need to understand metadata tag names."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "MetadataG claims local browser processing and no upload.",
+        "MetadataG lists a broad video format set including MP4, M4V, MOV, and 3GP.",
+        "MetadataG emphasizes metadata exports, which makes it more report-oriented than a simple coordinates tool."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-metadata2go",
+      "competitorName": "Metadata2Go",
+      "competitorUrl": "https://www.metadata2go.com/",
+      "category": "Online metadata viewer",
+      "competitorType": "Upload-based web app",
+      "shortDescription": "Online metadata viewer for many file types, including video, audio, documents, images, and e-books.",
+      "ourSummary": "GPS Coordinates from Video is a browser-local tool focused on extracting and interpreting video GPS metadata without uploading the file.",
+      "competitorSummary": "Metadata2Go lets users drag and drop or upload many file types and displays hidden metadata. Its page notes that videos can contain location metadata and that containers such as AVI and MP4 include codec and stream metadata.",
+      "conclusion": "Use TextFaker when privacy and video location clarity matter most. Use Metadata2Go when the user wants a general online metadata checker for many file types and accepts an upload workflow.",
+      "ourBestFor": [
+        "Checking sensitive video location data locally.",
+        "Getting a coordinate and map link without uploading a clip.",
+        "Explaining missing or stripped video GPS metadata."
+      ],
+      "competitorBestFor": [
+        "Viewing broad metadata for many file types in one web service.",
+        "Checking non-video documents, audio files, e-books, and images.",
+        "Users comfortable with uploading files to an online service."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Reads the selected video in the browser without uploading it.",
+          "competitorValue": "Uses an upload or drag-and-drop workflow and states files are handled securely.",
+          "takeaway": "TextFaker is better aligned with location-sensitive files."
+        },
+        {
+          "aspect": "Primary scope",
+          "ourValue": "Video GPS and location coordinates.",
+          "competitorValue": "General metadata viewing across images, documents, video, audio, and e-books.",
+          "takeaway": "Metadata2Go is broader, but less targeted."
+        },
+        {
+          "aspect": "Video metadata",
+          "ourValue": "Interprets location tags and turns them into usable coordinate output.",
+          "competitorValue": "Public page says videos may contain location information plus codec and stream metadata.",
+          "takeaway": "Both address video metadata, but TextFaker should make location the main result."
+        },
+        {
+          "aspect": "Map output",
+          "ourValue": "Designed to show map links when coordinates exist.",
+          "competitorValue": "General metadata display; map-link behavior is not the core page promise.",
+          "takeaway": "TextFaker can be more actionable for GPS."
+        },
+        {
+          "aspect": "Missing GPS",
+          "ourValue": "Can explain that many exported, edited, messaged, or downloaded videos no longer contain location tags.",
+          "competitorValue": "Shows what metadata exists, but is not positioned as a missing-location diagnostic tool.",
+          "takeaway": "TextFaker can reduce false expectations."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No installation and no account required for local browser use.",
+          "competitorValue": "No software installation required, but uses an online upload workflow.",
+          "takeaway": "Both are easy to access; privacy tradeoffs differ."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "A quick local check before sharing a personal video.",
+          "competitorValue": "A broad online file metadata audit.",
+          "takeaway": "TextFaker should avoid competing on all file types and focus on video location. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "Metadata2Go is a well-matched adjacent online metadata viewer because it explicitly includes video files and video location metadata. The main separation is that TextFaker should not need the user to upload a private video."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": [
+            "Location metadata is often sensitive because it can reveal home, work, or travel locations. A browser-local TextFaker tool has a clear privacy advantage over a general upload flow for users checking personal clips."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Metadata Depth",
+          "paragraphs": [
+            "Metadata2Go is useful for a broad file audit. TextFaker should be intentionally narrower, translating QuickTime or ISO location values into a result that non-technical users understand."
+          ],
+          "bullets": [
+            "Latitude and longitude.",
+            "Map links.",
+            "Missing metadata reason."
+          ]
+        },
+        {
+          "title": "Product Fit",
+          "paragraphs": [
+            "The TextFaker page should avoid looking like a generic file analyzer. The stronger user intent is to answer one question: does this video include GPS coordinates, and where do they point?"
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Metadata2Go states that users can upload video files and view hidden metadata.",
+        "Metadata2Go notes that videos can contain location metadata and that MP4 and AVI containers include technical stream metadata.",
+        "The upload workflow makes Metadata2Go less directly comparable to a browser-local privacy tool."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-metadataview",
+      "competitorName": "MetaDataView Video Metadata Viewer",
+      "competitorUrl": "https://metadataview.com/view/videos",
+      "category": "Video metadata viewer",
+      "competitorType": "Web app",
+      "shortDescription": "Dedicated online video metadata viewer for GPS, creation time, codec, bitrate, chapters, and track data.",
+      "ourSummary": "GPS Coordinates from Video should provide a focused browser-local GPS result for common phone and camera videos, with map links and clear messaging when no coordinates exist.",
+      "competitorSummary": "MetaDataView has a dedicated video metadata page that explicitly lists GPS, creation time, codec, bitrate, chapters, and track data for MP4, MOV, MKV, WebM, AVI, FLV, and M4V files, with a stated 100 MB file size limit.",
+      "conclusion": "MetaDataView is a strong direct competitor for video metadata inspection. TextFaker can differentiate through a no-upload privacy promise, GPS-first layout, and simpler map-focused output.",
+      "ourBestFor": [
+        "Location-first checks on phone and camera videos.",
+        "Users who want coordinates and map links without browsing many technical fields.",
+        "Private video review where local processing matters."
+      ],
+      "competitorBestFor": [
+        "Inspecting several categories of video metadata in one report.",
+        "Checking codec, bitrate, chapters, and track fields alongside GPS.",
+        "Users whose files fit the stated web-app limit and who want a video-specific metadata report."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Video focus",
+          "ourValue": "Focused specifically on GPS coordinates from video.",
+          "competitorValue": "Focused on video metadata broadly, including GPS and technical fields.",
+          "takeaway": "MetaDataView is direct competition, but broader."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Browser-local file reading is central to the tool concept.",
+          "competitorValue": "Official page presents a web upload/select workflow and a 100 MB maximum; no-upload wording is not the headline.",
+          "takeaway": "TextFaker can lead with privacy for sensitive location data."
+        },
+        {
+          "aspect": "GPS handling",
+          "ourValue": "Shows latitude, longitude, map links, and privacy meaning.",
+          "competitorValue": "Explicitly lists GPS as a metadata category to inspect.",
+          "takeaway": "Both cover GPS; TextFaker should be more action-oriented after extraction."
+        },
+        {
+          "aspect": "Technical metadata",
+          "ourValue": "Keeps codec and track details secondary unless needed to explain GPS support.",
+          "competitorValue": "Lists creation time, codec, bitrate, chapters, and track data as core features.",
+          "takeaway": "MetaDataView is better for full video metadata analysis."
+        },
+        {
+          "aspect": "Supported containers",
+          "ourValue": "Targets MOV, MP4, M4V, 3GP, and similar phone or camera video files.",
+          "competitorValue": "Lists MP4, MOV, MKV, WebM, AVI, FLV, and M4V.",
+          "takeaway": "MetaDataView covers more general web video containers; TextFaker should cover mobile location containers deeply."
+        },
+        {
+          "aspect": "Missing metadata",
+          "ourValue": "Explains when no GPS tag exists, when social platforms stripped it, or when only non-location metadata remains.",
+          "competitorValue": "General metadata viewer output may show absence but is not framed as GPS troubleshooting.",
+          "takeaway": "TextFaker can provide clearer guidance for ordinary users."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Coordinate-first result with map links and copy controls.",
+          "competitorValue": "Metadata report style across many fields.",
+          "takeaway": "TextFaker can reduce steps for GPS-specific tasks."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "MetaDataView is the most direct web competitor because it has a video-specific page and explicitly includes GPS. TextFaker should not try to outdo every technical field; it should make the location answer easier and more private."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": [
+            "The official MetaDataView page states a maximum file size and a file selection flow. TextFaker can create stronger trust by making local processing visible before the user selects a video."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "GPS Output",
+          "paragraphs": [
+            "For GPS tasks, users usually need coordinates, a map, and confidence about whether the result came from embedded metadata. A dedicated TextFaker interface can make those elements the complete first screen."
+          ],
+          "bullets": [
+            "Decimal coordinates.",
+            "Map links.",
+            "Missing-data explanation."
+          ]
+        },
+        {
+          "title": "Coverage Tradeoff",
+          "paragraphs": [
+            "MetaDataView is better for users who also need chapters, bitrate, and track data. TextFaker is better when showing those fields would distract from the location privacy check."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "MetaDataView explicitly says its video viewer inspects GPS and creation time.",
+        "MetaDataView lists MP4, MOV, MKV, WebM, AVI, FLV, and M4V support.",
+        "MetaDataView states a 100 MB maximum file size on the video metadata page."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-exifmeta",
+      "competitorName": "ExifMeta",
+      "competitorUrl": "https://exifmeta.com/",
+      "category": "Online metadata viewer",
+      "competitorType": "Upload-based web app powered by ExifTool",
+      "shortDescription": "Free online metadata viewer for photos, videos, audio, and documents with broad format support.",
+      "ourSummary": "GPS Coordinates from Video is intentionally narrower: local video file inspection, GPS coordinates, map links, and privacy-safe guidance for missing video location metadata.",
+      "competitorSummary": "ExifMeta describes itself as a free EXIF metadata viewer for photos, videos, audio, and documents. Its public page lists 50 plus file formats, video support including MP4, AVI, MOV, MKV, WMV, FLV, 3GP, WebM, and MPEG, and says it is powered by ExifTool.",
+      "conclusion": "ExifMeta is stronger for broad metadata extraction across file types. TextFaker is stronger for private, location-first video checks where the user does not need a full ExifTool-style report.",
+      "ourBestFor": [
+        "Checking a personal video for embedded GPS without upload.",
+        "Seeing coordinates and map links immediately.",
+        "Diagnosing absent video location data in plain English."
+      ],
+      "competitorBestFor": [
+        "Broad ExifTool-backed metadata extraction in a web interface.",
+        "Mixed batches of images, videos, audio files, and documents.",
+        "Users who want a general metadata viewer instead of a single-purpose location tool."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Processing model",
+          "ourValue": "Browser-local video inspection with no upload.",
+          "competitorValue": "Public page presents upload and URL extraction workflows and says SSL encrypted and no file storage.",
+          "takeaway": "TextFaker has a simpler privacy story for sensitive video locations."
+        },
+        {
+          "aspect": "Metadata engine",
+          "ourValue": "Can use targeted browser parsing for QuickTime and ISO video location fields.",
+          "competitorValue": "States it is powered by ExifTool, a very broad metadata engine.",
+          "takeaway": "ExifMeta likely has broader metadata coverage; TextFaker can be easier to use."
+        },
+        {
+          "aspect": "File type scope",
+          "ourValue": "Video files only.",
+          "competitorValue": "Photos, videos, audio files, and documents.",
+          "takeaway": "ExifMeta is broader; TextFaker is more focused."
+        },
+        {
+          "aspect": "Video formats",
+          "ourValue": "Targets MOV, MP4, M4V, 3GP, and similar camera videos.",
+          "competitorValue": "Lists MP4, AVI, MOV, MKV, WMV, FLV, 3GP, WebM, and MPEG.",
+          "takeaway": "ExifMeta covers more containers, while TextFaker can focus on location-bearing mobile formats."
+        },
+        {
+          "aspect": "Location output",
+          "ourValue": "Coordinates, map links, and missing-GPS explanation are core outputs.",
+          "competitorValue": "Mentions GPS coordinates as part of metadata extraction, but the product is not specifically a video GPS map tool.",
+          "takeaway": "TextFaker should be more direct for location extraction."
+        },
+        {
+          "aspect": "User skill",
+          "ourValue": "Designed for non-technical users who do not know metadata tag names.",
+          "competitorValue": "General metadata output may expose many fields across many formats.",
+          "takeaway": "TextFaker can reduce cognitive load."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Before sharing a video, check whether it leaks a location.",
+          "competitorValue": "Audit all available metadata in many file types.",
+          "takeaway": "Different intent despite overlapping extraction capability."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "ExifMeta is relevant because it combines web access, broad format support, and ExifTool-backed extraction. TextFaker should compete by being narrower and more understandable for the single video GPS task."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": [
+            "ExifMeta claims SSL encryption and no file storage, but the user still interacts with an upload or URL extraction flow. TextFaker should emphasize that the selected video remains local."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Coverage",
+          "paragraphs": [
+            "ExifTool-backed extraction can be very broad, which is useful for advanced users. The TextFaker page should focus on the tags that produce a location result and hide irrelevant metadata unless it helps explain failure."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Result Design",
+          "paragraphs": [
+            "A good TextFaker result should not make users search through raw ExifTool groups. It should display the detected source, normalized coordinates, and direct map actions."
+          ],
+          "bullets": [
+            "Detected tag family.",
+            "Latitude and longitude.",
+            "Map actions.",
+            "No-location reason."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ExifMeta states support for 50 plus file formats and lists multiple video containers.",
+        "ExifMeta says it is powered by ExifTool.",
+        "ExifMeta presents upload and URL extraction options, while the proposed TextFaker tool is browser-local."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-groupdocs-metadata",
+      "competitorName": "GroupDocs.Metadata Video App",
+      "competitorUrl": "https://products.groupdocs.app/metadata/video",
+      "category": "Metadata viewer and editor",
+      "competitorType": "Server-side web app and API-backed editor",
+      "shortDescription": "Online app for viewing, editing, cleaning, and exporting video metadata properties.",
+      "ourSummary": "GPS Coordinates from Video is a read-focused local browser tool for extracting video GPS coordinates and map links without modifying files.",
+      "competitorSummary": "GroupDocs.Metadata Video App lets users upload a video, view and update metadata properties, save changes, download the resulting file, clean metadata, and export metadata. Its page states files are processed on servers and uploaded preview files are deleted after 24 hours.",
+      "conclusion": "Use TextFaker for private read-only GPS checks. Use GroupDocs.Metadata when the workflow requires online metadata editing, saving a modified file, or exporting metadata from a server-side app.",
+      "ourBestFor": [
+        "Read-only video location checks.",
+        "Avoiding upload for sensitive GPS data.",
+        "Simple map-link output for non-technical users."
+      ],
+      "competitorBestFor": [
+        "Editing video metadata properties online.",
+        "Cleaning or removing metadata from a video file.",
+        "Exporting video metadata through an app tied to a broader metadata API ecosystem."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Browser-local reading without upload.",
+          "competitorValue": "Server-side processing after upload, with deletion of preview files after 24 hours according to the official FAQ.",
+          "takeaway": "TextFaker is safer for users who do not want to transmit location-bearing videos."
+        },
+        {
+          "aspect": "Read versus edit",
+          "ourValue": "Read-only GPS coordinate viewer.",
+          "competitorValue": "Viewer and editor with save and download steps.",
+          "takeaway": "GroupDocs is better when modification is required."
+        },
+        {
+          "aspect": "Primary focus",
+          "ourValue": "Video GPS coordinates, maps, and missing metadata explanation.",
+          "competitorValue": "General video metadata properties plus cleaning, removing, and exporting metadata.",
+          "takeaway": "TextFaker is simpler for GPS lookup."
+        },
+        {
+          "aspect": "File size",
+          "ourValue": "Can be designed around browser limits and partial parsing for common videos.",
+          "competitorValue": "Official upload area states a 40 MB limit.",
+          "takeaway": "TextFaker may be able to avoid full upload limits, depending on implementation."
+        },
+        {
+          "aspect": "GPS output",
+          "ourValue": "Normalizes latitude and longitude and provides map links.",
+          "competitorValue": "Shows editable metadata fields; GPS-specific map output is not the core promise.",
+          "takeaway": "TextFaker is more location-oriented."
+        },
+        {
+          "aspect": "Platform needs",
+          "ourValue": "Any modern browser with local file access.",
+          "competitorValue": "Any modern browser, with files processed on remote servers.",
+          "takeaway": "Both are cross-platform; processing location differs."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Check a private video before sharing.",
+          "competitorValue": "Edit, clean, or export metadata online.",
+          "takeaway": "The tools serve different points in the metadata workflow."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "GroupDocs.Metadata is adjacent rather than a pure GPS competitor because it supports editing and cleaning metadata. TextFaker should stay read-only unless future product scope includes removal or rewriting."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": [
+            "The official page clearly says server-side processing is used. For location data, that gives TextFaker a meaningful privacy distinction if it keeps all parsing in the browser."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Editing Tradeoff",
+          "paragraphs": [
+            "Editing is useful when a user wants to clean a file, but it also adds risk and complexity. A coordinate viewer can remain safer and more transparent by not writing any output file."
+          ],
+          "bullets": [
+            "No accidental metadata changes.",
+            "No re-encoded video.",
+            "No save or download step needed."
+          ]
+        },
+        {
+          "title": "User Outcome",
+          "paragraphs": [
+            "GroupDocs answers what metadata fields exist and lets users change them. TextFaker should answer where the video says it was recorded and whether that location should be removed elsewhere before sharing."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "GroupDocs.Metadata Video App supports viewing and editing video metadata online.",
+        "The official page states files are processed on servers.",
+        "The official FAQ states uploaded preview files are deleted after 24 hours."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-mediainfo",
+      "competitorName": "MediaInfo",
+      "competitorUrl": "https://mediaarea.net/en/MediaInfo",
+      "category": "Media metadata inspector",
+      "competitorType": "Open-source desktop app, CLI, and library",
+      "shortDescription": "Cross-platform media inspector for technical and tag data in video and audio files.",
+      "ourSummary": "GPS Coordinates from Video offers a browser-local, no-install way to extract and interpret video location coordinates with map links.",
+      "competitorSummary": "MediaInfo is an open-source tool from MediaArea that displays technical and tag data for video and audio files. Its official page lists GUI, command-line, and library versions, multiple export formats, and support for many containers including MPEG-4 and QuickTime.",
+      "conclusion": "MediaInfo is better for engineers, archivists, and media professionals checking codec and container details. TextFaker is better for casual or privacy-focused users who only need video GPS coordinates and map links.",
+      "ourBestFor": [
+        "No-install browser checks for video location.",
+        "Users who need coordinates rather than full stream diagnostics.",
+        "Quick privacy review before sharing a video."
+      ],
+      "competitorBestFor": [
+        "Detailed media technical inspection.",
+        "Exporting structured reports for media operations or archives.",
+        "Desktop or CLI workflows with many audio and video containers."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs in a browser without installing software.",
+          "competitorValue": "Available as desktop GUI, command-line tool, library, and online test option.",
+          "takeaway": "TextFaker has lower setup friction for one-off checks."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Local browser parsing with no upload.",
+          "competitorValue": "Desktop and CLI use can be local; online test workflows may differ.",
+          "takeaway": "Both can support local workflows, but TextFaker does so without install."
+        },
+        {
+          "aspect": "Primary focus",
+          "ourValue": "GPS coordinates from video metadata.",
+          "competitorValue": "Technical and tag data for audio and video files.",
+          "takeaway": "MediaInfo is broader and more technical."
+        },
+        {
+          "aspect": "Format coverage",
+          "ourValue": "Common phone and camera video formats with likely location tags.",
+          "competitorValue": "Official page lists many containers including MPEG-4, QuickTime, Matroska, AVI, MPEG-TS, MXF, WMV, and FLV.",
+          "takeaway": "MediaInfo has much wider media coverage."
+        },
+        {
+          "aspect": "Location output",
+          "ourValue": "Coordinates and direct map links.",
+          "competitorValue": "Can display available tag data, but is not designed as a map-link GPS viewer.",
+          "takeaway": "TextFaker is more actionable for location."
+        },
+        {
+          "aspect": "Export",
+          "ourValue": "Copyable coordinates and links are likely enough for the task.",
+          "competitorValue": "Exports information as text, CSV, HTML, and other formats.",
+          "takeaway": "MediaInfo is stronger for reporting."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "A non-technical user checking one video for location leakage.",
+          "competitorValue": "A technical user diagnosing containers, streams, bitrates, codecs, and tags.",
+          "takeaway": "The tools are complementary rather than interchangeable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "MediaInfo is a mature media-inspection tool, but its strength is technical breadth. TextFaker should avoid a codec-inspector interface and present the GPS answer directly."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Local Processing",
+          "paragraphs": [
+            "MediaInfo can be fully local when installed, which is good for privacy. TextFaker can offer a local workflow without asking users to install a desktop utility."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Metadata Depth",
+          "paragraphs": [
+            "MediaInfo is valuable when users need bitrate, stream, subtitle, chapter, and container details. Those fields are usually secondary for a location privacy check."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Audience",
+          "paragraphs": [
+            "A video engineer may prefer MediaInfo. A person checking whether a phone clip includes home or travel coordinates is better served by a specialized web page."
+          ],
+          "bullets": [
+            "TextFaker audience: privacy checkers and casual users.",
+            "MediaInfo audience: technical media users and archivists."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "MediaInfo describes itself as a unified display of technical and tag data for video and audio files.",
+        "MediaInfo offers GUI, command-line, and library versions.",
+        "MediaInfo supports many containers, including MPEG-4 and QuickTime."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-exiftool",
+      "competitorName": "ExifTool",
+      "competitorUrl": "https://exiftool.org/",
+      "category": "Metadata extraction and editing tool",
+      "competitorType": "Open-source command-line app and Perl library",
+      "shortDescription": "Powerful metadata tool for reading, writing, editing, exporting, and transforming metadata across many file formats.",
+      "ourSummary": "GPS Coordinates from Video is a browser-local user-facing tool that should make the common video GPS lookup simple without requiring command-line knowledge.",
+      "competitorSummary": "ExifTool is a comprehensive metadata application and library. Official documentation says it reads, writes, and edits metadata across many formats, supports GPS metadata, reads timed metadata such as GPS tracks from MOV, MP4, M2TS, and AVI videos, and supports JSON output.",
+      "conclusion": "ExifTool is the benchmark for metadata depth and automation. TextFaker should not compete on power; it should make the common video GPS question accessible, visual, and safe for non-technical users.",
+      "ourBestFor": [
+        "People who do not want to install or run command-line tools.",
+        "Fast coordinate and map-link extraction from a single video.",
+        "Plain explanations of missing video GPS metadata."
+      ],
+      "competitorBestFor": [
+        "Advanced metadata extraction and scripting.",
+        "Reading timed GPS tracks or proprietary video metadata variants.",
+        "Writing, copying, deleting, or transforming metadata across large file sets."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Ease of use",
+          "ourValue": "Browser UI with location-first output.",
+          "competitorValue": "Command-line application and Perl library with many options.",
+          "takeaway": "TextFaker is easier for casual users."
+        },
+        {
+          "aspect": "Capability depth",
+          "ourValue": "Focused parser for practical video location tags and map output.",
+          "competitorValue": "Very broad metadata reader, writer, and editor with tens of thousands of tags.",
+          "takeaway": "ExifTool is far more powerful."
+        },
+        {
+          "aspect": "Video GPS support",
+          "ourValue": "Best for static embedded coordinates from common phone and camera videos, with clear messaging for unsupported cases.",
+          "competitorValue": "Official page documents timed GPS metadata from MOV, MP4, M2TS, and AVI videos, and QuickTime tag references include many GPS variants.",
+          "takeaway": "ExifTool is stronger for advanced or unusual video GPS structures."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Local browser processing with no upload or install.",
+          "competitorValue": "Local command-line processing after installation.",
+          "takeaway": "Both can keep files local; TextFaker removes setup friction."
+        },
+        {
+          "aspect": "Editing",
+          "ourValue": "Read-only by design for safety and simplicity.",
+          "competitorValue": "Can read, write, copy, and delete metadata.",
+          "takeaway": "ExifTool is better when the file must be changed."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Human-readable coordinates and map links.",
+          "competitorValue": "Flexible output including text, HTML, XML, and JSON.",
+          "takeaway": "ExifTool is better for automation; TextFaker is better for immediate map use."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Open one video and answer where it was recorded, if known.",
+          "competitorValue": "Batch, script, repair, convert, or deeply inspect metadata across files.",
+          "takeaway": "TextFaker should be a friendly front door, not a replacement for ExifTool."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "ExifTool is the strongest technical reference and competitor. It is also too powerful for many users who only need one coordinate from one video."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Coverage",
+          "paragraphs": [
+            "ExifTool documents both regular QuickTime GPS coordinates and timed GPS tracks. TextFaker should be clear about its supported scope and avoid implying that every proprietary dashcam or action-camera GPS track will be parsed."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Safety",
+          "paragraphs": [
+            "A read-only browser viewer avoids accidental metadata edits. ExifTool can edit and delete metadata, which is useful but requires care."
+          ],
+          "bullets": [
+            "TextFaker should not modify the selected video.",
+            "TextFaker should show when a result is unavailable rather than guessing."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The most honest comparison is simplicity versus power. TextFaker can use official metadata standards and ExifTool behavior as research guidance while presenting a much smaller user surface."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "ExifTool officially supports reading, writing, and editing metadata.",
+        "ExifTool documents timed GPS extraction from MOV, MP4, M2TS, and AVI videos.",
+        "ExifTool QuickTime tag references include location.ISO6709 and many timed GPS metadata variants."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-ffprobe",
+      "competitorName": "FFprobe",
+      "competitorUrl": "https://ffmpeg.org/ffprobe.html",
+      "category": "Media probing utility",
+      "competitorType": "Open-source command-line developer tool",
+      "shortDescription": "FFmpeg companion utility for probing multimedia files and printing stream, format, and metadata information.",
+      "ourSummary": "GPS Coordinates from Video translates video location metadata into a browser UI with coordinates, map links, and missing-location guidance.",
+      "competitorSummary": "FFprobe gathers information from multimedia streams and prints it in human-readable and machine-readable formats. Official documentation says metadata tags in containers and streams are recognized and printed in format or stream sections, with output writers including JSON and XML.",
+      "conclusion": "FFprobe is best for developers and automated media pipelines. TextFaker is better for users who want a local browser answer to a GPS privacy question without learning FFmpeg commands.",
+      "ourBestFor": [
+        "No-command video GPS lookup.",
+        "Coordinate normalization and map-link output.",
+        "Explaining absent location metadata to ordinary users."
+      ],
+      "competitorBestFor": [
+        "Developer scripts and CI media checks.",
+        "Machine-readable probing of stream and container metadata.",
+        "Users already working inside an FFmpeg workflow."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "User interface",
+          "ourValue": "Browser UI designed around coordinates and maps.",
+          "competitorValue": "Command-line utility with text and structured output writers.",
+          "takeaway": "TextFaker is more approachable for non-developers."
+        },
+        {
+          "aspect": "Metadata model",
+          "ourValue": "Looks for location-bearing video metadata and presents normalized GPS output.",
+          "competitorValue": "Prints available container and stream metadata tags, including format and stream sections.",
+          "takeaway": "FFprobe exposes data; TextFaker interprets it for GPS."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Manual single-file browser workflow.",
+          "competitorValue": "Strong scriptability with JSON, XML, CSV, INI, flat, and text output modes.",
+          "takeaway": "FFprobe is better for pipelines."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Local browser processing with no upload.",
+          "competitorValue": "Local command-line probing after installation.",
+          "takeaway": "Both can keep files local, but TextFaker avoids install and shell usage."
+        },
+        {
+          "aspect": "GPS depth",
+          "ourValue": "Focused on common camera video location fields and user-facing map links.",
+          "competitorValue": "Can print metadata tags that FFmpeg recognizes, but is not a GPS-specific parser or map viewer.",
+          "takeaway": "TextFaker can be clearer for location even if FFprobe is more general."
+        },
+        {
+          "aspect": "Missing metadata",
+          "ourValue": "Explains why no coordinates were found.",
+          "competitorValue": "Typically returns only the fields present or recognized by the probe command.",
+          "takeaway": "TextFaker can add user guidance that FFprobe leaves to the operator."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Personal video privacy check in a browser.",
+          "competitorValue": "Developer media inspection and automated metadata extraction.",
+          "takeaway": "The tools serve different skill levels."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "FFprobe is a low-level probing tool. It is excellent when a user can write commands and parse output, but it does not provide a GPS-specific user experience."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Output",
+          "paragraphs": [
+            "FFprobe can emit JSON and other machine-readable formats, which is ideal for scripts. TextFaker should emit a human-readable answer first, with raw fields available only when useful."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "GPS Interpretation",
+          "paragraphs": [
+            "A metadata tag printed by FFprobe may still require a user to know whether it is a location, how it is encoded, and how to open it on a map. TextFaker can handle that translation."
+          ],
+          "bullets": [
+            "Normalize coordinate strings.",
+            "Label coordinate source.",
+            "Open maps directly."
+          ]
+        },
+        {
+          "title": "Audience",
+          "paragraphs": [
+            "FFprobe belongs in developer, media engineering, and automation workflows. TextFaker should target users who have a file and a question, not a command line."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "FFprobe documentation says it gathers information from multimedia streams.",
+        "FFprobe documentation says container and stream metadata tags are printed in corresponding sections.",
+        "FFprobe supports JSON and XML writers, making it strong for automation but not a map-oriented GPS viewer."
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-vs-dashcam-viewer",
+      "competitorName": "Dashcam Viewer",
+      "competitorUrl": "https://dashcamviewer.com/",
+      "category": "GPS video player",
+      "competitorType": "Desktop dashcam analysis app",
+      "shortDescription": "Dashcam video player that synchronizes footage with route maps, vehicle metrics, geotags, and GPS export.",
+      "ourSummary": "GPS Coordinates from Video is a browser-local metadata viewer for extracting a video location coordinate from common phone and camera files.",
+      "competitorSummary": "Dashcam Viewer is specialized for dashcam footage. Its official page describes map displays for routes, vehicle metrics while video plays, GPS data export, geotag markers, trip lists, and dashcam-oriented review features.",
+      "conclusion": "Dashcam Viewer is better for route playback and incident review from supported dashcams. TextFaker is better for quick GPS-coordinate checks on ordinary phone or camera videos without installing a desktop app.",
+      "ourBestFor": [
+        "Checking a single MOV, MP4, M4V, or 3GP video for embedded location.",
+        "Copying coordinates and opening a map link quickly.",
+        "Privacy review before sharing a non-dashcam video."
+      ],
+      "competitorBestFor": [
+        "Reviewing dashcam trips with synchronized route maps.",
+        "Exporting GPS tracks and using geotag markers.",
+        "Analyzing driving footage with speed, route, event, and trip context."
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Video domain",
+          "ourValue": "General phone and camera videos with embedded location metadata.",
+          "competitorValue": "Dashcam and driving footage with GPS, speed, route, and trip context.",
+          "takeaway": "Dashcam Viewer is specialized for vehicle video workflows."
+        },
+        {
+          "aspect": "GPS model",
+          "ourValue": "Focused on extracting coordinates from video metadata and showing map links.",
+          "competitorValue": "Displays route maps and current vehicle position while the video plays.",
+          "takeaway": "Dashcam Viewer is stronger for GPS tracks; TextFaker is simpler for single-location checks."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs in the browser with no desktop app install.",
+          "competitorValue": "Desktop software workflow with try and buy paths on the official site.",
+          "takeaway": "TextFaker has lower setup friction."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Latitude, longitude, source tag, and map links.",
+          "competitorValue": "Animated maps, route lines, geotags, trip lists, and GPS export formats.",
+          "takeaway": "Dashcam Viewer offers richer trip analysis."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Local browser parsing with no upload.",
+          "competitorValue": "Desktop app workflow keeps source videos local unless the user uses external services or sharing separately.",
+          "takeaway": "Both can avoid uploading, but TextFaker is lighter."
+        },
+        {
+          "aspect": "Missing GPS",
+          "ourValue": "Explains missing metadata and common causes for phone, camera, edited, and shared videos.",
+          "competitorValue": "If dashcam GPS data is absent or unsupported, map and route features may not be useful.",
+          "takeaway": "TextFaker can be clearer for general video users."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Open one personal video and check whether it contains location.",
+          "competitorValue": "Load multiple driving clips and review an event or trip with route data.",
+          "takeaway": "Dashcam Viewer is not a replacement for a simple GPS-from-video web tool."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Fit",
+          "paragraphs": [
+            "Dashcam Viewer is adjacent because it visualizes GPS from video, but it solves a different problem: route playback and driving analysis. TextFaker should remain a quick metadata check for ordinary video files."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "GPS Tracks",
+          "paragraphs": [
+            "Dashcam footage often contains continuous route data. A TextFaker GPS coordinates tool can acknowledge that some videos have timed GPS tracks while focusing on extracting the practical coordinate fields it supports."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Output Difference",
+          "paragraphs": [
+            "Dashcam Viewer turns GPS into a trip experience with route maps and geotags. TextFaker should turn GPS into a concise privacy answer: coordinates, map link, and whether sharing the video may reveal a place."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Audience",
+          "paragraphs": [
+            "Drivers, insurers, and incident reviewers may prefer Dashcam Viewer. Users checking whether a personal clip exposes a location should not need a full dashcam analysis suite."
+          ],
+          "bullets": [
+            "Dashcam Viewer: route analysis.",
+            "TextFaker: coordinate lookup and privacy check."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Dashcam Viewer describes map display for route and current position while viewing footage.",
+        "Dashcam Viewer supports GPS export and geotag markers according to the official page.",
+        "Dashcam Viewer is specialized for driving footage, not generic phone video metadata lookup."
+      ]
+    }
+  ],
+  "description": "GPS Coordinates from Video reads MOV, MP4, M4V, 3GP, AVI, MKV, WebM, MPEG, TS, and related video metadata in your browser to show latitude, longitude, map links, and missing location notes.",
+  "helperSections": [
+    {
+      "title": "What video GPS metadata can contain",
+      "paragraphs": [
+        "Phone and camera videos usually do not store location in the same EXIF GPS fields used by JPEG photos. MOV, MP4, M4V, and 3GP files commonly carry location in QuickTime or ISO base media metadata boxes, with iPhone-style files often using a location string based on ISO 6709. The browser scanner also accepts common containers such as AVI, MKV, WebM, MPEG, TS, MTS, M2TS, WMV, FLV, and OGV when they contain readable coordinate strings.",
+        "Some action cameras, dashcams, and mapping cameras also write timed GPS samples or vendor telemetry, so a result may represent the whole clip, the first readable point, or a detected track depending on which metadata is present."
+      ],
+      "bullets": [
+        "QuickTime metadata keys such as com.apple.quicktime.location.ISO6709 or location.ISO6709.",
+        "Legacy UserData or ItemList GPSCoordinates values, including the \u0000a9xyz tag used by some QuickTime files.",
+        "Optional altitude, horizontal accuracy, location name, creation date, camera make, and model when those fields are stored.",
+        "Timed GPS tracks such as CAMM, GoPro, DJI, Garmin, dashcam, or action-camera telemetry should be labeled separately from a single clip location."
+      ]
+    },
+    {
+      "title": "How to use the coordinates",
+      "paragraphs": [
+        "Decimal degrees should be the primary output because map apps, spreadsheets, GIS tools, and field reports accept signed latitude and longitude directly. The raw stored value should stay visible beside the normalized coordinate so technical users can verify how the location was encoded."
+      ],
+      "bullets": [
+        "Positive latitude is north; negative latitude is south.",
+        "Positive longitude is east; negative longitude is west.",
+        "ISO 6709 strings can include latitude, longitude, optional altitude, and a trailing slash.",
+        "Map links should use the normalized decimal latitude and longitude, not the raw tag text."
+      ]
+    },
+    {
+      "title": "When missing metadata is normal",
+      "paragraphs": [
+        "A no-location result is common with videos because many files are exports rather than original camera captures. Social apps, editors, transcoders, and cloud downloads can remove or rewrite QuickTime metadata even when the original clip had a location."
+      ],
+      "bullets": [
+        "Location services were disabled for the camera app or recording device.",
+        "The clip was sent through a messenger, social platform, cloud export, or video editor that stripped metadata.",
+        "The file is a screen recording, trimmed export, compressed copy, or re-encoded version without the original metadata boxes.",
+        "The device stored GPS as proprietary timed telemetry that a basic QuickTime metadata pass cannot decode.",
+        "The camera had no GPS fix at the time of recording."
+      ]
+    },
+    {
+      "title": "Privacy checks before sharing",
+      "paragraphs": [
+        "Video GPS metadata can reveal where a clip was recorded even when no location appears in the frame. For home, school, workplace, trip, or field-report footage, checking the original file before sharing is the safest first step.",
+        "Reading the file locally in the browser matters because video files are often larger and more sensitive than photos."
+      ],
+      "bullets": [
+        "Show a clear privacy note that selected files are read in the browser when implemented client-side.",
+        "Do not send map lookups automatically; create map links only after coordinates are found.",
+        "Explain that viewing coordinates does not remove them from the video.",
+        "Warn that missing headline GPS does not guarantee every proprietary telemetry stream is absent."
+      ]
+    },
+    {
+      "title": "How this differs from the photo tool",
+      "paragraphs": [
+        "GPS Coordinates from Photo can focus on EXIF GPS fields in still images. GPS Coordinates from Video needs a different parser because the most useful location is usually stored in QuickTime or ISO media metadata boxes and may be attached to the file or to timed metadata tracks."
+      ],
+      "bullets": [
+        "Keep the video tool separate so users searching for MOV, MP4, iPhone video, or camera clip metadata land on video-specific guidance.",
+        "Reuse coordinate formatting, copy buttons, and map link helpers from the photo workflow where possible.",
+        "Avoid promising EXIF-only behavior for videos, because EXIF is not the normal primary metadata container for MP4 or MOV location.",
+        "Treat route extraction as an advanced video feature, not the same as a single photo geotag."
+      ]
+    },
+    {
+      "title": "Output users expect",
+      "paragraphs": [
+        "Broad metadata viewers and desktop utilities usually show a large technical table. This page should lead with the location answer first, then offer expandable technical tags for users who need audit-level detail."
+      ],
+      "bullets": [
+        "Latitude and longitude in decimal degrees.",
+        "Optional degrees-minutes-seconds format for copying into reports.",
+        "Source tag name and raw stored coordinate string.",
+        "Google Maps, Apple Maps, and geo URI links when a valid coordinate is available.",
+        "Missing-location explanation that does not count as a successful use."
+      ]
+    }
+  ],
+  "helperTitle": "Video GPS Metadata Guide",
+  "intro": [
+    "GPS Coordinates from Video checks phone and camera clips for embedded video GPS metadata directly in your browser.",
+    "Drop a MOV, MP4, M4V, 3GP, AVI, MKV, WebM, MPEG, TS, or related video to see latitude, longitude, altitude when present, coordinate formats, and map links for verification."
+  ],
+  "keywords": [
+    "gps coordinates from video",
+    "extract gps coordinates from video",
+    "video gps metadata viewer",
+    "mov gps metadata",
+    "mp4 location metadata",
+    "iphone video location metadata",
+    "quicktime gps coordinates",
+    "video geotag viewer",
+    "3gp gps metadata"
+  ],
+  "name": "GPS Coordinates from Video",
+  "openSourceAlternatives": [
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-exif-pro",
+      "primaryKeyword": "Open Source Alternatives to EXIF.pro",
+      "proprietaryName": "EXIF.pro",
+      "proprietaryUrl": "https://exif.pro/",
+      "category": "Browser-local metadata viewers",
+      "proprietaryType": "Hosted browser-local EXIF and video metadata viewer",
+      "shortDescription": "A focused video GPS coordinate alternative to a broader image and video metadata viewer.",
+      "ourSummary": "GPS Coordinates from Video is a focused browser workflow for selecting one video, reading embedded location metadata when it exists, and showing map-ready coordinates without asking users to scan a full technical metadata report.",
+      "proprietarySummary": "EXIF.pro is a hosted metadata viewer for images and videos that emphasizes client-side processing, broad media support, and general metadata analysis for photographers, developers, and investigators.",
+      "bestForOurTool": "Use GPS Coordinates from Video when the job is one video file and the user only needs GPS coordinates, coordinate formats, map links, and a clear missing-location explanation.",
+      "bestForProprietaryTool": "Use EXIF.pro when the user wants a wider image-and-video metadata report with camera details, timestamps, codecs, dimensions, and broader file analysis.",
+      "researchNotes": [
+        "EXIF.pro states that image and video files are processed locally in the browser and lists MP4, MOV, AVI, WebM, MKV, and FLV-style video support.",
+        "Its page emphasizes broad metadata analysis, while our tool should keep the result centered on video location metadata and map actions.",
+        "This alternative page should not claim TextFaker is open source; the correct claim is browser-based, open-standard-focused, and intentionally narrower."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based and open-standard-focused; public source status is not claimed.",
+          "proprietaryValue": "Hosted product page with private implementation details."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Runs as a focused web tool for one video location check.",
+          "proprietaryValue": "Runs as a broader hosted browser metadata viewer."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Free successful uses, then one lifetime unlock for all TextFaker tools.",
+          "proprietaryValue": "Official page presents the viewer as free at the time of research."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed for browser-local file reading and no server upload requirement for the GPS check.",
+          "proprietaryValue": "Official page also emphasizes client-side processing for selected files."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Best as a direct coordinate viewer for one video file.",
+          "competitorValue": "Best as a broad image and video metadata analyzer.",
+          "takeaway": "The open alternative angle is focus, not breadth."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Open-standard-focused workflow without a public-source claim.",
+          "competitorValue": "Hosted product with implementation details controlled by the service owner.",
+          "takeaway": "Be precise: browser-based is not the same as open source."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Open the page, choose a video, and read the location result.",
+          "competitorValue": "Open the hosted app and use the larger metadata viewer.",
+          "takeaway": "Both avoid desktop installation; our page should be faster for the single GPS question."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Coordinates, DMS formatting, altitude when present, and map links.",
+          "competitorValue": "Video metadata, image metadata, codec details, dimensions, timestamps, and file properties.",
+          "takeaway": "Use the broader viewer when non-location metadata matters."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only coordinate inspection; no rewrite or metadata cleaning.",
+          "competitorValue": "Primarily viewer-oriented metadata inspection, not a dedicated GPS rewriting workflow.",
+          "takeaway": "Neither replaces a full metadata editor when coordinates must be written back."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use our tool for recurring video GPS checks and quick map handoff.",
+          "competitorValue": "Keep EXIF.pro for broader file audits across media types.",
+          "takeaway": "A partial migration is the practical recommendation."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "GPS Coordinates from Video fits users who search for an open-source alternative because they often want less setup, fewer uploads, and a clearer data-control story. The honest positioning is browser-based and open-standard-focused, not a claim that TextFaker publishes this tool as open source.",
+            "Compared with EXIF.pro, the page should make the narrow job obvious: find location metadata in a video and turn it into coordinates and map links."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "EXIF.pro covers broad image and video metadata inspection. GPS Coordinates from Video should not try to match every codec, container, camera, or forensic field.",
+            "The useful parity is the location layer: GPS coordinates, altitude if present, coordinate formatting, and a normal explanation when a video has no readable location metadata."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Setup, and Pricing",
+          "paragraphs": [
+            "Both workflows can avoid installing desktop software. Our value is the smaller result surface and the shared lifetime unlock model across TextFaker tools.",
+            "For sensitive original videos, the page should continue to explain that browser-local reading is preferable to uploading files when location metadata may reveal home, workplace, school, or travel routes."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video as the everyday check when the question is only whether a clip has location coordinates. Keep EXIF.pro or a similar broad viewer for fuller metadata audits across photos, videos, and technical file details."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-metadatag",
+      "primaryKeyword": "Open Source Alternatives to MetadataG",
+      "proprietaryName": "MetadataG",
+      "proprietaryUrl": "https://www.metadatag.com/",
+      "category": "Browser-local metadata viewers",
+      "proprietaryType": "Hosted browser-local multi-file metadata extractor",
+      "shortDescription": "A focused alternative to a general browser-local metadata extractor for many file types.",
+      "ourSummary": "GPS Coordinates from Video keeps the workflow tied to video location fields instead of presenting every metadata group from images, audio, documents, and media files.",
+      "proprietarySummary": "MetadataG is a browser-local metadata extractor that covers multiple file categories and is useful when the user wants a general file metadata report.",
+      "bestForOurTool": "Use GPS Coordinates from Video when a user has one MOV, MP4, M4V, or 3GP clip and wants map-ready coordinates quickly.",
+      "bestForProprietaryTool": "Use MetadataG when the user wants a broader local metadata report for several file types or needs more than video location data.",
+      "researchNotes": [
+        "MetadataG was identified in the comparison research as a browser-local file metadata extractor for images, audio, video, PDFs, and documents.",
+        "The useful differentiation is not privacy alone because both workflows can be browser-local; it is the focused GPS result and map handoff.",
+        "The page should acknowledge that a broad metadata report can be better for audits while our tool is better for repeated coordinate checks."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Open-standard-focused video GPS workflow; public source status is not claimed.",
+          "proprietaryValue": "Hosted tool with service-owned implementation."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Single-purpose page for video GPS metadata.",
+          "proprietaryValue": "General metadata viewer page for many file categories."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Free successful uses and one shared lifetime unlock.",
+          "proprietaryValue": "Current usage and limits should be checked from the official service."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed around browser-local parsing for selected video files.",
+          "proprietaryValue": "Positioned as a browser-local metadata extraction workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Alternative for users who only need video GPS metadata.",
+          "competitorValue": "General metadata extractor for many file types.",
+          "takeaway": "Pick by scope: one video coordinate question or broad metadata inventory."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Open standards and browser APIs, without claiming public source.",
+          "competitorValue": "Privately operated hosted product.",
+          "takeaway": "The comparison should avoid unsupported license claims."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "No install; select a video and read the coordinate result.",
+          "competitorValue": "No install; select a file and inspect a broader report.",
+          "takeaway": "Both are lightweight, but the result surface differs."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Location result, coordinate formats, and map links.",
+          "competitorValue": "Broader metadata groups across file types.",
+          "takeaway": "Our tool is intentionally not a full metadata browser."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only; no video metadata rewrite.",
+          "competitorValue": "General extraction workflow, not necessarily a GPS writer.",
+          "takeaway": "Use a dedicated editor when the output must be a modified video."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Move location checks to our focused tool.",
+          "competitorValue": "Keep MetadataG for broad file metadata reviews.",
+          "takeaway": "Partial migration avoids losing broad audit capability."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "A user looking for open-source alternatives to MetadataG may be trying to avoid opaque upload workflows or oversized metadata tools. GPS Coordinates from Video should meet that intent by narrowing the task and explaining the local browser workflow.",
+            "The page should not frame MetadataG negatively. It should explain that a focused result is easier when the only question is where the video was recorded."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "MetadataG-style viewers are useful for many metadata categories. GPS Coordinates from Video should cover only the video location layer and make missing GPS data a normal, non-billable result.",
+            "That narrower coverage is a feature for repeated coordinate checks but a limitation for forensic or multi-file audits."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Control, and Setup",
+          "paragraphs": [
+            "The best comparison is not upload versus local processing; it is clarity of output. Our tool should show coordinates, DMS values, map buttons, and source notes without requiring users to inspect raw tags."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video when video location is the repeated workflow. Keep a broad metadata extractor available when files contain other metadata questions such as author fields, codecs, document properties, or camera diagnostics."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-metadata2go",
+      "primaryKeyword": "Open Source Alternatives to Metadata2Go",
+      "proprietaryName": "Metadata2Go",
+      "proprietaryUrl": "https://www.metadata2go.com/",
+      "category": "Hosted metadata viewers",
+      "proprietaryType": "Upload-based multi-file metadata viewer",
+      "shortDescription": "A browser-focused alternative to a hosted metadata checker for videos and many other file types.",
+      "ourSummary": "GPS Coordinates from Video avoids general file-analysis noise and focuses on whether a selected video contains usable GPS coordinates.",
+      "proprietarySummary": "Metadata2Go is a hosted metadata viewer for many file types, including videos, documents, images, and other files where users want a metadata report.",
+      "bestForOurTool": "Use GPS Coordinates from Video when location metadata is the only output needed and a server upload should be avoided where possible.",
+      "bestForProprietaryTool": "Use Metadata2Go when a file type or metadata category is broader than video GPS and a hosted report is acceptable.",
+      "researchNotes": [
+        "Metadata2Go's official page presents the service as an online metadata checker for files including video EXIF-style metadata.",
+        "The service is broader than our video GPS tool and can be useful when users need a general metadata inventory.",
+        "Our tool should be more attractive for sensitive location checks because it can keep the workflow centered on local parsing and clear map output."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based and open-standard-focused; no public source claim.",
+          "proprietaryValue": "Hosted proprietary-style service."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Runs in the browser for a single video coordinate result.",
+          "proprietaryValue": "Hosted upload-based metadata report workflow."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker lifetime unlock after free successful uses.",
+          "proprietaryValue": "Official limits and commercial model should be checked on the service."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed to avoid upload for the GPS check.",
+          "proprietaryValue": "Hosted processing is acceptable for non-sensitive general files but may not be ideal for precise location data."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Focused replacement for video GPS checks.",
+          "competitorValue": "General metadata viewer for many file categories.",
+          "takeaway": "Use our tool when location is the only question."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Open-standard-oriented browser workflow.",
+          "competitorValue": "Privately operated hosted service.",
+          "takeaway": "Open-source alternative copy must stay factual."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "No install and no broad report setup.",
+          "competitorValue": "No install but hosted processing is part of the workflow.",
+          "takeaway": "The practical setup difference is file handling and result scope."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Coordinates, altitude when present, DMS, and map links.",
+          "competitorValue": "Metadata report across many file types and fields.",
+          "takeaway": "The broader service wins when users need more than location."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only location inspection.",
+          "competitorValue": "Metadata viewing rather than a focused video GPS editor.",
+          "takeaway": "Neither page should be sold as a full geotag-writing workflow."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use for sensitive or repeated video location checks.",
+          "competitorValue": "Keep for general metadata reports.",
+          "takeaway": "A two-tool workflow is realistic."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "Metadata2Go is useful when the user wants one hosted place to inspect metadata from many file types. GPS Coordinates from Video should be presented as the smaller alternative for a narrower job.",
+            "That focus matters because GPS metadata can expose precise real-world places and users often want the answer without a general upload-based report."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "The feature overlap is metadata viewing, not the full file-type breadth. GPS Coordinates from Video should not promise document metadata, PDF metadata, audio tags, or image EXIF coverage.",
+            "It should provide a better GPS-specific result: decimal coordinates, DMS, altitude, and map destinations."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data and Pricing",
+          "paragraphs": [
+            "A local browser result is especially valuable for private videos. The TextFaker pricing model should stay generic: free successful uses per tool and one lifetime unlock for all tools."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Move video location checks to GPS Coordinates from Video. Keep Metadata2Go for broad file metadata reviews where hosted processing and multi-format coverage are acceptable."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-metadataview-video-metadata-viewer",
+      "primaryKeyword": "Open Source Alternatives to MetaDataView Video Metadata Viewer",
+      "proprietaryName": "MetaDataView Video Metadata Viewer",
+      "proprietaryUrl": "https://metadataview.com/view/videos",
+      "category": "Video metadata viewers",
+      "proprietaryType": "Dedicated online video metadata viewer",
+      "shortDescription": "A GPS-first alternative to a dedicated online video metadata report.",
+      "ourSummary": "GPS Coordinates from Video is optimized around location metadata and map actions rather than a full video metadata table.",
+      "proprietarySummary": "MetaDataView Video Metadata Viewer is a dedicated video metadata viewer that presents video properties such as GPS, creation time, codec, bitrate, chapters, and track information.",
+      "bestForOurTool": "Use GPS Coordinates from Video when the user wants the location answer first and does not want to inspect all video technical fields.",
+      "bestForProprietaryTool": "Use MetaDataView Video Metadata Viewer when codec, track, bitrate, chapter, and broader media metadata details are part of the question.",
+      "researchNotes": [
+        "The comparison research identified MetaDataView as a video-specific metadata viewer with GPS and technical media fields.",
+        "The page should position our tool as a location-first alternative rather than a universal replacement.",
+        "This is one of the closest direct competitors because both workflows are about video metadata rather than photo EXIF."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Open-standard-focused GPS result; no public-source claim.",
+          "proprietaryValue": "Hosted video metadata viewer with private implementation."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Browser page for one video GPS lookup.",
+          "proprietaryValue": "Hosted video metadata viewer page."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Free successful uses plus one all-tools lifetime unlock.",
+          "proprietaryValue": "Current service pricing or limits should be verified from the official site."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed around local file parsing for sensitive location checks.",
+          "proprietaryValue": "Hosted workflow details should be reviewed before uploading sensitive originals."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Best for fast GPS coordinate extraction.",
+          "competitorValue": "Best for a wider video metadata report.",
+          "takeaway": "This is a close category match with different depth."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-oriented browser utility.",
+          "competitorValue": "Hosted proprietary-style viewer.",
+          "takeaway": "Do not imply either tool is open source without proof."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "No installation and a direct map-ready output.",
+          "competitorValue": "No installation and a fuller table-style report.",
+          "takeaway": "Choose based on whether the user wants answer-first or audit-first."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Location fields and map destinations.",
+          "competitorValue": "GPS plus video technical fields and track data.",
+          "takeaway": "The competitor has broader metadata depth."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only coordinate viewer.",
+          "competitorValue": "Viewer-oriented workflow for metadata inspection.",
+          "takeaway": "Neither is positioned as a full video geotag editor."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use for location checks before sharing or mapping a clip.",
+          "competitorValue": "Keep for technical metadata audits.",
+          "takeaway": "GPS-first and metadata-audit workflows can coexist."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "For users searching alternatives to a dedicated video metadata viewer, GPS Coordinates from Video should sell a smaller workflow: open one clip, read video location metadata, and get map actions.",
+            "The alternative framing works best when the user does not need codec, bitrate, chapter, or detailed stream analysis."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "A dedicated video metadata viewer can expose more fields than our tool. GPS Coordinates from Video should be explicit that it does not replace technical media inspection.",
+            "The value is a better location result surface for ordinary users who do not want to inspect raw tag names."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data and Setup",
+          "paragraphs": [
+            "The setup comparison is light for both tools. The deciding factor is whether the selected video should stay in a local browser workflow and whether the user wants an immediate GPS answer."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video for the common location-check workflow. Keep a fuller video metadata viewer in reserve for media engineering, encoding, or archive tasks."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-exifmeta",
+      "primaryKeyword": "Open Source Alternatives to ExifMeta",
+      "proprietaryName": "ExifMeta",
+      "proprietaryUrl": "https://exifmeta.com/",
+      "category": "Online metadata viewers",
+      "proprietaryType": "Hosted ExifTool-powered metadata viewer",
+      "shortDescription": "A video GPS coordinate alternative to a broad ExifTool-powered online metadata viewer.",
+      "ourSummary": "GPS Coordinates from Video keeps the user out of raw metadata tables and focuses on the fields that answer where a video was recorded.",
+      "proprietarySummary": "ExifMeta is an online metadata viewer for photos, videos, audio files, and documents, with broad format support and ExifTool-style extraction.",
+      "bestForOurTool": "Use GPS Coordinates from Video when the task is video location lookup and map handoff.",
+      "bestForProprietaryTool": "Use ExifMeta when the task is inspecting many metadata fields across photos, videos, audio, and documents.",
+      "researchNotes": [
+        "ExifMeta's official page describes metadata extraction for videos and many other file types.",
+        "The comparison should acknowledge that ExifMeta is broader and can be useful for audits.",
+        "Our page should focus on ease of reading the coordinate result and explaining missing video GPS metadata."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based and standards-focused; no public repository claim.",
+          "proprietaryValue": "Hosted service using a broad metadata engine."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "One web page for video location metadata.",
+          "proprietaryValue": "Hosted multi-format metadata viewer."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Free successful uses and shared lifetime unlock.",
+          "proprietaryValue": "Official page presents a free online viewer at the time of research."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed to avoid upload for the coordinate check.",
+          "proprietaryValue": "Hosted workflow should be evaluated before using sensitive videos."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Open-standard-focused alternative for video GPS only.",
+          "competitorValue": "Broad ExifTool-powered metadata viewer.",
+          "takeaway": "Choose by whether broad raw fields are useful or distracting."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Transparent about no public-source claim.",
+          "competitorValue": "Hosted product with service-owned implementation.",
+          "takeaway": "Avoid unsupported open-source language for either product."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Browser-only, no desktop tool.",
+          "competitorValue": "Hosted browser workflow.",
+          "takeaway": "Both avoid install; result design is the difference."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Video GPS, DMS, altitude, and map links.",
+          "competitorValue": "Many metadata categories and many file types.",
+          "takeaway": "ExifMeta wins for breadth; our tool wins for directness."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only and map-oriented.",
+          "competitorValue": "Viewer/extractor workflow rather than a simple GPS map handoff.",
+          "takeaway": "Use a writer/editor if metadata must be changed."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use for one-click style location checks.",
+          "competitorValue": "Keep for broad metadata extraction.",
+          "takeaway": "The practical migration is task-based."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "ExifMeta is broader than our intended tool, so the best open-source-alternative angle is simplicity. GPS Coordinates from Video should be the option when users only care about video GPS coordinates.",
+            "This matters for non-technical users who do not know which raw QuickTime or container tag contains the location."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "ExifMeta can expose many fields across many formats. Our tool should not chase this breadth.",
+            "The useful parity is reading a video file, detecting location metadata when present, and explaining why a clip may not include location."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Setup, and Pricing",
+          "paragraphs": [
+            "The TextFaker value proposition should stay practical: a focused browser page, one free successful use before signup, another after signup, and one payment for unlimited tool uses."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video for the repeated location task and keep ExifMeta for occasional full metadata inspection."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-groupdocs-metadata-video-app",
+      "primaryKeyword": "Open Source Alternatives to GroupDocs.Metadata Video App",
+      "proprietaryName": "GroupDocs.Metadata Video App",
+      "proprietaryUrl": "https://products.groupdocs.app/metadata/video",
+      "category": "Metadata viewers and editors",
+      "proprietaryType": "Server-side video metadata viewer and editor",
+      "shortDescription": "A local browser GPS viewer alternative to a hosted metadata editing and cleanup app.",
+      "ourSummary": "GPS Coordinates from Video is read-only and location-first, which makes it safer and simpler for checking where a clip claims to be recorded.",
+      "proprietarySummary": "GroupDocs.Metadata Video App is a hosted metadata product for viewing, editing, cleaning, and exporting metadata properties in video files.",
+      "bestForOurTool": "Use GPS Coordinates from Video when no metadata rewrite is needed and the user only wants coordinate output.",
+      "bestForProprietaryTool": "Use GroupDocs.Metadata Video App when the task includes editing, cleaning, or exporting metadata properties rather than only reading location.",
+      "researchNotes": [
+        "GroupDocs positions its metadata video app around viewing, editing, cleaning, and exporting metadata.",
+        "Our tool should not claim editing parity; it is intentionally read-only.",
+        "This comparison is useful because users searching alternatives may want a lighter viewer before using a heavier editor."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Open-standard-focused browser viewer with no source license claim.",
+          "proprietaryValue": "Commercial hosted product and developer API ecosystem."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Browser-local-style coordinate check.",
+          "proprietaryValue": "Hosted app and API-backed metadata workflow."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "One lifetime payment unlocks all TextFaker tools after free successful uses.",
+          "proprietaryValue": "Commercial GroupDocs ecosystem; current limits should be verified from official pages."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Avoids upload for the focused GPS check.",
+          "proprietaryValue": "Hosted processing can be appropriate for editing but should be evaluated for sensitive originals."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Alternative for reading video GPS only.",
+          "competitorValue": "Fuller metadata viewing and editing workflow.",
+          "takeaway": "Do not use a heavy editor when a read-only answer is enough."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser standards and focused parsing.",
+          "competitorValue": "Proprietary hosted and API-backed tooling.",
+          "takeaway": "This is a lightweight alternative, not a feature clone."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Select a file and read the coordinate result.",
+          "competitorValue": "Use hosted app workflow for metadata operations.",
+          "takeaway": "Setup is easy in both; task complexity differs."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Location reading and map actions.",
+          "competitorValue": "Viewing, editing, cleaning, and exporting metadata.",
+          "takeaway": "GroupDocs wins for editing; our tool wins for quick checks."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No editing or export beyond copying/opening coordinates.",
+          "competitorValue": "Metadata editing and cleanup are core capabilities.",
+          "takeaway": "This is the biggest functional gap and should be stated clearly."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use before deciding whether editing is needed.",
+          "competitorValue": "Use when metadata must be changed or cleaned.",
+          "takeaway": "A read-first workflow can reduce unnecessary editing/upload steps."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "Users may search for alternatives to GroupDocs when they only need to inspect a video before deciding whether a metadata edit is required. GPS Coordinates from Video fits that preliminary read-only step.",
+            "The comparison should be clear that our tool is not an editor and should not be marketed as one."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "GroupDocs covers operations that our tool intentionally avoids, including metadata editing and cleaning. Our useful feature overlap is reading and presenting the location result.",
+            "This limit helps the UI stay simple and avoids creating modified video files."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Control, and Pricing",
+          "paragraphs": [
+            "A local read-only coordinate check is easier to justify for private videos. A hosted metadata editor can be justified when a user actually needs to modify the file."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Start with GPS Coordinates from Video. Move to GroupDocs or another editor only when coordinates, tags, or other metadata fields must be edited, removed, or exported."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-frametoolkit-metadata-viewer",
+      "primaryKeyword": "Open Source Alternatives to FrameToolkit Metadata Viewer",
+      "proprietaryName": "FrameToolkit Metadata Viewer",
+      "proprietaryUrl": "https://www.frametoolkit.com/tools/metadata-viewer",
+      "category": "Browser-local media metadata viewers",
+      "proprietaryType": "Hosted browser-local video, audio, and image metadata viewer",
+      "shortDescription": "A focused video GPS alternative to a browser-local media metadata viewer.",
+      "ourSummary": "GPS Coordinates from Video narrows browser-local metadata inspection to the location fields users need for map verification.",
+      "proprietarySummary": "FrameToolkit Metadata Viewer inspects video, audio, and image metadata in the browser, including codecs, streams, EXIF data, file properties, and GPS location where supported.",
+      "bestForOurTool": "Use GPS Coordinates from Video when a map-ready location result matters more than codec or stream details.",
+      "bestForProprietaryTool": "Use FrameToolkit Metadata Viewer when the user needs general media metadata such as streams, codecs, duration, audio tracks, and file properties.",
+      "researchNotes": [
+        "FrameToolkit states that media files are processed in the browser and lists MP4, WebM, MOV, MP3, WAV, JPEG, PNG, and WebP support.",
+        "It includes GPS location in its metadata table, but the page also emphasizes video, audio, and image technical fields.",
+        "Our tool should differentiate through coordinate formatting, map actions, and missing-location explanations."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based and standards-focused; no open-source license claim.",
+          "proprietaryValue": "Hosted product with private implementation."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Focused web page for video GPS.",
+          "proprietaryValue": "Hosted browser-local metadata viewer across media types."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared all-tools lifetime unlock after free successful uses.",
+          "proprietaryValue": "Official page presents a free tool; any current limits should be verified."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Browser-local file reading for the GPS result.",
+          "proprietaryValue": "Official page emphasizes that files stay in the browser."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Alternative for location-first video checks.",
+          "competitorValue": "General metadata viewer for media files.",
+          "takeaway": "Both can be browser-local; our advantage is result focus."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "No public-source claim; built around open browser/media metadata concepts.",
+          "competitorValue": "Privately operated hosted tool.",
+          "takeaway": "The alternative framing must stay honest."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Choose a video and get coordinate-specific output.",
+          "competitorValue": "Choose a media file and inspect a broader report.",
+          "takeaway": "Setup is similar but outputs differ."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Coordinates, DMS, altitude, and map buttons.",
+          "competitorValue": "Codec, stream, file, audio, image, and GPS fields.",
+          "takeaway": "FrameToolkit is broader; our tool is easier for the GPS task."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only; copy and map actions only.",
+          "competitorValue": "Metadata viewer with export-style workflow for reports.",
+          "takeaway": "Neither should be treated as a full geotag writer."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use when GPS coordinate lookup is repeated.",
+          "competitorValue": "Keep for media QA and technical metadata checks.",
+          "takeaway": "Use each tool for its strongest output."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "FrameToolkit is already browser-local, so GPS Coordinates from Video should not pretend the main benefit is local processing alone. The benefit is a narrower, map-ready result.",
+            "That is still a valid alternative for users who do not want a full media inspection page."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "FrameToolkit covers many media metadata fields. Our tool should focus on location extraction and avoid exposing codec and stream details unless they help explain why location could not be found."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Control, and Setup",
+          "paragraphs": [
+            "Both workflows can be light and browser-based. The user-facing difference is that GPS Coordinates from Video should go straight to latitude, longitude, DMS, altitude, and map links."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video for location privacy checks and map handoff. Keep FrameToolkit available for broader media quality, codec, and file-property investigations."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-probe-video",
+      "primaryKeyword": "Open Source Alternatives to Probe.video",
+      "proprietaryName": "Probe.video",
+      "proprietaryUrl": "https://probe.video/",
+      "category": "Hosted media inspectors",
+      "proprietaryType": "FFprobe-powered hosted media inspector",
+      "shortDescription": "A local video GPS alternative to a URL-based FFprobe-style media inspector.",
+      "ourSummary": "GPS Coordinates from Video is designed for selected local video files and a human-readable location result.",
+      "proprietarySummary": "Probe.video is a hosted FFprobe-powered inspector for public media URLs, focused on technical stream, codec, bitrate, resolution, duration, and JSON metadata output.",
+      "bestForOurTool": "Use GPS Coordinates from Video when the source is a local original video and the desired output is GPS coordinates.",
+      "bestForProprietaryTool": "Use Probe.video when the media is available by URL and the task is technical media inspection or JSON output for developers.",
+      "researchNotes": [
+        "Probe.video analyzes public media URLs and describes FFprobe-style technical metadata rather than local file selection.",
+        "Its official page emphasizes codec, bitrate, stream, format, and JSON output use cases.",
+        "Our tool is stronger for local original videos and privacy-sensitive location metadata."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Open-standard-focused browser workflow for local video files.",
+          "proprietaryValue": "Hosted product powered by FFprobe-style inspection."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Select a local file in the browser.",
+          "proprietaryValue": "Submit a public media URL to a hosted inspector."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Free successful uses plus one lifetime unlock for all tools.",
+          "proprietaryValue": "Official page advertises a free media inspector and API access at the time of research."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Better fit for original local videos with sensitive location data.",
+          "proprietaryValue": "Best when media is already public or accessible by URL."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Local video GPS coordinate viewer.",
+          "competitorValue": "URL-based technical media inspector.",
+          "takeaway": "The file source decides the better workflow."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser standards and local parsing.",
+          "competitorValue": "Hosted FFprobe-style service.",
+          "takeaway": "FFprobe is open, but the hosted service workflow is still service-operated."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Choose a local video file.",
+          "competitorValue": "Provide a direct media URL.",
+          "takeaway": "Probe.video is not ideal for private phone originals."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Location-specific metadata and maps.",
+          "competitorValue": "Codec, bitrate, stream, format, and JSON output.",
+          "takeaway": "Technical media QA belongs in Probe.video; location lookup belongs in our tool."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Copy coordinates and open map links.",
+          "competitorValue": "Copy JSON-style technical metadata.",
+          "takeaway": "The export target differs: map use versus developer diagnostics."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use for original files and location privacy checks.",
+          "competitorValue": "Use for public media URLs and technical debugging.",
+          "takeaway": "Do not force URL-based inspection on private videos."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "Probe.video is adjacent rather than identical. Users searching alternatives may want a no-install way to inspect video metadata, but the URL-based workflow is different from checking a local phone clip.",
+            "GPS Coordinates from Video should own the local-file GPS use case."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "Probe.video is stronger for developer-style media diagnostics. It can expose technical stream information that our tool should not try to replicate.",
+            "Our parity is limited to location metadata and user-facing map output."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Control, and Setup",
+          "paragraphs": [
+            "The source model matters: users with private original videos should not need to publish or host a file just to read coordinates."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video for local original clips. Use Probe.video when the file is already public or when FFprobe-style technical metadata is the actual deliverable."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-geophoto",
+      "primaryKeyword": "Open Source Alternatives to GeoPhoto",
+      "proprietaryName": "GeoPhoto",
+      "proprietaryUrl": "https://geophoto.app/en",
+      "category": "Desktop photo and video map apps",
+      "proprietaryType": "Windows and Mac photo/video map and geotagging app",
+      "shortDescription": "A one-video GPS lookup alternative to a desktop photo and video map application.",
+      "ourSummary": "GPS Coordinates from Video works when the user has one clip and needs to read existing coordinates without installing a map-library application.",
+      "proprietarySummary": "GeoPhoto is a Windows and Mac app for viewing photos and videos on a map, correcting locations, importing GPX or KML tracks, and unlocking larger library workflows with Pro features.",
+      "bestForOurTool": "Use GPS Coordinates from Video when a user needs a quick browser check of one original video.",
+      "bestForProprietaryTool": "Use GeoPhoto when the user wants to browse a media library on a map, add or correct GPS positions, or work with GPX and KML tracks.",
+      "researchNotes": [
+        "GeoPhoto's official page states that photos and videos need GPS location data to appear on the map.",
+        "It supports adding or correcting GPS positions and track-assisted geotagging, which our tool does not do.",
+        "Our tool is a lightweight inspection alternative, not a replacement for a desktop map library."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based and open-standard-focused without a public source claim.",
+          "proprietaryValue": "Desktop app with optional Pro features."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "No install; one video at a time.",
+          "proprietaryValue": "Installed Windows and Mac app for folders and libraries."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "One shared TextFaker lifetime unlock after free successful uses.",
+          "proprietaryValue": "Free to try with Pro features for larger libraries and geotagging."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed for local browser reading of a selected clip.",
+          "proprietaryValue": "Local desktop workflow suited to larger media collections."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Single-video coordinate inspection.",
+          "competitorValue": "Photo and video map library with editing.",
+          "takeaway": "Use our tool when a full map app is unnecessary."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Open standards and browser APIs.",
+          "competitorValue": "Proprietary desktop application.",
+          "takeaway": "This is a lightweight web alternative, not a full desktop clone."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Open page and choose one video.",
+          "competitorValue": "Install an app and work with folders or libraries.",
+          "takeaway": "Setup cost is the main advantage for our tool."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Read existing GPS metadata and map it.",
+          "competitorValue": "View media on maps, correct GPS, add locations, import tracks, and export location data.",
+          "takeaway": "GeoPhoto wins for collection and editing workflows."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only with copy/map actions.",
+          "competitorValue": "Geotag editing and GPX/KML track workflows.",
+          "takeaway": "Do not use our tool when missing GPS must be added."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use for ad hoc checks before sharing or mapping a single clip.",
+          "competitorValue": "Keep for media-library mapping and geotagging.",
+          "takeaway": "The tools serve different job sizes."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "GeoPhoto is much broader than a coordinate viewer. GPS Coordinates from Video fits the open-alternative intent when users only want to inspect one clip without installing a desktop application.",
+            "The page should acknowledge that GeoPhoto is stronger when the user has a library or needs to create geotags."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "Our tool can read existing GPS coordinates when they are stored in the video metadata. It should not promise to write coordinates, import tracks, or build media libraries.",
+            "GeoPhoto's track and Pro workflows are legitimate reasons to keep the proprietary tool."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Setup, and Pricing",
+          "paragraphs": [
+            "A browser check is faster for one clip. A desktop app can be more appropriate for a private local library because it is built for folders, map browsing, and editing."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video as a quick inspection layer. Use GeoPhoto when the work becomes collection-scale or when GPS data must be added, corrected, or matched from tracks."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "gps-coordinates-from-video-open-source-alternatives-to-dashcam-viewer",
+      "primaryKeyword": "Open Source Alternatives to Dashcam Viewer",
+      "proprietaryName": "Dashcam Viewer",
+      "proprietaryUrl": "https://dashcamviewer.com/features/",
+      "category": "Dashcam GPS video players",
+      "proprietaryType": "Desktop dashcam analysis and GPS route viewer",
+      "shortDescription": "A single-video coordinate viewer alternative to a desktop dashcam GPS route analysis app.",
+      "ourSummary": "GPS Coordinates from Video can answer whether a selected video has embedded GPS coordinates, but it is not a synchronized dashcam route player.",
+      "proprietarySummary": "Dashcam Viewer synchronizes dashcam footage with route maps, speed, geotags, and GPS export workflows for dashcam analysis.",
+      "bestForOurTool": "Use GPS Coordinates from Video when the user only needs to know whether one video contains coordinates and where they point.",
+      "bestForProprietaryTool": "Use Dashcam Viewer when the user needs route playback, speed charts, geotag markers, multiple clips, or dashcam-specific GPS export.",
+      "researchNotes": [
+        "Dashcam Viewer's official feature page describes synchronized route maps, speed, geotags, and export workflows.",
+        "Its workflow is route and playback oriented, not just metadata inspection.",
+        "Our tool should be positioned as a quick coordinate check before or outside a full dashcam analysis workflow."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based video GPS viewer with no public-source claim.",
+          "proprietaryValue": "Proprietary desktop dashcam application."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "No install and one selected video file.",
+          "proprietaryValue": "Installed desktop workflow for dashcam sequences."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Free successful uses and one all-tools lifetime unlock.",
+          "proprietaryValue": "Try-and-buy style desktop product; current pricing should be verified on the official site."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Local browser check for one clip.",
+          "proprietaryValue": "Local desktop processing for route playback and dashcam analysis."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Quick check for embedded coordinates in one video.",
+          "competitorValue": "Dashcam route playback and GPS telemetry analysis.",
+          "takeaway": "Our tool is not a full dashcam player."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Open-standard-focused browser workflow.",
+          "competitorValue": "Proprietary desktop application.",
+          "takeaway": "The alternative claim should focus on lightweight access."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Open a web page and choose a video.",
+          "competitorValue": "Install software and load dashcam files or sequences.",
+          "takeaway": "Our tool wins on setup for one-off checks."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Coordinates and map links.",
+          "competitorValue": "Route map, speed, geotags, playback synchronization, exports, and multiple clips.",
+          "takeaway": "Dashcam Viewer wins for full trip analysis."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Copy coordinates and open maps.",
+          "competitorValue": "Export route/GPS data and work with geotag markers.",
+          "takeaway": "Use Dashcam Viewer when telemetry export matters."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use as a pre-check or quick privacy/location check.",
+          "competitorValue": "Keep for serious dashcam analysis.",
+          "takeaway": "This is a companion alternative, not a complete replacement."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open-Source Alternative Fit",
+          "paragraphs": [
+            "Users looking for alternatives to Dashcam Viewer may want a simpler way to inspect whether a clip contains GPS data. GPS Coordinates from Video can satisfy that first question.",
+            "It should not promise synchronized route playback, speed charts, or dashcam telemetry visualization."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "Dashcam Viewer is purpose-built for playback plus route and telemetry context. GPS Coordinates from Video should focus only on metadata extraction and map links.",
+            "The limitation is important because dashcam GPS can be stored in proprietary tracks or sidecar files that a simple metadata viewer may not parse."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data, Control, and Setup",
+          "paragraphs": [
+            "Both workflows can keep files local, but setup differs. A browser check is faster for one file, while the desktop tool is better for route playback and longer trips."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration Guidance",
+          "paragraphs": [
+            "Use GPS Coordinates from Video to check one file quickly. Use Dashcam Viewer when the task includes route playback, speed analysis, geotag markers, exported tracks, or multiple dashcam clips."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/gps-coordinates-from-video-preview.webp",
+    "alt": "GPS Coordinates from Video preview showing a local video metadata viewer with coordinates and a map pin",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Create a compact preview for a browser-local tool that reads GPS/location metadata from video files. Research basis: phone and camera videos can store location in QuickTime/ISO media metadata, including ISO 6709 coordinate keys, and metadata tools surface GPS coordinates, timestamps, device fields, map links, and missing-location privacy states. The image should make it clear this is for video files, not photo EXIF, and should avoid implying any upload to a server."
+  },
+  "references": [
+    {
+      "label": "Apple QuickTime location metadata",
+      "url": "https://developer.apple.com/documentation/quicktime-file-format/location_metadata",
+      "description": "Official Apple reference for QuickTime location metadata and ISO 6709-style coordinate strings."
+    },
+    {
+      "label": "Apple QuickTime metadata keys",
+      "url": "https://developer.apple.com/documentation/quicktime-file-format/quicktime_metadata_keys",
+      "description": "Official Apple reference for QuickTime metadata key structure used by modern MOV and MP4 files."
+    },
+    {
+      "label": "ISO 6709:2022",
+      "url": "https://www.iso.org/standard/75147.html",
+      "description": "Official ISO standard page for representing geographic point location by coordinates."
+    },
+    {
+      "label": "ExifTool QuickTime tags",
+      "url": "https://exiftool.org/TagNames/QuickTime.html",
+      "description": "Reference for QuickTime, MP4, MOV, and related metadata tags, including GPSCoordinates and location keys."
+    },
+    {
+      "label": "Google Camera Motion Metadata specification",
+      "url": "https://developers.google.com/streetview/publish/camm-spec",
+      "description": "Specification for CAMM timed camera motion and GPS metadata used in some 360 and mapping video workflows."
+    },
+    {
+      "label": "Google Maps URLs",
+      "url": "https://developers.google.com/maps/documentation/urls/get-started",
+      "description": "Official Google Maps URL documentation for building coordinate-based map links."
+    },
+    {
+      "label": "Apple Maps links",
+      "url": "https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html",
+      "description": "Apple documentation for opening Apple Maps with query and coordinate parameters."
+    }
+  ],
+  "slug": "gps-coordinates-from-video",
+  "title": "GPS Coordinates from Video - Video Location Metadata Viewer"
+}

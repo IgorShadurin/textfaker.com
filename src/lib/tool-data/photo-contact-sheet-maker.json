@@ -1,0 +1,3032 @@
+{
+  "slug": "photo-contact-sheet-maker",
+  "name": "Photo Contact Sheet Maker",
+  "title": "Photo Contact Sheet Maker Online",
+  "description": "Photo Contact Sheet Maker creates printable photo contact sheets locally in your browser with configurable rows, columns, page size, margins, captions, filename labels, PNG export, and deterministic layout checks.",
+  "keywords": [
+    "photo contact sheet maker",
+    "contact sheet maker online",
+    "make contact sheet from photos",
+    "photo proof sheet maker",
+    "print contact sheet online",
+    "image contact sheet generator",
+    "photo index sheet maker",
+    "contact sheet with filenames",
+    "create photo contact sheet",
+    "browser contact sheet maker"
+  ],
+  "cardDescription": "Create a printable grid of photos with filenames, spacing, page size, and PNG export without uploading images.",
+  "intro": [
+    "Photo Contact Sheet Maker turns selected images into a clean browser-local proof sheet for reviewing, printing, archiving, or sharing photo sets.",
+    "Choose the page size, orientation, rows, columns, margins, caption style, and output scale, then download a deterministic PNG contact sheet with a copyable layout summary."
+  ],
+  "previewImage": {
+    "src": "/tools/photo-contact-sheet-maker-preview.webp",
+    "alt": "Photo Contact Sheet Maker preview showing a printable grid of photo thumbnails with filename labels and layout controls",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact square preview for Photo Contact Sheet Maker: a clean browser-local media tool interface with a 4-by-4 contact sheet of varied photo thumbnails, small filename captions under each cell, page margin guides, and simple controls for columns, spacing, captions, and export. The scene should communicate practical photo review, proofing, and printing without showing any real brand UI or copyrighted photos. Use neutral paper white, charcoal text, subtle teal accents, and realistic but generic landscape, portrait, product, and family-photo thumbnail placeholders. No logos, no browser chrome, no readable personal data, no upload/cloud symbolism beyond local file tiles. 1:1 composition, compact and legible at small size, modern utility-tool style for TextFaker."
+  },
+  "helperTitle": "Make a Printable Photo Proof Sheet",
+  "helperSections": [
+    {
+      "title": "Choose the Sheet Layout",
+      "paragraphs": [
+        "Start with common presets such as Letter, A4, square social proof, or custom pixel dimensions. The tool should show the computed grid before export so users know how many images fit per page and whether additional pages are needed."
+      ],
+      "bullets": [
+        "Set rows and columns directly for predictable proof sheets.",
+        "Adjust outer margins, gutters, background color, and image fit mode.",
+        "Support portrait and landscape orientation for print and screen workflows.",
+        "Show total pages, images per page, and unused cells before download."
+      ]
+    },
+    {
+      "title": "Add Useful Labels",
+      "paragraphs": [
+        "Contact sheets are most useful when each thumbnail can be traced back to the source file. Filename labels should be optional, readable, and generated from the local file list without sending filenames to a server."
+      ],
+      "bullets": [
+        "Include filename, image number, dimensions, or file size under each thumbnail.",
+        "Offer compact, wrapped, and hidden caption modes.",
+        "Keep sort order deterministic with manual order, filename order, or original selection order.",
+        "Expose a copyable manifest listing page, row, column, filename, source dimensions, and cell rectangle."
+      ]
+    },
+    {
+      "title": "Export and Verify",
+      "paragraphs": [
+        "The primary output should be a PNG rendered from canvas so it can be downloaded, printed, or inserted into a document. A companion JSON or text summary makes the result testable and useful for audit workflows."
+      ],
+      "bullets": [
+        "Download a PNG contact sheet with fixed pixel dimensions.",
+        "Report output MIME type, width, height, page count, image count, rows, columns, margin, gutter, and caption settings.",
+        "Flag unreadable files, oversized images, duplicate filenames, and cells that were skipped.",
+        "Keep processing local with browser file APIs, image decoding, and canvas rendering."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API",
+      "description": "Documents browser-local file selection and reading APIs for handling user-selected images without uploading them."
+    },
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Documents browser image decoding into bitmap objects that can be drawn into canvas."
+    },
+    {
+      "label": "MDN CanvasRenderingContext2D drawImage",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
+      "description": "Documents deterministic image drawing into a canvas grid for thumbnail placement and fit modes."
+    },
+    {
+      "label": "MDN HTMLCanvasElement toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Documents generating downloadable image blobs from canvas output."
+    },
+    {
+      "label": "Apple Support Community: Printing a contact sheet",
+      "url": "https://discussions.apple.com/thread/252348765",
+      "description": "Public user support discussion showing demand for printing many inventory photos as contact sheets."
+    },
+    {
+      "label": "Adobe Community: Creating a contact sheet in Lightroom",
+      "url": "https://community.adobe.com/questions-680/creating-a-contact-sheet-in-lightroom-912728",
+      "description": "Public user support discussion where users ask how to create contact sheets and struggle with missing print-module controls."
+    },
+    {
+      "label": "Reddit r/photography: Contact Sheet Generator",
+      "url": "https://www.reddit.com/r/photography/comments/1b6pfdy/contact_sheet_generator/",
+      "description": "Public photography community discussion asking for a simple way to create printable contact sheets without a full Lightroom replacement."
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "photo-contact-sheet-maker-vs-adobe-bridge",
+      "competitorName": "Adobe Bridge Output Workspace",
+      "competitorUrl": "https://helpx.adobe.com/bridge/using/output-module-pdf-contact-sheet.html",
+      "category": "Photo proofing and review",
+      "competitorType": "Professional desktop digital asset manager",
+      "shortDescription": "Adobe Bridge creates PDF contact sheets from selected images using templates and output settings in a desktop workflow.",
+      "ourSummary": "Photo Contact Sheet Maker provides a browser-local, no-install workflow for arranging uploaded images into deterministic PNG or PDF contact sheets with file labels, dates, dimensions, and machine-checkable layout data.",
+      "competitorSummary": "Adobe Bridge is strong for users already inside the Adobe ecosystem who manage folders of creative assets and need PDF output from a desktop application with template controls.",
+      "conclusion": "Bridge is better for Adobe-based production teams; TextFaker is better for quick private contact sheets on any modern browser, especially on mobile or shared computers.",
+      "ourBestFor": [
+        "Quick contact sheets without installing Adobe software",
+        "Browser-local privacy for personal or client photos",
+        "Deterministic outputs with visible layout metrics and downloadable test data",
+        "Mobile-friendly review, reorder, and export workflows"
+      ],
+      "competitorBestFor": [
+        "Adobe Creative Cloud users",
+        "Desktop asset managers with large folder workflows",
+        "PDF proof sheets tied to Bridge browsing and templates",
+        "Teams already standardizing on Adobe applications"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Processing location",
+          "ourValue": "Runs locally in the browser using selected files and canvas/PDF generation without server upload.",
+          "competitorValue": "Runs in the Adobe Bridge desktop application.",
+          "takeaway": "Both can be local, but TextFaker removes desktop software and account dependencies."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No install beyond a compatible browser.",
+          "competitorValue": "Requires Adobe Bridge installation.",
+          "takeaway": "TextFaker has lower friction for occasional users."
+        },
+        {
+          "aspect": "Output formats",
+          "ourValue": "Should export PNG plus PDF, with explicit dimensions, rows, columns, margins, thumbnail boxes, and a layout JSON summary.",
+          "competitorValue": "Focuses on PDF contact sheet output through Bridge templates.",
+          "takeaway": "TextFaker can make validation and web sharing more explicit."
+        },
+        {
+          "aspect": "Caption controls",
+          "ourValue": "Can expose deterministic filename, index, date, dimensions, and optional custom label fields.",
+          "competitorValue": "Provides template-based output settings for contact sheet PDFs.",
+          "takeaway": "TextFaker should prioritize simple, predictable caption rules over broad template complexity."
+        },
+        {
+          "aspect": "Mobile usability",
+          "ourValue": "Designed for touch selection, drag reorder, and responsive controls.",
+          "competitorValue": "Desktop-first Adobe application.",
+          "takeaway": "TextFaker can serve phone and tablet users better."
+        },
+        {
+          "aspect": "Automated validation",
+          "ourValue": "Tests can verify output MIME type, page/canvas size, image count, grid coordinates, label text, and row/column totals.",
+          "competitorValue": "Output is user-generated through a GUI and not oriented around web test fixtures.",
+          "takeaway": "TextFaker should be easier to regression-test inside the site."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Adobe's own documentation confirms contact sheet creation remains a supported Bridge workflow. Public Adobe Community posts also show users asking for very specific grids, such as 150 images arranged 15 by 10 on a poster, which maps well to precise layout controls."
+          ],
+          "bullets": [
+            "Users need contact sheets for proofing, inventory, and review.",
+            "Grid size, print size, and predictable placement are recurring needs.",
+            "A simpler browser tool can target people who do not live in Bridge."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Bridge is capable, but it assumes a desktop Adobe workflow. A TextFaker tool can be narrower: select images, choose rows and columns or thumbnail size, add labels, export, and show exact validation values."
+          ],
+          "bullets": [
+            "No account or Adobe install required.",
+            "No folder indexing model to understand.",
+            "Local-only behavior can be stated clearly for privacy-sensitive photos."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use browser image decoding and canvas composition for PNG export, with a PDF export path built from the same layout model. Keep one pure layout function that receives image metadata and settings, then returns page dimensions, cell rectangles, fitted image rectangles, caption rectangles, and overflow pages."
+          ],
+          "bullets": [
+            "Support filename, index, width x height, file size, and last modified date captions.",
+            "Include sort modes: upload order, filename ascending, filename descending, date ascending, date descending, and manual order.",
+            "Use fit modes: contain, cover, and no upscale.",
+            "Expose page presets but store exact pixel dimensions in results."
+          ]
+        },
+        {
+          "title": "Deterministic Validation",
+          "paragraphs": [
+            "Automated tests should not judge whether a sheet looks nice. They should generate fixtures with known dimensions and colors, then assert layout coordinates, output dimensions, page count, caption strings, MIME type, and sampled pixels at known cell centers."
+          ],
+          "bullets": [
+            "Verify a 6-image, 3-column layout creates two rows.",
+            "Verify margin and gap math exactly.",
+            "Verify transparent PNGs flatten only when a matte is selected.",
+            "Verify repeated inputs preserve upload order unless a sort mode is applied."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official Adobe Bridge documentation describes PDF contact sheets in the Output workspace.",
+        "Adobe Community demand shows users asking for exact large contact sheet grids, not just decorative collages.",
+        "Bridge is a major competitor for professional desktop users, but not for people who want a quick mobile browser tool."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-adobe-photoshop",
+      "competitorName": "Adobe Photoshop Contact Sheet II",
+      "competitorUrl": "https://www.adobe.com/learn/photoshop/web/create-contact-sheets",
+      "category": "Photo proofing and creative production",
+      "competitorType": "Professional desktop image editor automation",
+      "shortDescription": "Photoshop includes Contact Sheet II, an automation feature that builds a contact sheet from a folder of images with document and thumbnail settings.",
+      "ourSummary": "Photo Contact Sheet Maker makes the contact sheet task a dedicated browser-local workflow with visible grid settings, privacy-first file handling, and deterministic export checks.",
+      "competitorSummary": "Photoshop is a broad professional editor with a contact sheet automation command for users who already own and understand Photoshop.",
+      "conclusion": "Photoshop is better when contact sheets are part of a larger image-editing workflow; TextFaker is better when the task is simply to create a reliable proof sheet from local images.",
+      "ourBestFor": [
+        "Users who need only the contact sheet task",
+        "Fast contact sheet creation from mobile or desktop browser uploads",
+        "Simple file labels and predictable page geometry",
+        "Public web tool tests that can verify output characteristics"
+      ],
+      "competitorBestFor": [
+        "Photoshop subscribers",
+        "Designers who want layered or editable document workflows",
+        "Users already batch-processing source images in Adobe tools",
+        "Print workflows requiring Photoshop color and document controls"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Single-purpose contact sheet maker.",
+          "competitorValue": "Full image editor with contact sheet automation.",
+          "takeaway": "TextFaker can be faster for users who do not need editing tools."
+        },
+        {
+          "aspect": "Input model",
+          "ourValue": "Drag, select, reorder, and sort uploaded browser files.",
+          "competitorValue": "Selects a source folder through Photoshop automation.",
+          "takeaway": "TextFaker can feel more direct for mixed files gathered from downloads, camera roll, or cloud shares."
+        },
+        {
+          "aspect": "Cost and access",
+          "ourValue": "Can be free to use in the browser.",
+          "competitorValue": "Requires access to Photoshop.",
+          "takeaway": "TextFaker reaches occasional and non-professional users."
+        },
+        {
+          "aspect": "Output predictability",
+          "ourValue": "Can show exact page size, cell size, thumbnail scale, and caption rules before export.",
+          "competitorValue": "Creates a Photoshop document/contact sheet from dialog settings.",
+          "takeaway": "TextFaker can make validation data a first-class feature."
+        },
+        {
+          "aspect": "Privacy messaging",
+          "ourValue": "Can explicitly state files stay in the browser and avoid upload.",
+          "competitorValue": "Local desktop processing, but embedded in a cloud-subscription product ecosystem.",
+          "takeaway": "Both can avoid upload, but TextFaker can make privacy simpler to understand."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Designed for responsive browser use.",
+          "competitorValue": "Desktop-first professional application.",
+          "takeaway": "TextFaker can support phone camera roll workflows better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Adobe maintains learning content for Contact Sheet II, which confirms the task is familiar enough to document separately. General users also ask in Apple and Windows forums for contact sheets without wanting a full creative suite."
+          ],
+          "bullets": [
+            "The task is narrow and repeatable.",
+            "Users care about page count, thumbnails per page, and labels.",
+            "A dedicated tool can avoid Photoshop's broader complexity."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The TextFaker page should not claim to replace Photoshop. It should position itself as a quick, private contact sheet utility for proofing, inventory, and review."
+          ],
+          "bullets": [
+            "Use plain language: make a grid of photos, add filenames or dates, download PNG or PDF.",
+            "Avoid template-heavy collage language on the primary workflow.",
+            "Keep professional options available but not dominant."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Build around a deterministic renderer rather than a design canvas. Let users choose page preset, orientation, columns, row gap, column gap, margins, caption field, font size, and background color."
+          ],
+          "bullets": [
+            "Support A4, Letter, square, and custom pixel output.",
+            "Show computed thumbnails per page before export.",
+            "Provide a copyable summary of settings.",
+            "Avoid server-side image upload."
+          ]
+        },
+        {
+          "title": "Test Strategy",
+          "paragraphs": [
+            "Use generated fixture images with solid colors and fixed filenames. Render a known sheet and assert expected coordinates and output dimensions, then sample pixels from centers and margins."
+          ],
+          "bullets": [
+            "Check first, last, and overflow item placement.",
+            "Check captions match selected caption template.",
+            "Check export Blob MIME and extension.",
+            "Check no visual judgment is required."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Photoshop's official page documents source folder, document settings, and thumbnail arrangement for Contact Sheet II.",
+        "The TextFaker opportunity is not deeper editing; it is a more accessible single-task workflow.",
+        "A browser-local renderer should avoid nondeterministic template shuffling so tests remain stable."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-lightroom-classic",
+      "competitorName": "Adobe Lightroom Classic Print Module",
+      "competitorUrl": "https://helpx.adobe.com/lightroom-classic/help/print-module-basics.html",
+      "category": "Photography workflow and print proofing",
+      "competitorType": "Professional photo catalog and print module",
+      "shortDescription": "Lightroom Classic's Print module supports page layout and print options for photos and contact sheets.",
+      "ourSummary": "Photo Contact Sheet Maker will offer a lightweight browser path for selected local images, with deterministic sorting, captioning, and PNG/PDF export outside a cataloging workflow.",
+      "competitorSummary": "Lightroom Classic is well suited to photographers who already import, edit, rate, and print from a managed catalog.",
+      "conclusion": "Lightroom Classic is stronger for catalog-based photographers; TextFaker is stronger for one-off contact sheets, shop inventory photos, client proof previews, and mobile-first use.",
+      "ourBestFor": [
+        "One-off proof sheets from local files",
+        "Users who do not want a catalog workflow",
+        "Exact row and column outputs that can be tested automatically",
+        "Mobile browser uploads from camera roll"
+      ],
+      "competitorBestFor": [
+        "Photographers working in Lightroom Classic catalogs",
+        "Print workflows tied to edited photo collections",
+        "Users needing Adobe color, template, and print controls",
+        "Studios already using Lightroom ratings and collections"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow model",
+          "ourValue": "Upload files directly and generate a sheet.",
+          "competitorValue": "Work from a Lightroom Classic catalog, filmstrip, and Print module.",
+          "takeaway": "TextFaker reduces setup for non-catalog users."
+        },
+        {
+          "aspect": "Edit state",
+          "ourValue": "Uses the browser-decoded file as supplied, with no catalog edits.",
+          "competitorValue": "Can print images as represented in Lightroom's catalog workflow.",
+          "takeaway": "Lightroom is better for edited sets; TextFaker is clearer for original uploaded files."
+        },
+        {
+          "aspect": "Grid precision",
+          "ourValue": "Can expose row/column math, page count, and item positions as deterministic output details.",
+          "competitorValue": "Uses print templates and module panels.",
+          "takeaway": "TextFaker can make exact verification easier."
+        },
+        {
+          "aspect": "Learning curve",
+          "ourValue": "Narrow controls specific to contact sheets.",
+          "competitorValue": "Requires knowledge of Lightroom modules and templates.",
+          "takeaway": "TextFaker can serve casual users faster."
+        },
+        {
+          "aspect": "Device support",
+          "ourValue": "Modern browser on desktop or mobile.",
+          "competitorValue": "Desktop Lightroom Classic application.",
+          "takeaway": "TextFaker can target mobile-friendly contact sheets."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing, no upload required.",
+          "competitorValue": "Desktop processing within Adobe software.",
+          "takeaway": "Both can be local, but TextFaker can present privacy as the default page promise."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Community Lightroom questions show that users want contact sheets with specific grid counts and sometimes struggle when they are not using Lightroom Classic. That points to a gap for a standalone browser utility."
+          ],
+          "bullets": [
+            "A Reddit Lightroom user wanted an 8-photo grid but was not using Lightroom Classic.",
+            "An Adobe Community user wanted a 150-slot contact-sheet look on a 13 x 19 poster.",
+            "The need is often layout-specific rather than editing-specific."
+          ]
+        },
+        {
+          "title": "Feature Focus",
+          "paragraphs": [
+            "The TextFaker tool should focus on sheet generation rather than photo management. The best fit is a deterministic export surface with enough caption metadata for review."
+          ],
+          "bullets": [
+            "Upload order and manual reorder should be obvious.",
+            "Date and filename captions address support-thread needs.",
+            "Multi-page handling should be explicit."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Create a shared layout engine that paginates by rows and columns. Avoid randomized collage placement; contact sheets should preserve order and size consistency."
+          ],
+          "bullets": [
+            "Add controls for orientation, margins, gutters, caption height, font size, and background.",
+            "Add a safe output-size warning for very large sheets.",
+            "Offer PDF page output and PNG page images.",
+            "Preserve deterministic rendering by using a fixed font stack and measured fallback behavior."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Tests can render a fixed set of images and assert that the page summary matches visible output. A generated data table should include each item index, source filename, page number, x, y, width, height, and caption."
+          ],
+          "bullets": [
+            "Assert 150 images at 15 x 10 creates one page for a single-page preset when size allows.",
+            "Assert 151 images creates a second page.",
+            "Assert sort by filename is stable.",
+            "Assert download names include the tool slug and page count."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official Lightroom documentation confirms contact sheet printing in the Print module.",
+        "Public user discussions reveal confusion around Lightroom versus Lightroom Classic for contact sheet creation.",
+        "TextFaker should explicitly support non-catalog, non-edited file workflows."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-xnview-mp",
+      "competitorName": "XnView MP",
+      "competitorUrl": "https://www.xnview.com/en/xnview/",
+      "category": "Image browsing and batch utilities",
+      "competitorType": "Cross-platform desktop image organizer",
+      "shortDescription": "XnView MP includes contact sheet creation alongside image browsing, batch processing, metadata tools, slideshows, and file listings.",
+      "ourSummary": "Photo Contact Sheet Maker provides a browser-local contact sheet workflow with touch-friendly controls and exact validation summaries for generated sheets.",
+      "competitorSummary": "XnView MP is a capable desktop image browser and organizer with contact sheet features, broad format support, and many batch utilities.",
+      "conclusion": "XnView MP is better for power users managing folders on desktop; TextFaker is better for quick, no-install, privacy-explicit contact sheets and simpler automated QA.",
+      "ourBestFor": [
+        "No-install contact sheets on desktop or mobile browsers",
+        "Users who want one task without a full image manager",
+        "Repeatable outputs with exact layout JSON",
+        "Privacy-sensitive uploads that never leave the browser"
+      ],
+      "competitorBestFor": [
+        "Desktop users browsing large local folders",
+        "Power users needing image management plus batch tools",
+        "Users who need many formats and broader file operations",
+        "People comfortable with desktop settings dialogs"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform",
+          "ourValue": "Browser-based and responsive.",
+          "competitorValue": "Desktop application for major operating systems.",
+          "takeaway": "TextFaker can run where installation is inconvenient."
+        },
+        {
+          "aspect": "Feature breadth",
+          "ourValue": "Focused on contact sheet generation.",
+          "competitorValue": "Image organizer, viewer, batch processor, metadata tool, and contact sheet creator.",
+          "takeaway": "XnView MP is broader; TextFaker can be simpler."
+        },
+        {
+          "aspect": "Captions",
+          "ourValue": "Should offer fixed filename, date, dimensions, index, and custom captions with predictable wrapping.",
+          "competitorValue": "Official FAQ references captions including filename, EXIF, and custom text.",
+          "takeaway": "Both can serve labeled sheets; TextFaker should make label behavior testable."
+        },
+        {
+          "aspect": "Multi-page output",
+          "ourValue": "Should make page count explicit and export PNG pages plus a PDF bundle.",
+          "competitorValue": "Official FAQ references printable sheets and multi-page PDFs.",
+          "takeaway": "XnView MP is strong here; TextFaker needs comparable multi-page clarity."
+        },
+        {
+          "aspect": "Settings persistence",
+          "ourValue": "Can persist settings in browser local storage and show a reset option.",
+          "competitorValue": "Community threads report user concern around some contact sheet settings not persisting.",
+          "takeaway": "TextFaker can compete by making presets and persistence transparent."
+        },
+        {
+          "aspect": "Automated verification",
+          "ourValue": "Built into web tests through generated fixtures and layout summaries.",
+          "competitorValue": "Desktop app output is less suited to the site's automated test model.",
+          "takeaway": "TextFaker fits TextFaker's deterministic tool requirements better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "XnView's own FAQ documents contact sheet creation with rows, columns, captions, page size, and output formats. Its forum has multiple contact sheet questions around multi-page PDFs, ordering, caption length, and sticky settings."
+          ],
+          "bullets": [
+            "Users ask how to create one multi-page contact sheet rather than separate sheets.",
+            "Users want order control and settings persistence.",
+            "Users need captions long enough for real filenames."
+          ]
+        },
+        {
+          "title": "Competitive Lesson",
+          "paragraphs": [
+            "XnView MP proves the market wants contact sheets inside a practical image utility. It also shows where a web tool can win: fewer dialogs, clearer defaults, and persistent presets designed around the single task."
+          ],
+          "bullets": [
+            "Make page presets visible.",
+            "Show all computed dimensions before export.",
+            "Keep previous settings but make them editable and resettable."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Treat layout as structured data first and rendering second. The UI should be able to display a table of pages and items before export, which improves both accessibility and tests."
+          ],
+          "bullets": [
+            "Manual drag order plus sort order controls.",
+            "Multi-line caption wrapping with deterministic max lines.",
+            "Overflow handling when captions exceed available height.",
+            "Per-page preview thumbnails that do not require full-resolution rendering until export."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Use fixtures with long filenames, mixed dimensions, and known last-modified dates to verify sorting and caption wrapping. Export should be considered valid when counts, dimensions, coordinates, and Blob type match expectations."
+          ],
+          "bullets": [
+            "Assert long captions wrap or truncate according to selected mode.",
+            "Assert filename sort places numbered fixtures correctly.",
+            "Assert PDF page count equals computed page count.",
+            "Assert settings persistence restores the last selected page preset."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official XnView pages identify contact sheets as a supported creation feature.",
+        "XnView forums provide strong public demand evidence for ordering, multi-page output, caption control, and settings persistence.",
+        "A TextFaker implementation should borrow the practical controls but reduce desktop-app complexity."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-irfanview",
+      "competitorName": "IrfanView",
+      "competitorUrl": "https://www.irfanview.com/faq.htm",
+      "category": "Lightweight image viewing and printing",
+      "competitorType": "Free Windows desktop image viewer",
+      "shortDescription": "IrfanView's official FAQ says selected thumbnails can be used to create a contact sheet, which can then be printed or saved.",
+      "ourSummary": "Photo Contact Sheet Maker will bring the same practical many-images-on-one-page task to the browser with responsive controls, deterministic exports, and no Windows-only dependency.",
+      "competitorSummary": "IrfanView is a lightweight and long-established Windows image viewer with contact sheet creation available from its thumbnails window.",
+      "conclusion": "IrfanView is strong for Windows desktop users who already use it; TextFaker is better for cross-device, no-install, browser-local contact sheets with visible verification metrics.",
+      "ourBestFor": [
+        "Mac, Linux, Chromebook, and mobile users",
+        "Occasional users who do not want to install a viewer",
+        "Exact downloadable PNG/PDF output with layout details",
+        "Privacy-first browser-local photo handling"
+      ],
+      "competitorBestFor": [
+        "Windows users who already use IrfanView",
+        "People who want a compact desktop viewer with many utilities",
+        "Offline desktop print workflows",
+        "Users comfortable working from a thumbnail browser"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Operating system",
+          "ourValue": "Runs in compatible browsers across desktop and mobile platforms.",
+          "competitorValue": "IrfanView is a Windows desktop application.",
+          "takeaway": "TextFaker covers more device contexts."
+        },
+        {
+          "aspect": "Task entry point",
+          "ourValue": "The page opens directly to upload, arrange, and export contact sheets.",
+          "competitorValue": "Contact sheet creation is accessed through the Thumbnails window menu.",
+          "takeaway": "TextFaker can be more discoverable for the specific task."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Should export PNG and PDF with checked MIME, dimensions, page count, and filename.",
+          "competitorValue": "FAQ states result images can be printed or saved.",
+          "takeaway": "TextFaker can make output verification more explicit."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No install required.",
+          "competitorValue": "Requires installing IrfanView on Windows.",
+          "takeaway": "TextFaker reduces friction for one-time use."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Touch-friendly upload and reorder controls.",
+          "competitorValue": "Desktop application interface.",
+          "takeaway": "TextFaker can target phone photo workflows."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Browser-local file processing with no upload.",
+          "competitorValue": "Local desktop file processing.",
+          "takeaway": "Both can be private; TextFaker should make that visible in the UI and page copy."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "IrfanView's FAQ includes contact sheet printing as a common question, which indicates the use case is mainstream enough for support documentation. Older public groups also recommend IrfanView to users asking how to make a contact sheet of photos."
+          ],
+          "bullets": [
+            "The job is familiar to everyday Windows users.",
+            "Users want saveable and printable result images.",
+            "A browser version can serve the same need without platform lock-in."
+          ]
+        },
+        {
+          "title": "Product Opportunity",
+          "paragraphs": [
+            "IrfanView is efficient but not mobile or web-native. TextFaker can deliver a focused equivalent for users who receive photos on phones, tablets, or cloud-download folders."
+          ],
+          "bullets": [
+            "Keep the first screen task-focused.",
+            "Avoid making users navigate a general-purpose image viewer.",
+            "Make output measurements copyable."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Add a simple mode with columns, label on/off, and download, plus an advanced panel for exact page size, gutters, margins, caption template, font size, and background."
+          ],
+          "bullets": [
+            "Use browser file APIs and object URLs carefully to release memory.",
+            "Downsample previews while preserving full export dimensions.",
+            "Warn when huge batches may exceed device memory.",
+            "Allow removing or replacing individual images."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "The deterministic path should check a known contact sheet generated from fixture images. Tests can verify that the first uploaded file appears in the first cell and that save/export details match the UI summary."
+          ],
+          "bullets": [
+            "Assert image count, page count, columns, rows, and caption values.",
+            "Assert output file extension matches selected format.",
+            "Assert pixel samples match expected fixture colors at cell centers.",
+            "Assert deleting an item updates count and layout."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "IrfanView official FAQ directly mentions creating a contact sheet from selected thumbnails.",
+        "Public recommendations commonly point casual users to IrfanView for contact sheets, supporting demand outside professional tools.",
+        "The TextFaker version should keep IrfanView's practical simplicity while adding cross-platform browser access."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-faststone-image-viewer",
+      "competitorName": "FastStone Image Viewer",
+      "competitorUrl": "https://www.faststone.org/FSViewerDetail.htm",
+      "category": "Desktop image browsing and basic editing",
+      "competitorType": "Windows desktop image viewer and editor",
+      "shortDescription": "FastStone Image Viewer is a Windows image browser, converter, and editor with management and print-oriented workflows used by many photo organizers.",
+      "ourSummary": "Photo Contact Sheet Maker provides a dedicated, browser-local contact sheet generator rather than a full Windows image viewer, with explicit layout validation and mobile-friendly controls.",
+      "competitorSummary": "FastStone is useful for Windows users who need a fast desktop image browser with editing, conversion, comparison, and management features.",
+      "conclusion": "FastStone is better for Windows users needing a broad viewer/editor; TextFaker is better for a focused contact sheet workflow that works from any modern browser.",
+      "ourBestFor": [
+        "Users who want contact sheets without a desktop image manager",
+        "Cross-platform and mobile browser access",
+        "Deterministic output checks for page size and grid placement",
+        "Simple PNG/PDF download from selected files"
+      ],
+      "competitorBestFor": [
+        "Windows users managing photo folders locally",
+        "People needing image viewing, editing, comparison, and conversion together",
+        "Offline desktop users",
+        "Users who already use FastStone for batch image tasks"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary purpose",
+          "ourValue": "Contact sheet generation only.",
+          "competitorValue": "Image viewing, management, conversion, and editing.",
+          "takeaway": "TextFaker can be simpler and more focused."
+        },
+        {
+          "aspect": "Platform reach",
+          "ourValue": "Browser-based across devices.",
+          "competitorValue": "Windows desktop application.",
+          "takeaway": "TextFaker is more accessible on Mac, Linux, Chromebook, and mobile."
+        },
+        {
+          "aspect": "Output verification",
+          "ourValue": "Can expose computed layout data and verify Blob outputs in tests.",
+          "competitorValue": "Desktop output is controlled through application UI and print workflows.",
+          "takeaway": "TextFaker aligns better with automated TextFaker testing."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing without upload.",
+          "competitorValue": "Local desktop processing.",
+          "takeaway": "Both can be private; TextFaker should state this at upload time."
+        },
+        {
+          "aspect": "Batch handling",
+          "ourValue": "Should support many files but manage memory through preview scaling and export warnings.",
+          "competitorValue": "Desktop apps can be efficient with large folders.",
+          "takeaway": "FastStone may be stronger for very large desktop libraries."
+        },
+        {
+          "aspect": "Ease for occasional users",
+          "ourValue": "Open page, choose images, configure grid, download.",
+          "competitorValue": "Install and learn a general image viewer.",
+          "takeaway": "TextFaker is lower friction for occasional contact sheets."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "FastStone appears repeatedly in tutorials and user recommendations for making contact sheets or printing multiple images. Its broad viewer/editor positioning confirms contact sheets sit near common photo-management tasks."
+          ],
+          "bullets": [
+            "Users look for quick ways to print many photos per page.",
+            "Desktop viewers are common alternatives but require installation.",
+            "A web tool can meet occasional demand more directly."
+          ]
+        },
+        {
+          "title": "Product Fit",
+          "paragraphs": [
+            "A TextFaker tool should not attempt to become a file manager. It should focus on selected images, predictable ordering, and downloadable proof sheets."
+          ],
+          "bullets": [
+            "No folder tree required.",
+            "No editing toolset required.",
+            "No account or desktop install required."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use progressive decoding so the UI remains responsive when many images are selected. Build a visible queue with status for decoded, failed, and skipped files."
+          ],
+          "bullets": [
+            "Show unsupported files with clear error reasons.",
+            "Let users export a CSV of filenames and page/cell positions.",
+            "Add print-safe page presets.",
+            "Add a memory estimate based on output pixel count."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests should verify status handling as well as rendering. Include one unsupported file fixture and assert it is excluded with a deterministic error message."
+          ],
+          "bullets": [
+            "Assert decoded count and skipped count.",
+            "Assert sheet geometry after skipped files.",
+            "Assert generated filename includes page preset and file count.",
+            "Assert output dimensions never exceed selected custom size."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official FastStone documentation positions it as a Windows image browser, converter, editor, and management tool.",
+        "FastStone is adjacent rather than a single-purpose contact sheet web competitor.",
+        "TextFaker can win on focus, browser access, and deterministic validation."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-imagemagick-montage",
+      "competitorName": "ImageMagick Montage",
+      "competitorUrl": "https://imagemagick.org/montage/",
+      "category": "Batch image composition",
+      "competitorType": "Open-source command-line image processing tool",
+      "shortDescription": "ImageMagick montage combines separate images into a tiled composite image with optional labels, borders, frames, and geometry settings.",
+      "ourSummary": "Photo Contact Sheet Maker will expose common montage-style contact sheet needs through a visual, browser-local interface for non-technical users, while keeping deterministic layout math suitable for tests.",
+      "competitorSummary": "ImageMagick montage is powerful for users comfortable with command-line image processing and repeatable scripts.",
+      "conclusion": "ImageMagick is better for scripted desktop or server workflows; TextFaker is better for general users who need a local browser tool without command syntax.",
+      "ourBestFor": [
+        "Non-technical users making proof sheets visually",
+        "Mobile or browser-only workflows",
+        "Built-in preview, reordering, and download controls",
+        "Deterministic outputs without command-line setup"
+      ],
+      "competitorBestFor": [
+        "Developers and technical photographers",
+        "Batch scripts and automation pipelines",
+        "Advanced command-line image transformations",
+        "Server or desktop environments with ImageMagick installed"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "User interface",
+          "ourValue": "Graphical browser controls with previews.",
+          "competitorValue": "Command-line interface.",
+          "takeaway": "TextFaker is more approachable for general users."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Manual browser workflow plus copyable settings summary.",
+          "competitorValue": "Highly scriptable command-line tool.",
+          "takeaway": "ImageMagick is stronger for automated bulk jobs."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No install beyond browser.",
+          "competitorValue": "Requires ImageMagick installation or a host where it is available.",
+          "takeaway": "TextFaker is easier for occasional users."
+        },
+        {
+          "aspect": "Labeling",
+          "ourValue": "Structured caption templates for filename, index, date, and dimensions.",
+          "competitorValue": "Montage supports labels and geometry options.",
+          "takeaway": "Both can label images; TextFaker should simplify common label fields."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing.",
+          "competitorValue": "Local or server-side depending on where commands run.",
+          "takeaway": "TextFaker avoids server workflow ambiguity for end users."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Web tests can inspect layout data and sampled pixels.",
+          "competitorValue": "Command output can be tested in scripts but is outside the TextFaker browser UI model.",
+          "takeaway": "TextFaker can combine user accessibility with internal determinism."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public photography and image-processing discussions use ImageMagick montage to create contact sheets, showing the job is important enough for people to write commands and share examples. That demand can be served better for non-technical users through a web UI."
+          ],
+          "bullets": [
+            "Users want tiled proof sheets from folders of images.",
+            "Technical examples include labels and geometry settings.",
+            "A browser tool can translate those choices into form controls."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The main difference is audience. ImageMagick is a power tool; TextFaker should be a practical consumer-facing tool with deterministic internals."
+          ],
+          "bullets": [
+            "Do not expose command syntax.",
+            "Do expose equivalent settings in plain language.",
+            "Keep output transparent and repeatable."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "The layout model can mirror common montage concepts: tile size, geometry gap, label area, background, border, and page size. Use browser canvas to render each page."
+          ],
+          "bullets": [
+            "Add columns x rows and thumbnail box size modes.",
+            "Add optional border color and width.",
+            "Add caption position below thumbnails.",
+            "Add export settings that remain stable across browsers as much as possible."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Because the ImageMagick comparison is deterministic, TextFaker should be equally deterministic. Tests should compare generated layout arrays and sample output pixels for known fixtures."
+          ],
+          "bullets": [
+            "Assert geometry gaps exactly match selected values.",
+            "Assert border pixels match selected border color.",
+            "Assert label area height matches caption settings.",
+            "Assert contain and cover modes produce expected fitted rectangles."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official ImageMagick montage documentation describes tiling separate images into composite images with optional labels and borders.",
+        "Community posts show photographers using montage specifically to generate contact sheets.",
+        "This competitor validates the layout model but also highlights a non-technical UX opportunity."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-apple-photos",
+      "competitorName": "Apple Photos Contact Sheet Printing",
+      "competitorUrl": "https://support.apple.com/guide/photos/print-your-own-photos-pht6e15dbdb/mac",
+      "category": "Operating system photo printing",
+      "competitorType": "Bundled macOS photo library application",
+      "shortDescription": "Apple Photos can print multiple photos per page using a Contact Sheet print format on Mac.",
+      "ourSummary": "Photo Contact Sheet Maker makes contact sheets available outside macOS Photos, with browser-local image selection, explicit PNG/PDF export, and deterministic layout details.",
+      "competitorSummary": "Apple Photos is convenient for Mac users whose images already live in the Photos library and who want a built-in print workflow.",
+      "conclusion": "Apple Photos is better for Mac library printing; TextFaker is better for web-based, cross-platform, downloadable contact sheets from arbitrary local files.",
+      "ourBestFor": [
+        "Users outside the Apple Photos library",
+        "Windows, Linux, Chromebook, Android, and web-first users",
+        "Explicit downloads rather than print-dialog-centered workflows",
+        "Contact sheets with filenames, dates, dimensions, and layout summaries"
+      ],
+      "competitorBestFor": [
+        "Mac users printing from their Photos library",
+        "People who want a built-in Apple workflow",
+        "Simple print contact sheets from selected library photos",
+        "Users who do not need exported layout metadata"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Source images",
+          "ourValue": "Any browser-readable selected files.",
+          "competitorValue": "Photos selected inside the Mac Photos app library.",
+          "takeaway": "TextFaker handles arbitrary file batches more directly."
+        },
+        {
+          "aspect": "Platform",
+          "ourValue": "Modern browser across platforms.",
+          "competitorValue": "Mac Photos application.",
+          "takeaway": "TextFaker is broader."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "PNG and PDF downloads with deterministic dimensions and file names.",
+          "competitorValue": "Print workflow with contact sheet format.",
+          "takeaway": "TextFaker is better for digital sharing and automated validation."
+        },
+        {
+          "aspect": "Labels",
+          "ourValue": "Should support filename, index, date, dimensions, and optional custom captions.",
+          "competitorValue": "Apple's public support page emphasizes print format and resizing rather than detailed label templates.",
+          "takeaway": "TextFaker can solve label-specific requests more visibly."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can support phone browser uploads if implemented responsively.",
+          "competitorValue": "Documented contact sheet printing is for Mac Photos.",
+          "takeaway": "TextFaker can serve users with photos on mobile devices."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can verify layout data, page count, dimensions, MIME type, and sampled pixels.",
+          "competitorValue": "OS print workflows are not suitable for TextFaker's automated web test expectations.",
+          "takeaway": "TextFaker is easier to maintain as a deterministic web tool."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Apple Support Community questions show general users asking how to print contact sheets for hundreds of inventory photos and about 20 photos per page. This is strong non-developer demand from everyday photo organization work."
+          ],
+          "bullets": [
+            "Inventory photos are a practical use case beyond professional photography.",
+            "Users ask for specific photos-per-page counts.",
+            "The workflow should be easy for non-technical users."
+          ]
+        },
+        {
+          "title": "Product Opportunity",
+          "paragraphs": [
+            "Apple Photos proves contact sheets are common enough to be an OS-level photo printing format. TextFaker can extend this need to all browsers and produce downloadable artifacts, not just print jobs."
+          ],
+          "bullets": [
+            "Support arbitrary file selection.",
+            "Offer print-friendly PDF and web-friendly PNG.",
+            "Show exact thumbnails per page before export."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Design the UI for touch and small screens because many users will start from a camera roll. Use a compact list view for selected images and a preview summary rather than requiring pixel-perfect editing on mobile."
+          ],
+          "bullets": [
+            "Add move up/down buttons alongside drag reorder.",
+            "Include large tap targets for remove and rotate controls.",
+            "Support page presets with orientation toggle.",
+            "Show a clear warning when output is too large for mobile memory."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Use mobile viewport tests to ensure controls fit and remain usable. Functional tests should not inspect visual taste; they should assert count, order, settings, and generated output metadata."
+          ],
+          "bullets": [
+            "Assert mobile upload list does not overflow horizontally.",
+            "Assert changing columns recalculates rows and pages.",
+            "Assert selected caption field appears in layout data.",
+            "Assert generated PDF uses the selected page size."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Apple official documentation confirms Contact Sheet as a print format in Photos on Mac.",
+        "Apple Support Community demand includes a shop inventory user with over 200 photos wanting about 20 per page.",
+        "TextFaker should serve the same use case for users who are not on Mac Photos or who need downloadable output."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-canva-photo-collage-maker",
+      "competitorName": "Canva Photo Collage Maker",
+      "competitorUrl": "https://www.canva.com/create/photo-collages/",
+      "category": "Photo collage and social design",
+      "competitorType": "Online design platform",
+      "shortDescription": "Canva's photo collage maker lets users place uploaded images into designer-made templates and download the finished collage.",
+      "ourSummary": "Photo Contact Sheet Maker will focus on proof-sheet grids with deterministic ordering, captions, page dimensions, and local browser processing rather than decorative collage design.",
+      "competitorSummary": "Canva is strong for polished visual collages, social posts, memory boards, and template-driven designs that may include cloud uploads and stock/design assets.",
+      "conclusion": "Canva is better for decorative collages; TextFaker is better for contact sheets where order, labels, count, page size, and privacy matter more than visual styling.",
+      "ourBestFor": [
+        "Photo proofing and selection sheets",
+        "Inventory, archive, and review grids",
+        "Local browser processing without uploading images to a design platform",
+        "Deterministic row, column, and label output"
+      ],
+      "competitorBestFor": [
+        "Social and memory collages",
+        "Template-driven graphic design",
+        "Users who want decorative layouts and design assets",
+        "Teams already using Canva for brand content"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary goal",
+          "ourValue": "Structured contact sheet for review, proofing, or printing.",
+          "competitorValue": "Designed photo collage from templates.",
+          "takeaway": "The tools overlap visually but solve different intent."
+        },
+        {
+          "aspect": "Layout behavior",
+          "ourValue": "Deterministic rows, columns, margins, gaps, and captions.",
+          "competitorValue": "Template-based decorative layouts and grids.",
+          "takeaway": "TextFaker should avoid random or purely aesthetic arrangements."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Should process files locally in the browser.",
+          "competitorValue": "Online design platform workflow with uploaded assets.",
+          "takeaway": "TextFaker is a better fit for private client or personal batches."
+        },
+        {
+          "aspect": "Captions",
+          "ourValue": "Filename, index, date, dimensions, and custom text are core.",
+          "competitorValue": "Text can be added as a design element, but contact-sheet captions are not the main workflow.",
+          "takeaway": "TextFaker is better for proofing labels."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Responsive utility controls for upload, reorder, and export.",
+          "competitorValue": "Canva supports online and mobile design workflows.",
+          "takeaway": "Canva is strong on mobile polish; TextFaker must keep controls simple and fast."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Can expose machine-checkable layout data.",
+          "competitorValue": "Design output is template and visual-quality oriented.",
+          "takeaway": "TextFaker fits deterministic automated testing better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Canva's official page shows broad demand for combining multiple photos into a downloadable composition. Public contact sheet discussions show a more utilitarian subset of that demand: people need grids, dates, filenames, and predictable print layouts."
+          ],
+          "bullets": [
+            "Collage demand is broad, but contact sheet demand is more structured.",
+            "Users need proofing and review, not just attractive memory layouts.",
+            "A TextFaker tool should lead with grid and labels."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Avoid competing directly with template design platforms. Position the tool as a private contact sheet generator for choosing, cataloging, printing, and sharing photo sets."
+          ],
+          "bullets": [
+            "Use terms like proof sheet, photo grid, filename labels, and print-ready PDF.",
+            "Keep decorative options secondary.",
+            "Do not require account-based design storage."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use deterministic grid templates instead of flexible decorative collage templates. Add just enough styling controls for readable sheets: background, border, caption font size, and spacing."
+          ],
+          "bullets": [
+            "Fixed grid mode should be default.",
+            "Optional cover crop can be available but must be explicit.",
+            "Caption data should be generated from file metadata.",
+            "Output summary should include every page and image position."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests can validate utility behavior more reliably than design quality. Use fixtures and assert that a selected grid preset produces exact coordinates and expected text labels."
+          ],
+          "bullets": [
+            "Assert template choice never changes order unexpectedly.",
+            "Assert captions remain attached to their source files after reorder.",
+            "Assert output size is stable for a selected preset.",
+            "Assert local processing copy is present in page metadata."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Canva is an adjacent competitor because users may search for photo collage makers when they want a contact sheet-like grid.",
+        "The TextFaker opportunity is a proofing and privacy workflow, not decorative design templates.",
+        "Community contact sheet requests emphasize filenames, dates, and exact grids, which Canva-style tools do not foreground."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-adobe-express",
+      "competitorName": "Adobe Express Photo Collage Maker",
+      "competitorUrl": "https://www.adobe.com/express/create/photo-collage",
+      "category": "Online photo collage and quick design",
+      "competitorType": "Cloud-based creative design tool",
+      "shortDescription": "Adobe Express offers an online collage maker for combining uploaded images into photo collages with templates and downloadable designs.",
+      "ourSummary": "Photo Contact Sheet Maker provides a utility-first, browser-local contact sheet workflow with precise rows, columns, labels, and output validation rather than a template-first design workflow.",
+      "competitorSummary": "Adobe Express is useful for quick creative collages, social graphics, and template-based visual compositions in Adobe's online design ecosystem.",
+      "conclusion": "Adobe Express is better for creative collage design; TextFaker is better for private, deterministic proof sheets and photo review grids.",
+      "ourBestFor": [
+        "Proof sheets that preserve selected order",
+        "Private contact sheets from sensitive images",
+        "Downloadable pages with filenames, dates, and dimensions",
+        "Testing-friendly deterministic output"
+      ],
+      "competitorBestFor": [
+        "Creative social collages",
+        "Template-based design projects",
+        "Users who want Adobe Stock or design assets",
+        "People already using Adobe Express"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Intent",
+          "ourValue": "Review, proof, catalog, and print multiple photos in a structured sheet.",
+          "competitorValue": "Create a captivating or professional-looking collage.",
+          "takeaway": "TextFaker should own the utility use case."
+        },
+        {
+          "aspect": "Processing model",
+          "ourValue": "Browser-local file handling without upload.",
+          "competitorValue": "Online Adobe Express workflow.",
+          "takeaway": "TextFaker has a privacy advantage for client proofing or personal archives."
+        },
+        {
+          "aspect": "Layout",
+          "ourValue": "Exact columns, rows, margins, gutters, and caption placement.",
+          "competitorValue": "Template and layout shuffle style controls.",
+          "takeaway": "TextFaker is stronger for repeatable grids."
+        },
+        {
+          "aspect": "Labels",
+          "ourValue": "Metadata-derived captions are central.",
+          "competitorValue": "Text is part of the design editor, not a contact sheet metadata system.",
+          "takeaway": "TextFaker should make labels automatic and testable."
+        },
+        {
+          "aspect": "Output metrics",
+          "ourValue": "Reports output width, height, page count, file size, and item count.",
+          "competitorValue": "Download workflow focuses on final design output.",
+          "takeaway": "TextFaker can provide clearer validation for utility users."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "Photographers, sellers, archivists, teachers, families, and support teams needing review sheets.",
+          "competitorValue": "Creators, marketers, and casual designers making collages.",
+          "takeaway": "There is overlap, but TextFaker can target practical media/content workflows. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Adobe Express documents collage creation as a mainstream online task. The contact sheet-specific demand comes from support and community posts where users ask for exact counts, labels, and page layouts rather than decorative results."
+          ],
+          "bullets": [
+            "General photo-grid demand is high across design tools.",
+            "Contact sheet users need structure and metadata.",
+            "A specialized utility can convert collage interest into a proofing workflow."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Template tools are not optimized for deterministic proof sheets. TextFaker can make the same batch of files produce the same grid every time when settings match."
+          ],
+          "bullets": [
+            "Stable sort modes.",
+            "Stable fit modes.",
+            "Stable captions.",
+            "Stable output dimensions."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Include an optional 'quick sheet' preset for common use: Letter, portrait, 4 columns, filename captions, contain fit, white background. Advanced controls can then refine the output."
+          ],
+          "bullets": [
+            "Use a single settings object that can be serialized in tests.",
+            "Add a reset-to-defaults button.",
+            "Add download page PNGs and combined PDF.",
+            "Add copy summary for rows, columns, and output size."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Testing should assert that default settings are stable and that every control maps to a predictable property in the layout summary."
+          ],
+          "bullets": [
+            "Assert default preset values.",
+            "Assert changing orientation swaps page width and height.",
+            "Assert changing fit mode updates fitted image rectangles.",
+            "Assert export is disabled until at least one decodable image is present."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Adobe Express is an adjacent online competitor for users searching broader photo collage terms.",
+        "Official Adobe Express docs show upload, layout exploration, and download workflows.",
+        "TextFaker should avoid cloud design complexity and focus on private proof-sheet outputs."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-befunky-collage-maker",
+      "competitorName": "BeFunky Collage Maker",
+      "competitorUrl": "https://www.befunky.com/features/collage-maker/",
+      "category": "Online collage creation",
+      "competitorType": "Online photo editor and collage platform",
+      "shortDescription": "BeFunky's Collage Maker provides customizable layouts, grids, and automated collage tools for combining photos online.",
+      "ourSummary": "Photo Contact Sheet Maker will focus on exact contact sheet grids, metadata captions, predictable ordering, and local browser export rather than creative collage design.",
+      "competitorSummary": "BeFunky is a broad online creative platform for photo editing, graphic design, and collages, with smart collage tools and customizable templates.",
+      "conclusion": "BeFunky is better for creative layouts and design effects; TextFaker is better for local, deterministic contact sheets with proofing labels and testable outputs.",
+      "ourBestFor": [
+        "Contact sheets for review and printing",
+        "Local privacy-sensitive batches",
+        "Filename and date captions under every thumbnail",
+        "Exact layout and output validation"
+      ],
+      "competitorBestFor": [
+        "Decorative collages",
+        "Photo editing plus collage creation",
+        "Users who want templates, design elements, and visual storytelling",
+        "Marketing or event visuals"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow focus",
+          "ourValue": "Utility contact sheet generator.",
+          "competitorValue": "Creative collage and photo-editing platform.",
+          "takeaway": "TextFaker should remain structured and task-specific."
+        },
+        {
+          "aspect": "Layout style",
+          "ourValue": "Uniform or explicitly selected grid layouts.",
+          "competitorValue": "Customizable and smart collage layouts.",
+          "takeaway": "BeFunky is more creative; TextFaker is more predictable."
+        },
+        {
+          "aspect": "Metadata labels",
+          "ourValue": "Core feature for filenames, dates, dimensions, index, and custom labels.",
+          "competitorValue": "Design text can be added, but metadata captioning is not the primary flow.",
+          "takeaway": "TextFaker better matches proofing and inventory needs."
+        },
+        {
+          "aspect": "Processing",
+          "ourValue": "Browser-local processing without upload.",
+          "competitorValue": "Online creative platform workflow.",
+          "takeaway": "TextFaker should emphasize local privacy."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Mobile-friendly web utility controls.",
+          "competitorValue": "BeFunky has online and app-oriented creative workflows.",
+          "takeaway": "Both can target mobile, but TextFaker should optimize batch utility interactions."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Deterministic layout summary and predictable exports.",
+          "competitorValue": "Visual design output is harder to validate without subjective checks.",
+          "takeaway": "TextFaker better satisfies automated test requirements."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "BeFunky's public positioning around collage creation demonstrates mainstream interest in combining multiple photos. The contact sheet niche is supported by forum users asking for exact grids, captions, and printable review pages."
+          ],
+          "bullets": [
+            "Users often describe the need as multiple photos on one page.",
+            "Contact sheets require consistent cells rather than aesthetic variation.",
+            "Metadata captions are a differentiator."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Creative collage tools are optimized for visual expression. A contact sheet maker should be optimized for selection, comparison, cataloging, and handoff."
+          ],
+          "bullets": [
+            "Preserve file order unless changed.",
+            "Keep thumbnail sizes consistent.",
+            "Make labels readable and predictable.",
+            "Support print and PDF output."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Provide a fixed-grid first workflow and make creative styling minimal. Include a readable preview and a data table so users can confirm order and captions before export."
+          ],
+          "bullets": [
+            "Selected images list with filename and dimensions.",
+            "Grid preview with page navigation.",
+            "Caption template preview before rendering.",
+            "Optional border and background controls."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Tests should cover the utility contract: inputs, settings, layout, and output. They should not compare screenshots for beauty."
+          ],
+          "bullets": [
+            "Assert every selected image appears exactly once unless duplicated intentionally.",
+            "Assert page navigation count.",
+            "Assert caption template output for sample metadata.",
+            "Assert exported PNG dimensions and MIME type."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "BeFunky is an adjacent competitor for general users who search for collage makers.",
+        "The strongest TextFaker difference is privacy and contact-sheet structure, not richer creative effects.",
+        "A deterministic fixed grid better fits automated verification than smart collage layout."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-contactsheetmaker",
+      "competitorName": "ContactSheetMaker.com",
+      "competitorUrl": "https://contactsheetmaker.com/",
+      "category": "Dedicated contact sheet generation",
+      "competitorType": "Online contact sheet web app",
+      "shortDescription": "ContactSheetMaker.com is a dedicated online tool for creating photo contact sheets with batch processing, watermarking, and downloads.",
+      "ourSummary": "Photo Contact Sheet Maker will compete directly as a browser-local TextFaker utility focused on privacy, mobile usability, deterministic layout summaries, and testable PNG/PDF outputs.",
+      "competitorSummary": "ContactSheetMaker.com is a specialized web tool for contact sheets and proof sheets, aimed at photographers and users who need quick batch contact sheet creation online.",
+      "conclusion": "ContactSheetMaker.com validates the dedicated web-tool category; TextFaker can differentiate through explicit local-only processing, stronger deterministic validation data, and integration with the existing TextFaker image-tool ecosystem.",
+      "ourBestFor": [
+        "Users who want a privacy-explicit local browser tool",
+        "People already using TextFaker image utilities",
+        "Deterministic output summaries for rows, columns, pages, and labels",
+        "Simple mobile-friendly contact sheet creation"
+      ],
+      "competitorBestFor": [
+        "Users seeking a dedicated contact sheet website today",
+        "Photographers wanting proof-sheet workflows with watermarking",
+        "People who value specialized contact sheet messaging",
+        "Batch contact sheet creation with existing web features"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Tool focus",
+          "ourValue": "Dedicated contact sheet maker inside a broader local-tools suite.",
+          "competitorValue": "Dedicated contact sheet maker website.",
+          "takeaway": "This is the closest direct competitor."
+        },
+        {
+          "aspect": "Privacy promise",
+          "ourValue": "Should explicitly process images locally in the browser and avoid upload.",
+          "competitorValue": "Markets online contact sheet creation; implementation privacy details need to be evaluated from product behavior and policy.",
+          "takeaway": "TextFaker can win with clear local-only architecture."
+        },
+        {
+          "aspect": "Watermarking",
+          "ourValue": "Could include optional text watermark only if it stays deterministic and testable.",
+          "competitorValue": "Search result summary indicates watermarking is offered.",
+          "takeaway": "Competitor may be stronger for branded photographer proofs unless TextFaker adds a simple watermark option."
+        },
+        {
+          "aspect": "Validation data",
+          "ourValue": "Should show exact output dimensions, page count, grid positions, and file count.",
+          "competitorValue": "Appears focused on creating and downloading sheets.",
+          "takeaway": "TextFaker can differentiate with transparent, machine-checkable output data."
+        },
+        {
+          "aspect": "Ecosystem",
+          "ourValue": "Can link naturally to resize, metadata, converter, and PDF tools already in TextFaker.",
+          "competitorValue": "Specialized contact sheet site.",
+          "takeaway": "TextFaker can support adjacent image workflows."
+        },
+        {
+          "aspect": "Mobile readiness",
+          "ourValue": "Must be designed and tested for mobile upload and reorder.",
+          "competitorValue": "Online app; mobile support should be checked during implementation benchmarking.",
+          "takeaway": "TextFaker should make mobile a core requirement, not an assumption."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "A dedicated online contact sheet generator existing as a standalone product is direct market validation. Community posts also show users asking for contact sheet generators and recommending desktop tools when web options are not obvious."
+          ],
+          "bullets": [
+            "The use case is specific enough to support standalone pages.",
+            "Photographers and content users need batch proof sheets.",
+            "TextFaker can enter with stronger local-processing messaging."
+          ]
+        },
+        {
+          "title": "Competitive Gap",
+          "paragraphs": [
+            "The direct competitor appears to emphasize professional contact sheets, watermarking, and batch downloads. TextFaker should avoid copying broad claims and instead focus on verifiable local behavior and clean outputs."
+          ],
+          "bullets": [
+            "Explicit no-upload architecture.",
+            "Deterministic layout summary.",
+            "Accessible responsive controls.",
+            "Integration with existing image conversion and metadata tools."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Prioritize core proof-sheet controls before advanced branding. Add watermarking only as deterministic text placement with exact coordinates and opacity values, not as a subjective design layer."
+          ],
+          "bullets": [
+            "Columns, rows, margins, gaps, page preset, background, border, captions.",
+            "PNG pages and combined PDF download.",
+            "Optional text watermark with fixed position choices.",
+            "Export layout JSON for QA and user transparency."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests should include a full export flow and verify both the visible summary and generated files. If watermarking is included, pixel samples can verify watermark bounding regions only when rendered with deterministic settings."
+          ],
+          "bullets": [
+            "Assert all input images are represented once.",
+            "Assert output page count for overflow cases.",
+            "Assert PDF or PNG MIME types.",
+            "Assert layout JSON matches canvas dimensions."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ContactSheetMaker.com is a real direct web competitor and validates search demand for a dedicated tool.",
+        "The TextFaker version must be careful to prove local browser processing and not merely be another upload-oriented web app.",
+        "Watermarking is worth considering, but only if deterministic and not a distraction from proof-sheet basics."
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-vs-photo-mechanic",
+      "competitorName": "Photo Mechanic Contact Sheet View",
+      "competitorUrl": "https://camerabits.freshdesk.com/support/solutions/articles/48000207551-contact-sheets-an-overview",
+      "category": "Professional photo culling and selection",
+      "competitorType": "Professional desktop photo workflow application",
+      "shortDescription": "Photo Mechanic's Contact Sheet View is a fast thumbnail workspace for culling, rating, selecting, renaming, and applying metadata to images.",
+      "ourSummary": "Photo Contact Sheet Maker will not replace a professional culling application; it will create downloadable proof sheets from selected files in a browser with local processing and deterministic output checks.",
+      "competitorSummary": "Photo Mechanic is built for professional photo ingestion, review, culling, rating, and metadata workflows where the contact sheet is an interactive workspace.",
+      "conclusion": "Photo Mechanic is better for professional culling and metadata operations; TextFaker is better for generating shareable or printable contact sheet files without installing a workflow application.",
+      "ourBestFor": [
+        "Generating proof sheet files for sharing or printing",
+        "Users who do not need culling, rating, or ingest workflows",
+        "Browser-local contact sheets from arbitrary uploaded files",
+        "Deterministic validation of exported pages"
+      ],
+      "competitorBestFor": [
+        "Professional event and sports photographers",
+        "Fast culling of large shoots",
+        "Metadata-heavy newsroom or studio workflows",
+        "Users who need thumbnail review as an interactive workspace"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core concept",
+          "ourValue": "Creates downloadable contact sheet documents or images.",
+          "competitorValue": "Uses contact sheets as the main interactive thumbnail workspace.",
+          "takeaway": "They share terminology but differ in job-to-be-done."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "General users, creators, sellers, archivists, and photographers needing proof outputs.",
+          "competitorValue": "Professional photographers and production workflows.",
+          "takeaway": "TextFaker should remain accessible to non-professionals."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs in browser.",
+          "competitorValue": "Desktop application.",
+          "takeaway": "TextFaker is lower friction for shareable proof sheets."
+        },
+        {
+          "aspect": "Metadata operations",
+          "ourValue": "Caption display from available file metadata and browser file data.",
+          "competitorValue": "Selection, ratings, metadata templates, renaming, and workflow operations.",
+          "takeaway": "Photo Mechanic is much stronger for metadata management."
+        },
+        {
+          "aspect": "Output goal",
+          "ourValue": "PNG/PDF sheets with page size, cells, labels, and downloadable files.",
+          "competitorValue": "Fast review and organization, with print/export workflows around professional use.",
+          "takeaway": "TextFaker should focus on final artifacts."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Automated tests can verify layout and exports.",
+          "competitorValue": "Interactive desktop workflow is not designed for TextFaker's automated web validation.",
+          "takeaway": "TextFaker's simpler output contract is easier to test."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Photo Mechanic's documentation calls the Contact Sheet View the main window for viewing thumbnails, culling, and rating. Camera Bits also publishes material about customizing contact sheet labels, confirming that metadata shown under thumbnails matters to real users."
+          ],
+          "bullets": [
+            "Professional users rely on contact-sheet-style thumbnail review.",
+            "Labels and metadata can solve real selection problems.",
+            "A simpler file-output tool can serve people who only need the sheet artifact."
+          ]
+        },
+        {
+          "title": "Product Boundary",
+          "paragraphs": [
+            "TextFaker should not try to become Photo Mechanic. The tool should stay focused on making contact sheet outputs, with optional captions that help users review or share a set."
+          ],
+          "bullets": [
+            "No rating database needed.",
+            "No ingest workflow needed.",
+            "No metadata writeback needed.",
+            "Simple labels and order controls are enough."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use metadata display conservatively: browser File fields are reliable for name, size, and last modified date; image dimensions are reliable after decode; EXIF date can be optional only if an existing metadata parser is already available in the project."
+          ],
+          "bullets": [
+            "Avoid promising full professional metadata extraction unless implemented.",
+            "Make all caption fields explicit.",
+            "Show unavailable metadata as blank or omitted according to a deterministic rule.",
+            "Keep export independent from any catalog state."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Tests can validate that metadata-derived captions are handled deterministically. Use fixtures with known filenames and browser-provided synthetic File lastModified values."
+          ],
+          "bullets": [
+            "Assert caption field fallback rules.",
+            "Assert missing dates do not break rendering.",
+            "Assert filename labels remain readable or truncated according to settings.",
+            "Assert image count and page count are stable after reorder."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Photo Mechanic is adjacent because its contact sheet is primarily an interactive culling view, not merely a generated proof document.",
+        "Its label customization material reinforces demand for metadata beneath thumbnails.",
+        "TextFaker should borrow the insight about useful labels while keeping the scope much smaller."
+      ]
+    }
+  ],
+  "openSourceAlternatives": [
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-adobe-lightroom-classic",
+      "primaryKeyword": "Open Source Alternatives to Adobe Lightroom Classic",
+      "proprietaryName": "Adobe Lightroom Classic",
+      "proprietaryUrl": "https://helpx.adobe.com/lightroom-classic/help/print-module-layouts-templates.html",
+      "category": "Photo contact sheets and proof sheets",
+      "proprietaryType": "Subscription desktop photo management and editing suite",
+      "shortDescription": "Browser-local contact sheet maker for turning selected photos into deterministic proof sheets without a Lightroom catalog or print module.",
+      "ourSummary": "TextFaker can focus on the contact sheet job only: choose images, set columns, rows, page size, margins, spacing, filename labels, output format, and download a generated PNG or PDF locally in the browser.",
+      "proprietarySummary": "Adobe Lightroom Classic supports contact sheets through the Print module, where selected photos can be placed into contact sheet templates and printed or exported depending on print workflow settings.",
+      "bestForOurTool": "Fast private proof sheets, school assignments, client previews, inventory sheets, and mobile-friendly grids where users do not want to import photos into a desktop catalog.",
+      "bestForProprietaryTool": "Photographers already using Lightroom Classic for culling, editing, collections, print templates, and color-managed desktop output.",
+      "researchNotes": [
+        "Official Adobe help documents contact sheet templates inside Lightroom Classic's Print module.",
+        "A public Adobe Community answer explains that Lightroom cloud did not include the same Print options, leaving users needing other software for contact sheets from exported photos.",
+        "Implementation should provide deterministic validation through reported source count, sorted order mode, page count, page pixel size, grid rows and columns, per-image cell rectangles, label text, output MIME, and generated file size."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Local browser processing",
+          "ourValue": "Images can be decoded and arranged client-side without upload.",
+          "proprietaryValue": "Desktop app workflow tied to Adobe installation and catalog/collection selection."
+        },
+        {
+          "label": "Workflow scope",
+          "ourValue": "Single-purpose contact sheet creation with explicit layout metrics.",
+          "proprietaryValue": "Part of a broad photo editing and cataloging suite."
+        },
+        {
+          "label": "Automated verification",
+          "ourValue": "Can expose a JSON manifest of cells, labels, pages, and output dimensions.",
+          "proprietaryValue": "Visual print/export workflow is harder to test without inspecting rendered output."
+        },
+        {
+          "label": "Mobile fit",
+          "ourValue": "Can use responsive upload controls and small-screen layout presets.",
+          "proprietaryValue": "Primarily a desktop workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input model",
+          "ourValue": "Multi-file picker with optional drag-and-drop and deterministic filename or manual order.",
+          "competitorValue": "Photos selected from Lightroom folders, collections, or filmstrip.",
+          "takeaway": "TextFaker can serve people who only need a quick sheet from exported files."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "PNG and PDF downloads plus a machine-readable manifest.",
+          "competitorValue": "Print-module output built around templates and printer/JPEG/PDF workflows.",
+          "takeaway": "A manifest makes the browser tool easier to regression test."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload required when implemented with browser APIs.",
+          "competitorValue": "Files remain local in desktop software, but require installed proprietary software.",
+          "takeaway": "Both can be private, but TextFaker avoids installation and account dependence."
+        },
+        {
+          "aspect": "Complexity",
+          "ourValue": "Focused controls for page size, columns, gap, labels, and fit mode.",
+          "competitorValue": "Full Lightroom interface and print module concepts.",
+          "takeaway": "A narrow browser tool can reduce setup for occasional users."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Use fixture images and assert output dimensions, cell rectangles, page count, label strings, MIME type, and stable hash for PNG output under fixed settings.",
+          "competitorValue": "Not designed as a web-testable deterministic component.",
+          "takeaway": "Deterministic geometry should be a core product requirement."
+        },
+        {
+          "aspect": "Open standards",
+          "ourValue": "Can use Canvas, Blob, PNG, PDF, and standard image metadata handling.",
+          "competitorValue": "Uses Adobe application workflows and proprietary project state.",
+          "takeaway": "Open browser standards make the tool accessible without a suite."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Lightroom is one of the most recognizable contact sheet workflows, but the feature is embedded in a larger desktop print module. Public support discussions show that users do not always know which Lightroom product includes contact sheets or where the workflow lives."
+          ],
+          "bullets": [
+            "Target users: students, teachers, photographers, archivists, family organizers, and sellers preparing proof sheets.",
+            "Search intent can include contact sheet maker, proof sheet maker, photo grid maker, and Lightroom contact sheet alternative."
+          ]
+        },
+        {
+          "title": "Browser Alternative Angle",
+          "paragraphs": [
+            "The TextFaker page should not claim to replace Lightroom's editing catalog. It should position itself as a lightweight browser-based, open-source-powered contact sheet generator for exported photos."
+          ],
+          "bullets": [
+            "Support JPG, PNG, WebP, AVIF where the browser can decode them.",
+            "Offer exact presets such as Letter, A4, square, Instagram-friendly, and custom pixels.",
+            "Expose deterministic layout data below the preview for copy and tests."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests can avoid human visual judgment by checking the layout engine separately from aesthetic rendering."
+          ],
+          "bullets": [
+            "Given four fixture images and a 2x2 grid, assert page dimensions, four cell rectangles, label positions, output MIME, and output filename.",
+            "Assert stable sort modes: filename ascending, original selection order, and manual order.",
+            "Assert overflow creates the expected second page when image count exceeds rows times columns."
+          ]
+        },
+        {
+          "title": "Content Positioning",
+          "paragraphs": [
+            "Comparison copy should focus on quick local proof sheets rather than photo editing, raw processing, or catalog management."
+          ],
+          "bullets": [
+            "Use language such as browser-based alternative for contact sheets.",
+            "Do not describe TextFaker as open source unless the public license is proven.",
+            "Highlight no signup, no upload, deterministic layout, and downloadable output."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-adobe-bridge",
+      "primaryKeyword": "Open Source Alternatives to Adobe Bridge",
+      "proprietaryName": "Adobe Bridge",
+      "proprietaryUrl": "https://helpx.adobe.com/bridge/using/output-module-pdf-contact-sheet.html",
+      "category": "PDF contact sheet generators",
+      "proprietaryType": "Free proprietary desktop digital asset manager from Adobe",
+      "shortDescription": "A browser-based way to create PDF or PNG contact sheets without navigating Bridge's Output workspace.",
+      "ourSummary": "TextFaker can let users drop photos, pick a template, and generate a contact sheet with explicit page and grid metrics directly in the browser.",
+      "proprietarySummary": "Adobe Bridge's Output workspace creates PDF contact sheets from selected images using templates and output settings for document, grid, margin, header, footer, watermark, and PDF properties.",
+      "bestForOurTool": "People who want a quick contact sheet from a folder of exported images and a direct download without Creative Cloud workflow concepts.",
+      "bestForProprietaryTool": "Creative Cloud users who already use Bridge to browse assets and need Adobe PDF output settings integrated with desktop folders.",
+      "researchNotes": [
+        "Official Adobe Bridge documentation says the Output workspace can create PDF contact sheets from one or more images.",
+        "A public Adobe Community thread about Bridge 2023 includes a user saying the contact sheet PDF workflow is unintuitive, showing demand for a simpler interface.",
+        "Implementation should include a PDF generation mode that reports page count, paper preset, margins, grid geometry, and embedded image count."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Contact sheet focus",
+          "ourValue": "Designed only for photo grid proof sheets and contact sheet downloads.",
+          "proprietaryValue": "Part of a broad asset browsing and Adobe workflow app."
+        },
+        {
+          "label": "Setup",
+          "ourValue": "Runs from a web page with local files.",
+          "proprietaryValue": "Requires Bridge and Creative Cloud installation."
+        },
+        {
+          "label": "Deterministic outputs",
+          "ourValue": "Can display a manifest and test fixture results.",
+          "proprietaryValue": "Output settings are visual and app-driven."
+        },
+        {
+          "label": "Mobile access",
+          "ourValue": "Can support phone uploads and responsive controls.",
+          "proprietaryValue": "Desktop-oriented."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Template control",
+          "ourValue": "Simple page presets, grid dimensions, gap, label, background, and fit mode.",
+          "competitorValue": "Bridge offers templates plus document, grid, margin, header, footer, watermark, and PDF properties.",
+          "takeaway": "TextFaker can be easier for casual proof-sheet tasks."
+        },
+        {
+          "aspect": "File handling",
+          "ourValue": "Browser File API with no server upload.",
+          "competitorValue": "Desktop folder and content panel workflow.",
+          "takeaway": "Both can work locally, but TextFaker avoids installing a desktop asset manager."
+        },
+        {
+          "aspect": "Output formats",
+          "ourValue": "PNG for image sheets and PDF for print/share sheets.",
+          "competitorValue": "PDF contact sheets through the Output workspace.",
+          "takeaway": "PNG output is useful for social, email, and web previews."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Grid math can be asserted from JSON and rendered output metadata.",
+          "competitorValue": "Primarily verified through the app preview and generated PDF.",
+          "takeaway": "A deterministic manifest is a major implementation advantage."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "General users, teachers, creators, photographers, and support teams.",
+          "competitorValue": "Creative Cloud users and asset managers.",
+          "takeaway": "The browser tool should avoid Adobe-specific terminology."
+        },
+        {
+          "aspect": "Privacy copy",
+          "ourValue": "Clear local-only browser processing message.",
+          "competitorValue": "Desktop local browsing, with Adobe account/app context.",
+          "takeaway": "Privacy can be a conversion point for one-off image sheets."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Bridge appears in many contact sheet tutorials because it can create PDF proof sheets, but users still ask basic workflow questions in public support channels."
+          ],
+          "bullets": [
+            "Pain points include finding the Output workspace, dragging selected images, and generating the PDF.",
+            "A simple one-screen web workflow can capture users who only need a sheet once."
+          ]
+        },
+        {
+          "title": "Product Shape",
+          "paragraphs": [
+            "The tool should present a preview but make the numeric output state first-class."
+          ],
+          "bullets": [
+            "Show selected image count, pages required, grid capacity per page, and output size before export.",
+            "Allow filename labels, index labels, and no-label modes.",
+            "Include resettable presets for A4, Letter, and custom pixel pages."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "The layout engine can be tested with synthetic images in CI."
+          ],
+          "bullets": [
+            "Assert that eight images with a 3x2 grid produces two pages.",
+            "Assert labels match sanitized filenames in selection or sorted order.",
+            "Assert generated PDF has the expected number of pages and media box dimensions."
+          ]
+        },
+        {
+          "title": "Comparison Message",
+          "paragraphs": [
+            "Position the page as a browser-based contact sheet alternative for users who do not need a full digital asset manager."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-adobe-photoshop",
+      "primaryKeyword": "Open Source Alternatives to Adobe Photoshop",
+      "proprietaryName": "Adobe Photoshop",
+      "proprietaryUrl": "https://helpx.adobe.com/photoshop/using/contact-sheet-pdf-presentation-cs6.html",
+      "category": "Automated contact sheet creation",
+      "proprietaryType": "Subscription desktop raster editor",
+      "shortDescription": "A focused contact sheet generator for people who do not need to open Photoshop just to automate a grid of thumbnails.",
+      "ourSummary": "TextFaker can recreate the useful contact sheet workflow with local browser image decoding, predictable grid layout, labels, and downloadable outputs.",
+      "proprietarySummary": "Photoshop includes Contact Sheet II automation, documented by Adobe as a plug-in workflow for creating contact sheets and PDF presentations.",
+      "bestForOurTool": "Users who need a quick grid proof, school contact sheet, or inventory image index from several photos.",
+      "bestForProprietaryTool": "Designers already using Photoshop for image editing, retouching, automation actions, and Adobe file workflows.",
+      "researchNotes": [
+        "Official Adobe documentation confirms Contact Sheet II compatibility and describes the contact sheet workflow in Photoshop and related Adobe tools.",
+        "Public Reddit discussion shows users trying to make contact sheets for school and needing guidance on where Photoshop or Bridge exposes the feature.",
+        "The browser implementation should provide a deterministic Contact Sheet II-style layout mode but avoid copying Adobe UI or branding."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Installation",
+          "ourValue": "No install if implemented as a browser-local tool.",
+          "proprietaryValue": "Requires Photoshop subscription and desktop app."
+        },
+        {
+          "label": "Task specificity",
+          "ourValue": "Only contact sheets, proof sheets, and photo grids.",
+          "proprietaryValue": "Full raster editing suite."
+        },
+        {
+          "label": "Output verification",
+          "ourValue": "Expose exact page size, thumbnail size, label strings, and output checksums.",
+          "proprietaryValue": "Generated document is app-controlled and visually inspected."
+        },
+        {
+          "label": "Learning curve",
+          "ourValue": "One-page controls for image order and grid geometry.",
+          "proprietaryValue": "Automation menu and Adobe workflow knowledge required."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Drop images, choose grid, export PNG/PDF.",
+          "competitorValue": "Use Contact Sheet II automation from Photoshop or through Bridge workflows.",
+          "takeaway": "TextFaker should be faster for users who only need proof sheets."
+        },
+        {
+          "aspect": "Editing depth",
+          "ourValue": "Basic fit, background, spacing, and labels only.",
+          "competitorValue": "Full Photoshop editing after generation.",
+          "takeaway": "The proprietary tool remains better when retouching is part of the same job."
+        },
+        {
+          "aspect": "Local privacy",
+          "ourValue": "Browser-only processing can keep files on the device.",
+          "competitorValue": "Desktop processing keeps files local but requires proprietary app access.",
+          "takeaway": "The privacy story is comparable, but the browser option has lower friction."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Fixed algorithm and visible manifest can make outputs repeatable.",
+          "competitorValue": "Contact Sheet II settings create a visual document but do not expose web-testable layout data.",
+          "takeaway": "Repeatable output should be central to TextFaker's value."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can be designed for phone camera rolls and mobile downloads.",
+          "competitorValue": "Desktop-centric.",
+          "takeaway": "Mobile contact sheets are a meaningful gap for casual users."
+        },
+        {
+          "aspect": "Cost fit",
+          "ourValue": "Useful for occasional contact sheet creation without a creative suite.",
+          "competitorValue": "Makes sense when Photoshop is already part of paid work.",
+          "takeaway": "Comparison pages should emphasize one-off utility."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Photoshop contact sheets are well known in schools and photography workflows, but they are buried in automation menus and often require Bridge for selection flow."
+          ],
+          "bullets": [
+            "Student use cases are visible in public support and forum discussions.",
+            "People searching for Photoshop contact sheet alternatives often need layout, not editing."
+          ]
+        },
+        {
+          "title": "Browser Alternative Angle",
+          "paragraphs": [
+            "The TextFaker tool should use contact sheet terminology while also supporting photo grid maker language for general users."
+          ],
+          "bullets": [
+            "Offer a Photoshop-like simple mode: document width, document height, columns, rows, use filename as caption.",
+            "Offer a modern mode: gap, padding, background color, fit mode, and output format.",
+            "Keep all calculations visible for deterministic verification."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "The output can be tested through deterministic fixtures and direct PDF/PNG metadata checks."
+          ],
+          "bullets": [
+            "Fixed input images should yield stable cell coordinates.",
+            "Filename captions should be sanitized and line-clamped predictably.",
+            "PNG export should report exact width and height; PDF export should report page count."
+          ]
+        },
+        {
+          "title": "Content Caution",
+          "paragraphs": [
+            "Do not frame TextFaker as an image editor replacement. Keep the comparison tightly scoped to contact sheet automation."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-capture-one-pro",
+      "primaryKeyword": "Open Source Alternatives to Capture One Pro",
+      "proprietaryName": "Capture One Pro",
+      "proprietaryUrl": "https://support.captureone.com/hc/en-us/articles/31355885087517-Contact-Sheets",
+      "category": "Professional photo proof sheets",
+      "proprietaryType": "Commercial desktop raw editor and photo workflow suite",
+      "shortDescription": "A browser-local proof sheet generator for users who need contact sheets without a professional raw workflow suite.",
+      "ourSummary": "TextFaker can generate client previews, catalogs, and reference grids from browser-readable images, with deterministic layout metrics for every thumbnail.",
+      "proprietarySummary": "Capture One's contact sheet tool creates customizable grid layouts for client proofs, catalogs, and reference sheets, with JPEG or PDF export and control over dimensions, layout, and spacing.",
+      "bestForOurTool": "Quick sharing sheets from exported JPG, PNG, or WebP images, especially for non-professional or mobile use.",
+      "bestForProprietaryTool": "Professional photographers already using Capture One sessions, catalogs, color editing, raw conversion, and tethering workflows.",
+      "researchNotes": [
+        "Official Capture One support describes a Contact Sheets tool added in version 16.7.0 for grid layouts, client proofs, catalogs, and reference sheets.",
+        "A public Capture One community discussion shows users asking where the new contact sheet tool is located, indicating awareness and adoption friction.",
+        "TextFaker should focus on exported browser-decodable files rather than raw processing."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local layout from selected exported images.",
+          "proprietaryValue": "Desktop workflow inside Capture One sessions and catalogs."
+        },
+        {
+          "label": "Output scope",
+          "ourValue": "Deterministic PNG/PDF contact sheets and manifest data.",
+          "proprietaryValue": "JPEG or PDF contact sheets from professional photo workflow software."
+        },
+        {
+          "label": "Audience",
+          "ourValue": "General users plus photographers who only need a quick proof sheet.",
+          "proprietaryValue": "Professional photographers and studios."
+        },
+        {
+          "label": "Raw support",
+          "ourValue": "Limited to formats the browser or included libraries can decode.",
+          "proprietaryValue": "Strong raw workflow and color tools."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Client proofing",
+          "ourValue": "Simple branded or unbranded proof sheets from exported images.",
+          "competitorValue": "Integrated contact sheets for client proofs inside the Capture One workflow.",
+          "takeaway": "TextFaker serves lightweight proofing outside a raw editor."
+        },
+        {
+          "aspect": "Layout controls",
+          "ourValue": "Rows, columns, page size, spacing, background, labels, and fit mode.",
+          "competitorValue": "Dimensions, layout, spacing, and export options documented by Capture One.",
+          "takeaway": "The browser version can expose similar core layout controls with less workflow overhead."
+        },
+        {
+          "aspect": "Verification",
+          "ourValue": "Manifest records every image's page, row, column, x, y, width, height, and label.",
+          "competitorValue": "Professional export result verified visually.",
+          "takeaway": "Manifest-first output supports automated tests and repeatable exports."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Can select phone photos and export a sheet directly.",
+          "competitorValue": "Desktop software workflow.",
+          "takeaway": "Mobile-friendly contact sheets are a useful differentiator."
+        },
+        {
+          "aspect": "Professional features",
+          "ourValue": "No raw editing, tethering, color grading, or catalog management.",
+          "competitorValue": "Full professional photo workflow suite.",
+          "takeaway": "The comparison should stay scoped to contact sheet generation."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload needed for supported image types.",
+          "competitorValue": "Local desktop processing in a commercial app.",
+          "takeaway": "TextFaker can offer local privacy without professional-suite overhead."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Capture One's new contact sheet support validates the use case for proofs, catalogs, and reference sheets in professional photography. Public user questions about finding the feature suggest simpler alternatives can still win one-off searches."
+          ],
+          "bullets": [
+            "Use cases: client previews, selects review, shot catalogs, and archive reference sheets.",
+            "Search intent may include Capture One contact sheet alternative and export contact sheet online."
+          ]
+        },
+        {
+          "title": "Implementation Scope",
+          "paragraphs": [
+            "The browser tool should not attempt raw conversion. It should accept already exported images and make the sheet generation predictable."
+          ],
+          "bullets": [
+            "Support EXIF-derived optional labels only when metadata can be read locally.",
+            "Keep label fields deterministic: filename, index, dimensions, or no label.",
+            "Add a dry-run summary before export."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Tests should validate geometry and output metadata for known fixture images."
+          ],
+          "bullets": [
+            "Assert that fit contain and cover modes produce expected draw rectangles.",
+            "Assert background color is encoded in the manifest and visible in corner pixel checks.",
+            "Assert PDF page count and PNG dimensions under fixed presets."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The alternative page should target people who need contact sheets, not people evaluating full Capture One replacement software."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-photo-mechanic",
+      "primaryKeyword": "Open Source Alternatives to Photo Mechanic",
+      "proprietaryName": "Photo Mechanic",
+      "proprietaryUrl": "https://home.camerabits.com/tour-photo-mechanic/",
+      "category": "Photo culling contact sheets",
+      "proprietaryType": "Commercial desktop photo browsing, ingest, culling, and metadata tool",
+      "shortDescription": "A lightweight browser contact sheet maker for users who need printable or shareable proof grids rather than full ingest and culling software.",
+      "ourSummary": "TextFaker can generate contact sheets from selected files locally, with filename and metadata labels, without managing catalogs, ingest, ratings, or professional delivery workflows.",
+      "proprietarySummary": "Photo Mechanic centers its workflow around a Contact Sheet view for fast thumbnail browsing, culling, ratings, and metadata-driven review of large photo sets.",
+      "bestForOurTool": "Creating a final proof sheet or index sheet from a smaller exported selection.",
+      "bestForProprietaryTool": "High-volume photographers who need very fast ingest, culling, previewing, rating, metadata, and newsroom-style workflows.",
+      "researchNotes": [
+        "Camera Bits describes the Contact Sheet as the heart of the Photo Mechanic workflow.",
+        "Photo Mechanic support explains that contact sheets allow users to view thumbnails, cull keepers, and apply ratings.",
+        "A browser alternative should not claim to match Photo Mechanic's ingest speed or metadata workflow; it should focus on generated contact sheet files."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Core job",
+          "ourValue": "Generate shareable contact sheet files.",
+          "proprietaryValue": "Browse, ingest, cull, rate, and organize photos through contact sheets."
+        },
+        {
+          "label": "Scale",
+          "ourValue": "Best for moderate browser-friendly batches.",
+          "proprietaryValue": "Built for high-volume desktop photo workflows."
+        },
+        {
+          "label": "Output determinism",
+          "ourValue": "Export image/PDF plus layout manifest.",
+          "proprietaryValue": "Interactive contact sheet view and professional workflow state."
+        },
+        {
+          "label": "Installation",
+          "ourValue": "Browser page only.",
+          "proprietaryValue": "Installed commercial desktop app."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Contact sheet meaning",
+          "ourValue": "A generated proof sheet document or image.",
+          "competitorValue": "An interactive thumbnail browser central to culling and metadata workflows.",
+          "takeaway": "Use clear copy so users understand TextFaker creates sheets rather than replacing culling software."
+        },
+        {
+          "aspect": "Metadata labels",
+          "ourValue": "Can include filename, dimensions, index, and selected EXIF fields when available locally.",
+          "competitorValue": "Strong metadata variables and customizable labels in a desktop workflow.",
+          "takeaway": "TextFaker can cover common labels but not full professional metadata operations."
+        },
+        {
+          "aspect": "Batch size",
+          "ourValue": "Should warn when browser memory may be high and provide page capacity estimates.",
+          "competitorValue": "Designed for large event, sports, and journalism batches.",
+          "takeaway": "Browser limits need transparent user feedback."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Assert labels, page count, dimensions, and cell geometry from fixtures.",
+          "competitorValue": "Interactive workflow is not a deterministic browser output component.",
+          "takeaway": "Generated manifest is the browser tool's advantage."
+        },
+        {
+          "aspect": "Sharing",
+          "ourValue": "Download PNG/PDF directly for email, print, or upload.",
+          "competitorValue": "Primarily review/culling workspace with professional output options around the app.",
+          "takeaway": "TextFaker should optimize for the exported artifact."
+        },
+        {
+          "aspect": "Learning curve",
+          "ourValue": "Small control set for proof sheet generation.",
+          "competitorValue": "Rich professional menus and workflow concepts.",
+          "takeaway": "The lightweight tool can serve occasional users."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Photo Mechanic proves that contact sheet views remain central to serious photo review. TextFaker should use that demand signal while narrowing the product to document generation."
+          ],
+          "bullets": [
+            "Good audience: people who already culled a set and need a printable summary.",
+            "Not the right audience: news photographers needing ingest, IPTC templates, and live culling."
+          ]
+        },
+        {
+          "title": "Feature Priorities",
+          "paragraphs": [
+            "The tool should support labels well, because professional contact sheets often need filenames or time/order data beneath thumbnails."
+          ],
+          "bullets": [
+            "Filename labels with predictable truncation.",
+            "Optional image dimensions label.",
+            "Optional index numbers for client selections.",
+            "Multiple pages with consistent header/footer fields."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests can validate both layout and labeling."
+          ],
+          "bullets": [
+            "Given filenames with spaces and long names, assert sanitized label output.",
+            "Given a 5-column preset, assert every image row and column assignment.",
+            "Given max label lines, assert line count and measured label box height."
+          ]
+        },
+        {
+          "title": "Comparison Guardrail",
+          "paragraphs": [
+            "Avoid positioning against Photo Mechanic as a culling replacement. The open-source-powered angle is about local sheet generation from open browser standards."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-acdsee-photo-studio",
+      "primaryKeyword": "Open Source Alternatives to ACDSee Photo Studio",
+      "proprietaryName": "ACDSee Photo Studio",
+      "proprietaryUrl": "https://help.acdsystems.com/en/acdsee-18/Content/1Topics/3_Manage_mode/PublishingSharing/Creating_a_contact_sheet.htm",
+      "category": "Contact sheet publishing utilities",
+      "proprietaryType": "Commercial desktop photo manager and editor",
+      "shortDescription": "A predictable browser-based contact sheet maker with explicit layout math and downloadable PNG/PDF output.",
+      "ourSummary": "TextFaker can offer a focused contact sheet utility with clear presets, local image handling, and visible validation fields that help users trust the generated sheet.",
+      "proprietarySummary": "ACDSee includes a Create Contact Sheet utility that arranges thumbnail previews on pages, supports multiple image formats and HTML image maps, and can save options as presets.",
+      "bestForOurTool": "Users who want a simple browser page for photo proof sheets, product image indexes, or printed image catalogs.",
+      "bestForProprietaryTool": "Users already organizing, browsing, editing, and publishing photos in ACDSee Photo Studio.",
+      "researchNotes": [
+        "Official ACDSee help describes contact sheets as thumbnail previews arranged on pages for organizing and sharing images.",
+        "A public ACDSee forum user reported disappointment with the contact sheet feature, including layout bugs, preview mismatch, and limited options.",
+        "Another ACDSee forum user asked whether image titles could appear below each image, reinforcing label demand."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Predictability",
+          "ourValue": "Deterministic layout engine with machine-readable output metrics.",
+          "proprietaryValue": "Desktop utility with presets but public users have reported preview/output concerns."
+        },
+        {
+          "label": "Scope",
+          "ourValue": "Focused proof sheet generation only.",
+          "proprietaryValue": "Photo management, editing, and publishing suite."
+        },
+        {
+          "label": "Output formats",
+          "ourValue": "PNG/PDF plus layout manifest.",
+          "proprietaryValue": "Multiple image formats and HTML image maps documented by ACDSee."
+        },
+        {
+          "label": "Accessibility",
+          "ourValue": "Mobile-friendly browser controls possible.",
+          "proprietaryValue": "Desktop app workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Labels",
+          "ourValue": "Filename, title-like custom label, index, and dimensions can be implemented as deterministic text fields.",
+          "competitorValue": "ACDSee contact sheets support page text and user discussions ask about titles below images.",
+          "takeaway": "Labels should be a prominent TextFaker feature."
+        },
+        {
+          "aspect": "Preview trust",
+          "ourValue": "Preview and export can share the same layout data and expose the manifest.",
+          "competitorValue": "Public ACDSee feedback reports preview/output mismatch in at least one thread.",
+          "takeaway": "Use one layout source of truth to reduce mismatch risk."
+        },
+        {
+          "aspect": "Presets",
+          "ourValue": "A4, Letter, square, custom pixel dimensions, and saved URL-state settings.",
+          "competitorValue": "ACDSee can save contact sheet options as presets.",
+          "takeaway": "Browser presets can match the useful part without a desktop suite."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Assert generated cells and output metadata in automated tests.",
+          "competitorValue": "Desktop UI behavior is not easily testable from TextFaker CI.",
+          "takeaway": "Deterministic metrics are important for quality."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No uploads for supported image processing.",
+          "competitorValue": "Local desktop app processing.",
+          "takeaway": "Both can be private; browser removes installation friction."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "Casual and semi-pro users making shareable proof sheets.",
+          "competitorValue": "Users who need broader asset management and editing.",
+          "takeaway": "Keep the page scoped to contact sheet creation."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "ACDSee's official contact sheet utility and public support threads confirm the need for organized thumbnail sheets with captions or titles."
+          ],
+          "bullets": [
+            "Common needs: organize, share, print, include labels, reuse presets.",
+            "Pain points: layout accuracy, limited options, and unclear label capability."
+          ]
+        },
+        {
+          "title": "Browser Alternative Angle",
+          "paragraphs": [
+            "TextFaker can differentiate by making layout state transparent rather than hiding it behind a desktop dialog."
+          ],
+          "bullets": [
+            "Display a table of page count, grid capacity, cell size, gap, margin, label mode, and output dimensions.",
+            "Use the exact same state for preview and export.",
+            "Allow a downloadable JSON manifest for verification and reproducibility."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Tests should compare manifest values to output metadata and selected pixel anchors."
+          ],
+          "bullets": [
+            "Assert the top-left margin pixel equals the selected background color.",
+            "Assert cell rectangles never overlap and remain within page bounds.",
+            "Assert labels match expected strings after truncation."
+          ]
+        },
+        {
+          "title": "SEO Notes",
+          "paragraphs": [
+            "Primary intent can include ACDSee contact sheet alternative, contact sheet maker with titles, and proof sheet generator."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-xnview-mp",
+      "primaryKeyword": "Open Source Alternatives to XnView MP",
+      "proprietaryName": "XnView MP",
+      "proprietaryUrl": "https://www.xnview.com/en/xnview/",
+      "category": "Freeware-style contact sheet and image browser tools",
+      "proprietaryType": "Proprietary image viewer and browser, free for some uses",
+      "shortDescription": "A browser-based contact sheet maker for users who want XnView-style photo grids without installing a desktop image browser.",
+      "ourSummary": "TextFaker can cover the contact sheet use case with browser image decoding, explicit grid settings, caption options, PDF/PNG output, and deterministic validation data.",
+      "proprietarySummary": "XnView lists Contact Sheets among its image creation features, alongside slideshows, video thumbnail galleries, file listings, strips of images, and batch tools.",
+      "bestForOurTool": "Quick one-off sheets, phone-friendly contact sheets, and transparent output geometry for tests or repeatable work.",
+      "bestForProprietaryTool": "Users who need a desktop image browser with many format, batch, file listing, and image organization features.",
+      "researchNotes": [
+        "Official XnView product copy lists Contact Sheets as a creation feature.",
+        "A public photography Reddit thread recommends XnView MP for creating contact sheets, showing real user comparison demand.",
+        "XnView forum users ask for one multi-page contact sheet, orientation/page preset persistence, more caption lines, PDF merging, and EXIF fields for student contact sheets.",
+        "The phrase proprietary software should be used carefully because XnView is free for some uses but not an open-source browser tool."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Install friction",
+          "ourValue": "Runs in the browser for supported image types.",
+          "proprietaryValue": "Desktop software installation."
+        },
+        {
+          "label": "Multi-page clarity",
+          "ourValue": "Can show pages required before export and generate one PDF.",
+          "proprietaryValue": "Public support threads discuss multi-page sheet and PDF workflow questions."
+        },
+        {
+          "label": "Captions",
+          "ourValue": "Filename, index, dimensions, and optional metadata labels with predictable line limits.",
+          "proprietaryValue": "XnView users discuss captions and EXIF fields in support forums."
+        },
+        {
+          "label": "Deterministic state",
+          "ourValue": "Manifest-driven output with shareable settings.",
+          "proprietaryValue": "Desktop dialog settings and app state."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Common use",
+          "ourValue": "Create a contact sheet file from selected images.",
+          "competitorValue": "Browse, convert, batch process, and create contact sheets from images.",
+          "takeaway": "TextFaker should target the contact sheet subset, not the full browser."
+        },
+        {
+          "aspect": "Multi-page PDF",
+          "ourValue": "One PDF with deterministic page count and per-page capacity.",
+          "competitorValue": "Forum users ask how to create one contact sheet with multiple pages or one PDF document.",
+          "takeaway": "Multi-page export should be built in from day one."
+        },
+        {
+          "aspect": "Caption metadata",
+          "ourValue": "Support deterministic labels and optional EXIF-derived values when available.",
+          "competitorValue": "Photography teacher forum request asks for filename, aperture, ISO, and shutter speed on student sheets.",
+          "takeaway": "Metadata labels are a high-value feature if implemented locally."
+        },
+        {
+          "aspect": "Presets",
+          "ourValue": "Persist settings in local storage or encoded URL state.",
+          "competitorValue": "Forum threads mention page size and orientation persistence concerns.",
+          "takeaway": "Remembering presets can address a known pain."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Fixture-driven output assertions with cell geometry and label content.",
+          "competitorValue": "Manual desktop output checking.",
+          "takeaway": "Automated validation can raise reliability."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can be optimized for phone camera roll uploads.",
+          "competitorValue": "Desktop-first.",
+          "takeaway": "Mobile support expands beyond XnView's traditional workflow."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "XnView is repeatedly mentioned in public contact sheet discussions, and its own forum contains detailed user requests around page layout, captions, and multi-page output."
+          ],
+          "bullets": [
+            "Demand is not limited to professionals; teachers and general photo organizers ask for these features.",
+            "The strongest browser opportunity is a predictable contact sheet export, not full image browsing."
+          ]
+        },
+        {
+          "title": "Feature Priorities",
+          "paragraphs": [
+            "XnView discussions point directly to implementation priorities for TextFaker."
+          ],
+          "bullets": [
+            "One PDF containing all pages.",
+            "Configurable caption lines.",
+            "EXIF label tokens where local metadata reading supports them.",
+            "Saved page presets and orientation controls."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Every setting should have an observable deterministic output."
+          ],
+          "bullets": [
+            "Assert page capacity equals rows multiplied by columns.",
+            "Assert overflow pages contain the expected images by order.",
+            "Assert metadata label tokens fall back to blank or unavailable states consistently."
+          ]
+        },
+        {
+          "title": "Comparison Copy",
+          "paragraphs": [
+            "The page can say browser-based alternative to XnView contact sheets, but should avoid claiming parity with XnView's broad format and batch tools."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-faststone-image-viewer",
+      "primaryKeyword": "Open Source Alternatives to FastStone Image Viewer",
+      "proprietaryName": "FastStone Image Viewer",
+      "proprietaryUrl": "https://www.faststone.org/FSViewerDetail.htm",
+      "category": "Desktop contact sheet builder alternatives",
+      "proprietaryType": "Proprietary image viewer, editor, and converter; free for some non-commercial uses",
+      "shortDescription": "A web-based contact sheet builder for arranging multiple photos on a page with exact, testable layout settings.",
+      "ourSummary": "TextFaker can provide a browser-local contact sheet builder with columns, rows, page size, spacing, labels, preview, and direct export.",
+      "proprietarySummary": "FastStone Image Viewer includes a Contact Sheet Builder under its Tools menu for putting or printing multiple photos on one page, described as fully configurable.",
+      "bestForOurTool": "Users on any modern browser, including mobile users, who need a quick contact sheet without Windows desktop software.",
+      "bestForProprietaryTool": "Windows users who want a fast desktop viewer with editing, conversion, screen capture, and contact sheet tools.",
+      "researchNotes": [
+        "Official FastStone product details list Contact Sheet Builder as a feature for putting or printing multiple photos on one page.",
+        "Public forum recommendations often mention FastStone as a flexible way to print multiple images per page, supporting comparison demand.",
+        "Because FastStone is Windows desktop software, TextFaker can differentiate on cross-device browser access."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Platform",
+          "ourValue": "Modern browser across operating systems where image decoding is supported.",
+          "proprietaryValue": "Windows desktop application."
+        },
+        {
+          "label": "Contact sheet output",
+          "ourValue": "PNG/PDF plus manifest data.",
+          "proprietaryValue": "Contact Sheet Builder for putting or printing multiple photos on one page."
+        },
+        {
+          "label": "Use frequency",
+          "ourValue": "Good for occasional contact sheet creation.",
+          "proprietaryValue": "Good for users who also need an everyday viewer/editor."
+        },
+        {
+          "label": "Verification",
+          "ourValue": "Expose exact grid and output values for automated tests.",
+          "proprietaryValue": "Manual desktop UI output."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform reach",
+          "ourValue": "Can work on macOS, Windows, Linux, iOS, and Android browsers when file APIs allow.",
+          "competitorValue": "FastStone Image Viewer is a Windows desktop tool.",
+          "takeaway": "Cross-device access is a clear TextFaker advantage."
+        },
+        {
+          "aspect": "Control model",
+          "ourValue": "Focused controls for page size, rows, columns, margins, spacing, background, and labels.",
+          "competitorValue": "Fully configurable Contact Sheet Builder according to official product details.",
+          "takeaway": "TextFaker must offer enough layout control to be credible."
+        },
+        {
+          "aspect": "Output checks",
+          "ourValue": "Display and test output MIME, dimensions, page count, and file size.",
+          "competitorValue": "Traditional print/save workflow.",
+          "takeaway": "Deterministic checks support trust."
+        },
+        {
+          "aspect": "Private processing",
+          "ourValue": "Local browser processing without upload.",
+          "competitorValue": "Local desktop processing.",
+          "takeaway": "Both can be private; browser is simpler to access."
+        },
+        {
+          "aspect": "Broader image tools",
+          "ourValue": "Only contact sheets.",
+          "competitorValue": "Viewer, editor, converter, screen capture, and batch image processing.",
+          "takeaway": "FastStone remains better as a daily desktop image utility."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can be designed for touch selection and compact controls.",
+          "competitorValue": "Not a mobile browser workflow.",
+          "takeaway": "Mobile users are a meaningful underserved segment."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "FastStone has a long-running contact sheet feature, which validates that users still expect this capability from practical image utilities."
+          ],
+          "bullets": [
+            "Audience: Windows users, home photo organizers, teachers, and office users printing multiple photos per page.",
+            "A browser version can appeal to people outside Windows or without install rights."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The interface should resemble a utility, not a design editor."
+          ],
+          "bullets": [
+            "Use compact form controls and a live preview.",
+            "Show deterministic summary values before export.",
+            "Warn when too many high-resolution images may exceed browser memory."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "The builder can be validated with fixed generated images."
+          ],
+          "bullets": [
+            "Assert that a 2550x3300 Letter-at-300-DPI preset exports exactly 2550 by 3300 pixels.",
+            "Assert that spacing and margins are reflected in cell coordinates.",
+            "Assert PDF and PNG modes share identical layout geometry."
+          ]
+        },
+        {
+          "title": "Comparison Message",
+          "paragraphs": [
+            "Position TextFaker as a no-install, browser-local contact sheet builder rather than a replacement for FastStone's viewer/editor suite."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-irfanview",
+      "primaryKeyword": "Open Source Alternatives to IrfanView",
+      "proprietaryName": "IrfanView",
+      "proprietaryUrl": "https://www.irfanview.com/faq.htm",
+      "category": "Lightweight image viewer contact sheet tools",
+      "proprietaryType": "Proprietary freeware image viewer for non-commercial use",
+      "shortDescription": "A browser-local contact sheet tool for users who want IrfanView-style selected-thumbnail sheets without a Windows viewer.",
+      "ourSummary": "TextFaker can let users select images in the browser and create a contact sheet with predictable dimensions, pages, labels, and downloadable outputs.",
+      "proprietarySummary": "IrfanView's FAQ says users can create a contact sheet from selected thumbnails in the Thumbnails window, then print or save the result image.",
+      "bestForOurTool": "No-install contact sheets from any supported browser, especially on mobile or non-Windows devices.",
+      "bestForProprietaryTool": "Windows users who want a very small, fast image viewer with many file and plugin workflows.",
+      "researchNotes": [
+        "Official IrfanView FAQ documents creating contact sheets from selected thumbnails and saving or printing the result.",
+        "Public help threads and tutorials recommend IrfanView when people ask how to make contact sheets from many photos.",
+        "TextFaker should match the lightweight utility feel while adding browser portability and deterministic output reporting."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Platform",
+          "ourValue": "Browser-first and potentially cross-platform.",
+          "proprietaryValue": "Windows desktop app."
+        },
+        {
+          "label": "Tool weight",
+          "ourValue": "Single web tool for contact sheets.",
+          "proprietaryValue": "Small but installed image viewer with many functions."
+        },
+        {
+          "label": "Output data",
+          "ourValue": "Preview plus exact manifest, dimensions, and page count.",
+          "proprietaryValue": "Saved or printed result image from desktop thumbnails."
+        },
+        {
+          "label": "Mobile friendliness",
+          "ourValue": "Can support touch controls and phone image selection.",
+          "proprietaryValue": "Not a mobile web workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Simplicity",
+          "ourValue": "Upload/select, choose grid, export.",
+          "competitorValue": "Open thumbnails window, select thumbs, create contact sheet, print or save.",
+          "takeaway": "TextFaker can simplify the path for users who do not already use IrfanView."
+        },
+        {
+          "aspect": "Output options",
+          "ourValue": "PNG and PDF with validation details.",
+          "competitorValue": "Result images can be printed or saved per FAQ.",
+          "takeaway": "PDF should be a first-class browser export."
+        },
+        {
+          "aspect": "Captions",
+          "ourValue": "Filename and index labels with deterministic truncation.",
+          "competitorValue": "IrfanView contact sheet dialogs are commonly used for labeled sheets in tutorials.",
+          "takeaway": "Labels are expected in this category."
+        },
+        {
+          "aspect": "Test path",
+          "ourValue": "Automated fixtures assert page size, cells, labels, MIME, and file size range.",
+          "competitorValue": "Desktop output is manually inspected.",
+          "takeaway": "Testability can become a quality differentiator."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "Occasional users and non-Windows users.",
+          "competitorValue": "Windows users who keep IrfanView installed as a default viewer.",
+          "takeaway": "Comparison copy should emphasize portability."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Browser-local, no upload.",
+          "competitorValue": "Desktop-local.",
+          "takeaway": "Privacy parity, lower setup for TextFaker."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "IrfanView is frequently suggested as a quick way to make contact sheets, which supports a lightweight utility approach for TextFaker."
+          ],
+          "bullets": [
+            "Users search for contact sheet from selected images, print multiple images on one page, and image index sheet.",
+            "The browser tool can serve users who cannot install Windows freeware."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": ["Keep the first version intentionally practical."],
+          "bullets": [
+            "Rows and columns.",
+            "Filename captions.",
+            "A4/Letter/custom sizes.",
+            "PNG/PDF export.",
+            "Local-only status and output checks."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Use simple color fixture images to test rendered placement."
+          ],
+          "bullets": [
+            "Pixel-sample centers of each cell to confirm source image assignment.",
+            "Assert label baseline positions from manifest values.",
+            "Assert export dimensions match preset."
+          ]
+        },
+        {
+          "title": "Comparison Guardrail",
+          "paragraphs": [
+            "Do not describe IrfanView as open source. It is freeware for non-commercial use, so TextFaker should be framed as browser-based and open-source-powered where libraries permit."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-gotphoto",
+      "primaryKeyword": "Open Source Alternatives to GotPhoto",
+      "proprietaryName": "GotPhoto",
+      "proprietaryUrl": "https://help.gotphoto.com/en/support/solutions/articles/103000259142-generate-contact-sheets",
+      "category": "School and volume photography contact sheets",
+      "proprietaryType": "Commercial online platform for school, volume, and photographer sales workflows",
+      "shortDescription": "A local contact sheet maker for generating simple proof sheets without uploading a job into a sales platform.",
+      "ourSummary": "TextFaker can help users create printable contact sheets from selected images locally, with optional logo/header text and deterministic page layouts.",
+      "proprietarySummary": "GotPhoto provides contact sheet generation inside photo jobs, with template selection, optional logo upload, and optional custom text for certain designs.",
+      "bestForOurTool": "Small batches, classroom sheets, event previews, and simple parent/client proof sheets where e-commerce, access codes, and order workflows are not needed.",
+      "bestForProprietaryTool": "School and volume photographers who need job management, online galleries, customer communication, ordering, and sales workflows.",
+      "researchNotes": [
+        "Official GotPhoto support documents a Contact Sheets section inside Photo Job communications, with template choice, logo upload, and optional custom text.",
+        "GotPhoto's school photography materials describe contact sheets with preview images as a way to boost sales and remind parents about pictures.",
+        "TextFaker should not compete on commerce workflows; it should provide a private local sheet generator for simple proofing."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Upload requirement",
+          "ourValue": "Can run on local browser files without uploading to a platform.",
+          "proprietaryValue": "Designed around GotPhoto photo jobs and platform workflows."
+        },
+        {
+          "label": "Business workflow",
+          "ourValue": "Simple printable/downloadable sheets only.",
+          "proprietaryValue": "School photo communications, templates, online shop, and sales workflows."
+        },
+        {
+          "label": "Branding",
+          "ourValue": "Optional header/logo can be rendered locally and tested via manifest.",
+          "proprietaryValue": "Template and logo options inside GotPhoto."
+        },
+        {
+          "label": "Verification",
+          "ourValue": "Page count, grid cells, header text, and label output can be asserted.",
+          "proprietaryValue": "Platform-generated templates are verified through preview and output."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Use case",
+          "ourValue": "Create a contact sheet from local photos for print or sharing.",
+          "competitorValue": "Generate contact sheets inside a managed photo job and sales platform.",
+          "takeaway": "TextFaker is for lightweight proofing, not commerce."
+        },
+        {
+          "aspect": "Templates",
+          "ourValue": "Simple deterministic templates with page size, grid, header, labels, and logo position.",
+          "competitorValue": "GotPhoto offers preferred templates and optional logo/custom text in supported designs.",
+          "takeaway": "A small template set can cover many non-commerce needs."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload for sheet generation.",
+          "competitorValue": "Photos are part of an online platform job workflow.",
+          "takeaway": "Local-only generation is attractive for simple or sensitive batches."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can be made usable from a phone or tablet.",
+          "competitorValue": "Platform workflow for professional jobs.",
+          "takeaway": "Mobile-friendly one-off sheets can reach general users."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Assert header/logo box, page dimensions, rows, columns, and source count.",
+          "competitorValue": "Template output is platform-specific.",
+          "takeaway": "Deterministic template geometry is required."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "Small event, classroom, craft, archive, and personal proof sheets.",
+          "competitorValue": "Volume photographers with ordering and communication needs.",
+          "takeaway": "Avoid overbuilding commerce features."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "GotPhoto validates contact sheets in school and volume photography, especially where families need a printed reminder or visual proof sheet."
+          ],
+          "bullets": [
+            "This expands the audience beyond art photographers into schools, events, and small businesses.",
+            "A browser tool can serve people who do not need an online sales platform."
+          ]
+        },
+        {
+          "title": "Feature Priorities",
+          "paragraphs": [
+            "A simple header and optional logo make sense for this comparison, but should stay deterministic."
+          ],
+          "bullets": [
+            "Header text field with exact rendered text stored in manifest.",
+            "Optional logo image positioned by preset with reported coordinates.",
+            "Student/client name field for a single sheet, without storing data server-side."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Template output can be checked without visual judgment."
+          ],
+          "bullets": [
+            "Assert header text appears in the manifest and PDF text layer when feasible.",
+            "Assert logo box dimensions and placement.",
+            "Assert page count and image cell coordinates for fixed fixtures."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The page should say local contact sheet maker for simple proof sheets, not an alternative to GotPhoto's full school photography platform."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/create/photo-grids/",
+      "category": "Photo grid and contact sheet design tools",
+      "proprietaryType": "Proprietary online design platform",
+      "shortDescription": "A deterministic local photo grid and contact sheet maker for users who want a clean sheet rather than a template design editor.",
+      "ourSummary": "TextFaker can generate simple proof sheets and photo grids locally in the browser, emphasizing exact geometry, privacy, and repeatable output over decorative templates.",
+      "proprietarySummary": "Canva offers a photo grid maker with customizable grid templates for portfolios, lookbooks, catalogs, ads, promotional email, newsletters, and other visual layouts.",
+      "bestForOurTool": "Contact sheets, proof sheets, catalog grids, and simple downloadable image/PDF layouts from local photos.",
+      "bestForProprietaryTool": "Users who want a full design platform with templates, graphics, fonts, collaboration, brand kits, and social publishing workflows.",
+      "researchNotes": [
+        "Official Canva copy positions photo grids for portfolios, lookbooks, catalogs, ads, promotional email, newsletters, and similar design outputs.",
+        "Public user discussions around contact sheet generators often recommend practical grid tools when people need simple multi-photo pages rather than design-heavy documents.",
+        "TextFaker should distinguish deterministic contact sheets from creative collage design."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Privacy",
+          "ourValue": "Can process files locally in the browser without upload.",
+          "proprietaryValue": "Online design platform workflow with uploaded design assets."
+        },
+        {
+          "label": "Output goal",
+          "ourValue": "Proof sheet, index sheet, and deterministic photo grid.",
+          "proprietaryValue": "Designed visual layouts and templates."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Exact rows, columns, coordinates, and dimensions can be asserted.",
+          "proprietaryValue": "Creative layout quality is often judged visually."
+        },
+        {
+          "label": "Design depth",
+          "ourValue": "Minimal, practical layout controls.",
+          "proprietaryValue": "Large template and design-element ecosystem."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Grid intent",
+          "ourValue": "Contact sheets for review, proofing, printing, and cataloging.",
+          "competitorValue": "Photo grids for branded visual storytelling and design assets.",
+          "takeaway": "TextFaker should own practical sheet generation."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Files can stay in the browser for supported formats.",
+          "competitorValue": "Design editor typically involves cloud account and uploaded assets.",
+          "takeaway": "Local privacy is a clear differentiator."
+        },
+        {
+          "aspect": "Controls",
+          "ourValue": "Numeric page, grid, gap, margin, label, and fit controls.",
+          "competitorValue": "Template and visual editing controls.",
+          "takeaway": "Exact controls matter more than decorative templates for contact sheets."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can use compact controls and direct phone file selection.",
+          "competitorValue": "Canva supports mobile workflows but within a broader design platform.",
+          "takeaway": "TextFaker can be faster for a plain grid."
+        },
+        {
+          "aspect": "Automated validation",
+          "ourValue": "Manifest and output metadata provide objective pass/fail checks.",
+          "competitorValue": "Template design output is not primarily deterministic for tests.",
+          "takeaway": "Testability is part of the product design."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "Teachers, photographers, archivists, support teams, and users making proof sheets.",
+          "competitorValue": "Marketers, creators, and teams making designed assets.",
+          "takeaway": "Avoid competing on creative design breadth."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Canva's photo grid page shows mainstream demand for arranging multiple photos into a single page. TextFaker can capture the practical subset where users want a contact sheet, not a designed marketing asset."
+          ],
+          "bullets": [
+            "Search terms overlap: photo grid maker, image grid maker, contact sheet maker, proof sheet maker.",
+            "General users may know the problem as a collage or grid rather than contact sheet."
+          ]
+        },
+        {
+          "title": "Browser Alternative Angle",
+          "paragraphs": [
+            "The page should lead with local photo grids and proof sheets, with optional labels and exact downloads."
+          ],
+          "bullets": [
+            "No account required for local generation.",
+            "No stock assets or template marketplace needed.",
+            "Include simple clean backgrounds and borders only."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Use deterministic layout rather than freeform drag design."
+          ],
+          "bullets": [
+            "Assert every image maps to a row and column.",
+            "Assert page dimensions and cell sizes from preset inputs.",
+            "Assert generated PNG/PDF MIME and output filename."
+          ]
+        },
+        {
+          "title": "Content Guardrail",
+          "paragraphs": [
+            "Do not claim to replace Canva broadly. The comparison is about photo grids/contact sheets where deterministic local output matters."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-contact-sheet-maker-open-source-alternatives-to-fotor",
+      "primaryKeyword": "Open Source Alternatives to Fotor",
+      "proprietaryName": "Fotor",
+      "proprietaryUrl": "https://www.fotor.com/features/collage",
+      "category": "Online photo collage and grid makers",
+      "proprietaryType": "Proprietary online photo editor and collage platform",
+      "shortDescription": "A browser-local contact sheet maker for users who want exact photo grids without a template-heavy online collage editor.",
+      "ourSummary": "TextFaker can create clean contact sheets from selected images using open browser standards, with deterministic rows, columns, labels, and export checks.",
+      "proprietarySummary": "Fotor's collage maker combines multiple photos into collages, offers photo grid layouts and templates, spacing/background customization, and high-resolution downloads in the browser.",
+      "bestForOurTool": "Proof sheets, contact sheets, archive grids, and printable photo indexes where exact placement and local processing matter.",
+      "bestForProprietaryTool": "Users who want template-based collage design, stickers, frames, photo filters, and broader online editing features.",
+      "researchNotes": [
+        "Official Fotor copy advertises photo grid layouts, templates, spacing and background customization, and high-resolution collage downloads.",
+        "The same user problem appears in public contact sheet discussions: people need an easy way to put multiple images on one page, often with predictable labels or print layout.",
+        "TextFaker should focus on deterministic grids and browser-local files rather than creative collage effects."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing",
+          "ourValue": "Local browser generation for supported images.",
+          "proprietaryValue": "Online editor/collage platform workflow."
+        },
+        {
+          "label": "Layout style",
+          "ourValue": "Structured contact sheet grid with objective metrics.",
+          "proprietaryValue": "Template-based collage layouts with design customization."
+        },
+        {
+          "label": "Outputs",
+          "ourValue": "PNG/PDF and layout manifest.",
+          "proprietaryValue": "High-resolution collage downloads."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Automated checks for image count, page size, rows, columns, labels, and MIME.",
+          "proprietaryValue": "Creative collage result is mostly visual."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Make a proof sheet or image index.",
+          "competitorValue": "Make a designed collage from templates and grids.",
+          "takeaway": "TextFaker should target utility-first photo sheets."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload required when implemented locally.",
+          "competitorValue": "Online editor workflow may require uploading images to the service.",
+          "takeaway": "Privacy is a useful comparison point for personal photos."
+        },
+        {
+          "aspect": "Layout determinism",
+          "ourValue": "Exact numeric geometry and repeated results under fixed settings.",
+          "competitorValue": "Template editing is more creative and visual.",
+          "takeaway": "Determinism supports tests and user trust."
+        },
+        {
+          "aspect": "Labels",
+          "ourValue": "Filename, index, and metadata labels are contact-sheet-native features.",
+          "competitorValue": "Collage tools emphasize visual composition and decorative text.",
+          "takeaway": "Labels can differentiate from collage makers."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can be built as a small-screen utility with few controls.",
+          "competitorValue": "Online editor is broader and potentially heavier.",
+          "takeaway": "A focused mobile utility can be faster for simple grids."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "Print/share proof sheets and local image indexes.",
+          "competitorValue": "Creative social collages and designed memory boards.",
+          "takeaway": "Use practical examples in page copy."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Fotor's collage and grid marketing shows broad consumer demand for combining photos into one downloadable image. Contact sheets are the utilitarian version of that demand."
+          ],
+          "bullets": [
+            "General users may search for collage maker even when they need a contact sheet.",
+            "The TextFaker page should include both terms naturally while keeping output practical."
+          ]
+        },
+        {
+          "title": "Feature Priorities",
+          "paragraphs": [
+            "The implementation should avoid freeform template complexity in favor of deterministic presets."
+          ],
+          "bullets": [
+            "Grid presets from 2 to 6 columns.",
+            "Auto page count for larger batches.",
+            "Spacing and background controls.",
+            "Filename labels and optional index numbers."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests can verify exact output without assessing visual taste."
+          ],
+          "bullets": [
+            "Fixture image count equals rendered image count.",
+            "Rows and columns produce expected cell coordinates.",
+            "Background color and border width appear in manifest and selected pixel checks."
+          ]
+        },
+        {
+          "title": "Comparison Guardrail",
+          "paragraphs": [
+            "Do not position TextFaker as a full photo editor or creative collage replacement. It is a browser-based, open-source-powered contact sheet workflow."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ]
+}

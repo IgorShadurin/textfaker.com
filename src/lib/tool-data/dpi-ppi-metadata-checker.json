@@ -1,0 +1,99 @@
+{
+  "slug": "dpi-ppi-metadata-checker",
+  "name": "DPI/PPI Metadata Checker",
+  "title": "DPI/PPI Metadata Checker Online",
+  "description": "DPI/PPI Metadata Checker reads image density metadata locally in your browser so you can see embedded DPI, PPI, JFIF density, EXIF resolution tags, TIFF resolution tags, PNG pHYs values, and print-size estimates.",
+  "keywords": [
+    "dpi checker",
+    "ppi checker",
+    "dpi ppi metadata checker",
+    "image dpi checker",
+    "check image dpi online",
+    "photo resolution metadata",
+    "image ppi checker",
+    "png phys dpi"
+  ],
+  "cardDescription": "Check embedded DPI/PPI density metadata in JPG, PNG, WebP, and TIFF images locally in the browser.",
+  "intro": [
+    "DPI/PPI Metadata Checker helps you check embedded image density metadata such as DPI, PPI, JFIF density, EXIF resolution, TIFF resolution, and PNG pHYs values.",
+    "Check image DPI online before printing, uploading, exporting, or handing off files, and see when an image has pixel dimensions but no real DPI/PPI metadata."
+  ],
+  "previewImage": {
+    "src": "/tools/dpi-ppi-metadata-checker-preview.webp",
+    "alt": "DPI/PPI Metadata Checker preview showing image density metadata and print size on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using DPI/PPI Metadata Checker to inspect image print density metadata. Scene/backdrop: clean modern workspace with a laptop, a printed photo proof, a ruler, and a generic image file preview. Subject: human hands using a laptop where a simple result panel shows pixel size, 300 PPI, print size, and a normal missing-DPI state. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained print/prepress accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "DPI/PPI Metadata Guide",
+  "helperSections": [
+    {
+      "title": "What DPI/PPI metadata means",
+      "paragraphs": [
+        "Raster images always have pixel dimensions, but they may or may not store density metadata. DPI and PPI metadata is a scale hint that tells print and layout software how many image pixels should map to an inch or centimeter. It does not add detail to the pixels and it does not prove that an image is sharp enough for a particular print size.",
+        "Different image formats store this hint in different places. JPEG files can carry JFIF density and EXIF XResolution, YResolution, and ResolutionUnit tags. PNG files can carry pHYs pixels-per-unit values, usually pixels per meter. TIFF files use resolution tags directly, and WebP can carry EXIF resolution metadata."
+      ],
+      "bullets": [
+        "JPG and JPEG: JFIF density plus EXIF resolution tags when present.",
+        "PNG: pHYs physical pixel dimensions, converted from pixels per meter to PPI when the unit is meters.",
+        "TIFF and TIF: XResolution, YResolution, and ResolutionUnit tags.",
+        "WebP: EXIF resolution tags when the WebP file carries an EXIF chunk."
+      ]
+    },
+    {
+      "title": "How to read the result",
+      "paragraphs": [
+        "The most useful result is the converted PPI value when the file stores an absolute unit such as inches, centimeters, or meters. If the result says aspect ratio or no absolute unit, the file has a density-like record but not a real DPI/PPI value. If no density metadata is found, the image can still be perfectly valid; it simply does not tell print software a preferred physical size.",
+        "Print-size estimates are calculated from pixel dimensions and the detected or assumed PPI. For example, a 3000 pixel wide image is 10 inches wide at 300 PPI, but 20 inches wide at 150 PPI. Changing only the DPI/PPI metadata changes the suggested physical size, not the number of pixels."
+      ],
+      "bullets": [
+        "Use pixel dimensions to judge available detail.",
+        "Use embedded PPI to understand the file's suggested print scale.",
+        "Use 300 PPI and 150 PPI estimates as practical print-planning references.",
+        "Treat missing DPI/PPI as a normal metadata result, not automatically as a bad image."
+      ]
+    },
+    {
+      "title": "Limits of browser DPI/PPI checking",
+      "paragraphs": [
+        "This checker reads common density metadata from supported image containers. It does not resample the image, change the DPI/PPI tag, convert color profiles, validate print quality, or guarantee how every design, print, or upload platform will interpret the file. Some apps ignore embedded density metadata and use their own defaults.",
+        "For production print work, confirm the required pixel dimensions, target physical size, color profile, bleed, and export settings with the receiving print or design workflow. DPI/PPI metadata is only one part of that handoff."
+      ],
+      "bullets": [
+        "A high PPI tag does not make a low-pixel image sharper.",
+        "A missing PPI tag does not mean the image has no pixels or no quality.",
+        "Some web platforms strip or rewrite density metadata during optimization.",
+        "Keep the original file when print size or metadata interpretation matters."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "CIPA Exif 3.0 overview",
+      "url": "https://www.cipa.jp/std/documents/e/Exif3.0-Overview_E.pdf",
+      "description": "Official Exif overview listing XResolution, YResolution, and ResolutionUnit metadata fields."
+    },
+    {
+      "label": "PNG specification pHYs chunk",
+      "url": "https://w3c.github.io/png/",
+      "description": "W3C PNG specification describing physical pixel dimensions and pixels-per-unit metadata."
+    },
+    {
+      "label": "JPEG File Interchange Format",
+      "url": "https://www.w3.org/Graphics/JPEG/jfif3.pdf",
+      "description": "JFIF specification describing units, Xdensity, and Ydensity records in JPEG APP0 metadata."
+    },
+    {
+      "label": "ExifTool EXIF tags",
+      "url": "https://exiftool.org/TagNames/EXIF.html",
+      "description": "Reference list for common EXIF and TIFF resolution tags used by metadata tools."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for reading user-selected local files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

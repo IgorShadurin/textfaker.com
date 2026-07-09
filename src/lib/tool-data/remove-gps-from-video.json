@@ -1,0 +1,89 @@
+{
+  "slug": "remove-gps-from-video",
+  "name": "Remove GPS From Video",
+  "title": "Remove GPS From Video Online",
+  "description": "Remove GPS From Video creates a browser-local same-container copy without readable QuickTime or ISO 6709 location coordinates for supported MOV, MP4, M4V, 3GP, 3G2, and QT videos.",
+  "keywords": [
+    "remove gps from video",
+    "remove location from video",
+    "remove geotag from video",
+    "remove video location metadata",
+    "video gps remover",
+    "strip gps from mov",
+    "strip gps from mp4",
+    "remove quicktime location metadata"
+  ],
+  "cardDescription": "Remove readable GPS location coordinates from supported MOV, MP4, M4V, 3GP, 3G2, and QT videos in the browser.",
+  "intro": [
+    "Remove GPS From Video creates a clean same-container copy of a supported video without readable location coordinates.",
+    "Remove location from video files, remove video geotags, and strip QuickTime or ISO 6709 GPS values from MOV, MP4, M4V, 3GP, 3G2, and QT clips before sharing."
+  ],
+  "helperTitle": "Video GPS Removal Guide",
+  "helperSections": [
+    {
+      "title": "What video GPS removal does",
+      "paragraphs": [
+        "Phone and camera videos can store location coordinates in container metadata rather than in classic photo EXIF fields. This tool looks for readable QuickTime and ISO 6709 coordinate values, creates a browser-local copy of the file, and overwrites those coordinate strings so the clean copy no longer exposes that GPS value through the supported parser."
+      ],
+      "bullets": [
+        "MOV, QT, MP4, M4V, 3GP, and 3G2 files keep their container format.",
+        "The video stream is not re-encoded, so cleanup is faster than a full video export.",
+        "The original file is not changed; the tool downloads a new cleaned copy.",
+        "Only successful files with readable GPS coordinates count as a tool use."
+      ]
+    },
+    {
+      "title": "When to remove location from a video",
+      "paragraphs": [
+        "Remove video location metadata before posting original phone clips publicly, sending private travel videos, sharing videos recorded near home, publishing workplace footage, or sending files to people who do not need the capture location. A video may still look harmless in a player while its container metadata exposes where it was recorded."
+      ],
+      "bullets": [
+        "Remove GPS before sharing original iPhone MOV videos.",
+        "Remove location metadata from MP4 clips used in listings, social posts, and client reviews.",
+        "Recheck the clean file with a metadata viewer when location privacy matters.",
+        "Review visible scene details too, because signs, landmarks, and maps printed into the frames are not metadata."
+      ]
+    },
+    {
+      "title": "Limits of browser video GPS cleanup",
+      "paragraphs": [
+        "This browser tool is intentionally narrower than a desktop FFmpeg or ExifTool metadata scrub. It removes readable QuickTime and ISO 6709 coordinate strings in supported containers, but it does not rewrite every possible metadata atom, timed GPS track, subtitle, sidecar file, proprietary camera stream, edit history field, thumbnail, or embedded frame content."
+      ],
+      "bullets": [
+        "Use a dedicated desktop scrubber for full metadata-policy cleanup, batch jobs, or unsupported formats.",
+        "Some action cameras and dashcams store GPS as timed tracks instead of one location string.",
+        "Some social apps already strip metadata, so a missing GPS result can be normal.",
+        "Keep the original private if you need an archival copy with full metadata."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Apple QuickTime location metadata",
+      "url": "https://developer.apple.com/documentation/quicktime-file-format/location_metadata",
+      "description": "Apple documentation describing GPS location metadata in the QuickTime file format."
+    },
+    {
+      "label": "Apple AVMetadataIdentifier location ISO6709",
+      "url": "https://developer.apple.com/documentation/avfoundation/avmetadataidentifier/quicktimemetadatalocationiso6709",
+      "description": "Apple API reference for the QuickTime metadata identifier representing ISO 6709 geographic coordinates."
+    },
+    {
+      "label": "ExifTool QuickTime tags",
+      "url": "https://exiftool.org/TagNames/QuickTime.html",
+      "description": "ExifTool reference for QuickTime metadata tags, including GPSCoordinates and location values."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API",
+      "description": "Browser API reference for reading user-selected local files as blobs and array buffers."
+    },
+    {
+      "label": "FFmpeg metadata options",
+      "url": "https://www.ffmpeg.org/ffmpeg.html",
+      "description": "Official FFmpeg documentation for metadata mapping and removal options in full desktop or server workflows."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

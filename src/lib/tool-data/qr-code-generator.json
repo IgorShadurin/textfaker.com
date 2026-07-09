@@ -1,0 +1,121 @@
+{
+  "slug": "qr-code-generator",
+  "name": "QR Code Generator",
+  "title": "QR Code Generator Online - Create QR Codes from Text or URL",
+  "description": "QR Code Generator creates custom QR codes online from text, URLs, Wi-Fi, email, phone, SMS, vCard, and location presets with PNG and SVG downloads.",
+  "keywords": [
+    "QR code generator",
+    "create QR code online",
+    "generate QR code",
+    "generate QR code from text",
+    "generate QR code from URL",
+    "free QR code generator",
+    "custom QR code generator",
+    "Wi-Fi QR code generator",
+    "vCard QR code generator",
+    "QR code PNG download",
+    "QR code SVG download",
+    "browser QR code generator"
+  ],
+  "cardDescription": "Create QR codes in your browser from text, URLs, email, phone, SMS, Wi-Fi, vCard, and geo presets, then download PNG or SVG outputs.",
+  "intro": [
+    "QR Code Generator creates scan-ready QR codes online from text, links, contact details, Wi-Fi credentials, email, phone, SMS, and location payloads.",
+    "Customize colors, margin, output size, and error correction level, then preview the result and download a PNG or SVG without sending your data to a server."
+  ],
+  "previewImage": {
+    "src": "/tools/qr-code-generator-preview.webp",
+    "alt": "QR Code Generator preview showing a browser-local QR code tool with format presets, color controls, and PNG/SVG download actions",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact square product preview for TextFaker's QR Code Generator. Show a realistic browser-local QR creation interface with a large crisp black-and-white QR preview, a selected URL/text input preset, small format chips for URL, text, email, phone, SMS, Wi-Fi, vCard, and geo, color swatches for foreground/background, error correction and size controls, and visible PNG and SVG download buttons. Clean utility-tool aesthetic, light background, high contrast, no brand logos from other companies, no readable third-party URLs, no decorative QR distortion that would imply invalid output. The image should communicate create QR code online and generate QR code from text or URL at a glance while staying compact for a 1:1 title-side preview."
+  },
+  "helperTitle": "Create a QR Code Online",
+  "helperSections": [
+    {
+      "title": "Choose the QR code content type",
+      "paragraphs": [
+        "Start with a plain text or URL QR code when you need the broadest scanner compatibility. Use presets for email, phone, SMS, Wi-Fi, vCard contact details, and geo coordinates when you want phone cameras and scanner apps to recognize an action instead of showing raw text.",
+        "The generated payload is shown after a successful run so you can confirm exactly what will be encoded before downloading the QR image. This is useful for links, Wi-Fi passwords, contact cards, and location strings that can contain sensitive or easy-to-mistype values."
+      ],
+      "bullets": [
+        "URL payloads keep the full HTTP or HTTPS scheme so scanners can open the link directly.",
+        "Email QR codes produce a mailto URI with optional subject and body fields encoded safely.",
+        "Phone and SMS presets format tel and SMSTO payloads without decorative text.",
+        "Wi-Fi QR codes follow the common WIFI payload syntax and escape backslashes, semicolons, commas, quotes, and colons where required.",
+        "vCard QR codes create a BEGIN:VCARD payload for names, phone numbers, email, organization, title, website, and address fields.",
+        "Geo QR codes output a geo URI from validated latitude and longitude values."
+      ]
+    },
+    {
+      "title": "Customize scannable output",
+      "paragraphs": [
+        "The styling controls are intentionally practical: foreground color, background color, margin, output size, and error correction level. QR codes scan best when the foreground is clearly darker than the background and the quiet zone around the symbol remains visible.",
+        "Higher error correction can make a QR code more resilient to small marks or damage, but it can also make the symbol denser. When the payload is long, use a larger output size and keep the color contrast strong instead of relying on decoration."
+      ],
+      "bullets": [
+        "The default output uses a dark foreground, light background, visible quiet zone, and medium error correction.",
+        "The tool rejects identical or very low-contrast colors before generation.",
+        "The margin control keeps blank space around the QR symbol for scanners.",
+        "PNG works well for everyday sharing and web use.",
+        "SVG works better for print, design tools, and crisp scaling."
+      ]
+    },
+    {
+      "title": "Preview, copy, and download",
+      "paragraphs": [
+        "After successful generation, the result area shows the QR preview, a copy-all text result, and separate download actions for PNG and SVG. The copy text includes the encoded payload, QR type, size, margin, colors, error correction level, and available download formats.",
+        "The QR code is generated locally in the browser. Private Wi-Fi passwords, contact details, phone numbers, SMS messages, and location values do not need to be uploaded just to create the downloadable image."
+      ],
+      "bullets": [
+        "Only successful QR generation consumes a tool use.",
+        "Validation errors, incomplete fields, weak color choices, and access prompts do not consume usage.",
+        "Generated outputs use the same validated payload and settings for PNG and SVG.",
+        "Always test a final QR code with the scanners or camera apps your audience will use before printing at scale."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "ISO/IEC 18004:2024 QR Code symbology specification",
+      "url": "https://www.iso.org/standard/83389.html",
+      "description": "Official ISO page for the QR Code barcode symbology specification, including encoding, symbol formats, dimensions, error correction, decoding, quality requirements, and user-selectable parameters."
+    },
+    {
+      "label": "DENSO WAVE QR Code overview",
+      "url": "https://www.qrcode.com/en/about/",
+      "description": "Official QRcode.com background from DENSO WAVE describing QR Code basics and error correction capability."
+    },
+    {
+      "label": "DENSO WAVE error correction feature",
+      "url": "https://www.qrcode.com/en/about/error_correction.html",
+      "description": "Official explanation that QR Code error correction uses Reed-Solomon code and supports recovery when part of a code is damaged."
+    },
+    {
+      "label": "qrcode npm package",
+      "url": "https://www.npmjs.com/package/qrcode",
+      "description": "Documentation for the JavaScript QR generation library used for browser PNG data URLs and SVG strings."
+    },
+    {
+      "label": "ZXing Barcode Contents wiki",
+      "url": "https://github.com/zxing/zxing/wiki/Barcode-Contents",
+      "description": "Open-source reference for commonly recognized barcode payload formats, including URL, contact, and Wi-Fi QR content conventions."
+    },
+    {
+      "label": "RFC 6068 mailto URI scheme",
+      "url": "https://www.rfc-editor.org/rfc/rfc6068",
+      "description": "Official RFC defining mailto URI formatting for email QR payloads."
+    },
+    {
+      "label": "RFC 6350 vCard Format Specification",
+      "url": "https://datatracker.ietf.org/doc/rfc6350/",
+      "description": "IETF vCard specification relevant to contact-card QR payload generation."
+    },
+    {
+      "label": "RFC 5870 geo URI scheme",
+      "url": "https://www.rfc-editor.org/rfc/rfc5870",
+      "description": "Official RFC defining geo URIs for latitude and longitude location payloads."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "png-lossless-optimizer",
+  "name": "PNG Lossless Optimizer",
+  "title": "PNG Lossless Optimizer Online",
+  "description": "PNG Lossless Optimizer reduces static PNG file size in your browser by removing optional metadata chunks and combining image data chunks without changing pixel data.",
+  "keywords": [
+    "png lossless optimizer",
+    "png optimizer online",
+    "compress png lossless",
+    "optimize png without quality loss",
+    "reduce png file size",
+    "png metadata remover",
+    "png compression online",
+    "lossless png compressor"
+  ],
+  "cardDescription": "Optimize static PNG files locally by removing non-rendering metadata and preserving PNG pixel data.",
+  "intro": [
+    "PNG Lossless Optimizer helps reduce static PNG file size without changing the image pixels or converting the file to another format.",
+    "Compress PNG losslessly online by removing optional metadata chunks, preserving color and transparency chunks, and downloading a smaller PNG when savings are available."
+  ],
+  "previewImage": {
+    "src": "/tools/png-lossless-optimizer-preview.webp",
+    "alt": "PNG Lossless Optimizer preview showing a person reducing a PNG file size on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using PNG Lossless Optimizer to reduce a PNG file size without quality loss. Scene/backdrop: clean modern desk with a laptop, a simple image preview, and small file-size before/after labels on screen. Subject: human hands using a laptop where a result panel shows original PNG, optimized PNG, saved percent, and download. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained green, blue, and black accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "PNG Lossless Optimization Guide",
+  "helperSections": [
+    {
+      "title": "What lossless PNG optimization can safely change",
+      "paragraphs": [
+        "A PNG file is made from ordered chunks. Critical chunks such as IHDR, PLTE, IDAT, and IEND define the image structure and pixel data. Ancillary chunks can store color management, transparency, physical density, timestamps, text, Exif metadata, and application-specific information. A careful optimizer can reduce file size by removing non-rendering metadata and by reducing chunk overhead while leaving the compressed image data intact.",
+        "This tool uses a conservative browser-local pass. It preserves critical image chunks and visual color or transparency chunks such as tRNS, gAMA, cHRM, sRGB, iCCP, sBIT, and related color-display records. It removes optional metadata chunks such as tEXt, zTXt, iTXt, eXIf, tIME, and pHYs, then combines split IDAT chunks into one IDAT chunk. Pixel data is not decoded, resampled, quantized, or converted."
+      ],
+      "bullets": [
+        "Kept: required PNG structure, palette data, image data, transparency, and color rendering chunks.",
+        "Removed: text metadata, compressed text metadata, Exif metadata, timestamp metadata, and physical pixel density metadata.",
+        "Optimized: multiple IDAT image-data chunks are combined to remove redundant PNG chunk overhead.",
+        "Not changed: image width, image height, bit depth, color type, transparency pixels, and compressed IDAT byte stream."
+      ]
+    },
+    {
+      "title": "When a PNG optimizer helps most",
+      "paragraphs": [
+        "Lossless PNG optimization helps when a file carries metadata from editors, screenshots, cameras, design tools, CMS systems, or export pipelines. Small UI assets, screenshots, diagrams, icons, and product images can often contain text chunks, timestamps, density metadata, or repeated IDAT chunk wrappers that do not need to ship with the web image.",
+        "If a PNG is already stripped and has a single IDAT chunk, this optimizer may report no savings. That is a useful result: it means this safe pass did not find removable chunk overhead. Stronger tools may still reduce the file by recompressing scanlines, choosing different filters, or reducing palettes, but those workflows are slower and need more aggressive image analysis."
+      ],
+      "bullets": [
+        "Use it before uploading PNG assets to a website, CMS, email, marketplace, or documentation page.",
+        "Use it when you want a smaller PNG but do not want JPEG, WebP, AVIF, palette reduction, or visible quality changes.",
+        "Use the removed-chunks list to see exactly why the output changed.",
+        "Keep the original file when metadata such as DPI/PPI, Exif, timestamps, or editor notes must be preserved."
+      ]
+    },
+    {
+      "title": "Limits of this browser-local optimizer",
+      "paragraphs": [
+        "This tool is intentionally conservative. It does not run expensive PNG filter search, zlib recompression, palette quantization, color reduction, or lossy conversion. That keeps the workflow fast and predictable in the browser, but it also means the savings depend on how much removable chunk metadata exists in the uploaded PNG.",
+        "Animated PNG files are not optimized by this tool because APNG uses extra animation control and frame data chunks. Removing or moving those chunks incorrectly can break animation. For animated files, use a dedicated APNG-aware optimizer and verify playback after optimization."
+      ],
+      "bullets": [
+        "No pixel decoding or canvas re-export is used, so the result avoids browser color-management side effects.",
+        "No server upload is required; the file is read and rebuilt locally in the browser.",
+        "Some files will show 0 B saved when they are already compact for this metadata-only pass.",
+        "For maximum PNG compression, compare this output with dedicated desktop or command-line PNG optimizers."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "PNG specification",
+      "url": "https://w3c.github.io/png/",
+      "description": "W3C PNG specification covering critical chunks, ancillary chunks, IDAT image data, color chunks, text chunks, pHYs, eXIf, and encoder behavior."
+    },
+    {
+      "label": "PNG chunk ordering rules",
+      "url": "https://www.w3.org/Tools/Multiformat/png-master.html",
+      "description": "PNG reference text describing how editors should handle critical, ancillary, safe-to-copy, and unsafe-to-copy chunks."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/docs/Web/API/File",
+      "description": "Browser API reference for user-selected File objects and local file handling."
+    },
+    {
+      "label": "MDN URL.createObjectURL",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static",
+      "description": "Browser API reference for creating and revoking blob URLs used for local downloads."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

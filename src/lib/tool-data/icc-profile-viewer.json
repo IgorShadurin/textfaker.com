@@ -1,0 +1,98 @@
+{
+  "slug": "icc-profile-viewer",
+  "name": "ICC Profile Viewer",
+  "title": "ICC Profile Viewer Online",
+  "description": "ICC Profile Viewer reads standalone ICC and ICM files or embedded image color profiles locally in your browser so you can inspect color space, profile class, rendering intent, device fields, and profile tags.",
+  "keywords": [
+    "icc profile viewer",
+    "view icc profile",
+    "image color profile viewer",
+    "check icc profile",
+    "embedded icc profile viewer",
+    "photo color profile viewer",
+    "icm profile viewer",
+    "color profile metadata"
+  ],
+  "cardDescription": "View ICC and ICM profile metadata or inspect embedded image color profiles locally in the browser.",
+  "intro": [
+    "ICC Profile Viewer helps you inspect standalone ICC or ICM files and embedded image color profiles without uploading the file.",
+    "View ICC profile metadata such as profile class, color space, profile connection space, rendering intent, device manufacturer, device model, profile description, and tag table details."
+  ],
+  "previewImage": {
+    "src": "/tools/icc-profile-viewer-preview.webp",
+    "alt": "ICC Profile Viewer preview showing a person checking image color profile metadata on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using ICC Profile Viewer to check image color profile metadata. Scene/backdrop: clean modern workspace with a laptop, a small printed color chart, and a generic image file preview. Subject: human hands using a laptop where a simple color profile result is visible with color space, rendering intent, and profile tags. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained color-management accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "ICC Color Profile Guide",
+  "helperSections": [
+    {
+      "title": "What an ICC profile viewer shows",
+      "paragraphs": [
+        "An ICC profile describes how a device or color space should be interpreted by color-managed software. The profile can identify a display, printer, scanner, working color space, or conversion profile, and it can contain header fields plus a tag table with tone curves, matrix values, descriptions, copyright text, viewing conditions, and other color-management data.",
+        "This tool focuses on profile metadata, not visual proof that an image looks correct on every screen. It reads standalone .icc and .icm files directly, and it checks supported image files for embedded ICC color profile groups when the browser parser can expose them."
+      ],
+      "bullets": [
+        "Standalone profile files: .icc and .icm.",
+        "Image files checked for embedded profiles: JPG, JPEG, PNG, WebP, TIFF, HEIC, HEIF, and AVIF.",
+        "Useful fields include profile version, profile class, color space, profile connection space, rendering intent, device manufacturer, device model, profile creator, profile ID, and tag count."
+      ]
+    },
+    {
+      "title": "When to check an ICC profile",
+      "paragraphs": [
+        "Check ICC profile metadata when an image looks different after export, a print vendor requests a specific color profile, a client asks whether a file is RGB or CMYK, or a workflow needs to confirm whether an image is tagged or untagged before handoff. A color profile viewer is also useful when reviewing assets from design tools, cameras, scanners, print shops, and image optimizers.",
+        "A missing ICC profile is not always an error. Many web images rely on assumed sRGB behavior, and some export tools strip profiles to reduce file size. For print, archival, prepress, and color-critical workflows, a missing or unexpected profile should be treated as a review signal before the file is delivered."
+      ],
+      "bullets": [
+        "Confirm whether an image carries an embedded color profile before publishing or printing.",
+        "Check whether a profile is RGB, CMYK, Gray, Lab, XYZ, display, input, output, or DeviceLink.",
+        "Review profile tags when debugging color shifts after export, optimization, or conversion.",
+        "Use a dedicated color-management application for gamut plots, soft proofing, profile editing, and calibration."
+      ]
+    },
+    {
+      "title": "Limits of browser ICC inspection",
+      "paragraphs": [
+        "Browser-local ICC inspection is best for quick verification of readable metadata. It does not render gamut diagrams, validate profile conformance, simulate a printer, edit or remove profiles, compare colors numerically, or guarantee that every private vendor tag can be decoded. The standalone profile parser summarizes safe header and tag-table fields, while embedded image profile support depends on the image container and browser-readable metadata libraries.",
+        "For color-critical production, use this viewer as a fast first check and then verify with the same color-managed desktop, RIP, proofing, or calibration workflow that will be used for final output."
+      ],
+      "bullets": [
+        "A displayed profile name does not prove color accuracy on an unmanaged display.",
+        "Private ICC tags may appear as signatures and byte sizes rather than fully decoded values.",
+        "Some containers can carry profile data that a browser metadata parser cannot expose.",
+        "Always keep the original file when profile interpretation affects print or archival delivery."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "ICC current specifications",
+      "url": "https://www.color.org/specification/index.xalter",
+      "description": "Official International Color Consortium page listing current ICC.1 and ICC.2 profile specifications."
+    },
+    {
+      "label": "ICC tag signatures registry",
+      "url": "https://registry.color.org/tag-signatures/",
+      "description": "Official registry explaining ICC tag signatures and registered profile identifiers."
+    },
+    {
+      "label": "ExifTool ICC Profile tags",
+      "url": "https://exiftool.org/TagNames/ICC_Profile.html",
+      "description": "Reference list of ICC profile tags commonly found in image and document metadata workflows."
+    },
+    {
+      "label": "ExifReader image metadata parser",
+      "url": "https://github.com/mattiasw/ExifReader",
+      "description": "Browser-compatible metadata parser used for image metadata groups, including supported color profile fields."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for working with local user-selected files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

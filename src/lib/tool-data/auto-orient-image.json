@@ -1,0 +1,107 @@
+{
+  "slug": "auto-orient-image",
+  "name": "Auto-Orient Image",
+  "title": "Auto-Orient Image Online",
+  "description": "Auto-Orient Image fixes sideways or upside-down photos by reading EXIF Orientation metadata and exporting a fresh upright JPG, PNG, or WebP file.",
+  "keywords": [
+    "auto orient image",
+    "auto rotate image exif orientation",
+    "exif orientation fix",
+    "fix image orientation online",
+    "fix sideways photo online",
+    "auto orient jpeg",
+    "correct photo orientation",
+    "rotate image based on exif"
+  ],
+  "cardDescription": "Read EXIF Orientation locally, apply the required rotate or mirror transform, and download an upright image file.",
+  "intro": [
+    "Auto-Orient Image fixes sideways or upside-down photos by reading the EXIF Orientation tag and applying the needed pixel rotation or mirror transform.",
+    "EXIF orientation fix workflows are useful when phone photos look correct in one app but upload sideways elsewhere, because the downloaded file is physically oriented for consistent display."
+  ],
+  "previewImage": {
+    "src": "/tools/auto-orient-image-preview.webp",
+    "alt": "Auto-Orient Image preview showing a person fixing a sideways photo on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using Auto-Orient Image to fix a sideways phone photo from EXIF Orientation metadata and download an upright image. Scene/backdrop: clean modern desk with a laptop, a visible sideways photo before panel, an upright after panel, and a small EXIF orientation result area on screen. Subject: human hands using a laptop where a result panel shows detected orientation, corrected orientation, output format, dimensions, and download. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained green, blue, and black accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "EXIF Orientation Fix Guide",
+  "helperSections": [
+    {
+      "title": "What auto-orienting an image means",
+      "paragraphs": [
+        "Many phones and cameras store photo pixels in the sensor's native direction, then add an EXIF Orientation tag that tells viewers how to rotate or mirror the image for display. Most modern viewers understand the tag, but some upload forms, image pipelines, previews, and older software ignore it. That is why a photo can look upright on your phone and sideways after upload.",
+        "Auto-orienting reads that metadata and writes a new image with the pixels already transformed. The new file no longer needs the original Orientation tag to display upright."
+      ],
+      "bullets": [
+        "Orientation 1 means the image is already upright and does not need a transform.",
+        "Orientation 2, 4, 5, and 7 include mirrored states, not only rotation.",
+        "Orientation 3, 6, and 8 are common rotate-only corrections.",
+        "The output is a fresh image export, so metadata may be stripped or simplified."
+      ]
+    },
+    {
+      "title": "How this browser-local tool works",
+      "paragraphs": [
+        "The selected image is checked locally for EXIF Orientation metadata. When a correction is needed, the browser decodes the image with its orientation applied, draws the upright bitmap to a canvas, and exports a new JPG, PNG, or WebP file. The original image is not uploaded or modified.",
+        "If no orientation tag is found, or the tag says the image is already upright, the tool explains that result and does not consume a free tool use. If the file still looks wrong, use a manual rotate or flip tool because the problem is not described by the EXIF Orientation tag."
+      ],
+      "bullets": [
+        "JPG and JPEG files are the most common source of EXIF Orientation fixes.",
+        "PNG, BMP, and some WebP files often have no orientation metadata.",
+        "Values 5, 6, 7, and 8 swap output width and height because they involve a quarter turn.",
+        "Successful corrected exports count as value-producing tool uses."
+      ]
+    },
+    {
+      "title": "Choosing the output format",
+      "paragraphs": [
+        "JPEG is usually the practical choice for normal photos because it works almost everywhere and keeps photographic files smaller than PNG. PNG is better for screenshots, transparent graphics, diagrams, logos, and text-heavy images. WebP is useful for modern websites and CMS workflows when the destination accepts it.",
+        "If the image has transparency and you choose JPEG, transparent pixels are drawn over a white background because JPEG does not support alpha transparency. Choose PNG or WebP when transparent areas must remain transparent."
+      ],
+      "bullets": [
+        "Choose JPEG for phone photos, profile pictures, marketplace uploads, and broad compatibility.",
+        "Choose PNG for screenshots, scans, UI captures, transparency, and crisp text.",
+        "Choose WebP for web pages and modern CMS workflows when accepted.",
+        "Keep the original if you need untouched EXIF, camera, GPS, ICC, or archival metadata."
+      ]
+    },
+    {
+      "title": "Limits and troubleshooting",
+      "paragraphs": [
+        "Auto-orienting can only fix orientation described by metadata. If the camera or editor physically rotated the pixels but left no useful EXIF tag, there is nothing for automatic orientation logic to read. In that case, use a manual 90/180/270 rotate tool or a flip tool.",
+        "Browser decoding and canvas export also have practical limits. Very large camera files can exceed memory limits on older phones, and animated image formats are treated as one decoded frame rather than preserved as animation."
+      ],
+      "bullets": [
+        "No upload is required; processing happens in the browser.",
+        "Animated images are not preserved as animation.",
+        "Fresh canvas exports may remove or simplify original metadata.",
+        "Use the copied summary to document the detected orientation and output dimensions."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Browser API reference for decoding local image files, including image orientation handling options."
+    },
+    {
+      "label": "MDN CanvasRenderingContext2D.drawImage",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
+      "description": "Browser API reference for drawing decoded image bitmaps into a canvas before export."
+    },
+    {
+      "label": "MDN HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting corrected canvas pixels as image blobs."
+    },
+    {
+      "label": "CIPA Exif 3.0 overview",
+      "url": "https://www.cipa.jp/e/std/std-sec.html",
+      "description": "CIPA standards page listing the Exif metadata standard used by camera and phone image files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

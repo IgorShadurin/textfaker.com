@@ -1,0 +1,2694 @@
+{
+  "cardDescription": "Upload an image or type width and height to get the simplified aspect ratio, decimal value, orientation, and closest common match.",
+  "comparisons": [
+    {
+      "slug": "image-aspect-ratio-calculator-vs-calculator-soup",
+      "competitorName": "Calculator Soup Aspect Ratio Calculator",
+      "competitorUrl": "https://www.calculatorsoup.com/calculators/technology/aspect-ratio-calculator.php",
+      "category": "Image and display aspect ratio calculator",
+      "competitorType": "Proprietary web calculator",
+      "shortDescription": "Calculator Soup calculates aspect ratio from entered width and height, explains decimal and whole-number methods, and compares with standard ratios.",
+      "ourSummary": "TextFaker should focus on uploaded-image ratio detection first, with manual dimensions as a fallback, browser-local processing, a copy-ready success card, and detailed image facts.",
+      "competitorSummary": "Calculator Soup is strong for educational manual calculations and formula explanations, but it does not center the uploaded-image workflow described for this tool.",
+      "conclusion": "Use TextFaker when the source is an actual image file and the user wants a fast privacy-first result; use Calculator Soup when the user wants a math explanation or generic dimension calculator.",
+      "ourBestFor": [
+        "Checking the aspect ratio of one uploaded image locally",
+        "Copying a reduced ratio and image facts quickly",
+        "Showing width, height, decimal ratio, orientation, and common-ratio match together"
+      ],
+      "competitorBestFor": [
+        "Learning the formula behind aspect ratio reduction",
+        "Manual width and height calculations",
+        "Finding nearest standard display or image ratio from typed measurements"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary input",
+          "ourValue": "Uploaded image plus optional manual width and height.",
+          "competitorValue": "Manual width and height fields.",
+          "takeaway": "TextFaker can serve file-based image search intent more directly."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Designed for browser-local image inspection without upload.",
+          "competitorValue": "Primarily a web form calculator rather than a file reader.",
+          "takeaway": "The privacy promise is clearer for uploaded images on TextFaker."
+        },
+        {
+          "aspect": "Main result",
+          "ourValue": "Reduced ratio in a green success card with copy-all action.",
+          "competitorValue": "Calculated ratio and explanatory output.",
+          "takeaway": "TextFaker should make the copy target more prominent."
+        },
+        {
+          "aspect": "Educational content",
+          "ourValue": "Concise ratio meaning and common match notes.",
+          "competitorValue": "Detailed calculation methods using quotient and greatest common factor.",
+          "takeaway": "Calculator Soup is stronger for formula education."
+        },
+        {
+          "aspect": "Image metadata",
+          "ourValue": "Width, height, decimal ratio, orientation, supported file detection, and common match.",
+          "competitorValue": "Width and height based ratio facts from entered values.",
+          "takeaway": "TextFaker can provide richer uploaded-file context."
+        },
+        {
+          "aspect": "Testing priority",
+          "ourValue": "Needs tests for reduction, decimal formatting, common-ratio match, orientation, file support, and copy text.",
+          "competitorValue": "No public test contract visible from the tool page.",
+          "takeaway": "TextFaker can differentiate with predictable behavior."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Search Intent",
+          "paragraphs": [
+            "Calculator Soup ranks well for users who already know width and height and want the mathematical aspect ratio. TextFaker should target users who have an image file and want the ratio without measuring it first."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "The competitor explains how to calculate ratios, but the planned TextFaker page can shorten the workflow by reading dimensions from the selected image and producing the same facts automatically."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "UX Direction",
+          "paragraphs": [
+            "Lead with the ratio itself, then place width, height, decimal ratio, orientation, and common-ratio match below. Keep manual entry secondary so the uploaded-image path remains obvious."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation",
+          "paragraphs": [
+            "Tests should include standard examples such as 1920 by 1080 returning 16:9 and a decimal near 1.778, plus nonstandard examples that avoid false common-ratio matches."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Calculator Soup explicitly documents decimal and whole-number aspect ratio methods.",
+        "The page says it can compare a calculated ratio to the nearest standard display or image ratio.",
+        "No uploaded-image selection was visible in the researched content."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-imagy",
+      "competitorName": "Imagy Image Aspect Ratio Finder",
+      "competitorUrl": "https://imagy.app/image-aspect-ratio-finder/",
+      "category": "Uploaded-image aspect ratio finder",
+      "competitorType": "Proprietary browser web tool",
+      "shortDescription": "Imagy lets users drop an image into the page and displays image dimensions and aspect ratio, with copy-paste and drag-and-drop style input.",
+      "ourSummary": "TextFaker should match the uploaded-image convenience while being more explicit about ratio reduction, decimal formatting, orientation labels, common-ratio matching, and one-click copying.",
+      "competitorSummary": "Imagy is one of the closest direct competitors because it handles image upload for aspect ratio discovery and states that files are processed safely in the browser.",
+      "conclusion": "TextFaker needs a sharper result presentation and stronger validation details to stand apart from Imagy's similar uploaded-image flow.",
+      "ourBestFor": [
+        "A dedicated ratio-first result card",
+        "Detailed common-ratio matching for social, photo, and video ratios",
+        "Clear copy-all output for developer and designer handoff"
+      ],
+      "competitorBestFor": [
+        "Quick drag-and-drop aspect ratio lookup",
+        "Users who want dimensions and aspect ratio from a file",
+        "Broad stated file type acceptance"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Image input",
+          "ourValue": "One uploaded browser-readable image.",
+          "competitorValue": "Drop, select, or paste images.",
+          "takeaway": "Imagy has strong ingestion affordances that TextFaker should match where practical."
+        },
+        {
+          "aspect": "Result emphasis",
+          "ourValue": "Main ratio in a green success card.",
+          "competitorValue": "Aspect ratio and dimensions in a data table.",
+          "takeaway": "TextFaker can make the primary answer more scannable."
+        },
+        {
+          "aspect": "Copy workflow",
+          "ourValue": "One copy-all icon button for the result text.",
+          "competitorValue": "No copy-specific behavior was identified in the researched text.",
+          "takeaway": "Copy behavior is a useful differentiation point."
+        },
+        {
+          "aspect": "Manual fallback",
+          "ourValue": "Optional manual dimension input can cover unsupported files or known sizes.",
+          "competitorValue": "The researched page points users to a separate calculator for calculating ratios.",
+          "takeaway": "TextFaker can keep both paths on one page."
+        },
+        {
+          "aspect": "Privacy message",
+          "ourValue": "Browser-local processing should be stated near the upload area.",
+          "competitorValue": "The page says image data never touches their servers.",
+          "takeaway": "TextFaker must be equally explicit on privacy."
+        },
+        {
+          "aspect": "Common-ratio matching",
+          "ourValue": "Planned as a detailed output field.",
+          "competitorValue": "The researched text confirms aspect ratio and dimensions, not detailed nearest-match behavior.",
+          "takeaway": "Common-ratio labels can improve SEO and user confidence."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Competitive Fit",
+          "paragraphs": [
+            "Imagy is a direct comparison candidate because it supports image upload and returns aspect ratio from actual files."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should avoid becoming a generic dimensions table by framing the output around the ratio answer and copy-ready handoff."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Input Design",
+          "paragraphs": [
+            "Drag, drop, select, and paste are useful affordances. If only one file is supported, the interface should clearly replace the current result when a new image is selected."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Objective tests should cover supported file detection and user-facing error states for files that the browser cannot decode."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The page says users can drop, select, or paste images.",
+        "The researched content says dimensions and aspect ratio are shown after upload.",
+        "The page states that image data does not touch their servers."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-digital-rebellion",
+      "competitorName": "Digital Rebellion Image Aspect Ratio Calculator",
+      "competitorUrl": "https://www.digitalrebellion.com/webapps/aspectcalc",
+      "category": "Image and video dimension calculator",
+      "competitorType": "Proprietary web calculator",
+      "shortDescription": "Digital Rebellion provides an image aspect ratio calculator for calculating aspect ratios and pixel dimensions for images and videos.",
+      "ourSummary": "TextFaker should narrow the job to image-file aspect ratio detection and simple reduced-ratio facts, instead of a broader film or video production calculator.",
+      "competitorSummary": "Digital Rebellion is useful for creative production users who need aspect ratios and pixel dimensions, especially when working with both images and video.",
+      "conclusion": "TextFaker can win on simplicity for a single uploaded image, while Digital Rebellion remains a broader image and video dimension calculator.",
+      "ourBestFor": [
+        "Single-image ratio lookup",
+        "Browser-local upload workflow",
+        "Copy-ready text facts for an image asset"
+      ],
+      "competitorBestFor": [
+        "Image and video production dimension planning",
+        "Manual pixel dimension calculations",
+        "Users already familiar with Digital Rebellion web apps"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Focused image aspect ratio checker.",
+          "competitorValue": "Image and video aspect ratio and pixel dimension calculator.",
+          "takeaway": "TextFaker should keep the page tightly aligned to image SEO intent."
+        },
+        {
+          "aspect": "File upload",
+          "ourValue": "Reads dimensions from one uploaded image.",
+          "competitorValue": "Researched content describes calculator behavior rather than file upload detection.",
+          "takeaway": "Uploaded-image detection is TextFaker's core advantage."
+        },
+        {
+          "aspect": "Result hierarchy",
+          "ourValue": "Reduced ratio first, details second.",
+          "competitorValue": "General calculation fields and outputs.",
+          "takeaway": "TextFaker should minimize cognitive load."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "Designers, developers, social editors, and image QA users.",
+          "competitorValue": "Image and video users checking correct resolution.",
+          "takeaway": "The competitor is broader and less image-file specific."
+        },
+        {
+          "aspect": "Common ratios",
+          "ourValue": "Explicit common-ratio match should be shown below the success card.",
+          "competitorValue": "The researched page confirms aspect ratio and pixel dimension calculation.",
+          "takeaway": "Nearest-match labels can add practical interpretation."
+        },
+        {
+          "aspect": "Copy output",
+          "ourValue": "Copy-all icon button should copy ratio and detail facts.",
+          "competitorValue": "No copy-all behavior was identified in the researched content.",
+          "takeaway": "Copy-ready output is a simple workflow win."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The competitor's broader image and video framing creates room for a TextFaker page that answers one image-ratio question quickly."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation",
+          "paragraphs": [
+            "Reuse the image dimensions checker's browser decode helpers for width and height, then apply dedicated aspect-ratio formatting and common-ratio matching."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "SEO",
+          "paragraphs": [
+            "Use page copy around checking an image aspect ratio, finding photo ratio, reducing width and height, and identifying landscape, portrait, or square orientation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Quality",
+          "paragraphs": [
+            "Keep the result deterministic for awkward values such as 1000 by 667 or 4032 by 3024, where rounding and nearest-match tolerance can change labels."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The researched page describes calculating aspect ratios and pixel dimensions for images and videos.",
+        "The page positions the tool around working at the correct resolution.",
+        "No file-upload workflow was visible in the researched content."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-online-tools-image-dimensions-finder",
+      "competitorName": "Online Tools Image Dimensions Finder",
+      "competitorUrl": "https://onlinetools.com/image/find-image-dimensions",
+      "category": "Image dimensions and aspect ratio finder",
+      "competitorType": "Proprietary browser web tool",
+      "shortDescription": "Online Tools finds image width and height from a dropped image and also reports orientation, aspect ratio, format, size, and pixel count.",
+      "ourSummary": "TextFaker should differentiate by being ratio-first rather than dimensions-first, with a compact success card, common-ratio interpretation, and copy-ready output.",
+      "competitorSummary": "Online Tools is a strong adjacent competitor because it already includes aspect ratio as part of a broader image dimensions report.",
+      "conclusion": "TextFaker should target users searching specifically for aspect ratio, while Online Tools is better for users who want a broader dimensions and file report.",
+      "ourBestFor": [
+        "Aspect-ratio search intent",
+        "Fast answer extraction from one image",
+        "Reduced ratio and decimal ratio formatting"
+      ],
+      "competitorBestFor": [
+        "General image dimensions lookup",
+        "Format, size, orientation, and pixel count facts",
+        "Users who want examples and export-style utility controls"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary promise",
+          "ourValue": "Calculate an image aspect ratio from an uploaded file.",
+          "competitorValue": "Find image dimensions and include aspect ratio among other facts.",
+          "takeaway": "TextFaker can rank for more focused aspect-ratio intent."
+        },
+        {
+          "aspect": "Detail set",
+          "ourValue": "Width, height, decimal ratio, orientation, and common-ratio match.",
+          "competitorValue": "Width, height, orientation, aspect ratio, format, size, and pixel count.",
+          "takeaway": "Online Tools is broader; TextFaker can be more interpretive."
+        },
+        {
+          "aspect": "Input methods",
+          "ourValue": "Upload one image locally, with optional manual dimensions.",
+          "competitorValue": "Click, drop, paste, or load examples.",
+          "takeaway": "Example loading is useful but not essential for the TextFaker page."
+        },
+        {
+          "aspect": "Copy action",
+          "ourValue": "One copy-all icon button for ratio facts.",
+          "competitorValue": "The researched content includes copy and export controls in the tool shell.",
+          "takeaway": "TextFaker should make copy behavior specific to the result, not generic page controls."
+        },
+        {
+          "aspect": "Visual emphasis",
+          "ourValue": "Green success card for the main ratio.",
+          "competitorValue": "General utility layout for dimensions.",
+          "takeaway": "A result card can make TextFaker feel faster."
+        },
+        {
+          "aspect": "Manual calculations",
+          "ourValue": "Manual dimension input can reduce arbitrary width and height pairs.",
+          "competitorValue": "The researched page focuses on images as input.",
+          "takeaway": "Manual entry can capture users without a file."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Adjacent Strength",
+          "paragraphs": [
+            "Online Tools already covers much of the uploaded-image fact surface. TextFaker's page needs to avoid duplicating a dimensions checker and instead prioritize the aspect-ratio answer."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Focus",
+          "paragraphs": [
+            "Common-ratio matching is the key interpretive layer. Users want to know whether their image is 16:9, 4:5, 1:1, 3:2, 4:3, 9:16, or simply custom."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content",
+          "paragraphs": [
+            "Explain that aspect ratio is about shape, while pixel dimensions are about size. Keep the explanation short and let the result table carry the practical facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Test Cases",
+          "paragraphs": [
+            "Add fixture-like tests for landscape, portrait, and square values, plus a file-type detector matrix for PNG, JPEG, WebP, GIF, AVIF, and unsupported inputs."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The page says it reports dimensions, orientation, aspect ratio, size, format, and pixel count.",
+        "The page accepts drag-and-drop and paste-style image input.",
+        "This is one of the closest adjacent tools because aspect ratio is part of a broader dimensions report."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-shutterstock",
+      "competitorName": "Shutterstock Aspect Ratio Calculator",
+      "competitorUrl": "https://www.shutterstock.com/image-design-tools/aspect-ratio-calculator",
+      "category": "Design and photography aspect ratio calculator",
+      "competitorType": "Proprietary commercial design tool",
+      "shortDescription": "Shutterstock offers a free aspect ratio calculator with photography category framing, common presets, ratio fields, and pixel width and height fields.",
+      "ourSummary": "TextFaker should provide a neutral utility page that does not require a stock-media workflow and focuses on local image inspection plus ratio copying.",
+      "competitorSummary": "Shutterstock's calculator is polished and connected to a larger image-design suite, but the researched page centers manual input rather than uploaded-image ratio detection.",
+      "conclusion": "TextFaker is better positioned for utility-first image ratio checking; Shutterstock is better for users already inside a broader commercial design ecosystem.",
+      "ourBestFor": [
+        "Privacy-first local image analysis",
+        "Single-purpose aspect ratio result extraction",
+        "Developers and content teams who need copyable facts"
+      ],
+      "competitorBestFor": [
+        "Users already using Shutterstock design tools",
+        "Manual ratio and pixel dimension calculations",
+        "Photography preset exploration"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Brand context",
+          "ourValue": "Standalone TextFaker browser utility.",
+          "competitorValue": "Commercial stock and design platform tool.",
+          "takeaway": "TextFaker can feel lighter for quick checks."
+        },
+        {
+          "aspect": "Input model",
+          "ourValue": "Image upload and optional manual dimensions.",
+          "competitorValue": "Ratio width, ratio height, pixel width, and pixel height fields.",
+          "takeaway": "TextFaker should reduce manual data entry for image files."
+        },
+        {
+          "aspect": "Preset support",
+          "ourValue": "Common-ratio match in the detailed result.",
+          "competitorValue": "Common presets are visible in the page content.",
+          "takeaway": "Both can support presets, but TextFaker should derive them from the actual image."
+        },
+        {
+          "aspect": "Result copy",
+          "ourValue": "One copy-all icon button.",
+          "competitorValue": "No copy-all result behavior was identified in the researched content.",
+          "takeaway": "Copyable output is a useful utility enhancement."
+        },
+        {
+          "aspect": "File facts",
+          "ourValue": "Width, height, decimal ratio, orientation, and common-ratio match.",
+          "competitorValue": "Aspect ratio calculated from user-entered dimensions.",
+          "takeaway": "TextFaker should present actual image-derived facts."
+        },
+        {
+          "aspect": "Page focus",
+          "ourValue": "Dedicated SEO page for image aspect ratio.",
+          "competitorValue": "Part of a suite of image design tools.",
+          "takeaway": "Dedicated copy can better satisfy exact search intent."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Commercial Context",
+          "paragraphs": [
+            "Shutterstock's tool benefits from a larger design-tool ecosystem. TextFaker should avoid competing on suite breadth and instead compete on fast, local, exact output."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": [
+            "Because TextFaker can decode browser-readable files locally, privacy and no-upload language should be visible near the file input and result."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Result Design",
+          "paragraphs": [
+            "Show the reduced ratio as the single dominant result. Supporting facts should be compact and table-like below."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "Target terms around image aspect ratio calculator, photo aspect ratio finder, width height ratio reducer, and common image ratios."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The page labels the tool as an aspect ratio calculator for image dimensions.",
+        "The researched content shows ratio width, ratio height, pixel width, and pixel height fields.",
+        "The page is part of Shutterstock's broader image design tools collection."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-have-camera-will-travel",
+      "competitorName": "Have Camera Will Travel Aspect Ratio Calculator",
+      "competitorUrl": "https://havecamerawilltravel.com/workflow/aspect-ratio-calculator/",
+      "category": "Photography resizing calculator",
+      "competitorType": "Publisher web calculator",
+      "shortDescription": "Have Camera Will Travel provides a photographer-oriented calculator where users enter original dimensions and one target dimension to calculate the missing proportional dimension.",
+      "ourSummary": "TextFaker should stay focused on determining and copying an existing image's aspect ratio, with manual resizing calculations treated as secondary if included.",
+      "competitorSummary": "Have Camera Will Travel is strongest for photographers resizing an image while preserving proportions, not for inspecting an uploaded image file's ratio.",
+      "conclusion": "TextFaker should win for ratio identification; Have Camera Will Travel is more suitable for proportional resize planning.",
+      "ourBestFor": [
+        "Finding the ratio of an existing image",
+        "Identifying orientation and common-ratio match",
+        "Copying a concise image ratio report"
+      ],
+      "competitorBestFor": [
+        "Photographers resizing from original to target dimensions",
+        "Calculating a missing width or height",
+        "Reading workflow guidance for crops and print or web use"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Main job",
+          "ourValue": "Identify and reduce an uploaded image's aspect ratio.",
+          "competitorValue": "Calculate target dimensions from original dimensions.",
+          "takeaway": "The tools solve related but different jobs."
+        },
+        {
+          "aspect": "Upload support",
+          "ourValue": "Planned uploaded-image detection.",
+          "competitorValue": "Manual dimension entry based on the researched workflow.",
+          "takeaway": "TextFaker removes a step when the image file is available."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "General image, web, social, and QA users.",
+          "competitorValue": "Photographers and videographers.",
+          "takeaway": "TextFaker can use broader web utility language."
+        },
+        {
+          "aspect": "Output precision",
+          "ourValue": "Reduced ratio, decimal ratio, orientation, and match label.",
+          "competitorValue": "Missing target dimension rounded to the nearest whole number.",
+          "takeaway": "The competitor is resize-result oriented."
+        },
+        {
+          "aspect": "Copy behavior",
+          "ourValue": "Copy-all result icon.",
+          "competitorValue": "No copy-all behavior was identified in researched content.",
+          "takeaway": "TextFaker can better support handoff."
+        },
+        {
+          "aspect": "Common ratio",
+          "ourValue": "Common-ratio match should be explicit.",
+          "competitorValue": "Focused on preserving original proportions in target output.",
+          "takeaway": "TextFaker should explain what the existing ratio is, not only how to resize it."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Workflow Difference",
+          "paragraphs": [
+            "The competitor is about resizing while preserving aspect ratio. TextFaker should be about discovering the image's ratio first, then optionally helping with manual width and height pairs."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Image Upload",
+          "paragraphs": [
+            "Reading dimensions from an image file is the biggest workflow improvement over manual original-dimension entry."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Copy Text",
+          "paragraphs": [
+            "The copy text should include the reduced ratio, source dimensions, decimal ratio, orientation, and common-ratio match in a predictable order."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Tests",
+          "paragraphs": [
+            "If manual dimension input is implemented, tests should verify zero, blank, decimal, negative, and very large values fail gracefully or normalize consistently."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The researched page instructs users to enter original dimensions and one target dimension.",
+        "The calculator rounds the missing dimension to the nearest whole number.",
+        "The content is framed around photographers and videographers."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-aspectratiocalculator-com",
+      "competitorName": "AspectRatioCalculator.com",
+      "competitorUrl": "https://aspectratiocalculator.com/",
+      "category": "Aspect ratio and social size calculator",
+      "competitorType": "Proprietary web calculator and guide site",
+      "shortDescription": "AspectRatioCalculator.com offers preset and custom ratio calculations, computed dimensions, total pixels, orientation mode, and related platform guides.",
+      "ourSummary": "TextFaker should be leaner and image-file centered, using common-ratio matching without expanding into a large guide network.",
+      "competitorSummary": "AspectRatioCalculator.com is strong for manual preset selection, platform guides, and image or video dimension planning.",
+      "conclusion": "TextFaker should compete on immediate local image detection and copyable facts; AspectRatioCalculator.com competes on preset breadth and educational guide coverage.",
+      "ourBestFor": [
+        "Checking the actual ratio of a selected image",
+        "Reducing arbitrary dimensions from a real file",
+        "Quick result copy for issue reports or specs"
+      ],
+      "competitorBestFor": [
+        "Selecting from many common aspect ratio presets",
+        "Planning dimensions for social, video, print, or presentation contexts",
+        "Reading linked platform and ratio guides"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Preset breadth",
+          "ourValue": "Common-ratio match list optimized for image results.",
+          "competitorValue": "Many visible presets including 16:9, 4:3, 1:1, 9:16, 21:9, 3:2, 5:4, 2:1, and 32:9.",
+          "takeaway": "The competitor is stronger for preset exploration."
+        },
+        {
+          "aspect": "Actual image detection",
+          "ourValue": "Reads one uploaded image locally.",
+          "competitorValue": "Manual ratio and dimension entry in researched content.",
+          "takeaway": "TextFaker should handle the uploaded-file use case better."
+        },
+        {
+          "aspect": "Orientation",
+          "ourValue": "Landscape, portrait, or square label in details.",
+          "competitorValue": "The page describes portrait and landscape mode based on measurements.",
+          "takeaway": "Both can report orientation; TextFaker should include square explicitly."
+        },
+        {
+          "aspect": "Output details",
+          "ourValue": "Reduced ratio, decimal ratio, width, height, orientation, common match.",
+          "competitorValue": "Aspect ratio, new dimensions, and total pixels.",
+          "takeaway": "TextFaker's detail set should be tuned to identification rather than resizing."
+        },
+        {
+          "aspect": "Guide ecosystem",
+          "ourValue": "Focused utility page inside TextFaker tools.",
+          "competitorValue": "Large set of related ratio and platform pages.",
+          "takeaway": "The competitor has broader content coverage."
+        },
+        {
+          "aspect": "Copy action",
+          "ourValue": "Dedicated copy-all result icon.",
+          "competitorValue": "No copy-all behavior was identified in researched content.",
+          "takeaway": "TextFaker can improve output handoff."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Content Breadth",
+          "paragraphs": [
+            "The competitor has many related calculators and guides. TextFaker should avoid trying to recreate that network for this initial tool and instead deliver a tighter image-ratio result."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Common Matching",
+          "paragraphs": [
+            "The common-ratio match should include an exact or near label with a tolerance rule so 1920 by 1080 is 16:9 and 1000 by 667 is near 3:2 only if the tolerance allows it."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Manual Input",
+          "paragraphs": [
+            "Manual width and height entry should be supported if it can be implemented without diluting the upload-first experience."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Verification",
+          "paragraphs": [
+            "Add tests for orientation mode and common-ratio matching because those labels are easy to make inconsistent across tools."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The researched page shows multiple preset ratios and custom ratio entry.",
+        "The page says it determines portrait or landscape mode from the measurements.",
+        "The site links to many platform-specific and ratio-specific guides."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-calculateaspectratio-com",
+      "competitorName": "CalculateAspectRatio.com",
+      "competitorUrl": "https://calculateaspectratio.com/",
+      "category": "Aspect ratio calculator with visualizer",
+      "competitorType": "Proprietary web calculator and guide site",
+      "shortDescription": "CalculateAspectRatio.com provides common presets, custom ratio and pixel fields, live shape visualization, and explanatory content for images, video, and design.",
+      "ourSummary": "TextFaker should prioritize file-based aspect ratio discovery and a compact factual output instead of visual ratio exploration.",
+      "competitorSummary": "CalculateAspectRatio.com is strong for manual preset workflows and visualizing ratio shapes before resizing or design work.",
+      "conclusion": "TextFaker should serve users who already have an image; CalculateAspectRatio.com serves users planning a ratio or dimension before creating media.",
+      "ourBestFor": [
+        "Finding a ratio from an existing image file",
+        "Copying dimensions and ratio facts",
+        "Local image checks without a design-planning interface"
+      ],
+      "competitorBestFor": [
+        "Trying common presets like 16:9, 9:16, 21:9, 3:2, 4:3, and 1:1",
+        "Visualizing shape proportions",
+        "Learning basic aspect-ratio concepts"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload image, see reduced ratio.",
+          "competitorValue": "Pick or enter a ratio and dimension values.",
+          "takeaway": "TextFaker is better for existing assets."
+        },
+        {
+          "aspect": "Visualization",
+          "ourValue": "Result facts, with optional image preview if shared helpers support it.",
+          "competitorValue": "Live shape visualizer.",
+          "takeaway": "The competitor is stronger for visual comparison."
+        },
+        {
+          "aspect": "Presets",
+          "ourValue": "Common-ratio match after calculation.",
+          "competitorValue": "Preset buttons for common ratios.",
+          "takeaway": "TextFaker should infer rather than require preset selection."
+        },
+        {
+          "aspect": "Image upload",
+          "ourValue": "Core requirement for the tool.",
+          "competitorValue": "The researched content focuses on entered fields, not uploaded images.",
+          "takeaway": "This is the main product gap."
+        },
+        {
+          "aspect": "Copyability",
+          "ourValue": "Copy-all icon button for result details.",
+          "competitorValue": "No copy-all result behavior was identified in researched content.",
+          "takeaway": "TextFaker can support direct workflow handoff."
+        },
+        {
+          "aspect": "Content risk",
+          "ourValue": "Keep explanations accurate and concise.",
+          "competitorValue": "Broad educational content includes many examples and ratio guides.",
+          "takeaway": "TextFaker can be more focused and less noisy."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Planning vs Checking",
+          "paragraphs": [
+            "The competitor is strongest when a user is planning dimensions. TextFaker should be strongest when a user is checking an existing file."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Result Copy",
+          "paragraphs": [
+            "A predictable copied output is especially valuable for specs, issue comments, content QA, and social media asset reviews."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Common Ratios",
+          "paragraphs": [
+            "The matching table should include common image and social ratios while making custom results feel first-class when no standard match applies."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Tests",
+          "paragraphs": [
+            "Include exact-match tests for 16:9, 9:16, 21:9, 3:2, 4:3, and 1:1 plus a non-match test for arbitrary dimensions."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The page includes common preset ratios and custom ratio inputs.",
+        "The researched page includes a live shape visualizer.",
+        "The page explains ratio versus pixels and common use cases."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-red-route",
+      "competitorName": "Red Route Image Aspect Ratio and Resizing Calculator",
+      "competitorUrl": "https://red-route.org/code/image-resizing-calculator/",
+      "category": "Simple image resizing calculator",
+      "competitorType": "Independent web calculator",
+      "shortDescription": "Red Route provides a simple calculator for working out an image aspect ratio and resized image dimensions while keeping proportions.",
+      "ourSummary": "TextFaker should preserve the simplicity of this kind of calculator while adding modern uploaded-image detection, common-ratio matching, and copy-ready output.",
+      "competitorSummary": "Red Route is a lightweight manual calculator for image ratios and proportional resizing, with a minimal interface and small feature set.",
+      "conclusion": "TextFaker can offer the same simple ratio math with a more complete image-file workflow and clearer result presentation.",
+      "ourBestFor": [
+        "Modern browser-local image file checks",
+        "Reduced ratio and decimal ratio facts",
+        "Copyable output and common-ratio labels"
+      ],
+      "competitorBestFor": [
+        "Simple manual ratio and resize calculations",
+        "Users who only need original and new dimensions",
+        "Low-distraction proportional resizing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Interface scope",
+          "ourValue": "Focused page with upload, result card, details, and optional manual entry.",
+          "competitorValue": "Simple form for original image and new image size.",
+          "takeaway": "TextFaker can stay simple while adding file detection."
+        },
+        {
+          "aspect": "Upload support",
+          "ourValue": "Planned image upload support.",
+          "competitorValue": "Manual width and height inputs in researched content.",
+          "takeaway": "TextFaker reduces manual work."
+        },
+        {
+          "aspect": "Result detail",
+          "ourValue": "Ratio, width, height, decimal, orientation, and common match.",
+          "competitorValue": "Ratio and resized dimensions.",
+          "takeaway": "TextFaker can be more complete without becoming broad."
+        },
+        {
+          "aspect": "Copy behavior",
+          "ourValue": "One copy-all icon button.",
+          "competitorValue": "No copy-all behavior was identified in researched content.",
+          "takeaway": "Copy behavior should be a visible utility feature."
+        },
+        {
+          "aspect": "SEO focus",
+          "ourValue": "Dedicated image aspect ratio calculator page.",
+          "competitorValue": "Code experiment page for image resizing.",
+          "takeaway": "TextFaker should have clearer search targeting."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Objective unit tests for ratio math and labels.",
+          "competitorValue": "No public test contract visible from the tool page.",
+          "takeaway": "TextFaker can lock down edge cases."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Simplicity",
+          "paragraphs": [
+            "Red Route demonstrates that users often want a very small utility. TextFaker should keep the first screen efficient and avoid hiding the answer behind excessive explanation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Addition",
+          "paragraphs": [
+            "The most valuable additions are automatic dimensions from upload, a prominent ratio card, and a common-ratio match line."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Manual Pair Reduction",
+          "paragraphs": [
+            "If manual input is added, it should reduce arbitrary width and height pairs even without an uploaded file."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Copy Output",
+          "paragraphs": [
+            "The copied text should be deterministic enough for tests and useful enough for pasting into design specs or bug reports."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The page describes working out an image aspect ratio and resized image size.",
+        "The researched content shows original width, original height, ratio, new width, and new height fields.",
+        "The tool appears to be an independent code experiment rather than a large product suite."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-image-aspect-ratio-resize-calculator-extension",
+      "competitorName": "Image Aspect Ratio Resize Calculator Extension",
+      "competitorUrl": "https://chromewebstore.google.com/detail/image-aspect-ratio-resize/bckahlmjijlnomhpdjhkgdnkpoacnfmf?hl=en",
+      "category": "Browser extension for image ratio resizing",
+      "competitorType": "Chrome extension",
+      "shortDescription": "This Chrome extension calculates proportional image resize dimensions, stores recent or default dimensions, includes copy buttons, supports sliders and unit conversion, and can select an image file to read dimensions.",
+      "ourSummary": "TextFaker should deliver the core uploaded-image ratio check without requiring extension installation or broader resize controls.",
+      "competitorSummary": "The extension is feature-rich for resizing workflows and persistent defaults, but it has more setup and broader functionality than a quick web calculator.",
+      "conclusion": "TextFaker is better for immediate no-install checks; the extension is better for repeat resizing workflows inside Chrome.",
+      "ourBestFor": [
+        "No-install browser-local ratio checking",
+        "One-off image inspection",
+        "SEO-accessible utility page"
+      ],
+      "competitorBestFor": [
+        "Repeat Chrome-based resize calculations",
+        "Saving default and custom dimension lists",
+        "Using sliders, unit conversion, and extension popup workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs as a web page.",
+          "competitorValue": "Requires Chrome extension installation.",
+          "takeaway": "TextFaker has lower friction for one-off use."
+        },
+        {
+          "aspect": "Image input",
+          "ourValue": "Uploaded image for dimensions and ratio.",
+          "competitorValue": "Can select an image file to get dimensions in pixels.",
+          "takeaway": "Both can support file-based dimension detection."
+        },
+        {
+          "aspect": "Main focus",
+          "ourValue": "Aspect ratio identification and copyable facts.",
+          "competitorValue": "Proportional resizing and saving resized image output.",
+          "takeaway": "TextFaker should avoid becoming a resize editor."
+        },
+        {
+          "aspect": "Copy actions",
+          "ourValue": "One copy-all icon button for the ratio report.",
+          "competitorValue": "Copy buttons for resized dimensions.",
+          "takeaway": "Both support copy, but for different outputs."
+        },
+        {
+          "aspect": "Persistence",
+          "ourValue": "No persistence needed for privacy-first one-off checks.",
+          "competitorValue": "Saves defaults, last inputs, and custom dimension lists.",
+          "takeaway": "Persistence is useful for repeat users but unnecessary for the SEO page."
+        },
+        {
+          "aspect": "Units",
+          "ourValue": "Pixel dimensions and ratio facts.",
+          "competitorValue": "Pixels, inches, and centimeters with conversion.",
+          "takeaway": "The extension is broader; TextFaker should stay image-pixel focused."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "No Install",
+          "paragraphs": [
+            "The web-page version should emphasize that no extension or account is needed for a quick ratio check."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Scope Control",
+          "paragraphs": [
+            "The extension includes many resizing features. TextFaker should remain a calculator, not an image resize tool."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Copy UX",
+          "paragraphs": [
+            "Because the extension already has copy buttons, TextFaker's copy-all behavior needs to be crisp, visible, and test-covered."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Tests should verify that copy text does not change unexpectedly when optional fields are absent or when a manual dimension pair is used."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The Chrome Web Store page states that the extension finds proportional dimensions for enlarging or reducing an image.",
+        "The researched listing mentions image file selection for pixel dimensions.",
+        "The listing describes copy buttons, sliders, unit conversion, saved defaults, custom lists, and a dark theme."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-kuukienator-aspect-ratio-calculator",
+      "competitorName": "kuukienator Aspect Ratio Calculator",
+      "competitorUrl": "https://kuukienator.github.io/aspect-ratio-calculator/",
+      "category": "Open-source-style web calculator",
+      "competitorType": "Open web calculator",
+      "shortDescription": "kuukienator's calculator accepts a resolution, calculates a new size, and shows history with resolution and aspect ratio output.",
+      "ourSummary": "TextFaker should add image upload, stronger common-ratio labeling, and production-quality SEO page structure around the same basic ratio math.",
+      "competitorSummary": "The kuukienator page is a compact manual calculator with history, useful for quick resolution-to-ratio work.",
+      "conclusion": "TextFaker can serve the same manual calculation need while adding file-based detection and richer result details.",
+      "ourBestFor": [
+        "Uploaded image aspect ratio detection",
+        "Detailed width, height, decimal, orientation, and match output",
+        "Production SEO content and tests"
+      ],
+      "competitorBestFor": [
+        "Simple manual resolution entry",
+        "Quick proportional new-size calculation",
+        "Viewing calculation history"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input",
+          "ourValue": "Image upload plus optional manual dimensions.",
+          "competitorValue": "Manual resolution input.",
+          "takeaway": "TextFaker covers more starting points."
+        },
+        {
+          "aspect": "History",
+          "ourValue": "No history required for the planned single-image workflow.",
+          "competitorValue": "Includes history output.",
+          "takeaway": "History is useful but secondary for TextFaker's SEO intent."
+        },
+        {
+          "aspect": "Result details",
+          "ourValue": "Ratio, dimensions, decimal, orientation, and common match.",
+          "competitorValue": "Resolution and aspect ratio.",
+          "takeaway": "TextFaker should provide more explanatory facts."
+        },
+        {
+          "aspect": "Copy",
+          "ourValue": "Copy-all icon button.",
+          "competitorValue": "No copy-all behavior was identified in researched content.",
+          "takeaway": "Copy action can be a practical differentiator."
+        },
+        {
+          "aspect": "File support",
+          "ourValue": "Supported image detection should be tested.",
+          "competitorValue": "Manual entry avoids file-type concerns.",
+          "takeaway": "TextFaker must handle decode errors clearly."
+        },
+        {
+          "aspect": "Common ratio",
+          "ourValue": "Explicit common-ratio match label.",
+          "competitorValue": "Reduced aspect ratio output was visible in researched content.",
+          "takeaway": "TextFaker can add interpretation beyond reduction."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Web Reference",
+          "paragraphs": [
+            "This is a useful lightweight reference for what a minimal manual calculator can do."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Added Value",
+          "paragraphs": [
+            "The TextFaker page should add value through uploaded image support and common-ratio labeling rather than only duplicating manual resolution math."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "History Decision",
+          "paragraphs": [
+            "History is not required for the roadmap brief. A single current result keeps the page simpler and easier to test."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Tests",
+          "paragraphs": [
+            "Manual input tests can borrow examples from lightweight calculators while adding UI copy and error-state tests."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The page title identifies it as an image aspect ratio calculator.",
+        "The researched content shows resolution input, new size calculation, and history output.",
+        "The page is hosted on a public static site rather than a commercial design suite."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-awesome-typescript-aspect-ratio-calculator",
+      "competitorName": "awesome-typescript Aspect Ratio Calculator",
+      "competitorUrl": "https://github.com/awesome-typescript/aspect-ratio-calculator",
+      "category": "Aspect ratio calculation package",
+      "competitorType": "Open-source library",
+      "shortDescription": "awesome-typescript provides a package for calculating aspect ratios and pixel dimensions with common presets such as widescreen, square, social, and portrait.",
+      "ourSummary": "TextFaker should be a user-facing browser tool, but the library's preset framing is useful for common-ratio matching and test fixtures.",
+      "competitorSummary": "The package is a developer-oriented utility rather than a complete SEO page or uploaded-image checker.",
+      "conclusion": "TextFaker should not compete as a package; it should use similar ratio logic inside a polished user-facing page.",
+      "ourBestFor": [
+        "Nontechnical users checking image ratios",
+        "Browser-local image upload workflows",
+        "Copy-ready visual result presentation"
+      ],
+      "competitorBestFor": [
+        "Developers adding aspect ratio calculations to TypeScript projects",
+        "Preset-based dimension calculations",
+        "Package-level reuse"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Form factor",
+          "ourValue": "Web tool page.",
+          "competitorValue": "TypeScript package.",
+          "takeaway": "They target different users."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "Designers, content teams, developers, and QA users.",
+          "competitorValue": "Developers installing a package.",
+          "takeaway": "TextFaker should avoid package-like terminology in user-facing copy."
+        },
+        {
+          "aspect": "Presets",
+          "ourValue": "Common-ratio matching after calculation.",
+          "competitorValue": "Readme lists widescreen, square, social, and portrait presets.",
+          "takeaway": "The package can inspire match coverage."
+        },
+        {
+          "aspect": "Image upload",
+          "ourValue": "Core planned feature.",
+          "competitorValue": "No uploaded-image UI because it is a library.",
+          "takeaway": "TextFaker adds the end-user interface."
+        },
+        {
+          "aspect": "Copy output",
+          "ourValue": "Result copy icon for calculated facts.",
+          "competitorValue": "Library return values for code consumption.",
+          "takeaway": "Different output surfaces require different validation."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Should test UI-visible labels and copy text.",
+          "competitorValue": "Package users would test function outputs.",
+          "takeaway": "TextFaker's tests need user-facing expectations."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Developer Alternative",
+          "paragraphs": [
+            "This is an alternative for developers who want to calculate ratios in their own code rather than use a hosted tool."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Preset Learning",
+          "paragraphs": [
+            "The listed presets support adding common ratio names to TextFaker's matching table."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "User Experience",
+          "paragraphs": [
+            "A package cannot satisfy users who simply want to drop an image and copy the ratio. TextFaker should make that path frictionless."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guardrail",
+          "paragraphs": [
+            "The ratio reduction algorithm is simple enough to implement locally with a greatest common divisor helper, then test thoroughly."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The repository readme describes calculating aspect ratios and pixel dimensions.",
+        "The readme lists common presets including widescreen, square, social, and portrait.",
+        "The project is presented as an installable package."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-ryanhefner-calculate-aspect-ratio",
+      "competitorName": "ryanhefner calculate-aspect-ratio",
+      "competitorUrl": "https://github.com/ryanhefner/calculate-aspect-ratio",
+      "category": "Aspect ratio utility package",
+      "competitorType": "Open-source utility",
+      "shortDescription": "ryanhefner calculate-aspect-ratio is an open-source utility and command line tool for calculating aspect ratio from width and height.",
+      "ourSummary": "TextFaker should package the same kind of width-height reduction logic into a browser-local image utility with a clear UI and copyable result.",
+      "competitorSummary": "The project is useful for developers and command-line users, but it is not a consumer-facing image upload tool.",
+      "conclusion": "TextFaker should be compared as the no-code user interface for ratio calculation, while the open-source utility is a developer implementation option.",
+      "ourBestFor": [
+        "Users who do not want to install or run code",
+        "Image upload and browser decode workflow",
+        "SEO page with common-ratio interpretation"
+      ],
+      "competitorBestFor": [
+        "Command-line or code-based ratio calculation",
+        "Developers integrating ratio logic",
+        "Open-source inspection or customization"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "User interface",
+          "ourValue": "Browser page with upload and results.",
+          "competitorValue": "Utility function and command line project.",
+          "takeaway": "TextFaker is accessible to non-developers."
+        },
+        {
+          "aspect": "Input",
+          "ourValue": "Image file or manual dimensions.",
+          "competitorValue": "Width and height values.",
+          "takeaway": "TextFaker can derive the values automatically from an image."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Reduced ratio, decimal ratio, orientation, common match, and copy text.",
+          "competitorValue": "Calculated aspect ratio from dimensions.",
+          "takeaway": "TextFaker adds interpretation and presentation."
+        },
+        {
+          "aspect": "Open source",
+          "ourValue": "TextFaker page implementation inside the project codebase.",
+          "competitorValue": "Public GitHub utility.",
+          "takeaway": "The competitor is more directly reusable as code."
+        },
+        {
+          "aspect": "Known edge case signal",
+          "ourValue": "Tests should cover awkward large dimensions and simplification expectations.",
+          "competitorValue": "The researched GitHub issues page showed an open issue about a specific dimension result.",
+          "takeaway": "Edge-case tests matter for ratio reduction."
+        },
+        {
+          "aspect": "SEO readiness",
+          "ourValue": "Dedicated public tool page with comparisons.",
+          "competitorValue": "Repository page, not a public calculator page.",
+          "takeaway": "TextFaker is better suited to search users."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Code Alternative",
+          "paragraphs": [
+            "This competitor belongs in open-source alternative research because it solves the calculation logic but not the browser image-checking workflow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Edge Cases",
+          "paragraphs": [
+            "The presence of issue discussion around unusual dimensions reinforces the need to test reduction and formatting rather than treating ratio math as trivial."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "UI Layer",
+          "paragraphs": [
+            "TextFaker's value is the local file decode, error handling, common-ratio match, and copy-ready UI around the calculation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Include large dimension examples and nonstandard pairs so the greatest-common-divisor helper does not accidentally overfit common ratios."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The GitHub project describes itself as a simple utility function and command line utility for aspect ratio calculation.",
+        "The researched issues page showed one open issue related to a dimension result.",
+        "This is a developer-facing alternative rather than a web page for uploaded images."
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-vs-node-aspectratio",
+      "competitorName": "Turistforeningen node-aspectratio",
+      "competitorUrl": "https://github.com/Turistforeningen/node-aspectratio",
+      "category": "Image aspect ratio utility library",
+      "competitorType": "Open-source library",
+      "shortDescription": "node-aspectratio is an archived MIT-licensed JavaScript library for image aspect ratio utilities, including fixed-ratio crop and proportional resize functions.",
+      "ourSummary": "TextFaker should not implement crop or resize behavior for this tool; it should reuse only the simpler ratio and dimensions concepts for a focused calculator page.",
+      "competitorSummary": "node-aspectratio is useful as a code-level reference for crop and resize calculations, but it is archived and not a hosted image ratio checker.",
+      "conclusion": "TextFaker should be positioned as a modern user-facing calculator, while node-aspectratio is an older developer library for image crop and resize math.",
+      "ourBestFor": [
+        "End-user uploaded-image ratio checking",
+        "No-code local browser workflow",
+        "Current SEO page and test-covered UI behavior"
+      ],
+      "competitorBestFor": [
+        "Developers studying crop and resize ratio utilities",
+        "MIT-licensed JavaScript reference code",
+        "Legacy projects already using the package"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Project status",
+          "ourValue": "New maintained TextFaker tool page.",
+          "competitorValue": "Archived public repository.",
+          "takeaway": "TextFaker should present a current maintained alternative."
+        },
+        {
+          "aspect": "Feature focus",
+          "ourValue": "Calculate and display an image's aspect ratio.",
+          "competitorValue": "Crop and resize utilities for fixed aspect ratios.",
+          "takeaway": "The competitor is code-level and manipulation-oriented."
+        },
+        {
+          "aspect": "User interface",
+          "ourValue": "Browser UI with upload, result card, details, and copy.",
+          "competitorValue": "JavaScript API.",
+          "takeaway": "TextFaker targets end users."
+        },
+        {
+          "aspect": "Orientation behavior",
+          "ourValue": "Reports landscape, portrait, or square.",
+          "competitorValue": "Readme describes matching original orientation unless forced orientation is supplied.",
+          "takeaway": "The competitor has orientation logic for crop behavior, not result labeling."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Reduced ratio and explanatory facts.",
+          "competitorValue": "Crop coordinates or resized dimensions.",
+          "takeaway": "TextFaker should not expose crop coordinates."
+        },
+        {
+          "aspect": "License",
+          "ourValue": "Part of TextFaker's own implementation.",
+          "competitorValue": "MIT-licensed library.",
+          "takeaway": "Useful as an open-source alternative, not a direct UX competitor."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Source Fit",
+          "paragraphs": [
+            "This project is relevant as an open-source alternative because it addresses image aspect ratio utilities in JavaScript."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Scope Boundary",
+          "paragraphs": [
+            "Do not let this tool drift into cropping or resizing. Those are separate utilities in the image roadmap."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Orientation",
+          "paragraphs": [
+            "The competitor's orientation-aware crop behavior suggests a useful distinction: TextFaker should only label orientation for interpretation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Maintenance",
+          "paragraphs": [
+            "The archived status is a reminder to keep TextFaker's ratio logic small, transparent, and covered by tests rather than depending on an old package."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "The repository is archived and read-only.",
+        "The readme describes crop and resize APIs for image aspect ratio utilities.",
+        "The repository is MIT licensed and written in JavaScript."
+      ]
+    }
+  ],
+  "description": "Image Aspect Ratio Calculator finds the simplified width-to-height ratio for an uploaded image or typed dimensions locally in your browser, with decimal ratio, orientation, and common-ratio matching.",
+  "helperSections": [
+    {
+      "title": "What The Result Should Show",
+      "paragraphs": [
+        "The main result should be a compact success card that emphasizes the simplified ratio first, because that is the primary search intent for this tool. The detailed facts below should make the calculation auditable without turning the page into a general image-inspection tool."
+      ],
+      "bullets": [
+        "Show the reduced ratio as width:height using the greatest common divisor, for example 1920 x 1080 becomes 16:9.",
+        "Include width, height, decimal width divided by height, orientation, and closest common-ratio match as separate facts below the main card.",
+        "Use one copy-all icon button for a concise result string such as \"16:9 | 1920 x 1080 | landscape | decimal 1.7778\"."
+      ]
+    },
+    {
+      "title": "Inputs To Support",
+      "paragraphs": [
+        "The page should support both uploaded images and manual dimensions so it can rank for image-ratio and width-height-ratio searches. Uploaded files should be decoded locally and should reuse the existing image dimensions checker helpers where they already provide reliable browser-readable dimensions."
+      ],
+      "bullets": [
+        "Accept one image at a time from file picker, drag-and-drop, and paste if the local image helper already supports paste.",
+        "Provide manual width and height numeric inputs if implementation scope allows; calculate instantly once both values are positive integers.",
+        "Treat zero, negative, decimal, missing, and nonnumeric dimensions as invalid and show a targeted validation message."
+      ]
+    },
+    {
+      "title": "Common Ratio Matching",
+      "paragraphs": [
+        "Common-ratio matching should identify exact matches and near matches without hiding the exact reduced ratio. This helps users distinguish a true 16:9 file from an almost-widescreen crop exported with a few extra pixels."
+      ],
+      "bullets": [
+        "Include exact or nearest labels for 1:1, 5:4, 4:3, 3:2, 16:10, 16:9, 1.91:1, 2:1, 21:9, 9:16, 4:5, and 2:3.",
+        "Report exact matches when the reduced ratio equals a known preset after normalization.",
+        "For near matches, compare decimal ratios and show the closest preset only when the difference is within a small documented tolerance."
+      ]
+    },
+    {
+      "title": "Privacy And Browser Behavior",
+      "paragraphs": [
+        "Aspect ratio calculation only needs intrinsic pixel dimensions, so the tool can stay browser-local and avoid file uploads. The implementation should prefer modern browser decoding APIs where possible and fall back to the existing project image helpers for broader format behavior."
+      ],
+      "bullets": [
+        "Use browser-decoded dimensions such as ImageBitmap width and height or HTML image natural dimensions rather than rendered CSS size.",
+        "Keep file name, MIME type, extension, and file size secondary or omitted unless reused helpers surface them cheaply.",
+        "Clearly distinguish unsupported image files from files that are valid but cannot be decoded by the current browser."
+      ]
+    },
+    {
+      "title": "Testing Priorities",
+      "paragraphs": [
+        "The tests should focus on deterministic math and user-visible output, because the result surface is small and errors would be obvious to users. File-detection tests should cover the same browser-readable formats supported by the shared image helper."
+      ],
+      "bullets": [
+        "Test ratio reduction with common and awkward dimensions such as 1920 x 1080, 4032 x 3024, 1200 x 630, 1080 x 1920, 1000 x 882, and 999 x 1000.",
+        "Test decimal formatting with fixed precision and no noisy trailing output.",
+        "Test orientation labels for landscape, portrait, and square.",
+        "Test exact and nearest common-ratio matching.",
+        "Test supported file detection, unsupported file messaging, manual dimension validation, and copy-all text."
+      ]
+    }
+  ],
+  "helperTitle": "Calculate And Copy Image Ratios",
+  "intro": [
+    "Image Aspect Ratio Calculator reads one image or a width and height pair in your browser and reduces the dimensions to a clean ratio such as 16:9, 4:3, 3:2, or 1:1.",
+    "Use it to check social images, thumbnails, screenshots, print assets, video stills, and design exports before resizing or handing files to another tool."
+  ],
+  "keywords": [
+    "image aspect ratio calculator",
+    "aspect ratio calculator image",
+    "photo aspect ratio calculator",
+    "calculate image ratio",
+    "width height ratio calculator",
+    "reduce width height ratio",
+    "image ratio finder",
+    "picture aspect ratio calculator",
+    "16:9 image calculator",
+    "4:3 image calculator",
+    "image dimensions ratio",
+    "online aspect ratio calculator"
+  ],
+  "name": "Image Aspect Ratio Calculator",
+  "openSourceAlternatives": [
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/features/image-resizer/",
+      "category": "Hosted design suites",
+      "proprietaryType": "Hosted design editor with image resizing",
+      "shortDescription": "Compare a browser-local aspect ratio calculator with Canva when the job is only to identify or reduce image proportions.",
+      "ourSummary": "Image Aspect Ratio Calculator focuses on one local image or typed dimensions and returns the simplified ratio, decimal value, orientation, and common match without opening a design workspace.",
+      "proprietarySummary": "Canva is a hosted design platform with image resizing, templates, social destinations, and broader design creation features.",
+      "bestForOurTool": "Use Image Aspect Ratio Calculator when you need a fast ratio answer for a file or width-height pair before deciding how to crop, resize, or hand off an asset.",
+      "bestForProprietaryTool": "Use Canva when the ratio check is part of creating, editing, templating, or publishing a finished design.",
+      "researchNotes": [
+        "Canva's official image resizer page is centered on changing image dimensions for social, web, and presentation uses.",
+        "TextFaker should not imply Canva is open source or that TextFaker replaces Canva's full editor.",
+        "The alternative fit is narrow: ratio discovery before design work."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based, standards-powered ratio calculation; no public TextFaker source claim is made.",
+          "proprietaryValue": "Proprietary hosted design platform."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Runs in a browser page with no design project setup.",
+          "proprietaryValue": "Hosted editor workflow with account and project context for many features."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "One free successful use is available before the shared TextFaker access model applies.",
+          "proprietaryValue": "Freemium design platform with paid plan options."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "The ratio workflow reads the selected image locally in the browser.",
+          "proprietaryValue": "Image resizing is part of a hosted upload-and-edit product."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Good fit for calculating image proportions only.",
+          "competitorValue": "Better fit for editing and publishing designs.",
+          "takeaway": "Use TextFaker before opening a full design suite."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-based browser calculation without an open-source product claim.",
+          "competitorValue": "Proprietary hosted product.",
+          "takeaway": "The open alternative is workflow simplicity, not full app parity."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Open the page, choose an image, or type dimensions.",
+          "competitorValue": "Work inside Canva's design environment.",
+          "takeaway": "TextFaker has less setup for one ratio lookup."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Ratio, decimal, orientation, and common match.",
+          "competitorValue": "Resize, design, templates, and export workflows.",
+          "takeaway": "Canva is broader; TextFaker is faster for the narrow task."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only; it does not rewrite the image.",
+          "competitorValue": "Designed to create and export edited images.",
+          "takeaway": "Choose Canva when output files must be produced."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy the ratio facts into a design brief, issue, or CMS field.",
+          "competitorValue": "Continue the project inside the Canva workspace.",
+          "takeaway": "TextFaker can sit before, not replace, a design workflow."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "For users searching for open alternatives to Canva, the realistic fit is a smaller browser workflow for the exact ratio question. It avoids opening a large design surface when the only output needed is a reduced width-to-height value."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "Image Aspect Ratio Calculator does not try to match Canva's editor, templates, collaboration, or exports. It covers the preflight fact: what ratio this image or dimension pair actually has."
+          ],
+          "bullets": [
+            "Ratio reduction",
+            "Decimal ratio",
+            "Orientation label",
+            "Common-ratio match"
+          ]
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "The TextFaker tool can keep the file inspection local because aspect ratio only needs intrinsic dimensions. The shared access model still applies after free successful uses, but the task does not need a hosted design project."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Canva Still Wins",
+          "paragraphs": [
+            "Canva remains the better choice when the user needs to create the final graphic, apply a template, collaborate, or export multiple design versions. TextFaker is intentionally narrower."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Use TextFaker to identify the current ratio, then decide whether a Canva canvas, crop, or resize operation is needed. Copy the labeled result into the design brief so the next tool starts with correct proportions."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-adobe-express",
+      "primaryKeyword": "Open Source Alternatives to Adobe Express",
+      "proprietaryName": "Adobe Express",
+      "proprietaryUrl": "https://www.adobe.com/express/feature/image/resize",
+      "category": "Hosted design suites",
+      "proprietaryType": "Hosted image resizing and design editor",
+      "shortDescription": "Compare a focused browser aspect-ratio checker with Adobe Express when the user only needs dimensions reduced to a ratio.",
+      "ourSummary": "Image Aspect Ratio Calculator provides ratio facts from a local image or manual dimensions without asking the user to create or resize an edited output.",
+      "proprietarySummary": "Adobe Express provides a hosted image resizer and broader design workflow for social, print, and custom-size outputs.",
+      "bestForOurTool": "Use Image Aspect Ratio Calculator for a quick, copy-ready ratio answer before picking a target canvas or resize setting.",
+      "bestForProprietaryTool": "Use Adobe Express when the actual goal is to resize, design, and export a finished image.",
+      "researchNotes": [
+        "Adobe's official page describes online photo resizing and custom sizes.",
+        "The TextFaker page should not claim editor or export parity.",
+        "This alternative page should emphasize preflight calculation rather than creative production."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser standards and ratio math; no unsupported open-source product claim.",
+          "proprietaryValue": "Proprietary Adobe-hosted product."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Single-purpose web page with upload or manual input.",
+          "proprietaryValue": "Hosted editor and export workflow."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker free-use and lifetime unlock model.",
+          "proprietaryValue": "Adobe freemium product with paid plan ecosystem."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Image dimension reading can happen locally in the browser.",
+          "proprietaryValue": "Resizing is handled inside a hosted editing service."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Best for ratio facts and handoff text.",
+          "competitorValue": "Best for resizing and design output.",
+          "takeaway": "The lighter tool is enough when no output image is needed."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-based browser-local calculation.",
+          "competitorValue": "Proprietary hosted service.",
+          "takeaway": "The source model differs, and scope differs even more."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "No editor setup or template selection.",
+          "competitorValue": "Resize inside Adobe Express.",
+          "takeaway": "TextFaker is faster for measurement-only work."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Ratio, decimal, orientation, and common match.",
+          "competitorValue": "Image resizing, custom sizes, and design tooling.",
+          "takeaway": "Adobe Express is stronger after the desired output is known."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No editing or download output.",
+          "competitorValue": "Designed to produce edited image files.",
+          "takeaway": "Use the proprietary editor when the file must change."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy the ratio into Adobe Express or another editor.",
+          "competitorValue": "Keep the asset in the Adobe workflow.",
+          "takeaway": "The tools can be sequential rather than mutually exclusive."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "The TextFaker alternative is appropriate when the user wants the open web version of a calculation, not an Adobe replacement. A ratio result is a small factual output and does not require a full editor."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "Adobe Express is built for resizing images. TextFaker only identifies the source ratio and related facts, which is useful before deciding what resize target to use."
+          ],
+          "bullets": [
+            "No template library",
+            "No graphic design editor",
+            "No image export",
+            "Copy-ready ratio facts"
+          ]
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "Because the TextFaker workflow needs only pixel width and height, it can avoid uploading the selected file for calculation. This matters for quick checks of private screenshots, drafts, and client images."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Adobe Express Still Wins",
+          "paragraphs": [
+            "Adobe Express is the better choice when the next step is actually resizing, adding design elements, creating variants, or exporting a finished asset."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Run the TextFaker check first, copy the labeled result, then set the target size in Adobe Express based on the confirmed ratio."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-shutterstock",
+      "primaryKeyword": "Open Source Alternatives to Shutterstock",
+      "proprietaryName": "Shutterstock",
+      "proprietaryUrl": "https://www.shutterstock.com/image-design-tools/aspect-ratio-calculator",
+      "category": "Commercial media and design tools",
+      "proprietaryType": "Hosted image aspect ratio calculator within a stock-media platform",
+      "shortDescription": "Compare TextFaker with Shutterstock's aspect ratio calculator for users who need a simple reduced image ratio.",
+      "ourSummary": "Image Aspect Ratio Calculator emphasizes local image inspection, manual dimension fallback, copy text, orientation, decimal ratio, and common-ratio matching.",
+      "proprietarySummary": "Shutterstock offers a hosted aspect ratio calculator as part of a broader commercial media and design ecosystem.",
+      "bestForOurTool": "Use TextFaker when you want the ratio and related facts without entering a stock-media or design workflow.",
+      "bestForProprietaryTool": "Use Shutterstock when aspect ratio work is tied to stock-media selection, licensing, or the site's design tools.",
+      "researchNotes": [
+        "The official Shutterstock calculator page is a direct aspect-ratio competitor.",
+        "TextFaker should differentiate with uploaded-image reading and copy-ready details.",
+        "Do not describe Shutterstock's broader licensing model beyond high-level ecosystem context."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Open-web calculation workflow; no source-license claim.",
+          "proprietaryValue": "Proprietary commercial media platform."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Dedicated calculator page.",
+          "proprietaryValue": "Hosted calculator inside a larger platform."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model for successful uses.",
+          "proprietaryValue": "Commercial platform with paid media and tool offerings."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Uploaded-image dimensions can be read locally.",
+          "proprietaryValue": "Hosted web calculator workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Focused ratio checker for one image or typed pair.",
+          "competitorValue": "Aspect ratio tool connected to a media platform.",
+          "takeaway": "TextFaker is more direct for a standalone calculation."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-based standards workflow.",
+          "competitorValue": "Proprietary web product.",
+          "takeaway": "The open alternative is smaller and calculation-focused."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Drop a file or type dimensions.",
+          "competitorValue": "Use Shutterstock's hosted calculator page.",
+          "takeaway": "Both are web-based; TextFaker should win on local image handling."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Reduced ratio, decimal, orientation, common match, and copy text.",
+          "competitorValue": "Aspect ratio calculation and related design guidance.",
+          "takeaway": "Copy output and local upload are key differentiators."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No editing or stock workflow.",
+          "competitorValue": "Part of a broader image and design ecosystem.",
+          "takeaway": "Shutterstock remains stronger when sourcing or editing assets."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use copied ratio facts in stock, design, or CMS workflows.",
+          "competitorValue": "Stay within the Shutterstock ecosystem.",
+          "takeaway": "TextFaker produces portable facts."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "Users comparing open alternatives to Shutterstock may not need stock-media features for this task. A small browser calculator is enough when the immediate question is the image's reduced ratio."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "TextFaker should cover the mathematical answer and image facts, not asset licensing, image search, or editing. That makes the page easier to scan for a technical preflight check."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "Local file reading is useful for unpublished images, screenshots, and client proofs. TextFaker's payment model is separate from commercial stock licensing."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Shutterstock Still Wins",
+          "paragraphs": [
+            "Shutterstock is better when users also need commercial media, licensing, templates, or platform-specific design workflows."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Calculate the ratio in TextFaker, copy the labeled result, then use that ratio to choose or crop assets in a media workflow."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-kapwing",
+      "primaryKeyword": "Open Source Alternatives to Kapwing",
+      "proprietaryName": "Kapwing",
+      "proprietaryUrl": "https://www.kapwing.com/tools/resize",
+      "category": "Hosted media editors",
+      "proprietaryType": "Hosted image and video resize editor",
+      "shortDescription": "Compare a browser-local ratio calculator with Kapwing when the user only needs image proportions, not media editing.",
+      "ourSummary": "Image Aspect Ratio Calculator is a read-only utility for finding and copying ratio facts from an image or dimension pair.",
+      "proprietarySummary": "Kapwing's resize tool supports hosted media resizing and editing workflows for different platform formats.",
+      "bestForOurTool": "Use TextFaker to confirm an asset's current ratio before deciding whether a resize, crop, or video canvas is needed.",
+      "bestForProprietaryTool": "Use Kapwing when the work includes resizing media, editing, captioning, or exporting platform-ready files.",
+      "researchNotes": [
+        "Kapwing's official resize page covers media resizing, not only ratio calculation.",
+        "TextFaker should be positioned as a pre-edit fact checker.",
+        "The comparison should mention video only as part of Kapwing's broader scope."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local, standards-based calculation without open-source code claims.",
+          "proprietaryValue": "Proprietary hosted media editor."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "No project timeline or export setup.",
+          "proprietaryValue": "Hosted editor workflow for media output."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker free-use and lifetime unlock model.",
+          "proprietaryValue": "Freemium hosted media platform."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Image dimensions can be read in the browser.",
+          "proprietaryValue": "Media editing generally uses a hosted upload workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Quick source-ratio lookup.",
+          "competitorValue": "Resize and edit output media.",
+          "takeaway": "TextFaker is enough before editing starts."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser standards workflow.",
+          "competitorValue": "Proprietary hosted editor.",
+          "takeaway": "The simpler model fits sensitive single-image checks."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Upload zone and manual fields.",
+          "competitorValue": "Editor and export flow.",
+          "takeaway": "Kapwing has more setup because it does more."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Ratio facts only.",
+          "competitorValue": "Resize, crop, edit, and export.",
+          "takeaway": "No parity claim is needed for editing."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only checker.",
+          "competitorValue": "Creates output media.",
+          "takeaway": "Use Kapwing for final exports."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy ratio and choose a target format elsewhere.",
+          "competitorValue": "Choose target format inside Kapwing.",
+          "takeaway": "TextFaker prepares the decision."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "A ratio calculator is a practical open-web alternative to opening a hosted media editor when no export is needed. It answers the source-dimension question first."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "Kapwing handles image and video resizing. TextFaker should not imply it edits video or produces resized outputs; it only provides the ratio facts used to make those decisions."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "For a single unpublished image, local dimension reading can be preferable to starting a hosted media project. TextFaker still follows the site's shared access rules after free uses."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Kapwing Still Wins",
+          "paragraphs": [
+            "Kapwing is stronger when the user needs timeline editing, social-format export, captions, or media conversion alongside resizing."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Check the image ratio in TextFaker, then use the copied common-ratio match to pick a Kapwing canvas or another editor preset."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-fotor",
+      "primaryKeyword": "Open Source Alternatives to Fotor",
+      "proprietaryName": "Fotor",
+      "proprietaryUrl": "https://www.fotor.com/features/resize-image/",
+      "category": "Hosted photo editors",
+      "proprietaryType": "Hosted image resize and photo editing tool",
+      "shortDescription": "Compare TextFaker's ratio checker with Fotor's online image resizing workflow.",
+      "ourSummary": "Image Aspect Ratio Calculator gives the reduced ratio and related facts without changing the selected image.",
+      "proprietarySummary": "Fotor provides online image resizing inside a broader photo editing product.",
+      "bestForOurTool": "Use TextFaker when the file should not be edited and the only required output is a labeled ratio result.",
+      "bestForProprietaryTool": "Use Fotor when the task includes resizing, editing, enhancing, or downloading a modified image.",
+      "researchNotes": [
+        "Fotor's official page is about resizing images online.",
+        "TextFaker's scope should remain read-only.",
+        "The alternative content should avoid implying Fotor lacks privacy or quality without evidence."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser standards and simple ratio math.",
+          "proprietaryValue": "Proprietary hosted photo editor."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "One-purpose tool page.",
+          "proprietaryValue": "Hosted photo editing environment."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model.",
+          "proprietaryValue": "Freemium photo-editing product."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Reads dimensions locally for the ratio result.",
+          "proprietaryValue": "Resize workflow happens in the hosted product."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Preflight ratio check.",
+          "competitorValue": "Photo resizing and editing.",
+          "takeaway": "TextFaker is narrower but quicker."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-based web utility.",
+          "competitorValue": "Proprietary hosted editor.",
+          "takeaway": "Use the smaller workflow for factual checks."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "No editing canvas required.",
+          "competitorValue": "Open the resize editor.",
+          "takeaway": "Fotor has more surface because it creates output."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Ratio, decimal, orientation, and common match.",
+          "competitorValue": "Resize and photo editing features.",
+          "takeaway": "They overlap only at the dimension-decision stage."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No file modification.",
+          "competitorValue": "Modified image output.",
+          "takeaway": "Fotor wins when output is needed."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy facts to a task, brief, or editor setting.",
+          "competitorValue": "Continue editing inside Fotor.",
+          "takeaway": "TextFaker can feed a later editing decision."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is a reasonable alternative when the Fotor-sized task is unnecessary. It answers whether the image is square, portrait, landscape, widescreen, or near another common ratio."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "The tool does not edit brightness, crop, resize, or export. It keeps the calculation auditable and copy-ready."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "Local image dimension reading is enough for ratio calculation. That keeps the workflow small for client proofs, draft thumbnails, and unpublished marketing assets."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Fotor Still Wins",
+          "paragraphs": [
+            "Fotor is better when users want a finished resized image or broader photo editing controls."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Calculate the current ratio, then decide whether Fotor should preserve, crop, or change that ratio during editing."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-pixlr",
+      "primaryKeyword": "Open Source Alternatives to Pixlr",
+      "proprietaryName": "Pixlr",
+      "proprietaryUrl": "https://pixlr.com/tools/smart-resize/",
+      "category": "Hosted photo editors",
+      "proprietaryType": "AI image resize and photo editing tool",
+      "shortDescription": "Compare a simple browser ratio calculator with Pixlr's smart image resizing workflow.",
+      "ourSummary": "Image Aspect Ratio Calculator identifies an image's current proportions and common-ratio match without AI resizing or editing.",
+      "proprietarySummary": "Pixlr's smart resize page positions the product around resizing images for websites, social media, blogs, printing, and other formats.",
+      "bestForOurTool": "Use TextFaker when you need to measure and copy the current ratio before choosing a resize direction.",
+      "bestForProprietaryTool": "Use Pixlr when you need AI-assisted resizing, fill, fit, or photo editing output.",
+      "researchNotes": [
+        "Pixlr's official smart resize page describes AI image resizing and preset dimensions.",
+        "TextFaker should not claim AI resizing capability.",
+        "The alternative value is local measurement before creative resizing."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-based calculation using image dimensions.",
+          "proprietaryValue": "Proprietary AI and photo editing product."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Single-purpose ratio page.",
+          "proprietaryValue": "Hosted editing tool with resize options."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model.",
+          "proprietaryValue": "Freemium editor ecosystem."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Reads selected image dimensions locally.",
+          "proprietaryValue": "Editing and AI resize happen in Pixlr's hosted workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Current ratio measurement.",
+          "competitorValue": "Smart resizing and photo editing.",
+          "takeaway": "TextFaker helps decide the resize target."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-based browser utility.",
+          "competitorValue": "Proprietary editor.",
+          "takeaway": "The open alternative is not a full editor."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Use an upload zone or manual fields.",
+          "competitorValue": "Use Pixlr's resize tool.",
+          "takeaway": "TextFaker has less setup for a factual result."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Ratio, decimal, orientation, and common match.",
+          "competitorValue": "Resize presets, fill, fit, and editor behavior.",
+          "takeaway": "Pixlr wins on modification; TextFaker wins on clarity."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No export.",
+          "competitorValue": "Exports edited images.",
+          "takeaway": "Use Pixlr after the desired ratio is known."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy the result into resize notes or a design ticket.",
+          "competitorValue": "Choose resize settings in Pixlr.",
+          "takeaway": "The ratio result travels between tools."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker can replace Pixlr only for the measurement part of the workflow. It is helpful when the user wants the existing aspect ratio, not an AI-generated resize."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "Pixlr includes resizing and editing controls. TextFaker's strength is that it avoids those controls and surfaces a small set of objective facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "The calculator can keep file handling local for the ratio task. This is useful for quick checks where a hosted editor is more than the job requires."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Pixlr Still Wins",
+          "paragraphs": [
+            "Pixlr remains better for AI resizing, visual editing, fill and fit decisions, and output export."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Confirm the current ratio in TextFaker, then use Pixlr to resize or recompose only if the target ratio differs."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-freeconvert",
+      "primaryKeyword": "Open Source Alternatives to FreeConvert",
+      "proprietaryName": "FreeConvert",
+      "proprietaryUrl": "https://www.freeconvert.com/image-converter",
+      "category": "Hosted image conversion utilities",
+      "proprietaryType": "Hosted image conversion and processing service",
+      "shortDescription": "Compare a local aspect-ratio checker with FreeConvert when the task is only measuring image proportions.",
+      "ourSummary": "Image Aspect Ratio Calculator reads dimensions and returns copy-ready ratio facts without converting or uploading the image.",
+      "proprietarySummary": "FreeConvert provides hosted image conversion and related processing workflows for changing file formats and outputs.",
+      "bestForOurTool": "Use TextFaker before conversion to record the source ratio and verify whether a later conversion preserved proportions.",
+      "bestForProprietaryTool": "Use FreeConvert when the actual job is file conversion, compression, or downloadable transformed output.",
+      "researchNotes": [
+        "FreeConvert's official image converter page focuses on hosted conversion.",
+        "A ratio calculator can complement conversion by checking source dimensions first.",
+        "Do not claim TextFaker performs conversion on this page."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local ratio calculation; no conversion engine claim.",
+          "proprietaryValue": "Proprietary hosted converter."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "No upload queue or output settings.",
+          "proprietaryValue": "Hosted conversion workflow with upload and processing."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model.",
+          "proprietaryValue": "Hosted converter with free and paid usage tiers."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Uses local file dimensions for the result.",
+          "proprietaryValue": "Conversion generally requires uploading files for processing."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Measure ratio before or after another workflow.",
+          "competitorValue": "Convert image formats.",
+          "takeaway": "These solve different stages."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-based calculator.",
+          "competitorValue": "Proprietary hosted processing service.",
+          "takeaway": "TextFaker is simpler for local facts."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "No conversion settings.",
+          "competitorValue": "Upload, configure, and download converted files.",
+          "takeaway": "Avoid conversion setup when measuring is enough."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Aspect-ratio facts only.",
+          "competitorValue": "Format conversion and processing.",
+          "takeaway": "FreeConvert has more output features."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No generated file.",
+          "competitorValue": "Creates downloadable converted output.",
+          "takeaway": "Use FreeConvert for transformed files."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy source ratio before converting elsewhere.",
+          "competitorValue": "Compare output dimensions after conversion.",
+          "takeaway": "The ratio result is a QA checkpoint."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is not a converter alternative for output generation. It is a local calculation alternative for users who only need to know the source image ratio."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "FreeConvert changes files; TextFaker reports facts. This distinction should be explicit so users choose the right tool."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "When no file transformation is needed, local dimension reading avoids unnecessary upload and processing steps."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where FreeConvert Still Wins",
+          "paragraphs": [
+            "FreeConvert is the better fit for format conversion, batch processing, compression, and downloadable output."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Use TextFaker to capture the source ratio, then use a converter only if the format or file size must change."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-imagy",
+      "primaryKeyword": "Open Source Alternatives to Imagy",
+      "proprietaryName": "Imagy",
+      "proprietaryUrl": "https://imagy.app/image-aspect-ratio-finder/",
+      "category": "Hosted image utility pages",
+      "proprietaryType": "Hosted uploaded-image aspect ratio finder",
+      "shortDescription": "Compare TextFaker with Imagy for finding aspect ratio from an uploaded image.",
+      "ourSummary": "Image Aspect Ratio Calculator should match the uploaded-image convenience while adding manual dimensions, copy-all text, orientation, decimal ratio, and common-ratio matching.",
+      "proprietarySummary": "Imagy provides a direct image aspect ratio finder with upload-oriented workflow.",
+      "bestForOurTool": "Use TextFaker when you want one result card plus detailed copy-ready facts from either a file or typed dimensions.",
+      "bestForProprietaryTool": "Use Imagy when you already use its image utility ecosystem and only need the basic uploaded-image ratio lookup.",
+      "researchNotes": [
+        "Imagy is a close direct competitor for uploaded image aspect ratio search intent.",
+        "TextFaker should avoid overclaiming and compete on presentation, copy text, and manual fallback.",
+        "This page should stay neutral because the workflows are similar."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local workflow without a public source claim.",
+          "proprietaryValue": "Proprietary hosted image utility."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Upload or type dimensions on one page.",
+          "proprietaryValue": "Uploaded-image finder page."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model.",
+          "proprietaryValue": "Hosted utility site model."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Designed for browser-local calculation.",
+          "proprietaryValue": "The official page presents an online image utility workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Direct fit for uploaded image and manual ratio checks.",
+          "competitorValue": "Direct fit for uploaded image ratio checks.",
+          "takeaway": "This is one of the closest comparisons."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-local standards workflow.",
+          "competitorValue": "Proprietary web utility.",
+          "takeaway": "TextFaker should be explicit about local behavior."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "One upload zone plus manual fallback.",
+          "competitorValue": "Upload-centered finder.",
+          "takeaway": "Manual dimensions can broaden TextFaker's coverage."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Ratio, decimal, orientation, and common match.",
+          "competitorValue": "Image aspect ratio and dimensions.",
+          "takeaway": "TextFaker can expose more labeled facts."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "Read-only.",
+          "competitorValue": "Finder workflow rather than a full editor.",
+          "takeaway": "Both are measurement tools, not editors."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy all visible facts as labeled lines.",
+          "competitorValue": "Use the displayed ratio in another workflow.",
+          "takeaway": "Copy ergonomics are a key differentiator."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "Because Imagy is already close to the same use case, TextFaker should differentiate through exact labeled outputs, manual fallback, and consistent access to copy text."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "TextFaker should not broaden into resizing or editing. Its stronger result surface should show ratio first, then dimensions, decimal value, orientation, and common match."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "The TextFaker implementation should keep selected-file calculation local and count only successful value-producing results."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Imagy Still Wins",
+          "paragraphs": [
+            "Imagy may fit users who already use its surrounding image utilities or prefer that interface."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Use either tool to find the source ratio, but use TextFaker when copy-ready detail lines are the desired handoff."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-calculator-soup",
+      "primaryKeyword": "Open Source Alternatives to Calculator Soup",
+      "proprietaryName": "Calculator Soup",
+      "proprietaryUrl": "https://www.calculatorsoup.com/calculators/technology/aspect-ratio-calculator.php",
+      "category": "Hosted calculator sites",
+      "proprietaryType": "Hosted manual aspect ratio calculator",
+      "shortDescription": "Compare TextFaker with Calculator Soup for reducing width and height to a simple aspect ratio.",
+      "ourSummary": "Image Aspect Ratio Calculator combines manual dimension reduction with uploaded-image dimension reading and copy-ready results.",
+      "proprietarySummary": "Calculator Soup provides a manual aspect ratio calculator with educational formula context and nearest standard ratio behavior.",
+      "bestForOurTool": "Use TextFaker when the source is an actual image file or when you want a concise result card and labeled copy output.",
+      "bestForProprietaryTool": "Use Calculator Soup when you want a math explanation or a traditional calculator page for typed measurements.",
+      "researchNotes": [
+        "Calculator Soup is a strong manual aspect ratio reference.",
+        "TextFaker should compete by adding uploaded-image detection and a compact success card.",
+        "The comparison should acknowledge Calculator Soup's educational strength."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local file and dimension calculation.",
+          "proprietaryValue": "Proprietary hosted calculator site."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Image upload or manual dimensions.",
+          "proprietaryValue": "Manual width and height calculator page."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model.",
+          "proprietaryValue": "Hosted calculator site access model."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Image file stays local for decode.",
+          "proprietaryValue": "Manual typed dimensions do not require image file handling."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Manual and uploaded-image ratio checks.",
+          "competitorValue": "Manual ratio calculator.",
+          "takeaway": "TextFaker covers more input paths."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-local calculation workflow.",
+          "competitorValue": "Proprietary hosted calculator.",
+          "takeaway": "Both can calculate; TextFaker adds local image reading."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Choose a file or type dimensions.",
+          "competitorValue": "Type known dimensions.",
+          "takeaway": "TextFaker is faster when dimensions are unknown."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Reduced ratio, decimal, orientation, and common match.",
+          "competitorValue": "Manual ratio and formula guidance.",
+          "takeaway": "Calculator Soup is stronger for explanation."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No editing.",
+          "competitorValue": "No image editing.",
+          "takeaway": "Both are calculators, not editors."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy labeled facts into another workflow.",
+          "competitorValue": "Use formula output or nearest-ratio guidance.",
+          "takeaway": "TextFaker serves handoff workflows better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is an open-web style alternative for users who want to calculate ratio from a file instead of manually finding dimensions first."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "Calculator Soup is useful for understanding the formula. TextFaker should keep the formula implicit but make the result clearer for file-based workflows."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "Manual dimensions are low-risk anywhere, but uploaded images benefit from local decoding when the file is private or unpublished."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Calculator Soup Still Wins",
+          "paragraphs": [
+            "Calculator Soup remains better for step-by-step math education and users who prefer traditional calculator pages."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Use TextFaker for actual files, and use the copied ratio in documentation, resize tools, or educational notes."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-aspect-ratio-calculator-open-source-alternatives-to-omni-calculator",
+      "primaryKeyword": "Open Source Alternatives to Omni Calculator",
+      "proprietaryName": "Omni Calculator",
+      "proprietaryUrl": "https://www.omnicalculator.com/other/aspect-ratio",
+      "category": "Hosted calculator sites",
+      "proprietaryType": "Hosted aspect ratio and proportional resize calculator",
+      "shortDescription": "Compare TextFaker with Omni Calculator for users who need an image ratio rather than a broader explanatory calculator.",
+      "ourSummary": "Image Aspect Ratio Calculator reads one image locally or reduces a manual width-height pair and returns compact labeled facts.",
+      "proprietarySummary": "Omni Calculator provides an aspect ratio calculator with explanatory proportional resize guidance.",
+      "bestForOurTool": "Use TextFaker for a quick uploaded-image ratio result and copy-ready facts.",
+      "bestForProprietaryTool": "Use Omni Calculator when formula explanation and proportional resize calculation are more important than file-based image lookup.",
+      "researchNotes": [
+        "Omni Calculator is an established calculator site for aspect ratio search intent.",
+        "TextFaker should focus on file upload and result copy behavior.",
+        "The page should not compete on long educational calculator content."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local image dimension calculation.",
+          "proprietaryValue": "Proprietary hosted calculator site."
+        },
+        {
+          "label": "Deployment and setup",
+          "ourValue": "Upload or manual dimensions in one tool.",
+          "proprietaryValue": "Hosted calculator with explanatory fields."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Shared TextFaker access model.",
+          "proprietaryValue": "Hosted calculator business model."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Local image read for file input.",
+          "proprietaryValue": "Manual calculator page for entered dimensions."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Fast file-based ratio lookup.",
+          "competitorValue": "Explanatory calculator and proportional sizing.",
+          "takeaway": "Choose by whether you have a file or a math question."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser standards workflow.",
+          "competitorValue": "Proprietary hosted calculator.",
+          "takeaway": "TextFaker keeps the scope smaller."
+        },
+        {
+          "aspect": "Setup and deployment",
+          "ourValue": "Drop image or type dimensions.",
+          "competitorValue": "Use calculator fields.",
+          "takeaway": "Uploaded-image handling is the key TextFaker advantage."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Reduced ratio, decimal, orientation, common match.",
+          "competitorValue": "Aspect ratio and proportional resize guidance.",
+          "takeaway": "Omni is stronger for resizing formulas."
+        },
+        {
+          "aspect": "Editing and export parity",
+          "ourValue": "No editing or output image.",
+          "competitorValue": "No direct image editing in the calculator context.",
+          "takeaway": "Both are preflight tools."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Copy the result as labeled lines.",
+          "competitorValue": "Use calculated dimensions in another tool.",
+          "takeaway": "TextFaker prioritizes copyable facts."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is the lighter alternative when the user has an image file and wants the ratio without reading an extended calculator explanation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity And Limits",
+          "paragraphs": [
+            "Omni Calculator is stronger for proportional resize education. TextFaker should stay focused on image-derived facts and manual reduction."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control And Pricing",
+          "paragraphs": [
+            "For file-based checks, local browser decoding keeps the workflow private and quick. For typed dimensions, both styles of tools can calculate without handling a file."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Omni Calculator Still Wins",
+          "paragraphs": [
+            "Omni Calculator is better when the user wants a longer explanation, related formulas, or proportional resize scenarios."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Practical Migration",
+          "paragraphs": [
+            "Use TextFaker to identify the current ratio and paste the result into any later proportional resize calculator or editor."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/image-aspect-ratio-calculator-preview.webp",
+    "alt": "Image Aspect Ratio Calculator preview showing an uploaded image ratio result and dimension details",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Create a compact square preview for the Image Aspect Ratio Calculator. Show a browser-local image utility interface with a single uploaded image thumbnail, a green success result card reading 16:9, one copy icon button, and small detail rows for width, height, decimal ratio, orientation, and common-ratio match. The visual should feel like a practical TextFaker tool preview, not a marketing hero, and should avoid real brand logos or competitor names."
+  },
+  "references": [
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Browser API reference for decoding image sources into ImageBitmap objects with width and height."
+    },
+    {
+      "label": "MDN HTMLImageElement Image constructor",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/Image",
+      "description": "Documents intrinsic image dimensions via naturalWidth and naturalHeight."
+    },
+    {
+      "label": "WHATWG HTML ImageBitmap",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html",
+      "description": "HTML standard section defining ImageBitmap and related bitmap dimensions."
+    },
+    {
+      "label": "Calculator Soup Aspect Ratio Calculator",
+      "url": "https://www.calculatorsoup.com/calculators/technology/aspect-ratio-calculator.php",
+      "description": "Comparison page: width and height ratio calculator with nearest standard ratio behavior."
+    },
+    {
+      "label": "Aspect Ratio Dev",
+      "url": "https://aspect-ratio.dev/",
+      "description": "Comparison page: calculator with manual dimensions and image drop upload."
+    },
+    {
+      "label": "Calculate Aspect Ratio",
+      "url": "https://calculateaspectratio.com/",
+      "description": "Comparison page: aspect ratio calculator with presets such as 16:9, 9:16, 21:9, 4:3, 3:2, and 1:1."
+    },
+    {
+      "label": "Digital Rebellion Aspect Ratio Calculator",
+      "url": "https://www.digitalrebellion.com/webapps/aspectcalc",
+      "description": "Comparison page: image and video aspect ratio calculator."
+    },
+    {
+      "label": "Red Route Image Resizing Calculator",
+      "url": "https://red-route.org/code/image-resizing-calculator/",
+      "description": "Comparison page: image aspect ratio and proportional resizing calculator."
+    },
+    {
+      "label": "Imagy Image Aspect Ratio Finder",
+      "url": "https://imagy.app/image-aspect-ratio-finder/",
+      "description": "Comparison page: uploaded image aspect ratio finder."
+    },
+    {
+      "label": "Imagy Image Aspect Ratio Changer",
+      "url": "https://imagy.app/image-aspect-ratio-changer/",
+      "description": "Comparison page: image upload workflow centered on aspect ratio changes."
+    },
+    {
+      "label": "Shutterstock Aspect Ratio Calculator",
+      "url": "https://www.shutterstock.com/image-design-tools/aspect-ratio-calculator",
+      "description": "Comparison page: dimension-based image aspect ratio calculator."
+    },
+    {
+      "label": "Bellevue Fine Art Aspect Ratio Calculator",
+      "url": "https://www.bellevuefineart.com/aspect-ratio-calculator/",
+      "description": "Comparison page: photo and art proportional resize calculator with upload and manual dimensions."
+    },
+    {
+      "label": "Prints Giclee Shop Image Resize Calculator",
+      "url": "https://www.printsgicleeshop.com/image-resize-calculator/",
+      "description": "Comparison page: proportional image resizing calculator for print workflows."
+    },
+    {
+      "label": "Have Camera Will Travel Aspect Ratio Calculator",
+      "url": "https://havecamerawilltravel.com/workflow/aspect-ratio-calculator/",
+      "description": "Comparison page: aspect ratio calculator for crops, print, and web sizing."
+    },
+    {
+      "label": "ryanhefner calculate-aspect-ratio",
+      "url": "https://github.com/ryanhefner/calculate-aspect-ratio",
+      "description": "Open-source alternative: MIT JavaScript utility and CLI for calculating simplified aspect ratios from width and height."
+    },
+    {
+      "label": "calculate-aspect-ratio npm CDN",
+      "url": "https://www.jsdelivr.com/package/npm/calculate-aspect-ratio",
+      "description": "Open-source alternative package page for the calculate-aspect-ratio utility."
+    },
+    {
+      "label": "envato aspect_ratio",
+      "url": "https://github.com/envato/aspect_ratio",
+      "description": "Open-source alternative: image aspect ratio utility focused on fixed-ratio crop calculations."
+    },
+    {
+      "label": "spencermountain fit-aspect-ratio",
+      "url": "https://github.com/spencermountain/fit-aspect-ratio",
+      "description": "Open-source alternative: JavaScript utility explaining width:height ratios and proportional fitting."
+    },
+    {
+      "label": "Mikulew js-aspect-ratio-calculator",
+      "url": "https://github.com/Mikulew/js-aspect-ratio-calculator",
+      "description": "Open-source alternative: display aspect ratio calculator with common ratio references."
+    },
+    {
+      "label": "malikmuhammadsaadshafiq-dev QuickRatio",
+      "url": "https://github.com/malikmuhammadsaadshafiq-dev/mvp-quickratio",
+      "description": "Open-source alternative: web app for responsive aspect ratio dimensions and generated CSS."
+    },
+    {
+      "label": "DazzleNodes ComfyUI Smart Resolution Calc",
+      "url": "https://github.com/DazzleNodes/ComfyUI-Smart-Resolution-Calc",
+      "description": "Open-source alternative: resolution and aspect-ratio calculator for generated image workflows."
+    },
+    {
+      "label": "altoiddealer sd-webui-ar-plusplus",
+      "url": "https://github.com/altoiddealer/--sd-webui-ar-plusplus",
+      "description": "Open-source alternative: Stable Diffusion WebUI extension with an aspect-ratio calculator panel."
+    },
+    {
+      "label": "alemelis sd-webui-ar",
+      "url": "https://github.com/alemelis/sd-webui-ar",
+      "description": "Open-source alternative: Stable Diffusion WebUI aspect ratio preset and dimension helper."
+    },
+    {
+      "label": "BaseMax Image DPI Print Calculator",
+      "url": "https://github.com/BaseMax/image-dpi-print-calculator",
+      "description": "Open-source alternative: upload-based image dimension utility that calculates print dimensions from image resolution."
+    }
+  ],
+  "slug": "image-aspect-ratio-calculator",
+  "title": "Image Aspect Ratio Calculator Online"
+}

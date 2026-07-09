@@ -1,0 +1,99 @@
+{
+  "slug": "cmyk-vs-rgb-detector",
+  "name": "CMYK vs RGB Detector",
+  "title": "CMYK vs RGB Detector Online",
+  "description": "CMYK vs RGB Detector reads image headers locally in your browser to check whether a file is CMYK, RGB, RGB-derived, grayscale, Lab, or an unknown color mode before print or web handoff.",
+  "keywords": [
+    "cmyk vs rgb detector",
+    "check if image is cmyk or rgb",
+    "image color mode checker",
+    "jpeg cmyk detector",
+    "tiff cmyk detector",
+    "print color mode checker",
+    "rgb cmyk checker",
+    "photo color mode detector"
+  ],
+  "cardDescription": "Check whether supported image files are CMYK, RGB, grayscale, Lab, or unknown by reading file headers locally in the browser.",
+  "intro": [
+    "CMYK vs RGB Detector helps you check whether a supported image file is CMYK, RGB, RGB-derived, grayscale, Lab, or unknown without uploading it.",
+    "Check if an image is CMYK or RGB before printing, publishing, uploading, or handing off artwork, and review the exact file-header evidence behind the result."
+  ],
+  "previewImage": {
+    "src": "/tools/cmyk-vs-rgb-detector-preview.webp",
+    "alt": "CMYK vs RGB Detector preview showing image color mode detection for print and web",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using CMYK vs RGB Detector to check image color mode before print and web delivery. Scene/backdrop: clean modern workspace with a laptop, a printed proof, color swatches, and a generic image file preview. Subject: human hands using a laptop where a simple result panel shows CMYK, RGB, channels, confidence, and evidence rows. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained cyan, magenta, yellow, black, red, green, and blue accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "CMYK and RGB Image Mode Guide",
+  "helperSections": [
+    {
+      "title": "What CMYK vs RGB detection means",
+      "paragraphs": [
+        "RGB images are built for screens, web publishing, apps, and most camera or phone workflows. CMYK images are built around print separations: cyan, magenta, yellow, and black ink channels. A quick detector helps reveal whether an image file is already CMYK, RGB, grayscale, Lab, or an RGB-derived encoding such as JPEG YCbCr.",
+        "This tool reads file headers and container metadata, not the visible pixels after color conversion. JPEG files are classified from frame components and Adobe APP14 transform data when present. TIFF files are classified from PhotometricInterpretation and SamplesPerPixel. PNG, WebP, and GIF are RGB-oriented formats, so the tool reports their palette, truecolor, or RGB-like mode rather than claiming CMYK support."
+      ],
+      "bullets": [
+        "JPEG: detects grayscale, RGB/YCbCr, CMYK, and YCCK from component count and Adobe transform evidence.",
+        "TIFF: detects RGB, CMYK/separated, grayscale, palette, YCbCr, and Lab-style photometric modes.",
+        "PNG: detects grayscale, truecolor RGB, indexed RGB palette, and alpha variants from IHDR color type.",
+        "WebP and GIF: reported as RGB-oriented or palette-based formats because their pixel data is not CMYK."
+      ]
+    },
+    {
+      "title": "When to check image color mode",
+      "paragraphs": [
+        "Check color mode before sending artwork to a printer, uploading product images, preparing ads, exporting web assets, or troubleshooting colors that changed after conversion. A print workflow may request CMYK, while web and app workflows nearly always expect RGB. Knowing the file mode before handoff avoids accidental dull colors, rejected uploads, or unnecessary conversion work.",
+        "Color mode is different from an ICC profile. An RGB image can use sRGB, Display P3, Adobe RGB, or another RGB profile, and a CMYK image can use different press profiles. Use this detector for the broad mode, then use the ICC Profile Viewer when profile identity matters."
+      ],
+      "bullets": [
+        "Use CMYK detection before print or prepress handoff.",
+        "Use RGB detection before web, marketplace, email, and app uploads.",
+        "Check grayscale and Lab results before assuming a file is RGB or CMYK.",
+        "Review the evidence rows when a JPEG says YCbCr or YCCK, because those are encoded forms used around RGB and CMYK workflows."
+      ]
+    },
+    {
+      "title": "Limits of browser color-mode detection",
+      "paragraphs": [
+        "Browser-local color-mode detection is a fast metadata/header check. It does not convert images, soft-proof print output, inspect every proprietary RAW format, validate press readiness, or guarantee how a design tool will interpret a malformed file. Some JPEG files are ambiguous without Adobe transform metadata, so the tool reports confidence and evidence instead of pretending every case is exact.",
+        "For production print, use this detector as an early check and then verify the final file in the same design, RIP, prepress, or proofing workflow that will receive it. Color mode, ICC profile, total ink, resolution, bleed, and export settings all matter for final delivery."
+      ],
+      "bullets": [
+        "A CMYK result does not prove the file uses the correct print ICC profile.",
+        "An RGB result does not mean the image is unsuitable for print; conversion may simply happen later.",
+        "YCCK and YCbCr are encoded JPEG forms, not user-facing design modes.",
+        "Unsupported or unusual files should be checked in dedicated desktop prepress software."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "JPEG File Interchange Format",
+      "url": "https://www.w3.org/Graphics/JPEG/jfif3.pdf",
+      "description": "JFIF specification for JPEG interchange metadata and component-oriented JPEG files."
+    },
+    {
+      "label": "TIFF 6.0 specification",
+      "url": "https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf",
+      "description": "TIFF specification defining PhotometricInterpretation and related image tags."
+    },
+    {
+      "label": "PNG specification",
+      "url": "https://w3c.github.io/png/",
+      "description": "W3C PNG specification describing PNG color types and indexed/truecolor modes."
+    },
+    {
+      "label": "WebP RIFF container",
+      "url": "https://developers.google.com/speed/webp/docs/riff_container",
+      "description": "WebP container documentation for VP8X, VP8, VP8L, alpha, metadata, and chunk structure."
+    },
+    {
+      "label": "ExifTool color metadata tags",
+      "url": "https://exiftool.org/TagNames/EXIF.html",
+      "description": "Reference for TIFF/EXIF tags such as PhotometricInterpretation and SamplesPerPixel."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

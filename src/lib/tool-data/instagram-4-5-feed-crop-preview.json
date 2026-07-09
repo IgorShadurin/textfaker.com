@@ -1,0 +1,2824 @@
+{
+  "slug": "instagram-4-5-feed-crop-preview",
+  "name": "Instagram 4:5 Feed Crop Preview",
+  "title": "Instagram 4:5 Feed Crop Preview Online",
+  "description": "Instagram 4:5 Feed Crop Preview checks how an uploaded photo will fit a 4:5 Instagram feed crop, reports exact crop dimensions, hidden edges, safe-area warnings, and creates a downloadable browser-local preview image.",
+  "keywords": [
+    "instagram 4:5 crop preview",
+    "instagram feed crop preview",
+    "instagram portrait post size",
+    "instagram 1080x1350 crop",
+    "instagram photo crop checker",
+    "instagram feed preview tool",
+    "4:5 image crop online",
+    "instagram vertical photo crop"
+  ],
+  "cardDescription": "Preview an Instagram 4:5 feed crop locally, see exact crop boxes and hidden pixels, and download a tested 1080 x 1350-ready image.",
+  "intro": [
+    "Instagram 4:5 Feed Crop Preview shows exactly what a photo loses when it is fitted into a vertical Instagram feed frame.",
+    "Upload an image to calculate the 4:5 crop box, edge loss, output dimensions, fit status, and a downloadable preview without sending the file to a server."
+  ],
+  "previewImage": {
+    "src": "/tools/instagram-4-5-feed-crop-preview-preview.webp",
+    "alt": "Instagram 4:5 Feed Crop Preview showing a portrait photo crop box and safe area guides",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact square product preview for the TextFaker tool named Instagram 4:5 Feed Crop Preview. Show a clean browser-local image editing interface on a phone-like canvas: a vertical portrait image frame with a 4:5 crop rectangle, thin crop handles, center guide lines, and small deterministic measurement chips such as 1080 x 1350, crop box, and safe area. Keep the scene general and non-branded: no Instagram logo, no Meta logo, no real social app UI, no copyrighted interface. Use a crisp modern utility-tool style with high contrast, readable but minimal UI labels, and a clear sense that the user can preview what will be cut before exporting. 1:1 composition, compact, polished, mobile-friendly, no decorative gradients, no stock-photo look, no large marketing hero text."
+  },
+  "helperTitle": "Preview Instagram Feed Crops Before Posting",
+  "helperSections": [
+    {
+      "title": "What the tool should show",
+      "paragraphs": [
+        "The result should make crop decisions measurable, not subjective. After upload, the page should display the original image dimensions, simplified aspect ratio, whether the image already matches 4:5, and the exact crop rectangle needed to create a 4:5 feed image."
+      ],
+      "bullets": [
+        "Report crop box as x, y, width, and height in source-image pixels.",
+        "Show pixels removed from top, right, bottom, and left.",
+        "Show final export size options such as original-scale 4:5 and 1080 x 1350.",
+        "Warn when important edges may be removed by center crop, based only on measurable crop percentages."
+      ]
+    },
+    {
+      "title": "Useful creator controls",
+      "paragraphs": [
+        "The core workflow should stay simple on mobile: choose a photo, pick center/top/bottom or manual focal offset, then export a feed-ready file. Manual adjustment can still be deterministic by storing the crop box values generated from the selected offset."
+      ],
+      "bullets": [
+        "Center crop, top-align, bottom-align, left-align, right-align, and focal-point presets.",
+        "Optional square and 3:4 preview overlays for users comparing profile-grid behavior.",
+        "Download PNG or JPEG output with verified MIME type, filename, dimensions, and file size.",
+        "Copy a text summary with original dimensions, crop rectangle, removed pixels, and export dimensions."
+      ]
+    },
+    {
+      "title": "Validation messages",
+      "paragraphs": [
+        "Automated checks should explain whether the image is already suitable, needs cropping, or needs padding. The tool should avoid vague advice such as 'looks good' unless it is backed by exact measurements."
+      ],
+      "bullets": [
+        "Pass when width divided by height equals 0.8 within a small integer tolerance.",
+        "Crop-needed when the source aspect ratio is wider or taller than 4:5.",
+        "Too-small warning when the 4:5 crop is below 1080 x 1350 pixels.",
+        "Export-ready message when the generated file decodes to the requested dimensions."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Instagram Help: Image resolution of photos you share on Instagram",
+      "url": "https://help.instagram.com/1631821640426723/",
+      "description": "Official Instagram help page for photo resolution behavior and upload handling."
+    },
+    {
+      "label": "Meta for Developers: Instagram media image specifications",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media/",
+      "description": "Official Meta documentation listing image publishing requirements, including accepted aspect-ratio range."
+    },
+    {
+      "label": "Buffer Help Center: Instagram accepted aspect ratio ranges",
+      "url": "https://support.buffer.com/article/622-instagrams-accepted-aspect-ratio-ranges",
+      "description": "Public support documentation explaining Instagram image ratio limits, exact ratio validation, and 4:5 preview behavior in a social publishing workflow."
+    },
+    {
+      "label": "The Verge: Instagram 3:4 photo support and vertical grid context",
+      "url": "https://www.theverge.com/news/676549/instagram-3-4-aspect-ratio-photos-phones-square-rectangle",
+      "description": "Reporting on Instagram adding 3:4 support while retaining square and 4:5 options, with context about the shift toward vertical profile grids."
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-adobe-express-instagram-image-resizer",
+      "competitorName": "Adobe Express Instagram Image Resizer",
+      "competitorUrl": "https://www.adobe.com/express/feature/image/resize/instagram",
+      "category": "Social media image crop and resize",
+      "competitorType": "Large design platform",
+      "shortDescription": "Compare a focused local 4:5 Instagram crop preview with Adobe Express's broader Instagram image resizing workflow.",
+      "ourSummary": "TextFaker should focus on instant browser-local preview, exact 4:5 crop coordinates, 1080 x 1350 export checks, and deterministic warnings for content that would be cut off.",
+      "competitorSummary": "Adobe Express provides a polished design-suite workflow with Instagram presets and broader editing tools, but it is less focused on exposing machine-readable crop math for QA-style validation.",
+      "conclusion": "Adobe Express is stronger for full design creation; TextFaker can win when users only need fast private 4:5 feed crop proofing with explicit numbers and downloads.",
+      "ourBestFor": [
+        "Checking whether an existing image fits a 4:5 Instagram feed crop",
+        "Getting exact crop-box coordinates and output dimensions",
+        "Mobile users who want a lightweight no-account utility",
+        "Automated tests that verify deterministic validation messages"
+      ],
+      "competitorBestFor": [
+        "Creating designed Instagram posts from templates",
+        "Combining resize with broader design edits",
+        "Users already in the Adobe Express ecosystem",
+        "Brand teams needing polished creative tools"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload image, preview the 4:5 feed crop, adjust position, and export a verified file.",
+          "competitorValue": "Resize or design an Instagram post inside a broader editor.",
+          "takeaway": "TextFaker should be narrower and faster for one crop-preview job."
+        },
+        {
+          "aspect": "Deterministic data",
+          "ourValue": "Shows source dimensions, aspect ratio, crop x/y/width/height, scale factor, and final output size.",
+          "competitorValue": "Emphasizes visual resizing and presets more than explicit crop-box data.",
+          "takeaway": "TextFaker can be easier to test and trust for exact crop outcomes."
+        },
+        {
+          "aspect": "Privacy posture",
+          "ourValue": "Designed to run locally in the browser without uploading the image.",
+          "competitorValue": "A cloud design service workflow may involve account or platform processing depending on use.",
+          "takeaway": "Local processing is a differentiator for private photos."
+        },
+        {
+          "aspect": "Mobile fit",
+          "ourValue": "Single-purpose controls can fit comfortably on phone screens.",
+          "competitorValue": "A rich editor may be heavier on small screens.",
+          "takeaway": "TextFaker should optimize for quick mobile checks before posting."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Can report pass or fail for 4:5, 1080 x 1350 target, minimum width, and crop loss percentage.",
+          "competitorValue": "Provides preset-based resizing but less structured validation copy.",
+          "takeaway": "Validation messages make TextFaker better for repeatable support and tests."
+        },
+        {
+          "aspect": "Learning curve",
+          "ourValue": "No design canvas knowledge required.",
+          "competitorValue": "More capability means more interface surface.",
+          "takeaway": "TextFaker should serve users who only want the crop answer."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public creator discussions show that Instagram cropping is still confusing. Photographers describe strong images that do not survive a 4:5 crop, and marketers report text being cut off after layout changes."
+          ],
+          "bullets": [
+            "The user problem is not just resizing; it is knowing what will be removed before upload.",
+            "A dedicated preview can answer that faster than a full design editor."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "The tool should present itself as a preview and validation utility rather than a template editor. The strongest promise is: see the exact 4:5 feed crop before Instagram does it."
+          ],
+          "bullets": [
+            "Expose exact crop box values.",
+            "Offer centered, top-biased, bottom-biased, and manual position modes.",
+            "Download a verified 1080 x 1350 JPG or PNG."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use Canvas or OffscreenCanvas to decode the image locally, calculate the largest 4:5 crop inside the source image, and export a deterministic output. Preserve no metadata unless the existing site pattern deliberately does so."
+          ],
+          "bullets": [
+            "Return cropX, cropY, cropWidth, cropHeight, outputWidth, outputHeight, and cropLossPercent.",
+            "Warn when the source is smaller than 1080 x 1350.",
+            "Allow background padding mode as an alternative to destructive crop."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Automated tests can upload generated fixtures with known dimensions and assert exact crop boxes and validation messages. Visual judgment is not needed."
+          ],
+          "bullets": [
+            "1600 x 1200 landscape should crop to 960 x 1200 for a 4:5 center crop.",
+            "1200 x 1600 portrait should crop to 1200 x 1500 for 4:5.",
+            "1080 x 1350 should pass without crop loss."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official Meta guidance supports 4:5 as a feed placement ratio, making the target dimensions commercially relevant.",
+        "Community sources show demand from photographers, creators, and marketers, not just developers.",
+        "The product should avoid competing with Adobe Express as a full editor and instead win on local processing, exact preview data, and fast validation."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-canva-instagram-sizes",
+      "competitorName": "Canva Instagram Sizes and Resize Workflows",
+      "competitorUrl": "https://www.canva.com/sizes/instagram/",
+      "category": "Social media design and sizing",
+      "competitorType": "Template design platform",
+      "shortDescription": "Compare a deterministic 4:5 feed crop preview with Canva's Instagram sizing guidance and design platform.",
+      "ourSummary": "TextFaker can provide a utility-grade crop preview with exact crop metrics, local file handling, and direct downloadable outputs.",
+      "competitorSummary": "Canva is a broad design platform with templates, resize workflows, and Instagram format guidance, but it is optimized for content creation rather than exact crop diagnostics.",
+      "conclusion": "Canva is best for making designed posts; TextFaker should be best for confirming whether an existing image will survive a 4:5 feed crop.",
+      "ourBestFor": [
+        "Checking existing photos before posting",
+        "Exact crop-box and dimension reporting",
+        "Private local image handling",
+        "Fast mobile validation without a design project"
+      ],
+      "competitorBestFor": [
+        "Building social graphics from templates",
+        "Collaborative brand content creation",
+        "Adding text, layout, and design elements",
+        "Users managing multiple platform formats"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Tool scope",
+          "ourValue": "One focused Instagram 4:5 feed crop preview.",
+          "competitorValue": "Large design ecosystem with many Instagram templates and format references.",
+          "takeaway": "The narrow scope helps TextFaker feel faster and more concrete."
+        },
+        {
+          "aspect": "Preview intent",
+          "ourValue": "Shows what the 4:5 feed crop will include and exclude.",
+          "competitorValue": "Helps create or resize designs to Instagram formats.",
+          "takeaway": "TextFaker should frame itself around crop risk, not general design."
+        },
+        {
+          "aspect": "Output details",
+          "ourValue": "Reports downloadable file MIME type, filename, dimensions, and crop box.",
+          "competitorValue": "Exports designed assets, with fewer diagnostic details exposed to casual users.",
+          "takeaway": "TextFaker can provide stronger verification details."
+        },
+        {
+          "aspect": "Account dependency",
+          "ourValue": "Can work without login if implemented as a local browser tool.",
+          "competitorValue": "Often routes users into a platform editor account workflow.",
+          "takeaway": "No-account usage supports quick one-off checks."
+        },
+        {
+          "aspect": "Mobile ergonomics",
+          "ourValue": "Can use simple sliders, numeric crop offsets, and preset alignment buttons.",
+          "competitorValue": "Feature-rich mobile editor provides many controls beyond crop preview.",
+          "takeaway": "TextFaker should keep the interface compact."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Every result can be asserted from numeric dimensions and validation strings.",
+          "competitorValue": "Most value is visual design output and template interaction.",
+          "takeaway": "TextFaker aligns well with automated TextFaker tests."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The demand source is clear in public discussions where users ask how to adapt content after Instagram feed and grid changes. The recurring frustration is that centered subjects, text, or edges may be cropped unexpectedly."
+          ],
+          "bullets": [
+            "Creators need preflight checks before posting.",
+            "Marketers need confidence that text remains visible."
+          ]
+        },
+        {
+          "title": "Feature Focus",
+          "paragraphs": [
+            "The TextFaker version should deliberately avoid becoming a layout editor. It should load one image, calculate the 4:5 crop, and make the crop measurable."
+          ],
+          "bullets": [
+            "Crop preview overlay with exact values.",
+            "Safe text area warning based on optional margin percentage.",
+            "Alternative no-crop padding mode."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The browser can compute a 4:5 crop by comparing source width divided by source height with 0.8. Wider images crop left and right; taller images crop top and bottom."
+          ],
+          "bullets": [
+            "Use integer pixel rounding rules and document them in test fixtures.",
+            "Let users choose output width with 1080 as default.",
+            "Keep output height as width multiplied by 1.25."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Fixture-based testing can assert that known image dimensions produce expected crop boxes and that alignment choices change x or y deterministically."
+          ],
+          "bullets": [
+            "Center, top, bottom, left, and right alignments should have predictable offsets.",
+            "Download Blob should match selected output MIME.",
+            "Validation should report pass for exact 4:5 inputs."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Canva demonstrates broad market interest in Instagram size guidance, but community discussions prove users still need exact crop answers.",
+        "The tool should not claim to replace Canva; it should cover the quick preflight use case before or after design work.",
+        "A simple crop preview can complement existing TextFaker image-size checker tools by adding an action-oriented export."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-kapwing-image-resizer",
+      "competitorName": "Kapwing Image Resizer",
+      "competitorUrl": "https://www.kapwing.com/tools/resize/image",
+      "category": "Online image resize and social presets",
+      "competitorType": "Cloud media editor",
+      "shortDescription": "Compare TextFaker's local 4:5 crop preview concept with Kapwing's online image resizing editor.",
+      "ourSummary": "TextFaker should prioritize no-upload local processing, exact Instagram 4:5 crop preview, and deterministic export checks.",
+      "competitorSummary": "Kapwing offers a flexible online editor for resizing images and social content, including social presets and broader media editing features.",
+      "conclusion": "Kapwing is stronger for multi-step creative editing; TextFaker is a better fit for privacy-conscious users who want a precise 4:5 crop answer quickly.",
+      "ourBestFor": [
+        "Private photo crop checks",
+        "Exact crop coordinate reporting",
+        "No-friction single-image resizing",
+        "Testing with deterministic fixtures"
+      ],
+      "competitorBestFor": [
+        "Editing images in a cloud studio",
+        "Combining crop, captions, and media edits",
+        "Users needing many social format presets",
+        "Team or creator workflows already using Kapwing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Processing model",
+          "ourValue": "Browser-local image decode, crop preview, and export.",
+          "competitorValue": "Online editor workflow with upload-oriented project handling.",
+          "takeaway": "Local processing is a core TextFaker differentiator."
+        },
+        {
+          "aspect": "Instagram specificity",
+          "ourValue": "Dedicated to 4:5 feed preview and 1080 x 1350 output validation.",
+          "competitorValue": "General image resizing with many possible sizes and presets.",
+          "takeaway": "TextFaker should be more opinionated for this single Instagram use case."
+        },
+        {
+          "aspect": "Diagnostic output",
+          "ourValue": "Displays crop loss percentage and exact removed pixels on each edge.",
+          "competitorValue": "Focuses on resizing output rather than crop diagnostics.",
+          "takeaway": "Users worried about cut-off content get a clearer answer from TextFaker."
+        },
+        {
+          "aspect": "Speed",
+          "ourValue": "Can complete in a small single-page tool with no project creation.",
+          "competitorValue": "Richer editor startup and export flow.",
+          "takeaway": "TextFaker should be optimized for a quick check."
+        },
+        {
+          "aspect": "Download verification",
+          "ourValue": "Reports generated filename, dimensions, MIME type, and byte size.",
+          "competitorValue": "Exports edited assets but may not surface all verification data.",
+          "takeaway": "TextFaker can make outputs more transparent."
+        },
+        {
+          "aspect": "No-crop alternative",
+          "ourValue": "Can include a deterministic padding mode that preserves the full image inside 4:5.",
+          "competitorValue": "Offers fit-style workflows in a broader editor context.",
+          "takeaway": "TextFaker can offer crop and pad as two explicit, testable modes."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Search and community results show users often ask how to fit a whole image or avoid Instagram cutting off important content. The demand is practical and recurring."
+          ],
+          "bullets": [
+            "Users need a faster answer than opening a full editor.",
+            "The same crop confusion affects photos, graphics, and sometimes video thumbnails."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "The page should use plain language around crop preview, safe area, and exact output dimensions. Avoid broad claims about engagement or algorithm behavior unless sourced and stable."
+          ],
+          "bullets": [
+            "Lead with 4:5 preview and download.",
+            "Use Instagram feed crop wording rather than general image resizer wording.",
+            "Keep advanced settings collapsible."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For manual positioning, represent the crop as normalized offsets and convert them to integer source pixels. This makes the UI flexible while keeping test expectations stable."
+          ],
+          "bullets": [
+            "Default output 1080 x 1350.",
+            "Support JPG, PNG, WebP, AVIF when browser decodes them.",
+            "Show unsupported-file validation before processing."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Tests can create canvas images in the browser, pass them through the tool, and inspect the UI output and generated Blob dimensions."
+          ],
+          "bullets": [
+            "Assert cropLossPercent for landscape and tall portrait inputs.",
+            "Assert edge removal values add up to source minus crop dimension.",
+            "Assert padding mode preserves full source aspect inside the output canvas."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Kapwing is a known alternative mentioned in general how-to content for avoiding Instagram cropping.",
+        "The TextFaker opportunity is to reduce friction and expose crop math rather than provide another general editor.",
+        "Public user language centers on avoiding unwanted cuts, which should guide the page copy."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-picsart-instagram-photo-resizer",
+      "competitorName": "Picsart Instagram Photo Resizer",
+      "competitorUrl": "https://picsart.com/resize-image/instagram/",
+      "category": "Instagram photo resizing",
+      "competitorType": "Consumer creative editor",
+      "shortDescription": "Compare a local deterministic 4:5 crop preview with Picsart's Instagram photo resizing tool.",
+      "ourSummary": "TextFaker can offer a focused crop and validation utility with transparent dimensions and local file handling.",
+      "competitorSummary": "Picsart provides a creator-friendly Instagram photo resizer with broader editing, fit, and background options for social formats.",
+      "conclusion": "Picsart is better for visual enhancement; TextFaker can be better for exact preflight validation and privacy-first cropping.",
+      "ourBestFor": [
+        "Creators checking whether text or subjects fit inside 4:5",
+        "Users who need exact dimensions and validation messages",
+        "One-off crop exports without a large editor",
+        "QA-friendly deterministic outputs"
+      ],
+      "competitorBestFor": [
+        "Users who want filters, edits, and creative tools",
+        "Resizing for several Instagram surfaces",
+        "Casual creators already using Picsart",
+        "Visual enhancement before posting"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core promise",
+          "ourValue": "Preview Instagram's 4:5 feed crop with exact math.",
+          "competitorValue": "Resize photos for Instagram with a consumer editing experience.",
+          "takeaway": "TextFaker should own the precision-checking niche."
+        },
+        {
+          "aspect": "Crop transparency",
+          "ourValue": "Shows removed pixels from top, bottom, left, and right.",
+          "competitorValue": "Presents resize and fit controls visually.",
+          "takeaway": "Exact edge-loss data is the differentiator."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Images should stay in the browser.",
+          "competitorValue": "A hosted editor experience may involve upload or account flow.",
+          "takeaway": "TextFaker can appeal to privacy-sensitive users."
+        },
+        {
+          "aspect": "Output modes",
+          "ourValue": "Crop to fill 4:5 or pad to fit full image inside 4:5.",
+          "competitorValue": "Offers resizing and background-assisted fit options.",
+          "takeaway": "Both can solve no-crop needs, but TextFaker should make the mode result explicit."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Pass/fail messages for aspect ratio, minimum resolution, and export readiness.",
+          "competitorValue": "More oriented toward creative editing completion.",
+          "takeaway": "TextFaker should help users know when the asset is technically ready."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Result values can be used in tests without human visual judgment.",
+          "competitorValue": "Visual quality remains the main outcome.",
+          "takeaway": "TextFaker fits the site's deterministic tool pattern."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Creators complain publicly that Instagram crops in ways that hide text or important image features. This supports a tool that provides crop warnings before upload."
+          ],
+          "bullets": [
+            "Text-heavy graphics need safe-area checks.",
+            "Portrait photos need subject-preserving alignment choices."
+          ]
+        },
+        {
+          "title": "Feature Focus",
+          "paragraphs": [
+            "A good first version should include crop preview, output export, and validation. Avoid AI enhancement or filters because they dilute the deterministic promise."
+          ],
+          "bullets": [
+            "Source image stats panel.",
+            "4:5 crop box panel.",
+            "Export stats panel.",
+            "Validation warnings panel."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The crop operation should use a predictable algorithm. For center crop, calculate the largest 4:5 rectangle fitting inside the source and center it along the overflowing axis."
+          ],
+          "bullets": [
+            "Use floor or round consistently for crop dimensions.",
+            "Clamp manual offsets within source bounds.",
+            "Generate object URLs only after the user processes the image."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Automated tests can compare expected text output and downloadable image dimensions. They do not need to compare perceived crop quality."
+          ],
+          "bullets": [
+            "Exact 4:5 image should show no crop warning.",
+            "Small images should show upscaling warning.",
+            "Manual offset should update cropX or cropY numerically."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Picsart validates the consumer demand for Instagram-specific resizing.",
+        "TextFaker should use the same user need but differentiate with transparency, local processing, and no subjective editing features.",
+        "Community discussions about text being cut off make safe-area validation especially relevant."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-instasize",
+      "competitorName": "Instasize",
+      "competitorUrl": "https://instasize.com/",
+      "category": "Creator photo editor and resizer",
+      "competitorType": "Mobile-first photo editing app and web editor",
+      "shortDescription": "Compare TextFaker's focused Instagram 4:5 preview with Instasize's broad creator editing and resizing platform.",
+      "ourSummary": "TextFaker should be a precise utility for previewing and exporting 4:5 feed-ready images locally in the browser.",
+      "competitorSummary": "Instasize offers AI photo editing, resizing, background removal, expansion, mobile apps, and creator-oriented editing workflows.",
+      "conclusion": "Instasize is better for polished creative editing; TextFaker is better for quick deterministic crop proofing before upload.",
+      "ourBestFor": [
+        "Fast crop risk checks",
+        "Exact 4:5 output dimensions",
+        "Local browser processing",
+        "Users who do not need filters or AI edits"
+      ],
+      "competitorBestFor": [
+        "Mobile creators wanting a full photo editor",
+        "AI expansion, upscale, or background removal",
+        "Cross-platform app workflows",
+        "Users who want styling tools with resizing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Breadth",
+          "ourValue": "Single-purpose 4:5 crop preview and export.",
+          "competitorValue": "Broad AI photo editor and image resizer.",
+          "takeaway": "TextFaker should compete on clarity, not breadth."
+        },
+        {
+          "aspect": "User intent",
+          "ourValue": "Answer whether the image will fit Instagram feed crop.",
+          "competitorValue": "Help creators edit and enhance images for sharing.",
+          "takeaway": "Different jobs; TextFaker should serve the preflight moment."
+        },
+        {
+          "aspect": "Metrics",
+          "ourValue": "Reports crop box, scale factor, output size, and validation.",
+          "competitorValue": "Marketing emphasizes editing capabilities and creator scale.",
+          "takeaway": "TextFaker can provide more actionable technical output."
+        },
+        {
+          "aspect": "Mobile experience",
+          "ourValue": "Responsive browser page with minimal controls.",
+          "competitorValue": "Strong app-oriented creator workflow.",
+          "takeaway": "Instasize may be stronger for frequent app users; TextFaker can be better for quick web checks."
+        },
+        {
+          "aspect": "Download result",
+          "ourValue": "Verified 1080 x 1350 or user-selected 4:5 dimensions.",
+          "competitorValue": "Exports edited creative assets.",
+          "takeaway": "TextFaker should make export specs explicit."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No-upload local processing should be prominent.",
+          "competitorValue": "Cloud and app workflows may not be positioned around local-only processing.",
+          "takeaway": "Local-only is important for personal photos and drafts."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The existence of mobile-first tools like Instasize shows a large creator market for resizing and uncropping. Public discussions add the specific pain: users need to know how Instagram will crop before posting."
+          ],
+          "bullets": [
+            "Casual creators value fit and no-crop outcomes.",
+            "Photographers value composition-preserving previews."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "TextFaker should not attempt to match AI features. The page should promise precise preflight checks and transparent output files."
+          ],
+          "bullets": [
+            "Use neutral language around Instagram requirements.",
+            "Explain crop loss in pixels and percent.",
+            "Offer one-click copy of result summary."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A result summary can be serialized as JSON internally and displayed as a table. This makes it easy to test and easy for users to copy."
+          ],
+          "bullets": [
+            "Include originalWidth and originalHeight.",
+            "Include cropMode and alignment.",
+            "Include outputWidth and outputHeight.",
+            "Include warnings array."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Run focused tests on dimension math and validation strings. Use generated PNG fixtures to avoid relying on external files."
+          ],
+          "bullets": [
+            "Square 1200 x 1200 should crop to 960 x 1200 or pad to 1080 x 1350 depending on mode.",
+            "Alignment buttons should produce predictable crop positions.",
+            "Export dimensions should decode back to the displayed output size."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Instasize's public positioning around creator resizing supports the market category.",
+        "The TextFaker tool should stay smaller and more deterministic than a creator app.",
+        "Demand notes from Reddit show confusion around composition and cutoffs, which is a better hook than generic editing."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-simple-image-resizer-instagram",
+      "competitorName": "Simple Image Resizer Instagram Tool",
+      "competitorUrl": "https://www.simpleimageresizer.com/resize-image-for-instagram",
+      "category": "Instagram image resizing",
+      "competitorType": "Simple web utility",
+      "shortDescription": "Compare TextFaker's 4:5 crop preview with Simple Image Resizer's Instagram resizing modes.",
+      "ourSummary": "TextFaker should offer a similarly simple utility workflow but focus on exact 4:5 preview, crop diagnostics, and local-browser validation.",
+      "competitorSummary": "Simple Image Resizer offers Instagram resizing with modes such as stretch, auto-crop, manual crop, and fit-to-size with backgrounds.",
+      "conclusion": "Simple Image Resizer is a close utility competitor; TextFaker can differentiate with explicit crop boxes, privacy messaging, and stronger deterministic test outputs.",
+      "ourBestFor": [
+        "Exact crop math for 4:5 feed posts",
+        "Local processing and privacy positioning",
+        "Validation against 1080 x 1350 output",
+        "Users comparing crop versus padding outcomes"
+      ],
+      "competitorBestFor": [
+        "Quick Instagram resizing with several modes",
+        "Users who want stretch, crop, or fit choices",
+        "General-purpose social image preparation",
+        "Simple web resizing without a large editor"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Closest overlap",
+          "ourValue": "Instagram 4:5 crop preview and export.",
+          "competitorValue": "Instagram resize tool with crop and fit modes.",
+          "takeaway": "This is one of the most direct competitors."
+        },
+        {
+          "aspect": "Transparency",
+          "ourValue": "Should expose exact crop coordinates and edge loss.",
+          "competitorValue": "Lists modes and target Instagram sizes, with less emphasis on diagnostic output.",
+          "takeaway": "TextFaker needs measurable outputs to stand apart."
+        },
+        {
+          "aspect": "Local-only claim",
+          "ourValue": "Can clearly state that processing happens in the browser.",
+          "competitorValue": "The page is a web utility, but implementation details may be less central to the workflow.",
+          "takeaway": "Privacy-first wording matters for photos."
+        },
+        {
+          "aspect": "Preview specificity",
+          "ourValue": "Focused on feed 4:5 preview, not all Instagram sizes.",
+          "competitorValue": "Covers multiple Instagram image targets and modes.",
+          "takeaway": "TextFaker can be more precise for one common format."
+        },
+        {
+          "aspect": "Validation messages",
+          "ourValue": "Reports ready, needs crop, needs padding, too small, or unsupported file.",
+          "competitorValue": "Primarily provides transformation choices.",
+          "takeaway": "Validation gives TextFaker a testing and UX advantage."
+        },
+        {
+          "aspect": "Integration with existing tools",
+          "ourValue": "Can complement TextFaker's Instagram Image Size Checker and image converters.",
+          "competitorValue": "Standalone utility site.",
+          "takeaway": "TextFaker can cross-link related local tools naturally."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Simple Image Resizer's Instagram-specific page confirms search demand for platform-specific resizing. Public creator discussions clarify why: users worry about edge cuts, text loss, and changing preview formats."
+          ],
+          "bullets": [
+            "The pain is recurring and practical.",
+            "A utility page can satisfy the need without a design suite."
+          ]
+        },
+        {
+          "title": "Feature Focus",
+          "paragraphs": [
+            "TextFaker should include both crop and fit modes but keep the default as crop preview. The result should show what was removed or added."
+          ],
+          "bullets": [
+            "Crop mode: fill the 4:5 frame.",
+            "Padding mode: preserve the full image with a chosen matte or blur-like background if already supported locally.",
+            "Validation mode: check existing dimensions without exporting."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Do not rely on platform uploads or external APIs. Use browser decoding and canvas export so tests can run locally."
+          ],
+          "bullets": [
+            "Make all derived numbers deterministic.",
+            "Keep output file naming predictable.",
+            "Expose dimensions in visible text for tests."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use known source image sizes and assert the displayed crop rectangle. Export files can be decoded in browser tests to confirm dimensions."
+          ],
+          "bullets": [
+            "Landscape source should show left/right crop values.",
+            "Tall portrait source should show top/bottom crop values.",
+            "Exact target source should show zero crop loss."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "This competitor is especially relevant because it offers Instagram-specific resize modes rather than a broad editor.",
+        "TextFaker should avoid vague claims and instead show measurable crop and output values.",
+        "A direct comparison page should emphasize privacy, exact metrics, and predictable validation."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-img2go-crop-image",
+      "competitorName": "Img2Go Crop Image",
+      "competitorUrl": "https://www.img2go.com/crop-image",
+      "category": "Online image cropper",
+      "competitorType": "General online file conversion and editing utility",
+      "shortDescription": "Compare TextFaker's Instagram-specific 4:5 feed preview with Img2Go's general crop-image tool.",
+      "ourSummary": "TextFaker can provide a dedicated Instagram 4:5 workflow with explicit target dimensions, local validation, and crop-loss reporting.",
+      "competitorSummary": "Img2Go offers a general online cropper with social media presets, suitable for many image crop tasks beyond Instagram feed posts.",
+      "conclusion": "Img2Go is useful for general cropping; TextFaker should be more helpful for Instagram users who need exact 4:5 feed readiness.",
+      "ourBestFor": [
+        "Instagram 4:5 feed-specific crop checks",
+        "Exact source-to-output dimension math",
+        "Local browser processing",
+        "Users who want deterministic validation"
+      ],
+      "competitorBestFor": [
+        "General-purpose image cropping",
+        "Users needing many crop presets",
+        "File conversion ecosystem users",
+        "Quick online edits beyond Instagram"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Use case specificity",
+          "ourValue": "Only Instagram 4:5 feed crop preview.",
+          "competitorValue": "General cropper with social media presets.",
+          "takeaway": "TextFaker should be clearer for the single Instagram task."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Designed to say whether the image is feed-ready and why.",
+          "competitorValue": "Primarily a cropping workflow.",
+          "takeaway": "TextFaker's validation can reduce guessing."
+        },
+        {
+          "aspect": "Data exposure",
+          "ourValue": "Shows crop coordinates and output dimensions as first-class results.",
+          "competitorValue": "General croppers often keep crop math behind the visual interface.",
+          "takeaway": "Exact numbers help creators and automated tests."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Local browser processing should be explicit.",
+          "competitorValue": "Online utility workflow may involve upload processing.",
+          "takeaway": "TextFaker can appeal to users avoiding uploads."
+        },
+        {
+          "aspect": "Social context",
+          "ourValue": "Can include Instagram-specific notes about 4:5 feed output and safe-center checks.",
+          "competitorValue": "Supports many formats and platforms broadly.",
+          "takeaway": "Focused copy can better match search intent."
+        },
+        {
+          "aspect": "Output defaults",
+          "ourValue": "Default 1080 x 1350 output with optional 4:5 sizes.",
+          "competitorValue": "Crop result depends on user-selected settings.",
+          "takeaway": "TextFaker should minimize setup. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public forum threads show that people do not only need a cropper; they need confidence about Instagram's specific crop behavior. That supports a dedicated page over a generic crop tool."
+          ],
+          "bullets": [
+            "Users discuss composing with 4:5 in mind.",
+            "Users report the need to keep text and subjects centered."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "The comparison should describe TextFaker as a preflight checker with export, not as a general image editor. That makes the value easier to understand against general croppers."
+          ],
+          "bullets": [
+            "Preview first.",
+            "Numbers second.",
+            "Download third."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool can share code with existing crop, resize, and image-size checker utilities if the repository already has local image helpers."
+          ],
+          "bullets": [
+            "Reuse file validation patterns.",
+            "Reuse canvas export helpers if present.",
+            "Add Instagram-specific constants in one place."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "The core tests should verify that the same image always produces the same crop metrics and output file dimensions."
+          ],
+          "bullets": [
+            "Assert displayed aspect ratio equals 0.8 for output.",
+            "Assert output image decodes to selected dimensions.",
+            "Assert unsupported files show a stable validation error."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Img2Go is an adjacent competitor because it supports cropping with social presets, but it is not solely focused on Instagram feed crop preview.",
+        "TextFaker can win with specialization, local processing, and exact data.",
+        "The comparison should avoid overstating Instagram behavior beyond sourced aspect-ratio guidance."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-vayce-4-5-image-cropper",
+      "competitorName": "Vayce 4:5 Image Cropper",
+      "competitorUrl": "https://vayce.app/tools/image-cropper/4-5/",
+      "category": "Dedicated 4:5 image cropper",
+      "competitorType": "Focused browser image utility",
+      "shortDescription": "Compare TextFaker's Instagram 4:5 feed preview with Vayce's dedicated 4:5 cropper.",
+      "ourSummary": "TextFaker should match the focused 4:5 utility use case while adding Instagram feed validation, exact crop boxes, and testable export metadata.",
+      "competitorSummary": "Vayce provides a dedicated 4:5 cropper with browser-local positioning for social media and portrait-format images.",
+      "conclusion": "Vayce is a close dedicated competitor; TextFaker can stand out through stronger Instagram-specific validation and transparent crop metrics.",
+      "ourBestFor": [
+        "Instagram feed crop preflight checks",
+        "Exact crop coordinate and output reports",
+        "Download verification fields",
+        "Users who need validation, not just visual cropping"
+      ],
+      "competitorBestFor": [
+        "Quickly cropping an image to 4:5",
+        "Users who want a simple dedicated cropper",
+        "General 4:5 social media crops",
+        "Privacy-conscious browser utility users"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Directness",
+          "ourValue": "Instagram 4:5 feed crop preview with validation.",
+          "competitorValue": "General 4:5 cropper for social and portrait use.",
+          "takeaway": "Both are focused; TextFaker should add Instagram-specific readiness checks."
+        },
+        {
+          "aspect": "Metrics",
+          "ourValue": "First-class crop box, removed-edge pixels, output dimensions, and warnings.",
+          "competitorValue": "Primarily crop and position workflow.",
+          "takeaway": "Numerical diagnostics can differentiate TextFaker."
+        },
+        {
+          "aspect": "Export target",
+          "ourValue": "Default 1080 x 1350 with optional scaled 4:5 sizes.",
+          "competitorValue": "Crops to 4:5, with output behavior depending on tool settings.",
+          "takeaway": "TextFaker should make Instagram target dimensions explicit."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Shows pass, warning, or fail states for minimum size and aspect fit.",
+          "competitorValue": "May rely on user understanding of the crop result.",
+          "takeaway": "Validation helps non-technical users."
+        },
+        {
+          "aspect": "Adjacent modes",
+          "ourValue": "Can include crop preview plus no-crop padding preview.",
+          "competitorValue": "Dedicated to 4:5 cropping.",
+          "takeaway": "Padding mode helps users who cannot afford to cut edges."
+        },
+        {
+          "aspect": "Test fit",
+          "ourValue": "Designed around deterministic UI values and downloadable file checks.",
+          "competitorValue": "Useful visually but less positioned as a deterministic checker.",
+          "takeaway": "TextFaker aligns with the existing site's testable tool model."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "A dedicated 4:5 cropper competitor exists, and public user discussions show why: creators want vertical feed content without losing important image areas."
+          ],
+          "bullets": [
+            "Demand is practical and platform-driven.",
+            "The direct competitor means the page needs a crisp differentiator."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should present exact feed-readiness details that a simple cropper may not surface. The result panel should be as important as the preview itself."
+          ],
+          "bullets": [
+            "Crop box table.",
+            "Warnings table.",
+            "Download details table.",
+            "Copy summary button."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A clear integer rounding strategy is important because crop boxes must be repeatable. Prefer storing source crop rectangles as integers and output scale separately."
+          ],
+          "bullets": [
+            "Manual drag updates normalized offset.",
+            "Numeric inputs can set crop anchor precisely.",
+            "Canvas export uses the stored source rectangle."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Create test fixtures for wide, tall, square, exact, and small images. Assert expected result messages and output dimensions."
+          ],
+          "bullets": [
+            "Wide image should remove equal left and right pixels by default.",
+            "Tall image should remove equal top and bottom pixels by default.",
+            "Small exact-ratio image should pass aspect but warn about resolution."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Vayce is a close product comparison and should be included in future SEO comparison pages.",
+        "The strongest TextFaker angle is exact Instagram feed crop validation rather than generic 4:5 cropping.",
+        "Community demand notes about composition and cut-off text should be used in original language, not quoted extensively."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-theimageresizer-4-5-cropper",
+      "competitorName": "TheImageResizer 4:5 Aspect Ratio Cropper",
+      "competitorUrl": "https://theimageresizer.com/crop/4-5-crop",
+      "category": "Dedicated 4:5 cropper",
+      "competitorType": "Online image utility",
+      "shortDescription": "Compare TextFaker's 4:5 Instagram feed crop preview with TheImageResizer's 4:5 cropper.",
+      "ourSummary": "TextFaker should deliver a transparent local 4:5 feed preview with exact validation and a conservative claims model.",
+      "competitorSummary": "TheImageResizer offers a 4:5 cropper marketed for Instagram and social feeds, with local processing and export options stated on the page.",
+      "conclusion": "TheImageResizer is a direct competitor; TextFaker should compete with clearer validation, less hype, and exact testable outputs.",
+      "ourBestFor": [
+        "Users who want exact crop and export numbers",
+        "Creators checking Instagram feed readiness",
+        "Privacy-focused local image processing",
+        "Automated validation through stable messages"
+      ],
+      "competitorBestFor": [
+        "Users looking for a dedicated 4:5 cropper",
+        "Quick social-media crop workflows",
+        "Multiple export-format choices",
+        "Simple crop-and-download tasks"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Marketing tone",
+          "ourValue": "Should use precise, sourced Instagram crop and dimension language.",
+          "competitorValue": "Uses strong social-growth and optimization positioning.",
+          "takeaway": "TextFaker should stay factual and utility-first."
+        },
+        {
+          "aspect": "Result panel",
+          "ourValue": "Displays detailed crop, scale, resolution, and file validation.",
+          "competitorValue": "Focuses on optimized 4:5 crop generation.",
+          "takeaway": "Transparent numbers are a key differentiator."
+        },
+        {
+          "aspect": "Instagram target",
+          "ourValue": "Default 1080 x 1350 and 4:5 validation.",
+          "competitorValue": "Also references 4:5 and common Instagram dimensions.",
+          "takeaway": "Both cover the target; TextFaker needs better diagnostics."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing can match or exceed privacy expectations.",
+          "competitorValue": "Page states local processing.",
+          "takeaway": "Privacy alone is not enough; combine it with exact output reporting."
+        },
+        {
+          "aspect": "Modes",
+          "ourValue": "Crop preview, safe-area warning, and optional no-crop padding mode.",
+          "competitorValue": "Dedicated crop workflow.",
+          "takeaway": "TextFaker can help users decide between cropping and padding."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Built around deterministic validation fields.",
+          "competitorValue": "Primarily a user-facing cropper.",
+          "takeaway": "TextFaker's implementation should be easier to verify in CI."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Direct competitors market 4:5 as a social feed format, while public user discussions show the concrete pain: content is cropped, previews change, and creators do not know which dimensions to trust."
+          ],
+          "bullets": [
+            "The market already recognizes the 4:5 crop job.",
+            "Users still need clarity and predictability."
+          ]
+        },
+        {
+          "title": "Feature Focus",
+          "paragraphs": [
+            "The TextFaker version should be a crop-preview calculator with export. Keep claims about reach, algorithm preference, or engagement out of core copy unless backed by current official sources."
+          ],
+          "bullets": [
+            "Show official-target dimensions carefully.",
+            "Show warnings rather than promises.",
+            "Make the crop box copyable."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Keep platform constants explicit and easy to update because Instagram behavior changes over time. The tool can still be useful if constants are maintained separately from crop logic."
+          ],
+          "bullets": [
+            "Constants: targetRatio 4/5, defaultWidth 1080, defaultHeight 1350.",
+            "Validation: ratio, resolution, supported MIME, export MIME.",
+            "Warnings: crop loss, upscaling, transparency flattening for JPG."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Tests should verify constants and generated outputs. A small table of fixtures can cover all important branches."
+          ],
+          "bullets": [
+            "Exact target image has no crop loss.",
+            "Landscape fixture reports horizontal edge loss.",
+            "PNG with alpha exported to JPG reports flattening behavior if JPG mode exists."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "TheImageResizer is a strong direct competitor because it already targets 4:5 Instagram/social feeds.",
+        "TextFaker should differentiate through sober claims and detailed deterministic output.",
+        "The direct-competitor page should mention local processing only if the final implementation truly stays browser-local."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-imagen-ai-instagram-portrait-resizer",
+      "competitorName": "Imagen AI Resize for Instagram Portrait 4:5",
+      "competitorUrl": "https://imagen-ai.com/tools/resize-for-instagram-portrait-45/",
+      "category": "Instagram portrait resizing",
+      "competitorType": "AI photography platform utility",
+      "shortDescription": "Compare TextFaker's local crop preview with Imagen AI's Instagram portrait 4:5 resizing tool.",
+      "ourSummary": "TextFaker should serve the practical preflight need: preview the 4:5 frame, choose alignment, and export a verified Instagram feed file.",
+      "competitorSummary": "Imagen AI offers a 4:5 Instagram portrait resizing workflow in the context of a photography-oriented AI brand.",
+      "conclusion": "Imagen AI fits photographers who already value AI photo tooling; TextFaker can be simpler, local, and more transparent for quick 4:5 crop checks.",
+      "ourBestFor": [
+        "Manual 4:5 crop proofing",
+        "Exact crop-coordinate reporting",
+        "No-upload browser workflow",
+        "Users needing a quick social-ready file"
+      ],
+      "competitorBestFor": [
+        "Photographers exploring AI-assisted workflows",
+        "Users looking for portrait-specific Instagram resizing",
+        "Creators who want guidance around composition",
+        "People already aware of Imagen AI tools"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Audience",
+          "ourValue": "General users, social creators, marketers, and photographers.",
+          "competitorValue": "Photography-oriented users within an AI tooling brand.",
+          "takeaway": "TextFaker can be broader and more utility-focused."
+        },
+        {
+          "aspect": "Core output",
+          "ourValue": "Verified 4:5 crop preview plus numeric output details.",
+          "competitorValue": "4:5 resize workflow with framing guidance.",
+          "takeaway": "TextFaker should provide more explicit validation data."
+        },
+        {
+          "aspect": "Local workflow",
+          "ourValue": "Should run entirely in the browser.",
+          "competitorValue": "Online tool experience from an AI product company.",
+          "takeaway": "Local processing is important for private photography."
+        },
+        {
+          "aspect": "Manual control",
+          "ourValue": "Alignment presets and numeric offsets can be deterministic.",
+          "competitorValue": "Guided visual positioning around a 4:5 frame.",
+          "takeaway": "TextFaker should support both visual and numeric control."
+        },
+        {
+          "aspect": "No-crop needs",
+          "ourValue": "Can include padding mode for images that should not be cut.",
+          "competitorValue": "Primarily positioned around resizing to 4:5.",
+          "takeaway": "Padding mode helps when crop would harm composition."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warnings for small sources, excessive crop loss, and non-4:5 exports.",
+          "competitorValue": "Guidance is more narrative and workflow-based.",
+          "takeaway": "TextFaker can be clearer at the decision point."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Photographers in public discussions specifically ask whether they should compose shots for 4:5 because existing photos may not fit without cutting something off. That maps directly to a preview-before-posting tool."
+          ],
+          "bullets": [
+            "Photography users care about composition loss.",
+            "Social managers care about text and product visibility."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "The tool should be named and described around Instagram 4:5 feed crop preview, not AI or general resizing. That keeps it trustworthy and easy to find."
+          ],
+          "bullets": [
+            "Use a source image preview with a 4:5 overlay.",
+            "Show removed edges numerically.",
+            "Offer export only after validation is visible."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Manual crop movement can be represented as a percentage along the overflowing axis. This gives mobile users a slider and tests a predictable value."
+          ],
+          "bullets": [
+            "Horizontal overflow slider for wide images.",
+            "Vertical overflow slider for tall images.",
+            "Disabled offset controls when the image is already exact 4:5."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use tests for slider positions. A 0 percent horizontal offset should align left, 50 percent should center, and 100 percent should align right for wide images."
+          ],
+          "bullets": [
+            "Assert cropX changes from 0 to maxX across slider positions.",
+            "Assert cropY stays 0 for wide images.",
+            "Assert output dimensions remain constant."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Imagen AI is relevant because it targets the exact 4:5 Instagram portrait workflow.",
+        "The public photography discussion is especially strong demand evidence for this comparison.",
+        "TextFaker can avoid AI complexity and focus on transparent crop math."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-nocrop-instagram-full-post-resizer",
+      "competitorName": "NoCrop Instagram Full Post Resizer",
+      "competitorUrl": "https://nocrop.app/",
+      "category": "No-crop Instagram resizer",
+      "competitorType": "Dedicated Instagram fit utility",
+      "shortDescription": "Compare TextFaker's crop preview with NoCrop's Instagram full-post no-crop resizing workflow.",
+      "ourSummary": "TextFaker should support both crop preview and optional padding so users can choose whether to fill 4:5 or preserve the entire image.",
+      "competitorSummary": "NoCrop focuses on fitting full images into Instagram post requirements without losing parts of the photo.",
+      "conclusion": "NoCrop is stronger for users who already know they want padding; TextFaker is stronger when users need to compare crop versus no-crop outcomes with exact measurements.",
+      "ourBestFor": [
+        "Comparing crop mode against no-crop padding mode",
+        "Seeing exact crop loss before deciding",
+        "Exporting verified 4:5 feed files",
+        "Local deterministic validation"
+      ],
+      "competitorBestFor": [
+        "Preserving the whole image for Instagram",
+        "Users who dislike cropping entirely",
+        "Quick full-post fit workflows",
+        "Simple Instagram no-crop resizing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Default philosophy",
+          "ourValue": "Preview the crop first, then offer padding if needed.",
+          "competitorValue": "Fit the full image without unwanted cropping.",
+          "takeaway": "TextFaker should help users make the crop-or-pad decision."
+        },
+        {
+          "aspect": "Crop diagnostics",
+          "ourValue": "Shows how many pixels and what percentage would be removed.",
+          "competitorValue": "Focuses on avoiding removal through resizing or padding.",
+          "takeaway": "TextFaker gives more information before choosing an output."
+        },
+        {
+          "aspect": "Output shape",
+          "ourValue": "Always validates 4:5 output dimensions such as 1080 x 1350.",
+          "competitorValue": "Aims to create Instagram-ready full-post images.",
+          "takeaway": "Both should produce Instagram-ready outputs; TextFaker should prove it numerically."
+        },
+        {
+          "aspect": "Preview modes",
+          "ourValue": "Crop fill, fit with matte, and possibly fit with blurred background if supported locally.",
+          "competitorValue": "No-crop full image workflow.",
+          "takeaway": "TextFaker can cover both user preferences."
+        },
+        {
+          "aspect": "User problem",
+          "ourValue": "Useful when users are unsure whether cropping is acceptable.",
+          "competitorValue": "Useful when users already know no cropping is acceptable.",
+          "takeaway": "TextFaker is better for preflight evaluation."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Crop and padding values can be asserted exactly.",
+          "competitorValue": "No-crop outcome can be visually checked, but diagnostic details may be less prominent.",
+          "takeaway": "TextFaker should expose numeric padding values too."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "General how-to content and public threads repeatedly discuss posting full photos without cropping. This means the TextFaker tool should include a non-destructive alternative, not only a crop export."
+          ],
+          "bullets": [
+            "Some users want maximum feed space.",
+            "Others want the full original image preserved."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "Position the tool as a decision aid: it previews the 4:5 crop and tells users what would be lost, then lets them export either crop or padded fit."
+          ],
+          "bullets": [
+            "Crop loss summary.",
+            "Padding added summary.",
+            "Side-by-side numeric comparison."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Padding mode should scale the full source image to fit inside the 4:5 canvas and calculate exact top, bottom, left, and right padding in output pixels."
+          ],
+          "bullets": [
+            "For wide sources, expect top and bottom padding.",
+            "For tall sources, expect left and right padding.",
+            "For exact 4:5, expect zero padding."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Automated tests can verify both crop and padding branches for the same fixtures. This gives strong coverage without visual judgment."
+          ],
+          "bullets": [
+            "Wide 1600 x 1200 in padding mode should fit 1080 x 810 with 270 total vertical padding on 1080 x 1350 output.",
+            "Exact 1080 x 1350 should produce zero crop and zero padding.",
+            "Result summary should identify the selected mode."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "NoCrop is a direct adjacent competitor for the no-crop version of the same Instagram problem.",
+        "Community users use no-crop language when they want to preserve the full frame; TextFaker should support that but keep crop preview as the named core.",
+        "Deterministic padding values are as testable as crop boxes."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-postcron-image-splitter",
+      "competitorName": "Postcron ImageSplitter",
+      "competitorUrl": "https://postcron.com/image-splitter/en/",
+      "category": "Instagram grid and image splitting",
+      "competitorType": "Adjacent social media grid utility",
+      "shortDescription": "Compare TextFaker's single-image 4:5 feed crop preview with Postcron's Instagram image splitting tool.",
+      "ourSummary": "TextFaker should focus on one post's 4:5 crop and output validation, while optionally reporting crop-safe dimensions useful before grid or carousel planning.",
+      "competitorSummary": "Postcron ImageSplitter slices images into grids for Instagram collage and profile layouts, an adjacent workflow where crop and tile dimensions matter.",
+      "conclusion": "Postcron is better for grid slicing; TextFaker is better for checking a single feed crop before a post, carousel, or grid asset is split.",
+      "ourBestFor": [
+        "Single-post 4:5 crop preview",
+        "Preflight checks before carousel or grid creation",
+        "Exact crop and output dimension reporting",
+        "Local private image validation"
+      ],
+      "competitorBestFor": [
+        "Slicing one image into multiple Instagram posts",
+        "Creating grid collage layouts",
+        "Users planning profile mosaics",
+        "Downloadable tile workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow unit",
+          "ourValue": "One image to one 4:5 feed-ready output.",
+          "competitorValue": "One image split into multiple grid tiles.",
+          "takeaway": "Postcron serves a multi-post layout job; TextFaker serves preflight crop validation."
+        },
+        {
+          "aspect": "Deterministic output",
+          "ourValue": "Crop box, output dimensions, and validation messages.",
+          "competitorValue": "Tile counts and split images are the main outputs.",
+          "takeaway": "Both can be deterministic, but the primary job differs."
+        },
+        {
+          "aspect": "Instagram issue addressed",
+          "ourValue": "Will the feed crop cut off important content?",
+          "competitorValue": "How can one image be divided across an Instagram grid?",
+          "takeaway": "TextFaker should not overextend into full grid planning at first."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Simple crop preview can be phone-friendly.",
+          "competitorValue": "Grid planning can be more complex on small screens.",
+          "takeaway": "TextFaker can optimize for quick mobile creator checks."
+        },
+        {
+          "aspect": "Output count",
+          "ourValue": "One downloadable crop or padded image.",
+          "competitorValue": "Multiple downloadable slices.",
+          "takeaway": "Slice count is adjacent but not central to this tool."
+        },
+        {
+          "aspect": "Future extension",
+          "ourValue": "Could later add carousel-safe 4:5 slicing if supported by demand.",
+          "competitorValue": "Already positioned around grid splitting.",
+          "takeaway": "Keep v1 focused, but note adjacent demand for crop-aware splitting."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public discussions about 4:5 mosaics and grid changes show that creators care about how Instagram crops both individual posts and profile layouts. The first need is still accurate 4:5 preview."
+          ],
+          "bullets": [
+            "Grid creators need tile dimensions.",
+            "Single-post creators need crop safety."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "TextFaker should not be described as a grid maker in v1. It can mention that crop-validated 4:5 outputs are useful before building carousels or grids."
+          ],
+          "bullets": [
+            "Single output by default.",
+            "Optional copyable dimensions for downstream planning.",
+            "No multi-tile UI unless added deliberately."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "If future slicing is added, slice count and tile crop boxes can be deterministic. For the requested tool, the deterministic surface should remain one crop box and one output file."
+          ],
+          "bullets": [
+            "Avoid adding grid complexity to the initial tool.",
+            "Use crop math that could later feed a splitter.",
+            "Keep validation copy Instagram-feed-specific."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Current tests should not require grid visual comparison. They should assert one output file and one crop rectangle."
+          ],
+          "bullets": [
+            "Result should not produce multiple downloads in v1.",
+            "Crop rectangle should remain stable for known fixture dimensions.",
+            "Validation should mention 4:5 feed readiness."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Postcron is adjacent rather than direct, but it is relevant because Instagram grid creators also struggle with crop and tile dimensions.",
+        "Community discussions about mosaics and new grid behavior show adjacent demand.",
+        "TextFaker should stay single-purpose unless future research specifically supports a grid splitter."
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-vs-mysocialboutique-instagram-grid-maker",
+      "competitorName": "My Social Boutique Instagram Grid Maker",
+      "competitorUrl": "https://mysocialboutique.co/instagram-grid-maker/",
+      "category": "Instagram grid, carousel, and image splitting",
+      "competitorType": "Creator marketing utility",
+      "shortDescription": "Compare TextFaker's 4:5 feed crop preview with My Social Boutique's Instagram grid and carousel maker.",
+      "ourSummary": "TextFaker should provide exact 4:5 crop-preview validation for one image, which can be used before designing grid or carousel layouts.",
+      "competitorSummary": "My Social Boutique offers a grid, carousel, puzzle, and banner maker that splits images for Instagram-style multi-post layouts.",
+      "conclusion": "My Social Boutique is better for multi-post visual layouts; TextFaker is better for deterministic single-image crop preview and export readiness.",
+      "ourBestFor": [
+        "Checking one image against a 4:5 feed crop",
+        "Validating output dimensions before publishing",
+        "Private local browser processing",
+        "Users who want exact numbers rather than layout templates"
+      ],
+      "competitorBestFor": [
+        "Instagram grid and puzzle layouts",
+        "Carousel image splitting",
+        "Marketing teams creating profile layouts",
+        "Users needing multiple downloadable slices"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary purpose",
+          "ourValue": "Preview and export a 4:5 Instagram feed image.",
+          "competitorValue": "Create grid, carousel, and puzzle image splits.",
+          "takeaway": "The tools serve adjacent creator workflows."
+        },
+        {
+          "aspect": "Output type",
+          "ourValue": "One verified 4:5 image plus crop data.",
+          "competitorValue": "Multiple split images for posting in sequence or grid form.",
+          "takeaway": "TextFaker is simpler and more diagnostic."
+        },
+        {
+          "aspect": "User concern",
+          "ourValue": "Avoid unwanted crop of subject, text, or edges.",
+          "competitorValue": "Build a larger visual layout across posts.",
+          "takeaway": "TextFaker solves the first-post readiness problem."
+        },
+        {
+          "aspect": "Data shown",
+          "ourValue": "Crop box, edge loss, padding values, export dimensions, and warnings.",
+          "competitorValue": "Grid or carousel slice outputs.",
+          "takeaway": "TextFaker should make technical details visible."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Can be optimized for upload, preview, adjust, download on a phone.",
+          "competitorValue": "Multi-image layout creation can require more planning.",
+          "takeaway": "TextFaker should be lighter for mobile use."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Single deterministic output is easy to assert.",
+          "competitorValue": "Slice generation can also be deterministic but has more cases.",
+          "takeaway": "TextFaker's v1 test surface is smaller and reliable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Instagram layout changes have pushed creators to think about feed, grid, and carousel previews together. Still, the recurring complaint is that content is unexpectedly cropped, which supports a single-image preflight tool."
+          ],
+          "bullets": [
+            "Grid-oriented tools prove creator interest in precise Instagram layouts.",
+            "Crop-preview tools solve the narrower validation job."
+          ]
+        },
+        {
+          "title": "Product Positioning",
+          "paragraphs": [
+            "TextFaker should position itself as a utility used before posting or before building a grid: it confirms whether a source image can become a clean 4:5 feed asset."
+          ],
+          "bullets": [
+            "Keep title and slug centered on 4:5 feed crop preview.",
+            "Avoid implying it creates full Instagram grids.",
+            "Cross-link to future grid tools only if they exist."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For text-heavy marketing images, include an optional safe-area margin setting. It can report whether a user-defined center safe area remains inside the crop."
+          ],
+          "bullets": [
+            "Default safe margin could be 5 percent or off by default.",
+            "Report safeAreaX, safeAreaY, safeAreaWidth, and safeAreaHeight.",
+            "Warn when crop loss exceeds a selected threshold."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Safe-area warnings are deterministic if they are based on geometry, not content recognition. Tests can assert that a selected margin produces known safe-area dimensions."
+          ],
+          "bullets": [
+            "Safe area should scale with output dimensions.",
+            "Crop loss threshold warnings should trigger from numeric percent.",
+            "Download output should match selected crop or padding mode."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "My Social Boutique is an adjacent competitor because it targets Instagram grid and carousel workflows where crop dimensions are important.",
+        "The TextFaker page should not overpromise grid functionality but can mention that exact 4:5 outputs are useful for downstream layout planning.",
+        "Public user discussions about new grid and feed proportions provide demand evidence for accurate previews."
+      ]
+    }
+  ],
+  "openSourceAlternatives": [
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/features/image-resizer/",
+      "category": "Social media image resizing and crop preview",
+      "proprietaryType": "Proprietary cloud design platform",
+      "shortDescription": "Preview how an uploaded image fits Instagram's 4:5 feed crop locally, with exact crop math and optional export.",
+      "ourSummary": "TextFaker can offer a narrow, browser-based crop preview that uses local canvas operations and open web standards for deterministic 4:5 checks.",
+      "proprietarySummary": "Canva provides a broader cloud design suite with an image resizer, presets, templates, text, stickers, and JPG/PNG downloads.",
+      "bestForOurTool": "Creators who only need a private, fast Instagram 4:5 crop preview and exact dimensions before posting.",
+      "bestForProprietaryTool": "Teams that also need branded templates, collaborative design assets, and broader content creation features.",
+      "researchNotes": [
+        "Canva's official resizer says users can upload an image, input dimensions or select a preset, then download JPG or PNG.",
+        "The requested TextFaker tool should avoid claiming to replace Canva as a full design suite; it is a focused browser-based alternative for crop preview math.",
+        "Community feedback shows the problem is not just resizing but predicting what Instagram will crop or occlude."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local image decode, canvas crop, and preview overlays.",
+          "proprietaryValue": "Cloud-oriented design editor with account, templates, and broader publishing workflows."
+        },
+        {
+          "label": "Validation fit",
+          "ourValue": "Assert output canvas is exactly 1080 x 1350 or another 4:5 target and crop rectangle stays inside the source image.",
+          "proprietaryValue": "User visually chooses resize presets and downloads an edited asset."
+        },
+        {
+          "label": "Scope",
+          "ourValue": "Instagram 4:5 feed crop preview, safe-area overlay, crop or padding export.",
+          "proprietaryValue": "General image resizing plus design editing and template composition."
+        },
+        {
+          "label": "Privacy posture",
+          "ourValue": "Source photo can remain in the browser without upload.",
+          "proprietaryValue": "Official flow invites uploading into Canva's web editor."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Instagram focus",
+          "ourValue": "Purpose-built for 4:5 feed crop and preview states.",
+          "competitorValue": "Offers many resize and design targets, not only Instagram feed preview.",
+          "takeaway": "TextFaker can win on speed and specificity."
+        },
+        {
+          "aspect": "Deterministic testing",
+          "ourValue": "Tests can verify dimensions, aspect ratio, crop offsets, and Blob type.",
+          "competitorValue": "Results depend on editor state and user design choices.",
+          "takeaway": "A narrow tool is easier to validate automatically."
+        },
+        {
+          "aspect": "Editing depth",
+          "ourValue": "Minimal controls for crop position, padding color, and export format.",
+          "competitorValue": "Full design surface with templates and creative assets.",
+          "takeaway": "Canva remains better for design production."
+        },
+        {
+          "aspect": "Account dependency",
+          "ourValue": "Can be usable without a sign-in if implemented as a local tool.",
+          "competitorValue": "Many Canva workflows encourage account-based editing and storage.",
+          "takeaway": "TextFaker can reduce friction for one-off checks."
+        },
+        {
+          "aspect": "Public positioning",
+          "ourValue": "Open-source-powered browser workflow based on canvas and image standards.",
+          "competitorValue": "Proprietary software and hosted creative platform.",
+          "takeaway": "Do not describe TextFaker itself as open source unless that is separately proven."
+        },
+        {
+          "aspect": "Export confidence",
+          "ourValue": "Show exact final pixel size, ratio, and file metadata before download.",
+          "competitorValue": "Download is available after editing, but dimension reporting is less central to the page promise.",
+          "takeaway": "TextFaker should foreground measurable output."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Canva is a default option for non-designers who need social media assets, so users searching for Instagram crop help will naturally compare against it. The opportunity is to serve people who do not need templates or a design suite and only want to see whether a photo will be cropped in a 4:5 feed frame."
+          ],
+          "bullets": [
+            "Use a fixed 4:5 overlay and live pixel readout.",
+            "Include center, top, bottom, left, and right crop anchors.",
+            "Show whether the source already matches 4:5."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The deterministic validation path is simple: decode a test image, compute the largest centered 4:5 rectangle or padded 1080 x 1350 output, render to canvas, and assert exact dimensions plus nonnegative crop coordinates."
+          ],
+          "bullets": [
+            "Test square, 3:4, 2:3 portrait, 16:9 landscape, and tiny images.",
+            "Report source aspect ratio, crop loss percentage, and output MIME.",
+            "Keep visual previews secondary to numeric validation."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The page should say it is a browser-based, open-source-powered alternative workflow, not an open-source clone of Canva. The useful contrast is privacy, determinism, and narrow Instagram feed-crop previewing."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Reddit discussions show photographers and marketers are confused by 4:5 feed limits and newer grid behavior. Users specifically describe wanting images to look normal both in the grid and after opening the post."
+          ],
+          "bullets": [
+            "Community users discuss adding borders to avoid cropping.",
+            "Users ask about exact dimensions after Instagram layout changes."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-adobe-express",
+      "primaryKeyword": "Open Source Alternatives to Adobe Express",
+      "proprietaryName": "Adobe Express",
+      "proprietaryUrl": "https://www.adobe.com/express/feature/image/resize/instagram",
+      "category": "Instagram image resizing and social design",
+      "proprietaryType": "Proprietary cloud creative editor",
+      "shortDescription": "Check a photo against Instagram's 4:5 portrait feed frame and export a measured crop or padded result.",
+      "ourSummary": "TextFaker can provide a local, measurement-first Instagram 4:5 preview using browser APIs and open image standards.",
+      "proprietarySummary": "Adobe Express offers an Instagram image resizer with preset social sizes, crop, flip, rotate, templates, and continued editing in Adobe's ecosystem.",
+      "bestForOurTool": "Users who need exact 1080 x 1350 crop checks without opening a full creative editor.",
+      "bestForProprietaryTool": "Users who want Adobe templates, branded assets, typography, stickers, and broader social post creation.",
+      "researchNotes": [
+        "Adobe Express states that Instagram vertical posts use a 4:5 ratio and that posts will be cropped to a square shape in the feed, requiring users to keep the subject near the center.",
+        "The TextFaker page should frame the tool as an open-source-powered workflow for deterministic crop preview, not as a full Adobe Express replacement.",
+        "User discussion confirms that feed and grid crops create practical composition problems."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Instagram ratio guidance",
+          "ourValue": "Hard-code 4:5 checks with visible crop loss and safe center overlay.",
+          "proprietaryValue": "Provides Instagram presets inside a larger editor."
+        },
+        {
+          "label": "Processing model",
+          "ourValue": "Local browser canvas processing.",
+          "proprietaryValue": "Hosted Adobe Express workflow."
+        },
+        {
+          "label": "Design assets",
+          "ourValue": "No templates required; focus on the uploaded image.",
+          "proprietaryValue": "Templates, icons, typography, and animated assets."
+        },
+        {
+          "label": "Validation model",
+          "ourValue": "Automated tests can verify crop geometry and output dimensions.",
+          "proprietaryValue": "Editor output is selected through interactive creative choices."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Preview and validate Instagram 4:5 feed cropping.",
+          "competitorValue": "Resize and design Instagram content inside Adobe Express.",
+          "takeaway": "TextFaker should be faster for one-off crop checks."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Can process without uploading the source file.",
+          "competitorValue": "User uploads into Adobe's web tool.",
+          "takeaway": "Local processing is a meaningful differentiator."
+        },
+        {
+          "aspect": "Complexity",
+          "ourValue": "Small tool with upload, crop anchor, padding, and download.",
+          "competitorValue": "Full editor with many creative options.",
+          "takeaway": "Adobe Express is stronger for final creative production."
+        },
+        {
+          "aspect": "Output verification",
+          "ourValue": "Expose exact width, height, ratio, crop rectangle, and file size.",
+          "competitorValue": "Preset-driven output with editing controls.",
+          "takeaway": "TextFaker can make acceptance criteria visible."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "Photographers, social managers, and sellers checking crops quickly.",
+          "competitorValue": "Creators and teams building polished posts from templates.",
+          "takeaway": "Differentiate by precision and privacy."
+        },
+        {
+          "aspect": "Maintenance risk",
+          "ourValue": "Instagram dimensions must be kept current as platform behavior changes.",
+          "competitorValue": "Adobe maintains preset lists in its product.",
+          "takeaway": "Cite recent dimension sources and add tests around current targets."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Adobe Express ranks naturally for Instagram resizing and has explicit 4:5 guidance. A TextFaker alternative can compete only by being narrower: exact crop preview, no design account requirement, and unambiguous numeric output."
+          ],
+          "bullets": [
+            "Show 4:5 feed frame and optional square/grid preview.",
+            "Warn when a subject near the edge may be cropped by a centered crop.",
+            "Offer copyable output specs for handoff."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use object-fit style calculations in pure code: cover mode crops to 4:5, contain mode pads to 4:5. Tests should cover both modes and compare canvas dimensions exactly."
+          ],
+          "bullets": [
+            "Cover mode: crop source to 4:5 before scaling.",
+            "Contain mode: scale full image into 4:5 canvas with matte padding.",
+            "Validate no visual-taste decisions are required for pass/fail."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The photography community source shows people dislike losing composition to Instagram's vertical crop. The marketing community source shows newer grid dimensions add confusion beyond the final feed view."
+          ],
+          "bullets": [
+            "This supports showing both final post crop and grid-style thumbnail preview.",
+            "The tool should avoid promising exact Instagram UI behavior beyond documented or tested ratios."
+          ]
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "Search intent is likely practical and urgent: users want to know whether a photo will fit before posting. Page copy should use phrases like 4:5 Instagram crop preview, 1080 x 1350 preview, and Instagram feed crop checker."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-kapwing",
+      "primaryKeyword": "Open Source Alternatives to Kapwing",
+      "proprietaryName": "Kapwing",
+      "proprietaryUrl": "https://www.kapwing.com/explore/best-instagram-photo-size-maker",
+      "category": "Online Instagram photo and video resizing",
+      "proprietaryType": "Proprietary online media editor",
+      "shortDescription": "Preview Instagram's 4:5 feed crop for still images in the browser and export a verified result.",
+      "ourSummary": "TextFaker can deliver the image-only subset of the workflow with local processing and deterministic crop math.",
+      "proprietarySummary": "Kapwing offers templates and online editing for images, videos, and GIFs, including Instagram feed sizing and resizer frames.",
+      "bestForOurTool": "Users who only need a private, instant crop preview for one image.",
+      "bestForProprietaryTool": "Users resizing mixed media such as videos, GIFs, and social clips with timeline editing.",
+      "researchNotes": [
+        "Kapwing's Instagram size page says uploaded photos can be resized or cropped and discusses Instagram feed height ranges and grid layout changes.",
+        "Kapwing also has an Instagram video resizer, so it covers broader media workflows than this future TextFaker tool should attempt initially.",
+        "Community demand suggests users want crop predictability and may not need a full media editor."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Media scope",
+          "ourValue": "Still-image crop preview and image export.",
+          "proprietaryValue": "Images, videos, GIFs, templates, and online media editing."
+        },
+        {
+          "label": "Local workflow",
+          "ourValue": "Browser-based image processing can keep files local.",
+          "proprietaryValue": "Hosted editor workflow."
+        },
+        {
+          "label": "Instagram specifics",
+          "ourValue": "4:5 feed crop preview with exact numeric reporting.",
+          "proprietaryValue": "Instagram templates and broader resize presets."
+        },
+        {
+          "label": "Testing approach",
+          "ourValue": "Unit-test crop calculations and canvas output.",
+          "proprietaryValue": "Manual editor workflow plus service-side behavior."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Supported input",
+          "ourValue": "Browser-decodable still images such as JPG, PNG, WebP, AVIF, and GIF first frame if supported.",
+          "competitorValue": "Images, videos, and GIFs depending on Kapwing workflow.",
+          "takeaway": "Kapwing is better for video; TextFaker should stay excellent at image crops."
+        },
+        {
+          "aspect": "Crop preview",
+          "ourValue": "Central feature with safe overlay and loss metrics.",
+          "competitorValue": "Part of a larger editor/template flow.",
+          "takeaway": "TextFaker can be less distracting."
+        },
+        {
+          "aspect": "Export result",
+          "ourValue": "Verified 4:5 output with explicit MIME and dimensions.",
+          "competitorValue": "Exports media after online editing.",
+          "takeaway": "Verification is a TextFaker strength."
+        },
+        {
+          "aspect": "User friction",
+          "ourValue": "Single upload and immediate preview.",
+          "competitorValue": "Editor load, template selection, and export workflow.",
+          "takeaway": "One-task users may prefer the focused tool."
+        },
+        {
+          "aspect": "Creative controls",
+          "ourValue": "Anchor, crop, padding color, output format.",
+          "competitorValue": "Timeline, text, elements, captions, and effects depending on plan.",
+          "takeaway": "Kapwing remains broader."
+        },
+        {
+          "aspect": "Research risk",
+          "ourValue": "Must keep Instagram feed and grid assumptions labeled separately.",
+          "competitorValue": "Kapwing publishes its own guides and templates.",
+          "takeaway": "TextFaker should cite sources and expose assumptions in UI copy."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Kapwing is often recommended when users search for fitting full photos on Instagram without cropping. TextFaker can answer the same pain point with less editing overhead for still images."
+          ],
+          "bullets": [
+            "Detect if the image exceeds 4:5 height ratio.",
+            "Show what will be removed in cover crop mode.",
+            "Offer padding mode for users who refuse cropping."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use deterministic geometry instead of AI: calculate scale and offset for cover and contain modes, render canvas, and compare final canvas dimensions against the selected Instagram target."
+          ],
+          "bullets": [
+            "Default target: 1080 x 1350.",
+            "Also expose ratio-only mode for users who do not want resampling.",
+            "Use nearest metadata readouts, not subjective quality claims."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Users in photography discussions describe using white borders or square apps to avoid losing composition. That maps directly to a contain-with-padding option alongside crop preview."
+          ],
+          "bullets": [
+            "Include before/after crop-loss percentages.",
+            "Allow matte color selection with default white, black, and sampled blur-free color."
+          ]
+        },
+        {
+          "title": "Limits",
+          "paragraphs": [
+            "Do not overreach into video resizing in the first version. The requested tool name is specifically feed crop preview, and video support would create separate validation and encoding complexity."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-picsart",
+      "primaryKeyword": "Open Source Alternatives to Picsart",
+      "proprietaryName": "Picsart",
+      "proprietaryUrl": "https://picsart.com/resize-image/instagram/",
+      "category": "Instagram photo resizing and creator editing",
+      "proprietaryType": "Proprietary creative editing platform",
+      "shortDescription": "Check, preview, and export an Instagram 4:5 feed crop locally without opening a full AI editor.",
+      "ourSummary": "TextFaker can serve creators who want exact Instagram portrait dimensions and crop loss reporting with local browser processing.",
+      "proprietarySummary": "Picsart offers an Instagram photo resizer with presets for posts, stories, profile photos, custom dimensions, bulk resizing, backgrounds, and AI tools.",
+      "bestForOurTool": "Creators who need a quick privacy-preserving crop preview and deterministic 1080 x 1350 output.",
+      "bestForProprietaryTool": "Creators who want AI image extension, unblur, backgrounds, templates, bulk resizing, and social design assets.",
+      "researchNotes": [
+        "Picsart's official page lists Instagram Portrait Post as 1080 x 1350 pixels with a 4:5 ratio.",
+        "Picsart says resizing helps avoid unflattering cropping and supports background colors/textures to avoid losing the image.",
+        "This provides strong feature inspiration for TextFaker's crop-versus-padding toggle, while avoiding claims that TextFaker is open source."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Instagram target",
+          "ourValue": "One core 4:5 feed target with exact validation.",
+          "proprietaryValue": "Multiple Instagram targets and broader resize presets."
+        },
+        {
+          "label": "AI features",
+          "ourValue": "No AI required for deterministic crop preview.",
+          "proprietaryValue": "Includes AI editor, extender, and unblur options."
+        },
+        {
+          "label": "Bulk workflow",
+          "ourValue": "Could start single-image, with batch later if demand warrants.",
+          "proprietaryValue": "Advertises bulk resizing for multiple photos."
+        },
+        {
+          "label": "Output transparency",
+          "ourValue": "Show crop pixels removed from each side and final dimensions.",
+          "proprietaryValue": "Focuses on ease and creative enhancement."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Precision",
+          "ourValue": "Every preview is tied to explicit crop rectangle math.",
+          "competitorValue": "Preset and editor flow may hide exact crop-loss details.",
+          "takeaway": "TextFaker can own the measurement use case."
+        },
+        {
+          "aspect": "Visual enhancement",
+          "ourValue": "Limited to crop, padding, and export.",
+          "competitorValue": "AI enhancement and background tools.",
+          "takeaway": "Picsart is stronger for beautifying or redesigning images."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Can run locally in browser.",
+          "competitorValue": "Hosted upload/editor model according to the official upload flow.",
+          "takeaway": "Local processing is a clear alternative angle."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Fixture images can assert expected crop and padding outputs.",
+          "competitorValue": "Creative editor workflows are harder to evaluate automatically.",
+          "takeaway": "TextFaker should publish deterministic behavior in UI text."
+        },
+        {
+          "aspect": "Fit without crop",
+          "ourValue": "Contain mode with selected matte color or transparent PNG export where applicable.",
+          "competitorValue": "Background colors, textures, and other design options.",
+          "takeaway": "TextFaker can implement the practical subset."
+        },
+        {
+          "aspect": "Creator friction",
+          "ourValue": "No template search required.",
+          "competitorValue": "Full creator platform with more navigation.",
+          "takeaway": "Focused workflow helps users in a hurry."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Picsart's page mirrors the same intent: fit Instagram images without awkward cropping. A TextFaker page should target users who want the outcome but not the broader editor."
+          ],
+          "bullets": [
+            "Use Picsart-style known targets only as researched dimension references, not copied content.",
+            "Offer custom dimension mode only after the 4:5 preset is clear.",
+            "Make the preview immediately visible after upload."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Validation should create fixtures with known sizes: 1200 x 1800 portrait should crop to 1200 x 1500 before scaling, while 1600 x 900 landscape should pad or crop horizontally depending on mode."
+          ],
+          "bullets": [
+            "Show crop loss in pixels and percent of source area.",
+            "Show final 4:5 ratio as 0.8 width/height or 1.25 height/width.",
+            "Keep rounding deterministic, such as floor source crop dimensions then center."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Community feedback supports avoiding crop surprises. Users explicitly mention white frames and square apps as workarounds, which indicates a need for a simple fit-with-padding alternative."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Scope",
+          "paragraphs": [
+            "This page should not make subjective promises like more beautiful posts. It should promise measurable fit, predictable crop, and local handling."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-fotor",
+      "primaryKeyword": "Open Source Alternatives to Fotor",
+      "proprietaryName": "Fotor",
+      "proprietaryUrl": "https://www.fotor.com/features/resize.html",
+      "category": "Online image resizing and social image fitting",
+      "proprietaryType": "Proprietary cloud photo editor",
+      "shortDescription": "Preview and generate Instagram 4:5 crops with measurable local validation and no aesthetic judgment.",
+      "ourSummary": "TextFaker can provide a simpler open-source-powered path for exact 4:5 crop preview and local export.",
+      "proprietarySummary": "Fotor offers cloud image resizing, batch processing, social platform presets, HEIC/WebP support, subject scale controls, and broader photo editing.",
+      "bestForOurTool": "Users checking one image's Instagram feed crop with precise output dimensions.",
+      "bestForProprietaryTool": "Users who need batch resize, broad social presets, cloud editing, and additional photo tools.",
+      "researchNotes": [
+        "Fotor lists Instagram portrait posts as 1080 x 1350 pixels at 4:5 and describes an image scale slider to fit subjects without cropping important details.",
+        "Fotor supports multiple image formats and batch resizing; TextFaker should start narrower and validate exact output geometry.",
+        "Fotor is proprietary software, while the TextFaker concept should be described as browser-based and open-source-powered."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Batch handling",
+          "ourValue": "Best initial fit is single-image deterministic preview.",
+          "proprietaryValue": "Advertises resizing up to 50 images in batch."
+        },
+        {
+          "label": "Subject fitting",
+          "ourValue": "Manual anchor controls and crop-loss metrics.",
+          "proprietaryValue": "Image scale slider and cloud-based resize workflow."
+        },
+        {
+          "label": "Format scope",
+          "ourValue": "Use browser-decodable formats and report unsupported inputs clearly.",
+          "proprietaryValue": "Lists JPG, JPEG, PNG, HEIF, HEIC, and WebP."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Source can stay local in the browser.",
+          "proprietaryValue": "Cloud-based processing is described on the official page."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core task",
+          "ourValue": "Instagram 4:5 feed crop preview only.",
+          "competitorValue": "General image resizer for many platforms and print/web uses.",
+          "takeaway": "TextFaker can be clearer for one social workflow."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Exact output dimensions and crop rectangle are visible and testable.",
+          "competitorValue": "Focuses on quality, speed, and platform presets.",
+          "takeaway": "Measurement-first UX is distinct."
+        },
+        {
+          "aspect": "Batch resizing",
+          "ourValue": "Could be a future enhancement after single-image quality is stable.",
+          "competitorValue": "Strong batch positioning.",
+          "takeaway": "Do not compete on batch in version one."
+        },
+        {
+          "aspect": "Cloud dependency",
+          "ourValue": "No server upload needed for supported images.",
+          "competitorValue": "Cloud-based processing is part of the product messaging.",
+          "takeaway": "Privacy-conscious creators may prefer local."
+        },
+        {
+          "aspect": "HEIC support",
+          "ourValue": "Possible via browser decode or optional library, with deterministic unsupported-state fallback.",
+          "competitorValue": "Officially lists HEIC/HEIF among supported formats.",
+          "takeaway": "HEIC support matters for phone photos but needs testing."
+        },
+        {
+          "aspect": "Quality claims",
+          "ourValue": "Avoid subjective quality claims; show file size, dimensions, and mode.",
+          "competitorValue": "Uses quality-focused marketing language.",
+          "takeaway": "TextFaker can stay factual."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Fotor is a broad image resizer with explicit Instagram dimensions. A TextFaker tool can satisfy the same 4:5 target for users who do not want cloud batch processing or a full editor."
+          ],
+          "bullets": [
+            "Show fit and crop choices side by side.",
+            "Include warnings for low-resolution inputs below 1080 x 1350.",
+            "Provide a download only after output validation passes."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Build reusable crop geometry helpers that take source width, source height, target ratio, mode, and anchor. Unit tests can compare expected crop boxes for common source ratios."
+          ],
+          "bullets": [
+            "Center crop formula: if source ratio is wider than 4:5, crop width; if taller, crop height.",
+            "Contain formula: scale full source to fit within target, then fill remaining bands.",
+            "Expose rounded integer dimensions to avoid subpixel ambiguity."
+          ]
+        },
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "People shooting phone photos or camera portraits often discover the problem late, inside Instagram. This tool should make the crop visible before the user opens Instagram."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "Emphasize exact phrases around 1080 x 1350, 4:5 crop preview, and Instagram portrait post checker. The value is factual preview, not design inspiration."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-pixelcut",
+      "primaryKeyword": "Open Source Alternatives to Pixelcut",
+      "proprietaryName": "Pixelcut",
+      "proprietaryUrl": "https://www.pixelcut.ai/resize-image",
+      "category": "AI image resizing and social media crop fitting",
+      "proprietaryType": "Proprietary AI photo editor",
+      "shortDescription": "Use deterministic browser crop and padding logic to preview Instagram's 4:5 feed frame without AI expansion.",
+      "ourSummary": "TextFaker can be a lightweight, local, open-source-powered alternative for users who only need crop preview and exact 4:5 export.",
+      "proprietarySummary": "Pixelcut offers an AI image resizer with social media presets, cropping, quick edits, and AI-driven marketing-image workflows.",
+      "bestForOurTool": "Users who want predictable crop math and privacy for an existing photo.",
+      "bestForProprietaryTool": "Sellers and marketers who want AI expansion, product-image editing, and broader creative automation.",
+      "researchNotes": [
+        "Pixelcut's official page describes custom dimensions, preset sizes, crop image online, and social media resizing from Instagram to YouTube.",
+        "The requested tool should not use AI to guess missing image content; deterministic crop and padding are easier to validate.",
+        "Community discussions show users often prefer borders or manual framing over losing composition."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "AI dependence",
+          "ourValue": "No AI required; crop math is deterministic.",
+          "proprietaryValue": "AI image resizer and broader AI editor positioning."
+        },
+        {
+          "label": "Use case",
+          "ourValue": "Instagram 4:5 feed crop preview for a selected image.",
+          "proprietaryValue": "Marketing and social media image resizing across many platforms."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Pass/fail can be based on ratio, dimensions, crop bounds, and Blob metadata.",
+          "proprietaryValue": "Quality is framed around fast and good-looking AI results."
+        },
+        {
+          "label": "Privacy posture",
+          "ourValue": "Browser-local implementation can avoid upload.",
+          "proprietaryValue": "Hosted upload workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Determinism",
+          "ourValue": "Every output is explainable from source dimensions and chosen anchor.",
+          "competitorValue": "AI features may alter or extend the image in less predictable ways.",
+          "takeaway": "TextFaker is better for measurable QA."
+        },
+        {
+          "aspect": "Creative automation",
+          "ourValue": "Minimal automation beyond fit modes.",
+          "competitorValue": "AI editor and marketing-oriented tools.",
+          "takeaway": "Pixelcut is broader for product marketing."
+        },
+        {
+          "aspect": "Instagram specificity",
+          "ourValue": "4:5 feed frame is the central UI.",
+          "competitorValue": "Social media resizing is one part of the product.",
+          "takeaway": "Specificity can improve conversion for exact searches."
+        },
+        {
+          "aspect": "Output modes",
+          "ourValue": "Crop, contain with padding, maybe no-upscale mode.",
+          "competitorValue": "Resize, crop, and AI-assisted image edits.",
+          "takeaway": "TextFaker should keep controls small and testable."
+        },
+        {
+          "aspect": "User trust",
+          "ourValue": "Report what changed: pixels cropped, pixels padded, final file size.",
+          "competitorValue": "Marketing copy emphasizes quality and ease.",
+          "takeaway": "Measurement can build trust."
+        },
+        {
+          "aspect": "Supported users",
+          "ourValue": "Photographers and creators checking composition before posting.",
+          "competitorValue": "Creators, e-commerce sellers, and marketers producing assets.",
+          "takeaway": "There is overlap, but the job-to-be-done is narrower."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Pixelcut appears in the same social-media resizing category, especially for AI-assisted creators. TextFaker should differentiate by being exact and local, not by trying to out-AI a photo editor."
+          ],
+          "bullets": [
+            "No generative fill required.",
+            "Offer transparent crop-loss reporting.",
+            "Keep original image preview available next to 4:5 preview."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A testable output pipeline can use HTMLImageElement or createImageBitmap, drawImage with calculated source rectangles, then canvas.toBlob. Validate dimensions and MIME after decoding the output Blob again."
+          ],
+          "bullets": [
+            "Reject or warn for zero-byte files and decode failures.",
+            "Use deterministic rounding for source rectangles.",
+            "Provide no-upscale warnings for low-resolution originals."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The community demand is about control over what gets cropped. A deterministic tool solves that more directly than an AI expansion workflow for users who do not want generated pixels."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Boundary",
+          "paragraphs": [
+            "Avoid adding background removal, object removal, or AI expansion to this tool. Those are separate future tools with separate validation needs."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-befunky",
+      "primaryKeyword": "Open Source Alternatives to BeFunky",
+      "proprietaryName": "BeFunky",
+      "proprietaryUrl": "https://www.befunky.com/features/resize-image/",
+      "category": "Online photo resizing and social image editor",
+      "proprietaryType": "Proprietary online photo editor and design platform",
+      "shortDescription": "Locally preview the 4:5 Instagram feed crop, quantify crop loss, and download a verified image.",
+      "ourSummary": "TextFaker can provide a focused crop checker built on browser canvas and open standards.",
+      "proprietarySummary": "BeFunky provides an online image resizer and photo editor for social media, websites, print, and broader graphic design workflows.",
+      "bestForOurTool": "Users who want exact Instagram feed crop prediction without a full photo editing suite.",
+      "bestForProprietaryTool": "Users who want a general photo editor, templates, batch tools, and multi-platform image preparation.",
+      "researchNotes": [
+        "BeFunky's official resizer page says adjusting photos for every online platform is tricky and supports social media resizing with exact dimensions.",
+        "BeFunky has broader photo-editing and design workflows; TextFaker should be positioned as a targeted open-source-powered crop preview.",
+        "The user problem from public discussions is practical: avoid important content being cropped or occluded."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Workflow scope",
+          "ourValue": "Single-purpose Instagram 4:5 preview and export.",
+          "proprietaryValue": "Photo editor, image resizer, and design platform."
+        },
+        {
+          "label": "Input handling",
+          "ourValue": "Local browser file selection with clear unsupported states.",
+          "proprietaryValue": "Online editor workflow."
+        },
+        {
+          "label": "Output reporting",
+          "ourValue": "Dimensions, ratio, crop offsets, padding, and file size.",
+          "proprietaryValue": "Resize-oriented UI with broader editing context."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Fixture-based crop and output assertions.",
+          "proprietaryValue": "Manual design/editor workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Simplicity",
+          "ourValue": "Upload, choose crop/pad, preview, download.",
+          "competitorValue": "General editor with many available tools.",
+          "takeaway": "TextFaker is easier for a narrow task."
+        },
+        {
+          "aspect": "Social media breadth",
+          "ourValue": "Instagram 4:5 feed crop first.",
+          "competitorValue": "Social media, Shopify, website, print, and more.",
+          "takeaway": "BeFunky is stronger for multi-use resizing."
+        },
+        {
+          "aspect": "Precision",
+          "ourValue": "Exact crop calculations are visible.",
+          "competitorValue": "Exact dimensions are supported but not the sole product focus.",
+          "takeaway": "TextFaker can lead with inspectability."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload needed if implemented locally.",
+          "competitorValue": "Hosted online editor experience.",
+          "takeaway": "Local processing helps sensitive drafts and unpublished campaign assets."
+        },
+        {
+          "aspect": "Design ability",
+          "ourValue": "No template or graphic design surface.",
+          "competitorValue": "Design templates and editor ecosystem.",
+          "takeaway": "Keep TextFaker focused to avoid duplicating a suite."
+        },
+        {
+          "aspect": "Future expansion",
+          "ourValue": "Can later add batch mode or grid preview as separate controls.",
+          "competitorValue": "Already offers many editor features.",
+          "takeaway": "Ship the measurable core first."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "BeFunky speaks to the same pain that each platform has different size requirements. TextFaker's narrower promise is useful when the platform is known and the question is only whether Instagram's 4:5 feed crop will preserve the subject."
+          ],
+          "bullets": [
+            "Display platform target as 4:5 and 1080 x 1350.",
+            "Show original ratio and orientation.",
+            "Show output quality and file size controls only if needed."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Tests should separate geometry from rendering. Unit-test crop rectangles in pure functions, then integration-test canvas export with a small generated image."
+          ],
+          "bullets": [
+            "Use generated striped test images to detect wrong crop side.",
+            "Verify output aspect ratio equals 0.8 width divided by height.",
+            "Warn when requested export requires upscaling."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Creators in public threads describe border workarounds and manual crop practice. That supports a UI that previews both cover-crop and fit-with-padding modes."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Messaging",
+          "paragraphs": [
+            "Avoid saying TextFaker is an open-source app unless project licensing is proven. Say browser-based and open-source-powered when explaining the alternative."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-pixlr",
+      "primaryKeyword": "Open Source Alternatives to Pixlr",
+      "proprietaryName": "Pixlr",
+      "proprietaryUrl": "https://pixlr.com/tools/smart-resize/",
+      "category": "AI image resize and browser photo editing",
+      "proprietaryType": "Proprietary online AI photo editor",
+      "shortDescription": "A local, deterministic 4:5 Instagram crop preview for creators who do not need a full AI editor.",
+      "ourSummary": "TextFaker can focus on transparent crop geometry and browser-local export instead of AI-driven resizing.",
+      "proprietarySummary": "Pixlr Smart Resize offers online AI resizing, social media presets, fit/fill behavior, multiple export formats, and wider Pixlr editing tools.",
+      "bestForOurTool": "Users who need exact Instagram 4:5 crop math, safe overlays, and local handling.",
+      "bestForProprietaryTool": "Users who want AI resizing, broader image editing, and many platform presets in one product.",
+      "researchNotes": [
+        "Pixlr's official smart resize page says it offers preset dimensions for social media platforms including Instagram posts and fit/fill features.",
+        "Pixlr also lists export formats such as JPG, PNG, WebP, PDF, and PXZ; TextFaker should keep export choices simpler.",
+        "The community problem is confusion around ratios and grid behavior, which deterministic overlays can address."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Fit/fill model",
+          "ourValue": "Explicit cover crop and contain padding calculations.",
+          "proprietaryValue": "Advanced Fit and Fill features in an AI image resizer."
+        },
+        {
+          "label": "Editor depth",
+          "ourValue": "No full editing canvas beyond crop preview.",
+          "proprietaryValue": "Part of Pixlr's editor and AI tool suite."
+        },
+        {
+          "label": "Local processing",
+          "ourValue": "Can run fully in browser for supported images.",
+          "proprietaryValue": "Cloud-based online tool according to the official page."
+        },
+        {
+          "label": "Export set",
+          "ourValue": "Likely PNG/JPG/WebP depending on browser support.",
+          "proprietaryValue": "Lists JPG, PNG, WebP, PDF, and PXZ exports."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Predictability",
+          "ourValue": "Formula-based crop/pad preview with visible numbers.",
+          "competitorValue": "AI-assisted resizing with broader automatic behavior.",
+          "takeaway": "TextFaker is better for exact preflight checks."
+        },
+        {
+          "aspect": "Platform presets",
+          "ourValue": "Instagram feed 4:5 preset as the primary target.",
+          "competitorValue": "Many social, print, and site presets.",
+          "takeaway": "Pixlr is broader."
+        },
+        {
+          "aspect": "User learning curve",
+          "ourValue": "Small set of controls tailored to one ratio.",
+          "competitorValue": "More tools and options across Pixlr products.",
+          "takeaway": "Focused UX can be faster."
+        },
+        {
+          "aspect": "Validation path",
+          "ourValue": "Automated tests compare expected crop boxes and exported dimensions.",
+          "competitorValue": "AI/editor workflows depend on interactive choices.",
+          "takeaway": "TextFaker can offer deterministic reliability."
+        },
+        {
+          "aspect": "Quality controls",
+          "ourValue": "Use explicit quality slider only for JPEG/WebP exports.",
+          "competitorValue": "Quality sliders and AI preservation messaging.",
+          "takeaway": "Expose quality only where it affects file generation."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload for local implementation.",
+          "competitorValue": "Online hosted workflow.",
+          "takeaway": "Privacy is a differentiator for unreleased campaign images."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Pixlr appears for users who want quick online social media resizing with fit/fill behavior. TextFaker can compete by translating fit/fill into transparent, testable crop math for Instagram's 4:5 feed."
+          ],
+          "bullets": [
+            "Label modes as Crop to fill and Pad to fit.",
+            "Show which source edges are removed or padded.",
+            "Provide a small profile-grid preview only if assumptions are clearly labeled."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a pure geometry layer and a rendering layer. The pure layer returns target dimensions, source rectangle, destination rectangle, crop percentages, and warnings."
+          ],
+          "bullets": [
+            "Snapshot-test geometry outputs.",
+            "Decode exported Blob to verify actual pixel dimensions.",
+            "Run accessibility checks on overlay controls and sliders."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public discussions show that users struggle because different Instagram surfaces can crop differently. A measured preview can reduce that trial-and-error loop."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Limits",
+          "paragraphs": [
+            "Avoid adding automatic subject detection in the first release. It introduces subjective failures and requires different validation than exact geometry."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-picmonkey",
+      "primaryKeyword": "Open Source Alternatives to PicMonkey",
+      "proprietaryName": "PicMonkey",
+      "proprietaryUrl": "https://www.picmonkey.com/photo-editor/resize-image",
+      "category": "Photo resizing, cropping, and social design",
+      "proprietaryType": "Proprietary photo editor and design tool",
+      "shortDescription": "Preview and export a measured Instagram 4:5 crop locally without a subscription-style design workflow.",
+      "ourSummary": "TextFaker can provide the crop-and-resize subset as a fast browser utility with deterministic validation.",
+      "proprietarySummary": "PicMonkey offers online crop and resize tools for photos, videos, social posts, and design projects, with a broader editor and trial flow.",
+      "bestForOurTool": "Users who only need one photo checked for Instagram feed crop and output dimensions.",
+      "bestForProprietaryTool": "Users who want a photo editor with social templates, design projects, video support, and additional editing tools.",
+      "researchNotes": [
+        "PicMonkey's official resizer page distinguishes crop from resize and says it supports social posts, photos, videos, and design projects.",
+        "The page describes a free account/trial flow; TextFaker can offer a lower-friction local utility for this single job.",
+        "Community feedback shows the need is practical previewing and preserving composition, not necessarily broader editing."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Tool breadth",
+          "ourValue": "Focused image crop preview.",
+          "proprietaryValue": "Photo editor with crop, resize, social posts, videos, and design projects."
+        },
+        {
+          "label": "Account friction",
+          "ourValue": "Can be implemented without account state.",
+          "proprietaryValue": "Official page references signing up and a trial."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Crop rectangle and output can be checked programmatically.",
+          "proprietaryValue": "Interactive editor result."
+        },
+        {
+          "label": "Video support",
+          "ourValue": "Not in initial scope.",
+          "proprietaryValue": "PicMonkey page includes photo and video language."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Task focus",
+          "ourValue": "Instagram 4:5 crop preview and export.",
+          "competitorValue": "General crop and resize inside a creative editor.",
+          "takeaway": "TextFaker is narrower by design."
+        },
+        {
+          "aspect": "User flow",
+          "ourValue": "Upload image, inspect preview, download if needed.",
+          "competitorValue": "Sign-up/trial and editor workflow may be involved.",
+          "takeaway": "Fewer steps matter for quick checks."
+        },
+        {
+          "aspect": "Output detail",
+          "ourValue": "Shows exact crop offsets and dimensions.",
+          "competitorValue": "Focuses on resizing and cropping tools broadly.",
+          "takeaway": "TextFaker should expose more preflight data."
+        },
+        {
+          "aspect": "Creative tools",
+          "ourValue": "Minimal, non-aesthetic controls.",
+          "competitorValue": "Broader editing and design options.",
+          "takeaway": "PicMonkey is better for final creative polish."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Source file can stay in-browser.",
+          "competitorValue": "Online editor upload model.",
+          "takeaway": "Local handling is a useful alternative."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can be tested with generated fixture images and expected crop results.",
+          "competitorValue": "Interactive editor workflows are less suited to deterministic tests.",
+          "takeaway": "This aligns with TextFaker's validation-focused tool pattern."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "PicMonkey is a familiar crop-and-resize editor. Searchers who only need to know whether Instagram will cut off a portrait can be served by a smaller, direct tool."
+          ],
+          "bullets": [
+            "Show center crop and custom anchor preview.",
+            "Let users compare crop versus padding in one view.",
+            "Add copyable result summary for content teams."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Because the tool's pass/fail criteria are numeric, avoid face detection or quality scoring in version one. Deterministic dimensions and crop bounds should be the test contract."
+          ],
+          "bullets": [
+            "Generated 800 x 1200 fixture should produce a 800 x 1000 centered 4:5 source crop in cover mode.",
+            "Generated 1600 x 900 fixture should show large side crop in cover mode or top/bottom padding in contain mode.",
+            "Output filename can append instagram-4x5 or instagram-1080x1350."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public user discussions mention square frames, white borders, and manual crop practice, all of which are direct alternatives to automatic crop loss."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Boundary",
+          "paragraphs": [
+            "Position as an alternative workflow to proprietary software, not a complete PicMonkey clone. This is important for accuracy and user expectation."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-vistacreate",
+      "primaryKeyword": "Open Source Alternatives to VistaCreate",
+      "proprietaryName": "VistaCreate",
+      "proprietaryUrl": "https://create.vista.com/features/resize-design/",
+      "category": "Social design resizing and Instagram post preparation",
+      "proprietaryType": "Proprietary online design platform",
+      "shortDescription": "Use local browser crop math to preview Instagram's 4:5 feed frame before exporting an image.",
+      "ourSummary": "TextFaker can offer a precise crop-preview utility for users who do not need VistaCreate templates or scheduling-oriented design workflows.",
+      "proprietarySummary": "VistaCreate provides design resizing, Instagram post creation, templates, and support for switching designs between formats.",
+      "bestForOurTool": "Users who have an existing image and need to check or export a 4:5 feed-safe version quickly.",
+      "bestForProprietaryTool": "Users creating new social designs from templates or resizing a design system across multiple formats.",
+      "researchNotes": [
+        "VistaCreate's official and support pages describe resizing designs and choosing Instagram post formats.",
+        "VistaCreate is a design platform, while the requested TextFaker tool is better scoped as a local preflight and crop export utility.",
+        "Public feedback around Instagram grid and feed changes supports the need for a crop checker before publishing."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Design workflow",
+          "ourValue": "Existing-image crop preview.",
+          "proprietaryValue": "Template-based design creation and resizing."
+        },
+        {
+          "label": "Instagram use",
+          "ourValue": "4:5 feed crop target and optional grid preview.",
+          "proprietaryValue": "Instagram post formats and design resizing."
+        },
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local image canvas.",
+          "proprietaryValue": "Hosted design editor."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Exact output dimensions and crop bounds.",
+          "proprietaryValue": "Visual editor output selected by user."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Starting point",
+          "ourValue": "User starts with a photo file to inspect.",
+          "competitorValue": "User may start with a design template or existing design.",
+          "takeaway": "TextFaker suits pre-existing photos."
+        },
+        {
+          "aspect": "Platform breadth",
+          "ourValue": "Instagram 4:5 feed crop only.",
+          "competitorValue": "Multiple design formats and social outputs.",
+          "takeaway": "VistaCreate is broader for campaigns."
+        },
+        {
+          "aspect": "Local privacy",
+          "ourValue": "Can keep draft photos local.",
+          "competitorValue": "Cloud editor workflow.",
+          "takeaway": "Useful for unpublished content."
+        },
+        {
+          "aspect": "Crop transparency",
+          "ourValue": "Shows exactly what gets cut from each side.",
+          "competitorValue": "Resize design flow focuses on format switching.",
+          "takeaway": "TextFaker can be more diagnostic."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Fixture-driven validation is straightforward.",
+          "competitorValue": "Template editor states are not the same as deterministic crop utilities.",
+          "takeaway": "Align with TextFaker tool quality requirements."
+        },
+        {
+          "aspect": "Export modes",
+          "ourValue": "Cropped 4:5 image, padded 4:5 image, or preview-only summary.",
+          "competitorValue": "Design export from a creative platform.",
+          "takeaway": "TextFaker should avoid becoming a template editor."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "VistaCreate competes for social content preparation, but many users are not designing a post from scratch. They just want to know whether an existing photo will survive Instagram's crop."
+          ],
+          "bullets": [
+            "Prioritize drag-and-drop upload over template selection.",
+            "Show 4:5 crop and current source ratio immediately.",
+            "Add a profile-grid warning section if implementation includes grid preview."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Keep profile-grid preview separate from the 4:5 feed crop because Instagram behavior can change and may vary by surface. The deterministic core should remain the 4:5 feed output."
+          ],
+          "bullets": [
+            "Calculate feed crop first.",
+            "Calculate optional thumbnail overlay as a separate non-export preview.",
+            "Label assumptions and provide exact pixel dimensions."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "A Reddit marketing user described wanting a nice-looking grid and normal-looking opened posts at the same time. That is a clear use case for showing multiple preview frames before posting."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Use language such as browser-based alternative workflow and open-source-powered crop logic. Do not say TextFaker is an open-source alternative product unless source licensing is proven."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-4-5-feed-crop-preview-open-source-alternatives-to-instasize",
+      "primaryKeyword": "Open Source Alternatives to Instasize",
+      "proprietaryName": "Instasize",
+      "proprietaryUrl": "https://instasize.com/",
+      "category": "Mobile-first photo resizing and social image fitting",
+      "proprietaryType": "Proprietary AI photo editor and mobile app",
+      "shortDescription": "Preview Instagram 4:5 feed crop locally and export a measured crop or padded version without installing an app.",
+      "ourSummary": "TextFaker can provide a browser-based 4:5 crop checker for creators who need quick, exact social sizing on desktop or mobile browsers.",
+      "proprietarySummary": "Instasize offers image resizing, AI photo editing, AI expansion, background removal, mobile apps, and social-media sizing for creators.",
+      "bestForOurTool": "Users who want a no-install crop preview with exact dimensions, crop loss metrics, and local handling.",
+      "bestForProprietaryTool": "Mobile creators who want an app with AI expansion, collages, background tools, and broader editing features.",
+      "researchNotes": [
+        "Instasize's official page describes image resizing, AI image expand to avoid cropping, and user testimonials about exact social media sizes and fitting photos for Instagram.",
+        "Instasize has strong app-oriented creator demand signals, but TextFaker should avoid AI expansion and focus on deterministic crop and padding.",
+        "Community discussions support the need for fit-with-padding because users dislike Instagram cropping their composition."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Installation",
+          "ourValue": "Browser tool, no app install required.",
+          "proprietaryValue": "Web presence plus App Store and Google Play apps."
+        },
+        {
+          "label": "AI expansion",
+          "ourValue": "Optional padding without generated content.",
+          "proprietaryValue": "AI image expand and broader AI photo editor."
+        },
+        {
+          "label": "Exact sizing",
+          "ourValue": "Expose 1080 x 1350 and 4:5 validation directly.",
+          "proprietaryValue": "Creator app marketed around social media picture sizes."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser processing for supported images.",
+          "proprietaryValue": "App or hosted editor workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Fit strategy",
+          "ourValue": "Crop to fill or pad to fit, both deterministic.",
+          "competitorValue": "Resize and AI expand to include more image content.",
+          "takeaway": "TextFaker is better when generated pixels are unwanted."
+        },
+        {
+          "aspect": "Device workflow",
+          "ourValue": "Works wherever the browser supports image decoding and canvas export.",
+          "competitorValue": "Strong mobile app workflow.",
+          "takeaway": "Instasize may be better for app-native editing."
+        },
+        {
+          "aspect": "Output proof",
+          "ourValue": "Final dimensions, file type, file size, ratio, and crop loss are shown.",
+          "competitorValue": "User-facing creator testimonials emphasize exact social sizes.",
+          "takeaway": "TextFaker should make exactness machine-verifiable."
+        },
+        {
+          "aspect": "Creative scope",
+          "ourValue": "No collages, filters, or background removal.",
+          "competitorValue": "AI editor, collages, and background tools.",
+          "takeaway": "Keep scope narrow for reliability."
+        },
+        {
+          "aspect": "User friction",
+          "ourValue": "One-off crop check without account or install if built that way.",
+          "competitorValue": "App ecosystem and editor features.",
+          "takeaway": "TextFaker can serve quick preflight intent."
+        },
+        {
+          "aspect": "Community alignment",
+          "ourValue": "Supports border/padding workaround mentioned by users.",
+          "competitorValue": "Offers fit and expansion workflows in a broader app.",
+          "takeaway": "Both address crop anxiety; TextFaker should be clearer and simpler."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "Instasize is strongly associated with making photos fit Instagram. A browser-based TextFaker tool can attract users who want the same confidence without installing an app or using AI expansion."
+          ],
+          "bullets": [
+            "Default to 4:5 feed preview.",
+            "Offer padding to preserve the whole photo.",
+            "Show downloadable result only after exact validation."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For no-install mobile usefulness, keep the UI responsive and avoid heavy dependencies. The core crop algorithm should be small enough to test independently of the page."
+          ],
+          "bullets": [
+            "Use createImageBitmap where available with fallback to Image.",
+            "Limit memory by downscaling previews separately from final export.",
+            "Report when browser output format support is missing."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Instasize's own testimonials mention exact social media picture sizes and fitting photos for Instagram. Independent Reddit threads also show users manually framing or padding images to avoid crop loss."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Instagram feed and grid display behavior can change. Keep dimensions data centralized in the shared tools registry and test the 4:5 output contract independently from any optional grid preview."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ]
+}

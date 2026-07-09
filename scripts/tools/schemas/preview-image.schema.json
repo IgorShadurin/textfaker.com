@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "toolName",
+    "slug",
+    "previewImage",
+    "generationPrompt",
+    "humanUseScenario",
+    "optimizationRequirements",
+    "seoNotes",
+    "sources"
+  ],
+  "properties": {
+    "toolName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "previewImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt", "width", "height", "sourcePrompt"],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/tools/[a-z0-9-]+-preview\\.webp$"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 800,
+          "maximum": 1000
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 800,
+          "maximum": 1000
+        },
+        "sourcePrompt": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "generationPrompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "humanUseScenario": {
+      "type": "string",
+      "minLength": 1
+    },
+    "optimizationRequirements": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "seoNotes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "url", "notes"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://.+"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

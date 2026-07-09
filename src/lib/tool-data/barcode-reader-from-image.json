@@ -1,0 +1,114 @@
+{
+  "slug": "barcode-reader-from-image",
+  "name": "Barcode Reader from Image",
+  "title": "Barcode Reader from Image Online",
+  "description": "Barcode Reader from Image scans selected pictures in your browser to decode UPC, EAN, Code 128, Code 39, ITF, Codabar, and other supported barcode values without uploading the file.",
+  "keywords": [
+    "barcode reader from image",
+    "barcode scanner from image",
+    "online barcode reader",
+    "barcode decoder from image",
+    "read barcode from picture",
+    "UPC reader from image",
+    "EAN barcode reader online",
+    "Code 128 decoder from image",
+    "barcode image scanner",
+    "browser barcode decoder"
+  ],
+  "cardDescription": "Read UPC, EAN, Code 128, Code 39, ITF, Codabar, and supported 2D barcode values from a selected image locally in your browser.",
+  "intro": [
+    "Barcode Reader from Image scans a selected picture, screenshot, product label, shipping label, or inventory tag and returns decoded barcode values in your browser.",
+    "Use this barcode scanner from image files as an online barcode reader and barcode decoder from image workflow for UPC, EAN, Code 128, Code 39, ITF, Codabar, and other supported formats."
+  ],
+  "previewImage": {
+    "src": "/tools/barcode-reader-from-image-preview.webp",
+    "alt": "Barcode Reader from Image preview showing a product barcode decoded from a picture",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural.\nAsset type: compact square website tool preview image.\nPrimary request: a realistic 1:1 photo of a person using Barcode Reader from Image to decode a barcode from a product label photo.\nScene/backdrop: practical retail or stockroom desk with a packaged item, printed shipping label, phone photo thumbnail, and concise decoded barcode result card.\nSubject: human hands holding or reviewing a label image with visible barcode scan cues and a copy-ready result panel.\nStyle/medium: high-quality editorial lifestyle photography, natural, trustworthy.\nComposition/framing: square crop, tool/result visible, enough calm negative space, no oversized hero treatment.\nLighting/mood: soft natural light, practical and useful.\nColor palette: neutral UI-friendly colors with restrained green and black barcode accents.\nConstraints: no logos, no watermark, no readable brand names, no exact product identifiers, no fake exact UI text except generic barcode/result cues.\nAvoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs, every image looking like a person typing at a computer."
+  },
+  "helperTitle": "Read Barcodes from Image Files",
+  "helperSections": [
+    {
+      "title": "What this barcode reader scans",
+      "paragraphs": [
+        "The tool reads barcode symbols from browser-decodable image pixels, not file metadata. It is intended for product photos, packaging labels, warehouse tags, shipping labels, screenshots, and scanned documents where the barcode itself is visible.",
+        "The implementation tries the browser Barcode Detection API when available and falls back to ZXing for common 1D and selected 2D formats. Result rows show the decoded value, detected format, decoder source, confidence when a browser provides it, and check-digit status where that applies."
+      ],
+      "bullets": [
+        "Primary 1D targets include EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF, and Codabar.",
+        "QR Code, Data Matrix, PDF417, Aztec, and Code 93 may appear when the current browser or ZXing decoder supports them.",
+        "The copy icon in the success card copies every visible result as labeled lines.",
+        "A successful tool use is counted only after at least one barcode is decoded."
+      ]
+    },
+    {
+      "title": "How to get a better decode",
+      "paragraphs": [
+        "Barcode readers need enough clean contrast and bar width detail to separate black and white modules. Blurry photos, glare, curved packaging, heavy perspective, cropped quiet zones, or very small barcodes can prevent a reliable read.",
+        "If no barcode is found, use a sharper original, crop closer to the symbol while leaving the white border around it, straighten the label, or improve lighting. For long linear barcodes, keep the full width of the code visible."
+      ],
+      "bullets": [
+        "Use a full-resolution image instead of a compressed chat preview.",
+        "Avoid photos with reflections across the bars.",
+        "Leave some white margin around UPC, EAN, Code 128, Code 39, ITF, and Codabar symbols.",
+        "Try a crop around one barcode when a picture contains many labels or dense packaging."
+      ]
+    },
+    {
+      "title": "Privacy and result limits",
+      "paragraphs": [
+        "Selected images are decoded in the browser. The tool does not add upload endpoints or send the barcode image to a server for recognition.",
+        "A decoded barcode value is only the encoded text or number. It is not a product database lookup, price lookup, shipment status check, ownership check, or inventory system query."
+      ],
+      "bullets": [
+        "No barcode found, unsupported file errors, and image decode failures do not consume a tool use.",
+        "The page does not automatically open decoded URLs or external systems.",
+        "Treat internal shipping labels, badges, access tags, and inventory barcodes as sensitive.",
+        "Copy results only into systems where the code is expected and authorized."
+      ]
+    },
+    {
+      "title": "Supported image and format notes",
+      "paragraphs": [
+        "The upload accepts JPG, PNG, WebP, GIF, BMP, and AVIF images that the current browser can decode. Animated images are treated as browser-rendered image input, not as frame-by-frame video scans.",
+        "Native browser barcode support varies, so the page combines it with ZXing where possible. If a format is uncommon, damaged, very dense, or outside the configured decoder set, the image may load normally but still produce no barcode result."
+      ],
+      "bullets": [
+        "UPC-A, UPC-E, EAN-13, and EAN-8 results include a check-digit annotation.",
+        "Most browser and ZXing image paths do not report confidence, so confidence is shown only when available.",
+        "Very large images are rejected before pixel scanning to avoid unreliable canvas memory use.",
+        "Use the QR Code Decoder from Image when you specifically want QR payload classification and URL safety hints."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN Barcode Detection API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Barcode_Detection_API",
+      "description": "Browser API reference for detecting linear and two-dimensional barcodes in images, including supported format names and browser availability notes."
+    },
+    {
+      "label": "ZXing JS browser repository",
+      "url": "https://github.com/zxing-js/browser",
+      "description": "Official ZXing JS browser layer used for client-side barcode decoding workflows."
+    },
+    {
+      "label": "ZXing JS library repository",
+      "url": "https://github.com/zxing-js/library",
+      "description": "Official JavaScript ZXing library repository for multi-format 1D and 2D barcode image processing."
+    },
+    {
+      "label": "MDN CanvasRenderingContext2D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D",
+      "description": "Browser documentation for drawing selected images to canvas and reading pixel data locally."
+    },
+    {
+      "label": "MDN image file type guide",
+      "url": "https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types",
+      "description": "Browser reference for common image formats and compatibility context."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

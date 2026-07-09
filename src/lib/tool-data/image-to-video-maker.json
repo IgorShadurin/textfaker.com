@@ -1,0 +1,125 @@
+{
+  "slug": "image-to-video-maker",
+  "name": "Image to Video Maker",
+  "title": "Image to Video Maker Online - Make Video from Images",
+  "description": "Image to Video Maker turns selected photos into a browser-local video with order, duration, size, fit, background, FPS, transition, preview, and download controls.",
+  "keywords": [
+    "image to video maker",
+    "make video from images",
+    "photo to video maker",
+    "turn photos into video online",
+    "image slideshow video maker",
+    "convert images to video",
+    "make video from photos online",
+    "browser image to video"
+  ],
+  "cardDescription": "Make a video from selected images in your browser with adjustable order, slide duration, size, fit mode, background color, FPS, transitions, preview, and download.",
+  "intro": [
+    "Image to Video Maker helps you make a video from images locally in your browser without uploading the selected files.",
+    "Use this photo to video maker to turn photos into video online with custom slide timing, output size, fit mode, background color, FPS, supported format selection, preview, copy-ready summary, and download."
+  ],
+  "previewImage": {
+    "src": "/tools/image-to-video-maker-preview.webp",
+    "alt": "Image to Video Maker preview showing selected photos arranged into a browser-local video timeline",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural\nAsset type: compact square website tool preview image\nPrimary request: a realistic 1:1 editorial image showing a person turning selected photos into a browser-local video slideshow\nScene/backdrop: a practical creative desk with printed photo cards, a phone gallery, a small timeline storyboard, duration tags, size presets, and a video preview with a generic play symbol\nSubject: human hands arranging photo cards into a short video timeline with compact output controls for duration, fit, FPS, fade, WebM, and browser-supported MP4\nStyle/medium: high-quality editorial lifestyle photography, natural, trustworthy, utility-focused\nComposition/framing: square crop, compact hero preview, photos and video result visible, calm negative space, no oversized hero treatment\nLighting/mood: soft natural light with restrained blue and green workflow accents\nColor palette: neutral UI-friendly colors with photo, timeline, and export cues\nConstraints: no logos, no watermark, no readable brand names, no exact third-party UI, no cloud upload symbols\nAvoid: a person simply typing at a laptop, dark mood, distorted hands, gradients, decorative blobs, decorative orbs, or implying every codec/container is universally supported"
+  },
+  "helperTitle": "Image to Video Guide",
+  "helperSections": [
+    {
+      "title": "What this tool creates",
+      "paragraphs": [
+        "Image to Video Maker builds a simple video slideshow from still images. The selected images are decoded in the browser, drawn onto a canvas, captured as a video stream, and recorded with the browser MediaRecorder API.",
+        "This workflow fits quick downloadable clips from product photos, screenshots, travel pictures, presentation images, before-and-after frames, or short social visuals when you do not need a full hosted video editor."
+      ],
+      "bullets": [
+        "Selected files stay local in the browser.",
+        "The result is generated from canvas frames, not uploaded to a server encoder.",
+        "Only browser-supported video recording formats are shown.",
+        "A successful non-empty video export is the value-producing action that consumes a tool use."
+      ]
+    },
+    {
+      "title": "Supported image inputs",
+      "paragraphs": [
+        "The tool accepts common browser-decodable image files: JPG, JPEG, PNG, WebP, GIF, BMP, AVIF, and SVG. Actual decoding depends on the current browser, operating system, and the file itself.",
+        "Animated inputs are used conservatively as still slideshow sources. If a GIF, animated WebP, APNG, or AVIF contains animation, this browser workflow treats the decoded image as a slide instead of preserving every animation frame."
+      ],
+      "bullets": [
+        "Unsupported files and decode failures are shown before generation and do not consume a use.",
+        "PNG transparency is composited over the selected background color.",
+        "SVG files can fail if the browser cannot safely draw the file to canvas.",
+        "Very large image sets or high-resolution exports can be slow because all work happens on the device."
+      ]
+    },
+    {
+      "title": "Output format expectations",
+      "paragraphs": [
+        "Video output depends on MediaRecorder support in the current browser. WebM VP9, WebM VP8, and generic WebM are practical browser recording choices where supported; MP4 appears only when the browser reports MP4 recording support.",
+        "A format appearing in the selector means the browser reports that MIME type as recordable. Recording can still fail because of memory, device resources, canvas security restrictions, or browser codec implementation details."
+      ],
+      "bullets": [
+        "The tool checks MediaRecorder.isTypeSupported before showing a format.",
+        "The selected MIME type controls the recorder and the download extension.",
+        "It does not promise universal MP4, H.264, HEVC, AV1, MOV, or every possible video container.",
+        "If no usable recording format is available, the page explains that the browser cannot create a video locally."
+      ]
+    },
+    {
+      "title": "Controls users expect",
+      "paragraphs": [
+        "People searching for an image to video maker usually expect visible slideshow controls before export. The main workflow includes ordering, removal, duration per image, canvas size, fit mode, background color, FPS, transition length, preview, copy summary, and download.",
+        "Use contain mode when the whole image should remain visible with padding. Use cover mode when the slide should fill the video frame and cropping is acceptable."
+      ],
+      "bullets": [
+        "Move images up or down before encoding.",
+        "Choose common output sizes or enter custom dimensions.",
+        "Set duration per image and see the total video length before generation.",
+        "Turn fade to 0 seconds for clean slide cuts."
+      ]
+    },
+    {
+      "title": "Privacy and performance limits",
+      "paragraphs": [
+        "The privacy model is browser-local: source images, decoded frames, and generated video blobs are handled on the device. Temporary preview URLs are revoked when the selection or result is reset.",
+        "Local encoding is still real media work. Long durations, many images, high FPS, and 4K-size canvases create more frames and larger blobs, so a smaller preview size is better for fast tests before making a final export."
+      ],
+      "bullets": [
+        "Recorder tracks are stopped after generation finishes or fails.",
+        "The tool caps unsafe dimensions and total duration to keep browser work reasonable.",
+        "Validation errors, unsupported formats, missing files, and failed encodes do not consume a tool use.",
+        "Use the generated preview to confirm timing and framing before downloading."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN MediaRecorder API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder",
+      "description": "Developer reference for recording MediaStream data into encoded media blobs in the browser."
+    },
+    {
+      "label": "MDN MediaRecorder.isTypeSupported",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/isTypeSupported_static",
+      "description": "Reference for checking whether the current browser should be able to record a requested MIME type."
+    },
+    {
+      "label": "MDN HTMLCanvasElement.captureStream",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream",
+      "description": "Reference for capturing a canvas as a MediaStream that can feed MediaRecorder."
+    },
+    {
+      "label": "MDN Image File Type and Format Guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+      "description": "Browser image format guide covering common web image formats and compatibility considerations."
+    },
+    {
+      "label": "W3C MediaStream Recording specification",
+      "url": "https://www.w3.org/TR/mediastream-recording/",
+      "description": "Specification for the MediaStream Recording API, including MediaRecorder and MIME type support behavior."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

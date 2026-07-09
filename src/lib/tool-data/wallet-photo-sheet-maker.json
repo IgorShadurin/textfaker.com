@@ -1,0 +1,2869 @@
+{
+  "cardDescription": "Make a browser-local printable photo sheet with exact wallet photo sizes, gutters, margins, crop modes, repeat counts, and verified PNG dimensions.",
+  "comparisons": [
+    {
+      "slug": "wallet-photo-sheet-maker-vs-walgreens-photo-wallet-prints",
+      "competitorName": "Walgreens Photo Wallet Prints",
+      "competitorUrl": "https://photo.walgreens.com/store/wallet-prints-details",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Retail photo lab",
+      "shortDescription": "Walgreens sells glossy or matte wallet print sets with store and shipping fulfillment.",
+      "ourSummary": "Wallet Photo Sheet Maker generates a local, downloadable wallet-photo sheet that users can print at home or upload as a standard photo print without sending source images to TextFaker.",
+      "competitorSummary": "Walgreens is a strong fit when the user wants finished lab prints and nearby pickup, especially for a simple four-photo 2x3 wallet set.",
+      "conclusion": "TextFaker does not compete on lab fulfillment; it should win on privacy, exact sheet control, mixed-photo layouts, and deterministic downloads before the user chooses any printer.",
+      "ourBestFor": [
+        "Making a 4x6, Letter, A4, 5x7, or 8x10 sheet locally before printing",
+        "Mixing several different wallet photos on one sheet",
+        "Exporting exact PNG/manifest dimensions with cut guides and slot metadata"
+      ],
+      "competitorBestFor": [
+        "Ordering physical wallet prints from a known retail chain",
+        "Same-day or shipped photo-lab output",
+        "Users who do not want to manage paper, printer settings, or cutting"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Creates a printable sheet file locally in the browser.",
+          "competitorValue": "Sells finished wallet prints through a retail photo service.",
+          "takeaway": "TextFaker is the preparation tool; Walgreens is the fulfillment option."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Images can remain in the browser with no upload required.",
+          "competitorValue": "Photos must be uploaded or submitted for printing.",
+          "takeaway": "Local processing is a clear differentiator for family, school, and personal keepsake images."
+        },
+        {
+          "aspect": "Photo variety per sheet",
+          "ourValue": "Supports repeated or mixed images, including one of each photo.",
+          "competitorValue": "The product page emphasizes a single print sheet with four wallet images.",
+          "takeaway": "Mixed-photo sheets address a common scrapbook and journaling complaint."
+        },
+        {
+          "aspect": "Output control",
+          "ourValue": "Exposes paper size, DPI, slot size, gutters, cut lines, fit, crop, and background color.",
+          "competitorValue": "The user chooses from the retailer product options and checkout flow.",
+          "takeaway": "TextFaker can be more precise for prepress-style sheet setup."
+        },
+        {
+          "aspect": "Deterministic testing",
+          "ourValue": "Tests can verify output width, height, slot coordinates, cell count, margins, file MIME type, and fixture-image hashes.",
+          "competitorValue": "Retail output quality depends on lab processing and cannot be tested locally.",
+          "takeaway": "The local generator fits TextFaker's automated validation requirement."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Uses as a one-screen uploader with presets and large touch crop handles.",
+          "competitorValue": "Mobile ordering is possible, but editing is tied to the retailer flow.",
+          "takeaway": "TextFaker can optimize for quick mobile sheet creation without checkout friction."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public scrapbook and journaling discussions repeatedly ask how to put several wallet-size photos on one standard sheet or avoid buying multiple copies of the same image. Walgreens validates the commercial category by offering a wallet print product, but the public discussions show an unmet pre-layout need before a user reaches a lab."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Walgreens is optimized for ordering prints, not for creating a reusable, printer-neutral sheet. TextFaker focuses on export-first workflows: generate a 4x6 or letter sheet, then let the user print at home or upload the result anywhere."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use browser image decoding and canvas rendering. Presets should include 2x3, 2.5x3.5, 1.75x2.5, square 2x2, and custom inch/mm slots. Export PNG and JSON manifest, and expose a JSON-style summary with paper pixels, DPI assumption, slot count, slot rectangles, margin, gutter, and crop mode."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Automated tests can upload deterministic fixture images, choose a preset, and verify the generated PNG dimensions, number of slots, slot coordinate table, and selected pixel samples. No test needs to judge whether the sheet looks attractive."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Walgreens is a fulfillment competitor rather than a pure sheet maker, so the comparison should frame TextFaker as a pre-print layout utility.",
+        "Demand source: Reddit scrapbooking users recommend making a Canva sheet and printing it at Walgreens to get multiple wallet photos on one standard print.",
+        "Demand source: Reddit journaling users complain that many services require four copies for wallet-size prints when they want individual small prints."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-cvs-photo-wallet-prints",
+      "competitorName": "CVS Photo Wallet Prints",
+      "competitorUrl": "https://www.cvs.com/photo/wallet-print",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Retail photo lab",
+      "shortDescription": "CVS Photo offers wallet print sets for sharing, gifts, and same-day pickup in some locations.",
+      "ourSummary": "Wallet Photo Sheet Maker lets users build a standard print sheet locally and then print it at home or send it to any lab, including CVS if they want physical output.",
+      "competitorSummary": "CVS is useful for people who want a simple retail print order with in-store pickup and do not need granular sheet layout control.",
+      "conclusion": "TextFaker differentiates with exact sizing, custom layouts, mixed-photo wallet sheets, no-account local processing, and export transparency.",
+      "ourBestFor": [
+        "Creating mixed-wallet sheets before uploading to a print service",
+        "Generating exact printable dimensions with cut lines",
+        "Working without account signup or checkout"
+      ],
+      "competitorBestFor": [
+        "Fast retail pickup",
+        "Finished glossy or matte photo prints",
+        "People who prefer a store-managed print workflow"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Fulfillment",
+          "ourValue": "Generates downloadable files only.",
+          "competitorValue": "Produces physical prints through CVS Photo.",
+          "takeaway": "The products can be complementary rather than mutually exclusive."
+        },
+        {
+          "aspect": "Sheet customization",
+          "ourValue": "Includes custom paper sizes, margins, gutters, repeated or unique images, and cut guides.",
+          "competitorValue": "Offers retailer-defined wallet print products.",
+          "takeaway": "TextFaker is better for users with nonstandard sheet needs."
+        },
+        {
+          "aspect": "Upload requirement",
+          "ourValue": "No upload is needed for sheet generation.",
+          "competitorValue": "Photo ordering requires submitting images to the service.",
+          "takeaway": "Browser-local processing matters for private family and school images."
+        },
+        {
+          "aspect": "Cost control",
+          "ourValue": "Lets users create one standard sheet that can be printed on inexpensive paper or as a standard lab print.",
+          "competitorValue": "Pricing follows CVS wallet-product options.",
+          "takeaway": "Users trying to avoid duplicate wallet sets may prefer a self-made sheet."
+        },
+        {
+          "aspect": "Testable output",
+          "ourValue": "Can report exact pixel size, physical size, DPI assumption, and cell count.",
+          "competitorValue": "A print order cannot expose deterministic browser-output metrics.",
+          "takeaway": "TextFaker aligns with machine-verifiable behavior."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Prioritizes photo selection, drag reorder, crop preview, and one-tap export.",
+          "competitorValue": "Mobile experience centers on product ordering.",
+          "takeaway": "TextFaker can stay lighter for layout-only jobs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "CVS confirms that wallet prints remain a live consumer category. Community discussions show that users often want the layout file first, especially when they want several different images cut from one standard sheet."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Retail labs solve output but not always prepress flexibility. A local sheet maker can help users produce one composite image that fits a standard CVS print size while preserving their chosen crop and ordering."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Add a lab-friendly 4x6 preset with four 2x3 slots and optional bleed-safe inner guides. Include a warning that actual lab trimming may vary, while still generating deterministic coordinates."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "A focused test can choose the 4x6 300 DPI preset and assert a 1200 x 1800 or 1800 x 1200 output, four slot rectangles, expected gutter pixels, and correct file extension."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "CVS is a same-day pickup alternative users may use after exporting a TextFaker sheet.",
+        "Demand source: Scrapbook.com users asked for services that allow four different wallet shots instead of four copies of the same shot. A sheet maker directly supports that workaround.",
+        "Avoid claiming CVS supports every custom layout; position TextFaker as a separate local layout step."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-shutterfly-wallet-prints",
+      "competitorName": "Shutterfly Wallet Prints",
+      "competitorUrl": "https://www.shutterfly.com/s/wallet-prints/",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Online photo printing service",
+      "shortDescription": "Shutterfly offers wallet prints as part of a broader online photo printing catalog.",
+      "ourSummary": "Wallet Photo Sheet Maker creates an exact sheet layout in the browser with downloadable output and no dependency on a specific printing account.",
+      "competitorSummary": "Shutterfly is suited to users who want professionally printed wallet photos and broader photo gift options in one account ecosystem.",
+      "conclusion": "TextFaker targets the pre-layout and DIY side of the workflow: mixed images, exact cut guides, and standard-sheet exports users can print anywhere.",
+      "ourBestFor": [
+        "Designing a custom wallet sheet without committing to a print service",
+        "Checking exact slot sizes before upload",
+        "Creating single-sheet outputs for scrapbooks and journals"
+      ],
+      "competitorBestFor": [
+        "Ordering finished wallet prints online",
+        "Using an established photo account and product catalog",
+        "Combining wallet prints with photo books, cards, and gifts"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Service model",
+          "ourValue": "Local file generator.",
+          "competitorValue": "Online photo product ordering service.",
+          "takeaway": "TextFaker controls layout; Shutterfly controls production."
+        },
+        {
+          "aspect": "Wallet dimensions",
+          "ourValue": "Supports several wallet standards and custom dimensions.",
+          "competitorValue": "Support material references cut wallet prints around 2.5 x 3.5 inches with border.",
+          "takeaway": "TextFaker can expose more preset variety and measurement transparency."
+        },
+        {
+          "aspect": "Mixed-image workaround",
+          "ourValue": "Can place different photos in every cell by design.",
+          "competitorValue": "Wallet print products are generally retailer-structured sets.",
+          "takeaway": "TextFaker is strong for users who dislike duplicate wallet sets."
+        },
+        {
+          "aspect": "Offline readiness",
+          "ourValue": "Can run after page load without server upload for generation.",
+          "competitorValue": "Requires online account/order flow for final products.",
+          "takeaway": "Local execution reduces friction for quick layout experiments."
+        },
+        {
+          "aspect": "Output verification",
+          "ourValue": "Can show paper size, slot size, and actual generated pixel dimensions before download.",
+          "competitorValue": "The user trusts the service preview and final print product.",
+          "takeaway": "TextFaker can make print math inspectable."
+        },
+        {
+          "aspect": "Aesthetic templates",
+          "ourValue": "Should keep templates utilitarian: grids, gutters, cut lines, and crop modes.",
+          "competitorValue": "Offers a larger branded print-product ecosystem.",
+          "takeaway": "TextFaker should be precise rather than decorative."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Shutterfly's wallet category and support documentation show that wallet prints are still a known photo product. Forum users specifically cite Shutterfly-style four-copy wallet ordering as a reason they seek collage or grid workarounds."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A user who already has digital images may want to create four different wallet images on a single standard print. TextFaker can make that composite deterministically before the user uploads it to any print vendor."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Expose a repeat mode and a unique-photo mode. In unique-photo mode, warn if fewer images than slots are provided, then deterministically fill remaining slots by repeating in input order or leaving blanks based on a selected option."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Tests can check the fill policy, exported filename, image MIME type, page orientation, and a machine-readable layout summary for each preset."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Shutterfly support content gives useful dimension language for wallet-size expectations.",
+        "Demand source: Scrapbook.com explicitly mentions Shutterfly and the frustration of ordering four of the same shot when four different shots are wanted.",
+        "The comparison should avoid treating Shutterfly as a privacy tool; it is a print-service competitor."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-snapfish-wallet-prints",
+      "competitorName": "Snapfish Wallet Prints",
+      "competitorUrl": "https://www.snapfish.com/wallet-print-details",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Online photo printing service",
+      "shortDescription": "Snapfish sells wallet print sets for keepsakes, sharing, cards, travel souvenirs, and small frames.",
+      "ourSummary": "Wallet Photo Sheet Maker would help users produce a print-ready sheet themselves, with exact sizing and local image processing.",
+      "competitorSummary": "Snapfish is a good choice for users who want a finished printed wallet set from an online print provider.",
+      "conclusion": "TextFaker's value is neutral, local sheet creation that can feed Snapfish or any other lab as a standard photo upload.",
+      "ourBestFor": [
+        "Preparing a composite wallet sheet with different images",
+        "Keeping source photos local during layout",
+        "Exporting a deterministic PDF or PNG with cut guides"
+      ],
+      "competitorBestFor": [
+        "Ordering physical wallet prints",
+        "Using a familiar consumer photo-print account",
+        "People who want the print service to handle production quality"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "End product",
+          "ourValue": "Downloadable sheet file.",
+          "competitorValue": "Physical wallet prints ordered online.",
+          "takeaway": "The tools sit at different stages of the print workflow."
+        },
+        {
+          "aspect": "Layout portability",
+          "ourValue": "One exported file can be sent to many labs or printed at home.",
+          "competitorValue": "Layout and output stay inside Snapfish's product flow.",
+          "takeaway": "TextFaker is more printer-neutral."
+        },
+        {
+          "aspect": "Source image handling",
+          "ourValue": "Images can be decoded and rendered in-browser.",
+          "competitorValue": "Images must be uploaded for ordering.",
+          "takeaway": "TextFaker has a privacy advantage for sensitive family photos."
+        },
+        {
+          "aspect": "Measurement transparency",
+          "ourValue": "Can show inches, millimeters, pixels, DPI, gutters, and slot coordinates.",
+          "competitorValue": "Product page communicates consumer print options rather than full geometry.",
+          "takeaway": "TextFaker can serve users who care about exact cut size."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Automated tests can validate every layout calculation.",
+          "competitorValue": "The purchase and physical result are not locally testable.",
+          "takeaway": "TextFaker can be built with deterministic guarantees."
+        },
+        {
+          "aspect": "Use cases",
+          "ourValue": "Scrapbooks, journals, lockets, school-photo sharing sheets, and home printing.",
+          "competitorValue": "Keepsake and sharing prints through an online service.",
+          "takeaway": "TextFaker should emphasize DIY and pre-upload control."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Snapfish's product page validates consumer uses such as small keepsakes and greeting cards. Community conversations add the unmet requirement: people want to control how many different images appear on a sheet before ordering."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Snapfish solves ordering, while TextFaker can solve composition. A neutral tool can support the user even if they later choose Snapfish, CVS, Walgreens, or a home printer."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Offer templates named by final paper size, not by vendor. Include a clear printable summary such as paper 4x6 inches, output 1800 x 1200 pixels at 300 DPI, wallet slots 2x3 inches, four slots."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Use fixture images with unique corner colors so tests can verify each input appears in the expected cell after export. Validate layout math separately from browser rendering where possible."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Snapfish is adjacent because it prints wallet sets, not because it offers local sheet composition.",
+        "Public forum demand supports a printer-neutral tool that lets the user avoid unwanted duplicate wallet sets.",
+        "Do not claim Snapfish lacks all collage features; keep the comparison scoped to wallet-sheet generation."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-mpix-wallet-prints",
+      "competitorName": "Mpix Wallet Prints",
+      "competitorUrl": "https://www.mpix.com/photo-prints/wallet-prints",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Professional consumer photo lab",
+      "shortDescription": "Mpix offers wallet and mini-wallet photo prints with professional paper options and shipping.",
+      "ourSummary": "Wallet Photo Sheet Maker would focus on producing exact wallet sheets locally, including common sizes and custom layouts, without providing lab printing.",
+      "competitorSummary": "Mpix is a strong fit for users who prioritize professional paper, print quality, and shipped wallet prints.",
+      "conclusion": "TextFaker should compete on local control and deterministic layout, not on paper stock or color-managed lab output.",
+      "ourBestFor": [
+        "Testing exact print geometry before sending a file to a lab",
+        "Creating mixed-image sheets for scrapbook and journal workflows",
+        "Producing PNG/manifest output without uploading photos"
+      ],
+      "competitorBestFor": [
+        "Professional-grade wallet prints",
+        "Users who want shipped physical products",
+        "Senior portraits, school photos, sports photos, and gift prints"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Quality control",
+          "ourValue": "Controls digital layout and export parameters.",
+          "competitorValue": "Controls physical paper and lab printing quality.",
+          "takeaway": "The value propositions are complementary."
+        },
+        {
+          "aspect": "Wallet presets",
+          "ourValue": "Includes standard, mini, square, and custom wallet dimensions.",
+          "competitorValue": "Offers mini wallets and standard wallets as defined product sets.",
+          "takeaway": "TextFaker can be broader for layout experimentation."
+        },
+        {
+          "aspect": "Physical output",
+          "ourValue": "Requires the user to print or upload the exported sheet elsewhere.",
+          "competitorValue": "Ships finished prints.",
+          "takeaway": "Mpix wins when fulfillment matters."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No image upload is needed for generation.",
+          "competitorValue": "Image upload is necessary for lab printing.",
+          "takeaway": "TextFaker is preferable for private local preparation."
+        },
+        {
+          "aspect": "Print math",
+          "ourValue": "Can calculate exact slot rectangles and cut guides.",
+          "competitorValue": "The user selects a product rather than defining a sheet coordinate system.",
+          "takeaway": "TextFaker is more transparent for exact sizing."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Fixture-driven tests can verify every output dimension and cell placement.",
+          "competitorValue": "Lab output cannot be verified by TextFaker's automated browser tests.",
+          "takeaway": "TextFaker fits deterministic site tooling."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Mpix's wallet product page shows wallet prints are used for school pictures, senior portraits, and sports photos. Public user discussions add a DIY need: users want to place multiple wallet images on a single standard sheet."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Professional labs do not remove the need for a local layout tool. Users may still want a composite sheet when they have many different images or want to print a standard-size image economically."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Support lab-safe exports by adding optional inner safe lines and bleed warnings. Keep calculations deterministic even when warnings explain that real printers may trim differently."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Unit tests should cover conversion between inches, millimeters, pixels, and DPI. Browser tests should verify the generated canvas and downloadable blob for each preset."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Mpix is best treated as a quality lab competitor for finished products.",
+        "Demand source: Reddit and Scrapbook.com show scrapbookers and journalers using collage workarounds to fit small photos on standard prints.",
+        "TextFaker can mention that color and paper quality depend on the user's chosen printer, not the sheet generator."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-nations-photo-lab-wallet-prints",
+      "competitorName": "Nations Photo Lab Wallet Prints",
+      "competitorUrl": "https://www.nationsphotolab.com/products/wallet-prints",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Professional photo lab",
+      "shortDescription": "Nations Photo Lab sells standard, mini, die-cut, and signature wallet print sheets with several quantity options.",
+      "ourSummary": "Wallet Photo Sheet Maker would offer local, printer-neutral sheet composition with custom slot geometry and export files instead of photo-lab fulfillment.",
+      "competitorSummary": "Nations Photo Lab is a broad wallet-print option with multiple wallet product types and professional output.",
+      "conclusion": "Nations is one of the strongest finished-print competitors; TextFaker should position itself as the flexible local layout step before any lab order.",
+      "ourBestFor": [
+        "Custom sheet layouts that are not tied to lab SKU choices",
+        "Local preview and export of exact cell coordinates",
+        "Users who want different images on a single sheet"
+      ],
+      "competitorBestFor": [
+        "Professional wallet sheets with product choices such as die-cut or mini wallets",
+        "Users who want lab color correction and paper options",
+        "Portrait, school, and sports-photo customers"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Product breadth",
+          "ourValue": "Can implement broad digital presets and custom sizes.",
+          "competitorValue": "Offers several physical wallet print product types and sheet counts.",
+          "takeaway": "Nations is strong in print-product variety; TextFaker can be stronger in custom digital layout."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Runs in the browser and can avoid uploads.",
+          "competitorValue": "Requires photo submission for printing.",
+          "takeaway": "TextFaker provides privacy and iteration speed."
+        },
+        {
+          "aspect": "Cutting support",
+          "ourValue": "Can draw optional cut lines, crop marks, and labels.",
+          "competitorValue": "Some physical products may arrive as sheets or die-cut formats depending on option.",
+          "takeaway": "TextFaker helps DIY users cut home or standard-lab prints."
+        },
+        {
+          "aspect": "Output ownership",
+          "ourValue": "User receives a generic PNG/manifest sheet file.",
+          "competitorValue": "User receives lab-produced prints.",
+          "takeaway": "TextFaker output is portable."
+        },
+        {
+          "aspect": "Precision reporting",
+          "ourValue": "Can show exact paper and slot dimensions before export.",
+          "competitorValue": "Product page lists sizes and options, not a full coordinate export.",
+          "takeaway": "TextFaker can be more inspectable."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Every preset can be covered by deterministic tests.",
+          "competitorValue": "Physical production cannot be tested by browser automation.",
+          "takeaway": "TextFaker can ship with strong test coverage."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Nations Photo Lab's wallet product line shows serious demand from portrait and school-photo contexts. Public user forums show a separate demand for DIY layouts, especially when users want many different small prints."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A local tool can let users create sheets for home printers, copy shops, or standard lab uploads. It can also serve people who want wallet-sized images for crafts, journals, and lockets rather than formal portrait packages."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Include presets for standard wallet, mini wallet, and square keepsake sizes, while allowing custom width and height in inches or millimeters. Keep all generated layout data visible and copyable."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "For each preset, tests should assert the slot count, physical-size conversion, output pixel dimensions, and whether cut guides are enabled or disabled in the rendered output."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Nations Photo Lab's multiple wallet SKUs are useful source evidence for common wallet dimensions and sheet quantities.",
+        "TextFaker can avoid fulfillment complexity while still meeting users who need a sheet file.",
+        "Public discussions indicate the pain is not only print quality; it is getting the right small-photo arrangement."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-persnickety-prints-mini-photo-prints",
+      "competitorName": "Persnickety Prints Mini Photo Prints",
+      "competitorUrl": "https://www.persnicketyprints.com/products/mini-photo-prints/",
+      "category": "Mini photo and wallet prints",
+      "competitorType": "Scrapbook-focused photo printing service",
+      "shortDescription": "Persnickety Prints sells mini photo prints aimed at keepsakes, scrapbooks, and small displays.",
+      "ourSummary": "Wallet Photo Sheet Maker would support scrapbookers and journalers by generating mixed mini-photo sheets locally before any printing decision.",
+      "competitorSummary": "Persnickety Prints is well aligned with scrapbook users who want high-quality small prints and do not mind ordering from a specialist lab.",
+      "conclusion": "TextFaker can win the DIY sheet-making step for users who want immediate, private, custom layouts; Persnickety wins on specialist physical print fulfillment.",
+      "ourBestFor": [
+        "Immediate local layout for many different small photos",
+        "Home printing and copy-shop workflows",
+        "Exact cut sheets for journals, planners, and scrapbooks"
+      ],
+      "competitorBestFor": [
+        "Specialist mini-photo print fulfillment",
+        "Users who want finished small prints delivered",
+        "Scrapbookers who prefer a dedicated photo-print service"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Audience",
+          "ourValue": "General users, scrapbookers, journalers, families, and school-photo organizers who need a sheet file.",
+          "competitorValue": "Scrapbook and memory-keeping customers ordering small prints.",
+          "takeaway": "The audiences overlap strongly, but the workflow stage differs."
+        },
+        {
+          "aspect": "Time to result",
+          "ourValue": "Immediate downloadable output after local rendering.",
+          "competitorValue": "Requires order processing and delivery.",
+          "takeaway": "TextFaker is better for same-session DIY printing."
+        },
+        {
+          "aspect": "Input privacy",
+          "ourValue": "Images can remain local.",
+          "competitorValue": "Images are uploaded for print ordering.",
+          "takeaway": "TextFaker is better for privacy-conscious preparation."
+        },
+        {
+          "aspect": "Print quality",
+          "ourValue": "Depends on the user's chosen printer or lab.",
+          "competitorValue": "Specialist lab controls print materials and quality.",
+          "takeaway": "Persnickety is better for finished quality assurance."
+        },
+        {
+          "aspect": "Layout control",
+          "ourValue": "Exposes custom paper sizes, slot sizes, gutters, and crop modes.",
+          "competitorValue": "Offers defined print products and ordering options.",
+          "takeaway": "TextFaker is more flexible for sheet construction."
+        },
+        {
+          "aspect": "Deterministic QA",
+          "ourValue": "Generated output can be tested with fixture images and coordinate assertions.",
+          "competitorValue": "Physical print output is outside local browser tests.",
+          "takeaway": "TextFaker fits automated validation requirements."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Persnickety's product positioning around mini prints overlaps with Reddit users who want small photos for journals and scrapbooks. A public Reddit thread recommends Persnickety because users can get small prints without every sheet being the same image."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Some users still prefer to make one sheet and cut it themselves to save time, cost, or shipping. TextFaker can serve that exact workflow without competing with the lab's paper quality."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Add scrapbook-friendly sizes, including 2x2 square, 2x3, and 1.75x2.5. Provide a blank-cell option so users can intentionally leave spaces for labels or later photos."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Automated tests can check mixed-image placement, blank-cell rendering, cut-guide toggles, and the exported layout summary for scrapbook presets."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Persnickety is especially relevant because public scrapbook users mention it as a solution for small prints with different images.",
+        "TextFaker should not promise lab-grade color; it should promise exact local layout and export consistency.",
+        "The tool can serve users before they decide whether to use Persnickety, a local lab, or home printing."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-walmart-photo-centre-wallet-prints",
+      "competitorName": "Walmart Photo Centre Wallet Prints",
+      "competitorUrl": "https://www.walmartphotocentre.ca/en/next-day-wallet-prints/-pg-20",
+      "category": "Photo printing and wallet sheets",
+      "competitorType": "Retail photo lab",
+      "shortDescription": "Walmart Photo Centre offers next-day 2x3 wallet print sets produced in store on photo paper.",
+      "ourSummary": "Wallet Photo Sheet Maker creates a standard-size sheet image locally, giving users control over layout before printing through any retailer or home printer.",
+      "competitorSummary": "Walmart Photo Centre is useful when the user wants retail pickup and predefined wallet print sets.",
+      "conclusion": "TextFaker should emphasize vendor-neutral layout, no upload for generation, and export files that can be printed wherever the user prefers.",
+      "ourBestFor": [
+        "Printer-neutral sheet creation",
+        "Multiple different photos on a single sheet",
+        "Exact PDF/PNG exports with predictable geometry"
+      ],
+      "competitorBestFor": [
+        "Retail photo pickup",
+        "Users who want finished wallet print sets",
+        "Simple 2x3 wallet-print orders"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Retail dependency",
+          "ourValue": "No specific retailer is required for sheet creation.",
+          "competitorValue": "The print order is tied to Walmart Photo Centre.",
+          "takeaway": "TextFaker gives users more routing options."
+        },
+        {
+          "aspect": "Sheet formats",
+          "ourValue": "Supports 4x6, 5x7, 8x10, Letter, A4, and custom sizes.",
+          "competitorValue": "Offers product-defined wallet print sets.",
+          "takeaway": "TextFaker covers more layout contexts."
+        },
+        {
+          "aspect": "Control over repetition",
+          "ourValue": "Can repeat one image or place unique images per slot.",
+          "competitorValue": "Retail wallet sets are product-defined.",
+          "takeaway": "TextFaker directly handles the mixed-photo demand."
+        },
+        {
+          "aspect": "Local use",
+          "ourValue": "Can work on mobile or desktop without account checkout for generation.",
+          "competitorValue": "Requires a retail ordering path for output.",
+          "takeaway": "TextFaker is lighter for quick sheet preparation."
+        },
+        {
+          "aspect": "Measurement output",
+          "ourValue": "Exposes exact inch, mm, pixel, and coordinate values.",
+          "competitorValue": "Shows consumer product sizes and options.",
+          "takeaway": "TextFaker is better for precision."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can be validated in browser automation.",
+          "competitorValue": "Physical print service cannot be included in local tests.",
+          "takeaway": "TextFaker can meet deterministic output requirements."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Walmart Photo Centre validates retail demand for 2x3 wallet sets. Community discussions show users often use retail printers after making their own collage sheet to avoid unwanted duplicate sets or to save money."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Retail print products are not universal layout editors. TextFaker can create the sheet first and leave fulfillment to Walmart, another store, a copy shop, or a home printer."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Include a 2x3-on-4x6 preset, a 9-up wallet preset, and custom gutter controls. Present a simple warning that uploaded-to-lab sheets should be printed without automatic crop where possible."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Tests can assert that the 9-up preset produces nine rectangles with equal width and height, deterministic gutters, and no overlaps within the page bounds."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Walmart's set-of-4 and set-of-9 positioning is useful for preset planning.",
+        "Public Reddit and HP Community posts support the need for home or DIY wallet sheets, not just retail ordering.",
+        "Use vendor-neutral language so the tool does not imply special integration with Walmart."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-canva-photo-collage-maker",
+      "competitorName": "Canva Photo Collage Maker",
+      "competitorUrl": "https://www.canva.com/create/photo-collages/",
+      "category": "Photo collage and printable layouts",
+      "competitorType": "Design platform",
+      "shortDescription": "Canva provides an online photo collage maker with templates, grids, design elements, and downloads.",
+      "ourSummary": "Wallet Photo Sheet Maker would be narrower and more deterministic: exact wallet sizes, paper presets, cut guides, local processing, and automated geometry validation.",
+      "competitorSummary": "Canva is a broad design tool that helps users create attractive collages, templates, and printable designs with a large creative ecosystem.",
+      "conclusion": "TextFaker should avoid becoming a general design editor and instead offer a precise print-sheet utility that is faster and easier for wallet photo sizing.",
+      "ourBestFor": [
+        "Exact wallet-photo sheets with known dimensions",
+        "Privacy-first local generation",
+        "Users who want print math, not graphic design"
+      ],
+      "competitorBestFor": [
+        "Creative collage design",
+        "Template-driven layouts with text and graphics",
+        "Users comfortable with a full design platform"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Dedicated wallet and small-photo sheet maker.",
+          "competitorValue": "General collage and design platform.",
+          "takeaway": "TextFaker can be simpler and more task-specific."
+        },
+        {
+          "aspect": "Precision",
+          "ourValue": "Can make exact slot sizes and report coordinates.",
+          "competitorValue": "Templates and grids are flexible but not primarily a measurement report tool.",
+          "takeaway": "TextFaker should lead with measurable output."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Can render locally without uploading images to TextFaker.",
+          "competitorValue": "Design workflows commonly involve cloud editing and account features.",
+          "takeaway": "Local processing is a meaningful distinction."
+        },
+        {
+          "aspect": "Aesthetic features",
+          "ourValue": "Minimal: gutters, backgrounds, cut guides, crop/fit.",
+          "competitorValue": "Rich templates, graphics, fonts, and brand assets.",
+          "takeaway": "Canva wins creative expression; TextFaker wins utility."
+        },
+        {
+          "aspect": "Public workaround evidence",
+          "ourValue": "Can directly encode the wallet-sheet workaround users describe.",
+          "competitorValue": "Reddit users already suggest Canva templates as a workaround.",
+          "takeaway": "The workaround confirms demand for a purpose-built version."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Can be fully deterministic with fixture images and layout assertions.",
+          "competitorValue": "Design-template outcomes are harder to reduce to simple test assertions.",
+          "takeaway": "TextFaker is better suited to automated validation."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "A Reddit scrapbooking discussion specifically suggests using a Canva template to place multiple pictures on a standard sheet before printing. That is strong evidence that users are already bending a general design tool into a wallet-photo sheet workflow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Canva can do the job, but it is broader than necessary. TextFaker can reduce decisions to paper size, wallet size, crop mode, gutter, and export."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Keep the UI utilitarian and mobile-friendly: upload photos, choose preset, reorder, crop/fit, export. Avoid decorative templates unless they have deterministic dimensions."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "A test can select a Canva-like 8.5x11 multi-photo preset but verify concrete values: page pixels, number of images, crop mode, gutter size, and cut-line presence."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Canva is a major adjacent competitor because users already use it as a wallet-sheet workaround.",
+        "The TextFaker page should acknowledge that broad design tools are better for decorative collages, while this tool is for exact print sheets.",
+        "Demand source: Reddit users mention Canva templates and printing the resulting sheet at Walgreens."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-adobe-express-photo-collage-maker",
+      "competitorName": "Adobe Express Photo Collage Maker",
+      "competitorUrl": "https://www.adobe.com/express/create/photo-collage",
+      "category": "Photo collage and printable layouts",
+      "competitorType": "Design platform",
+      "shortDescription": "Adobe Express offers a free photo collage maker with uploads, templates, and a broad creative editing environment.",
+      "ourSummary": "Wallet Photo Sheet Maker would provide a focused local workflow for exact wallet photo sheets and machine-verifiable exports.",
+      "competitorSummary": "Adobe Express is a broader creative tool for photo collages, social graphics, presentations, and marketing-style visuals.",
+      "conclusion": "TextFaker can differentiate by being precise, private, and print-geometry-first rather than template- and brand-design-first.",
+      "ourBestFor": [
+        "Exact small-photo sheets for cutting and printing",
+        "Users who want no-account local file generation",
+        "Deterministic outputs suitable for automated tests"
+      ],
+      "competitorBestFor": [
+        "Creative collage projects",
+        "Users already in the Adobe ecosystem",
+        "Designs that need fonts, templates, graphics, or social formats"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core purpose",
+          "ourValue": "Precise printable wallet photo sheet generation.",
+          "competitorValue": "General photo collage creation in a creative platform.",
+          "takeaway": "TextFaker can remove unnecessary design complexity."
+        },
+        {
+          "aspect": "Output metadata",
+          "ourValue": "Can show dimensions, DPI assumptions, cell rectangles, and export checks.",
+          "competitorValue": "Focuses on creating and sharing attractive collages.",
+          "takeaway": "TextFaker should expose print-critical facts."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Designed to process files in the browser.",
+          "competitorValue": "Cloud-connected creative platform workflow.",
+          "takeaway": "TextFaker is better for privacy-sensitive photos."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Can offer large, direct controls for sheet presets and crop handles.",
+          "competitorValue": "Mobile-friendly but includes many creative features beyond the job.",
+          "takeaway": "A narrow tool can be faster for wallet sheets."
+        },
+        {
+          "aspect": "Customization",
+          "ourValue": "Custom paper, slot, margin, gutter, and fit settings.",
+          "competitorValue": "Templates and editor controls for broad creative layouts.",
+          "takeaway": "The customization dimensions differ: print math versus design expression."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can verify exact generated PNG/manifest values.",
+          "competitorValue": "Template design quality is less deterministic for TextFaker-style tests.",
+          "takeaway": "TextFaker fits the deterministic requirement better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Adobe Express validates mainstream demand for easy photo collage creation. The wallet-photo niche needs a more exact subset: small images on standard paper, ready to cut or upload as one print."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Users who search for wallet photo sheets may not want a full design editor. They need exact physical sizes and a reliable export that does not shift or resize unexpectedly."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Do not require decorative templates. Provide a plain grid preview, optional crop marks, and a downloadable layout report that repeats the same values shown in the UI."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "End-to-end tests can generate the same sheet from fixed inputs twice and compare output dimensions plus a stable hash or stable sampled pixels, allowing for browser encoder differences where needed."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Adobe Express is a broad adjacent competitor, not a direct wallet-print SKU.",
+        "The comparison should highlight exact print geometry and local processing rather than general design power.",
+        "Community evidence from scrapbook and journaling users suggests a utility flow can be preferable to a full editor."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-fotor-collage-maker",
+      "competitorName": "Fotor Collage Maker",
+      "competitorUrl": "https://www.fotor.com/features/collage",
+      "category": "Photo collage and printable layouts",
+      "competitorType": "Online photo editor",
+      "shortDescription": "Fotor provides an online collage maker with grid layouts, templates, spacing controls, and photo editing tools.",
+      "ourSummary": "Wallet Photo Sheet Maker would focus on print-specific wallet sheets with exact physical dimensions, deterministic exports, and privacy-first browser-local processing.",
+      "competitorSummary": "Fotor is useful for general collage creation, aesthetic templates, and quick photo editing inside a broader online editor.",
+      "conclusion": "TextFaker should be more specialized: fewer creative choices, stronger print geometry, and better local validation.",
+      "ourBestFor": [
+        "Exact wallet-size grid sheets",
+        "Cut-and-print workflows for journals and scrapbooks",
+        "Browser-local output with verifiable layout data"
+      ],
+      "competitorBestFor": [
+        "General photo collages",
+        "Creative templates and grids",
+        "Users who want editing and design features beyond wallet sizing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Grid intent",
+          "ourValue": "Grids represent exact printable wallet slots.",
+          "competitorValue": "Grids are for general collage composition.",
+          "takeaway": "TextFaker's grid should be measurement-driven."
+        },
+        {
+          "aspect": "Size units",
+          "ourValue": "Supports inches, millimeters, pixels, and DPI conversions.",
+          "competitorValue": "Focuses on visual collage controls and templates.",
+          "takeaway": "Print unit conversion is a TextFaker advantage."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload required for generation.",
+          "competitorValue": "Online editor workflow is cloud-oriented.",
+          "takeaway": "TextFaker can appeal to people handling family and school photos."
+        },
+        {
+          "aspect": "Feature depth",
+          "ourValue": "Simple crop, fit, repeat, margins, gutters, and cut guides.",
+          "competitorValue": "More photo editing, effects, and template options.",
+          "takeaway": "Fotor is broader; TextFaker is more precise."
+        },
+        {
+          "aspect": "Output predictability",
+          "ourValue": "Can render the same preset and inputs to stable dimensions and layout.",
+          "competitorValue": "Creative editor output may vary by template and manual edits.",
+          "takeaway": "TextFaker is easier to test and explain."
+        },
+        {
+          "aspect": "Learning curve",
+          "ourValue": "Purpose-built workflow with limited choices.",
+          "competitorValue": "More general editor surface.",
+          "takeaway": "TextFaker can be faster for non-design users."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Fotor's collage feature validates that users want simple photo grids. Wallet-photo discussions show a narrower demand for grids that map to physical print sizes, not just social or decorative collages."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A wallet sheet maker should remove ambiguity about final size. The user should know whether each photo will cut to 2x3 inches, 2.5x3.5 inches, or a custom measurement."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Build around print presets and deterministic layout calculation. Let users toggle rounded-corner preview only if the exported cut guides remain rectangular and testable."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Tests can verify unit conversion for inches and millimeters, then render a sheet and assert every slot's x, y, width, and height are within page bounds."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Fotor is relevant as a general collage-maker alternative users might find when searching for photo sheets.",
+        "TextFaker's differentiation should be precision and local processing, not template count.",
+        "Public support and forum sources show users asking for exact wallet-size printing rather than general collage aesthetics."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-photojoiner-collage-maker",
+      "competitorName": "PhotoJoiner Collage Maker",
+      "competitorUrl": "https://www.photojoiner.com/features/collage-maker",
+      "category": "Photo collage and image joining",
+      "competitorType": "Online collage maker",
+      "shortDescription": "PhotoJoiner offers an online collage editor for combining photos into grids and visual layouts.",
+      "ourSummary": "Wallet Photo Sheet Maker would be a narrower print utility for exact wallet dimensions, paper presets, cut guides, and deterministic PNG/manifest sheet output.",
+      "competitorSummary": "PhotoJoiner is useful for quick general-purpose photo joining, grids, and collage creation.",
+      "conclusion": "TextFaker wins when the user cares about physical sizing and printable sheets rather than general image joining.",
+      "ourBestFor": [
+        "Wallet-photo layouts with exact inch or millimeter sizing",
+        "Printable sheets with cut lines and slot metadata",
+        "Local generation with deterministic test coverage"
+      ],
+      "competitorBestFor": [
+        "Quickly joining photos into a collage",
+        "General photo grids and strips",
+        "Users who want a lightweight online collage editor"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Purpose",
+          "ourValue": "Print-ready wallet photo sheet.",
+          "competitorValue": "General photo collage and joining.",
+          "takeaway": "TextFaker is more specialized."
+        },
+        {
+          "aspect": "Physical measurements",
+          "ourValue": "Can make physical units central to the workflow.",
+          "competitorValue": "Collage tools emphasize visual arrangement.",
+          "takeaway": "Wallet sheets need more exact measurement handling."
+        },
+        {
+          "aspect": "Export formats",
+          "ourValue": "Should offer PNG and JSON manifest with page-size reporting.",
+          "competitorValue": "Focuses on creating a collage image.",
+          "takeaway": "PDF export is a useful print-specific TextFaker feature."
+        },
+        {
+          "aspect": "Cutting support",
+          "ourValue": "Can render optional crop marks and cut guides.",
+          "competitorValue": "General collages do not necessarily include cut guidance.",
+          "takeaway": "TextFaker supports the real-world cutting step."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Designed for browser-local processing.",
+          "competitorValue": "Online collage editor workflow may involve uploads to the service.",
+          "takeaway": "TextFaker should make local handling explicit."
+        },
+        {
+          "aspect": "QA",
+          "ourValue": "Coordinate tables and fixed presets can be tested automatically.",
+          "competitorValue": "General collage editor behavior is less tied to fixed assertions.",
+          "takeaway": "TextFaker can ship robust deterministic checks."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoJoiner validates simple grid and photo-combining demand. Older scrapbook forum discussions also mention dedicated photo-sheet utilities and grid workarounds for mini albums."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A photo joiner is not necessarily a print-size calculator. TextFaker can combine layout and print math in one task-specific workflow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Provide fixed presets first, then an advanced custom panel. The default should be a common 4x6 sheet with four 2x3 wallet slots and visible cut guides."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "A regression test can render the default preset and assert the exported blob MIME type, page pixels, four slot rectangles, and expected cut-guide pixel color at known coordinates."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "PhotoJoiner is adjacent because it joins photos into grids, but it is not positioned specifically around wallet print sheets.",
+        "Scrapbook.com users mention photo-sheet programs and grid workarounds, which supports a dedicated modern browser tool.",
+        "The TextFaker page should explain that general collage makers may work, but exact print sizing is the differentiator."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-oddprints-custom-printing",
+      "competitorName": "OddPrints Custom Printing",
+      "competitorUrl": "https://www.oddprints.com/",
+      "category": "Custom small photo printing",
+      "competitorType": "Custom-size photo printing service",
+      "shortDescription": "OddPrints prints custom-size photos for unusual frames, gifts, wallets, lockets, and very small photo needs.",
+      "ourSummary": "Wallet Photo Sheet Maker lets users create custom small-photo sheets themselves, especially for home printing or standard sheet uploads.",
+      "competitorSummary": "OddPrints is a fulfillment service for custom-size physical prints, including tiny and nonstandard photo uses.",
+      "conclusion": "OddPrints is stronger for custom physical printing; TextFaker is stronger for immediate local sheet generation and repeatable layout control.",
+      "ourBestFor": [
+        "DIY wallet, locket, and small-photo sheet exports",
+        "Custom sizes without submitting images to a service",
+        "Users who want to print immediately at home or locally"
+      ],
+      "competitorBestFor": [
+        "Custom-size photo prints delivered to the user",
+        "Very small or unusual frame sizes",
+        "Users who want a service to handle production"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Custom size handling",
+          "ourValue": "Can let users type exact width and height and place repeated cells on a sheet.",
+          "competitorValue": "Prints custom-size photos through an ordering service.",
+          "takeaway": "Both address custom sizes, but TextFaker does it as a local file generator."
+        },
+        {
+          "aspect": "Fulfillment",
+          "ourValue": "No physical fulfillment.",
+          "competitorValue": "Provides delivered prints.",
+          "takeaway": "OddPrints wins when the user wants production handled."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Source images can stay in-browser.",
+          "competitorValue": "Images must be uploaded for printing.",
+          "takeaway": "TextFaker is better for private experimentation."
+        },
+        {
+          "aspect": "Iteration speed",
+          "ourValue": "Immediate preview and export.",
+          "competitorValue": "Order-based workflow.",
+          "takeaway": "TextFaker is faster for testing several layouts."
+        },
+        {
+          "aspect": "Sheet economics",
+          "ourValue": "Can pack multiple small photos on one standard page or print.",
+          "competitorValue": "Pricing and sheets follow the service's ordering model.",
+          "takeaway": "TextFaker helps users optimize layout before spending money."
+        },
+        {
+          "aspect": "Deterministic output",
+          "ourValue": "Exact canvas/PDF dimensions and coordinates can be tested.",
+          "competitorValue": "Physical output correctness depends on service production.",
+          "takeaway": "TextFaker is easier to validate automatically."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "OddPrints validates demand for unusual and very small photo sizes, including wallet and locket contexts. A Reddit photography discussion about OddPrints includes users caring about correct size and preview matching, which aligns with the exact-output concern."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Users may not need a specialist print order when they simply need a sheet they can cut. TextFaker can cover the prepress portion, including locket or wallet dimensions, without logistics."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Add a custom-size mode with unit conversion and a preview that lists how many copies fit on the chosen paper. Reject impossible layouts with clear numeric reasons."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Tests should cover custom-size packing: given paper size, margin, gutter, and slot size, the computed row and column count must be stable and all slots must fit within bounds."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "OddPrints is useful evidence for custom tiny-photo demand beyond standard wallet prints.",
+        "Do not imply TextFaker provides mail-order printing; it creates files for the user to print elsewhere.",
+        "Custom packing is a strong deterministic feature because it can be tested without visual judgment."
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-vs-project-life-app",
+      "competitorName": "Project Life App",
+      "competitorUrl": "https://apps.apple.com/us/app/project-life/id915861546",
+      "category": "Scrapbook and collage apps",
+      "competitorType": "Mobile scrapbook app",
+      "shortDescription": "Project Life is a mobile scrapbook and collage app for combining photos and stories into layouts.",
+      "ourSummary": "Wallet Photo Sheet Maker would be a web-based utility for exact small-photo sheets, not a scrapbook storytelling app.",
+      "competitorSummary": "Project Life is designed for scrapbook pages, photo journaling, templates, and memory-keeping layouts on mobile devices.",
+      "conclusion": "TextFaker should be simpler and more exact for print sheets, while Project Life remains better for full scrapbook-page design and storytelling.",
+      "ourBestFor": [
+        "Exact wallet-size image sheets",
+        "Users who need a browser tool without installing an app",
+        "Printing and cutting small photos for journals or albums"
+      ],
+      "competitorBestFor": [
+        "Scrapbook page creation",
+        "Photo journaling with cards and templates",
+        "Users who want a dedicated mobile memory-keeping app"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow",
+          "ourValue": "Upload, choose sheet preset, crop, export.",
+          "competitorValue": "Create scrapbook layouts with photos, stories, and templates.",
+          "takeaway": "TextFaker should stay task-focused."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs in a browser.",
+          "competitorValue": "Installed mobile app.",
+          "takeaway": "TextFaker lowers access friction for one-off jobs."
+        },
+        {
+          "aspect": "Print precision",
+          "ourValue": "Exposes exact wallet dimensions and sheet coordinates.",
+          "competitorValue": "Optimized for scrapbook layouts rather than wallet sheet geometry.",
+          "takeaway": "TextFaker can be more precise for cutting small prints."
+        },
+        {
+          "aspect": "Creative features",
+          "ourValue": "Minimal design features by intent.",
+          "competitorValue": "Templates, journaling, and designed page layouts.",
+          "takeaway": "Project Life is better for storytelling pages."
+        },
+        {
+          "aspect": "Privacy and local handling",
+          "ourValue": "Can keep images local during generation.",
+          "competitorValue": "Mobile app workflow depends on app permissions and export/order paths.",
+          "takeaway": "TextFaker can present a clearer browser-local promise."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Preset outputs can be verified by dimensions and pixel samples.",
+          "competitorValue": "Scrapbook-page design outcomes are broader and less deterministic.",
+          "takeaway": "TextFaker aligns better with automated tests."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Reddit users mention the Project Life app as a way to arrange pictures into a 4x6 collage and then print and cut them out. That is direct evidence that scrapbook users already use mobile collage apps as a wallet-photo workaround."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Project Life is broader and app-based. A TextFaker web tool can serve users who only need small photo sheets and do not want to create a scrapbook page."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Make the mobile web flow competitive with app workflows: large upload targets, drag reorder, pinch-safe crop controls, and a compact export summary. Keep all calculations visible for confidence."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Mobile Playwright tests can emulate a phone viewport, load fixture images, choose a 4x6 preset, export, and assert that controls remain usable and output dimensions are unchanged."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Project Life is not a direct wallet-print lab, but public users name it as a workaround for 4x6 small-photo layouts.",
+        "This competitor supports the mobile-friendly requirement because users already do this kind of layout from phones.",
+        "TextFaker should avoid scrapbook storytelling complexity and focus on print-sheet utility."
+      ]
+    }
+  ],
+  "description": "Wallet Photo Sheet Maker creates printable sheets of wallet-size photos locally in your browser, with presets for 2x3, 2.5x3.5, 4x6, 5x7, and letter paper layouts plus deterministic PNG output checks.",
+  "helperSections": [
+    {
+      "title": "Choose the sheet and wallet size",
+      "paragraphs": [
+        "Start with the paper size you plan to print, then pick the wallet photo size that matches your use case. A 4x6 sheet works well for four 2x3 prints, while 5x7 or letter layouts can fit larger 2.5x3.5 wallet photos with margins and cut guides."
+      ],
+      "bullets": [
+        "Paper presets: 4x6, 5x7, 8x10, US letter, and custom inches.",
+        "Wallet presets: 2x3, 2.5x3.5, 2.25x3.25, mini wallet, and custom inches.",
+        "DPI presets: 150, 200, 300, and 600 for predictable pixel dimensions."
+      ]
+    },
+    {
+      "title": "Arrange repeated or unique photos",
+      "paragraphs": [
+        "The tool should support both common wallet-print workflows: repeating one portrait several times and placing different small photos on the same sheet. That matters for scrapbooks, school photos, craft projects, wallet inserts, and retail photo orders where users want to avoid wasted duplicates."
+      ],
+      "bullets": [
+        "Repeat one image across every slot or fill each slot with a different uploaded image.",
+        "Reorder photos before rendering so the exported sheet matches the intended cut order.",
+        "Show per-slot labels in the UI but keep labels off the exported image unless the user enables them."
+      ]
+    },
+    {
+      "title": "Control crop, borders, and cut guides",
+      "paragraphs": [
+        "Wallet photos are small, so the crop behavior needs to be explicit. Users should be able to fill the wallet frame, fit the whole image with padding, or manually choose a focal point before exporting."
+      ],
+      "bullets": [
+        "Fit modes: cover crop, contain with matte color, and no-crop center fit.",
+        "Optional white border, custom gutter, outer margin, and hairline cut guides.",
+        "Display exact output size in inches, pixels, DPI, rows, columns, and total photo slots."
+      ]
+    },
+    {
+      "title": "Export and verify the result",
+      "paragraphs": [
+        "The core output should be a generated PNG sheet from canvas, plus a print view that uses print CSS for users who want to print from the browser. The PNG path is the deterministic artifact for tests and downloads."
+      ],
+      "bullets": [
+        "Export filename should include paper size, wallet size, DPI, and slot count.",
+        "Show a machine-checkable manifest with sheet pixels, slot rectangles, margins, gutters, DPI, and image count.",
+        "Warn when an uploaded photo has too few pixels for the selected wallet size and DPI."
+      ]
+    }
+  ],
+  "helperTitle": "Make Wallet Photo Sheets That Print at the Right Size",
+  "intro": [
+    "Wallet Photo Sheet Maker turns one or more images into a printable sheet of wallet-size photos without uploading the files.",
+    "Choose a paper preset, wallet size, repeat count, fit mode, margins, and cut guides, then export a deterministic PNG sheet or print-ready layout."
+  ],
+  "keywords": [
+    "wallet photo sheet maker",
+    "print wallet size photos",
+    "wallet size photo template",
+    "2x3 photo sheet",
+    "2.5x3.5 wallet photos",
+    "4x6 wallet photo sheet",
+    "print multiple wallet photos",
+    "wallet prints layout",
+    "photo contact sheet maker",
+    "browser photo sheet maker"
+  ],
+  "name": "Wallet Photo Sheet Maker",
+  "openSourceAlternatives": [
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-walgreens-photo",
+      "primaryKeyword": "Open Source Alternatives to Walgreens Photo",
+      "proprietaryName": "Walgreens Photo",
+      "proprietaryUrl": "https://photo.walgreens.com/store/wallet-prints-details",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Retail photo printing service",
+      "shortDescription": "Create printable wallet photo sheets locally in the browser instead of uploading images first to a retail photo order flow.",
+      "ourSummary": "TextFaker generates exact 4x6, 5x7, letter, and A4 wallet sheets from local images using browser canvas and open standards, then export PNG/manifest plus a layout manifest.",
+      "proprietarySummary": "Walgreens Photo sells custom 2x3 wallet print sheets, commonly as four images on a sheet with store pickup or delivery.",
+      "bestForOurTool": "Privacy-sensitive users, quick home printing, testable sheet dimensions, mixed-image wallet layouts, and download-first workflows.",
+      "bestForProprietaryTool": "Users who want retail lab printing, glossy or matte paper, and local pickup without owning a printer.",
+      "researchNotes": [
+        "Official Walgreens page confirms a wallet set product with 2x3 prints and four images per sheet.",
+        "Public HP and Adobe support threads show users trying to build wallet sheets themselves rather than rely only on retail ordering.",
+        "Implementation should expose deterministic values: paper preset, DPI, output pixel width and height, wallet cell count, cell rectangles, margin pixels, bleed pixels, and SHA-256 of the generated file."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Local processing",
+          "ourValue": "Photos can stay in the browser until the user downloads a sheet.",
+          "proprietaryValue": "Images are uploaded into a retail ordering workflow."
+        },
+        {
+          "label": "Deterministic testing",
+          "ourValue": "4x6 at 300 DPI can always produce 1200x1800 px with four 600x900 px 2x3 cells when no margin is selected.",
+          "proprietaryValue": "The final print is a physical product whose crop and output quality are verified after order fulfillment."
+        },
+        {
+          "label": "Mixed images",
+          "ourValue": "Designed for one or many different wallet photos on the same sheet.",
+          "proprietaryValue": "Retail wallet products may be optimized around fixed sets and ordering quantities."
+        },
+        {
+          "label": "Mobile-friendly workflow",
+          "ourValue": "Tap upload, choose preset, drag order, download sheet.",
+          "proprietaryValue": "Mobile ordering is available but tied to account, cart, pickup, and checkout steps."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy",
+          "ourValue": "Browser-local composition avoids mandatory upload for making the sheet.",
+          "competitorValue": "Upload is required to order prints.",
+          "takeaway": "TextFaker fits users who only need a printable file."
+        },
+        {
+          "aspect": "Output control",
+          "ourValue": "Exact paper size, DPI, margins, gutters, crop mode, and manifest data.",
+          "competitorValue": "Product page exposes print product choices rather than a machine-readable layout manifest.",
+          "takeaway": "TextFaker is easier to verify in automated tests."
+        },
+        {
+          "aspect": "Fulfillment",
+          "ourValue": "Download PNG/manifest for home printing or later upload anywhere.",
+          "competitorValue": "Retail pickup or delivery is built in.",
+          "takeaway": "Walgreens is better when the print service is the main need."
+        },
+        {
+          "aspect": "Cost path",
+          "ourValue": "No per-sheet print order inside the tool.",
+          "competitorValue": "Per-product retail pricing applies.",
+          "takeaway": "TextFaker can reduce waste when users want a custom sheet file first."
+        },
+        {
+          "aspect": "Offline resilience",
+          "ourValue": "After page load, layout can work without sending files to a server.",
+          "competitorValue": "Ordering needs network and account/cart flow.",
+          "takeaway": "Local generation is useful at home, school, or events."
+        },
+        {
+          "aspect": "Aesthetic dependence",
+          "ourValue": "Pass/fail can be based on dimensions and layout math, not visual taste.",
+          "competitorValue": "Quality is judged from delivered prints.",
+          "takeaway": "The TextFaker implementation can be tested deterministically."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare",
+          "paragraphs": [
+            "People often want the convenience of a wallet print sheet without committing to a retail order at the composition stage. Public support threads show the pain point: users know four 2x3 photos fit on 4x6 paper, but need a simple way to place, crop, and export them."
+          ],
+          "bullets": [
+            "Support 4-up 2x3 on 4x6 as a first-class preset.",
+            "Allow different images in each wallet slot.",
+            "Make the output usable at home or uploaded later to a print service."
+          ]
+        },
+        {
+          "title": "Browser Alternative Angle",
+          "paragraphs": [
+            "The TextFaker page should emphasize local sheet generation, exact printable dimensions, and a transparent layout report instead of claiming to be a photo lab replacement."
+          ],
+          "bullets": [
+            "Use Canvas for PNG export and a generated JSON layout manifest.",
+            "Show a copyable JSON layout manifest.",
+            "Report cell size in inches, millimeters, and pixels."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "Automated tests can generate a sheet from fixture images and assert output properties without human visual judgment."
+          ],
+          "bullets": [
+            "For 4x6 portrait at 300 DPI, assert output dimensions are 1200x1800 pixels.",
+            "Assert four wallet rectangles exist and do not overlap.",
+            "Assert MIME type, filename extension, file size greater than zero, and manifest hash are stable for the same fixture inputs."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This should be positioned as a private printable wallet photo sheet maker, not as a replacement for professional lab paper or in-store pickup."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-cvs-photo",
+      "primaryKeyword": "Open Source Alternatives to CVS Photo",
+      "proprietaryName": "CVS Photo",
+      "proprietaryUrl": "https://www.cvs.com/photo/wallet-print",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Retail pharmacy photo printing service",
+      "shortDescription": "Make wallet photo sheets as downloadable files before deciding whether to print at home or use a pickup service.",
+      "ourSummary": "TextFaker can provide a mobile-friendly upload, arrange, crop, and download workflow with deterministic 2x3, 2.5x3.5, and mini-wallet presets.",
+      "proprietarySummary": "CVS Photo offers wallet prints through an upload-and-order retail flow with in-store pickup options.",
+      "bestForOurTool": "Users who want private local layout, exact sheet geometry, and mixed images without checkout.",
+      "bestForProprietaryTool": "Users who need same-day retail printing and do not want to manage paper, ink, or printer settings.",
+      "researchNotes": [
+        "Official CVS page presents wallet prints as a retail photo product for uploaded photos.",
+        "Reddit journaling and scrapbooking discussions show users often need small prints but dislike being forced into duplicate wallet quantities.",
+        "Implementation should include a printer-safe margin warning and a bleed toggle so users can create a deterministic output even when their printer cannot print edge-to-edge."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Upload requirement",
+          "ourValue": "No upload required for sheet generation.",
+          "proprietaryValue": "Upload is part of the print order workflow."
+        },
+        {
+          "label": "Fulfillment",
+          "ourValue": "Download-only; user chooses printer or lab afterward.",
+          "proprietaryValue": "Same-day pickup can be part of the value proposition."
+        },
+        {
+          "label": "Layout manifest",
+          "ourValue": "Machine-readable cell coordinates and print math.",
+          "proprietaryValue": "Order pages do not expose test-oriented layout data."
+        },
+        {
+          "label": "Quantity flexibility",
+          "ourValue": "Any slot can be duplicated, blank, or filled with a different photo.",
+          "proprietaryValue": "Retail wallet products are commonly sold in set quantities."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy",
+          "ourValue": "The image can remain local while the sheet is composed.",
+          "competitorValue": "Photo ordering requires uploading photos.",
+          "takeaway": "TextFaker fits privacy-first prepress."
+        },
+        {
+          "aspect": "Speed",
+          "ourValue": "Immediate PNG/manifest download after client-side rendering.",
+          "competitorValue": "Requires ordering and pickup or delivery.",
+          "takeaway": "CVS is better when physical output is needed fast."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Single-purpose mobile page can avoid account and cart steps.",
+          "competitorValue": "Retail flow includes store, order, and pickup decisions.",
+          "takeaway": "TextFaker can be simpler for file generation."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Exact output dimensions and slot coordinates can be asserted.",
+          "competitorValue": "Print results require physical inspection.",
+          "takeaway": "Browser generation supports deterministic QA."
+        },
+        {
+          "aspect": "Use cases",
+          "ourValue": "Journals, scrapbooks, school extras, lockets, wallet sets, and contact-sheet style proofs.",
+          "competitorValue": "Consumer photo print purchases.",
+          "takeaway": "TextFaker can cover pre-layout and DIY contexts."
+        },
+        {
+          "aspect": "Cost control",
+          "ourValue": "No forced purchase of a wallet set inside the tool.",
+          "competitorValue": "Pricing and minimum product quantities are controlled by the retailer.",
+          "takeaway": "Local sheets help users avoid waste."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Users in public discussions want smaller prints without duplicate extras and often solve it by manually making collages before printing. This matches a browser-local sheet maker closely."
+          ],
+          "bullets": [
+            "Support different photos per slot.",
+            "Support repeated-photo templates for school and gift wallets.",
+            "Export a sheet that can be printed as a normal 4x6 or 5x7 image."
+          ]
+        },
+        {
+          "title": "Feature Requirements",
+          "paragraphs": [
+            "The product should feel like a print utility rather than a general design editor."
+          ],
+          "bullets": [
+            "Preset paper sizes and wallet sizes.",
+            "Fit, fill, and center-crop modes.",
+            "Cut lines, gutters, labels, and optional filename captions."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "The validation output should be visible and copy-ready."
+          ],
+          "bullets": [
+            "Report paper inches, DPI, pixel size, slot count, and slot rectangles.",
+            "Fail gracefully when source images are too low resolution for the requested print size.",
+            "Assert all generated rectangles stay within page bounds."
+          ]
+        },
+        {
+          "title": "Comparison Copy Guardrails",
+          "paragraphs": [
+            "Avoid saying TextFaker prints photos. It makes a printable sheet file that the user can print or upload elsewhere."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-walmart-photo",
+      "primaryKeyword": "Open Source Alternatives to Walmart Photo",
+      "proprietaryName": "Walmart Photo",
+      "proprietaryUrl": "https://photos3.walmart.com/prints/5-prints?product=293-print-wallet-glossy",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Retail photo printing service",
+      "shortDescription": "Create precise wallet sheet files locally before using a home printer or any photo lab.",
+      "ourSummary": "TextFaker focuses on exact sheet construction: choose a paper preset, add photos, export PNG/manifest, and verify the output dimensions and crop data.",
+      "proprietarySummary": "Walmart Photo offers 2x3 wallet prints as a retail print product with finish and pickup/order options.",
+      "bestForOurTool": "People who want to prepare mixed wallet photos privately and reuse the same sheet at any printer.",
+      "bestForProprietaryTool": "People who want a finished glossy or matte physical print from a local retail chain.",
+      "researchNotes": [
+        "Official Walmart Photo wallet listing describes 2x3 wallet prints for carrying or sharing.",
+        "Reddit users ask how to print multiple wallet photos on one 4x6 and whether they need an app or program before using a local kiosk.",
+        "Implementation should include an output preset named for generic paper sizes, not retailer-specific products."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Retail independence",
+          "ourValue": "Creates a standard downloadable sheet usable with many printers.",
+          "proprietaryValue": "Tied to Walmart Photo ordering."
+        },
+        {
+          "label": "Local privacy",
+          "ourValue": "Sheet can be generated without sending photos away.",
+          "proprietaryValue": "Ordering requires account and upload flow."
+        },
+        {
+          "label": "Deterministic crop math",
+          "ourValue": "Crop scale and offsets can be shown per cell.",
+          "proprietaryValue": "Retail previews may not expose full crop math."
+        },
+        {
+          "label": "Paper presets",
+          "ourValue": "4x6, 5x7, 8x10, letter, A4, and custom dimensions can share one engine.",
+          "proprietaryValue": "Product sizes are constrained by the catalog."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Flexibility",
+          "ourValue": "User can set exact wallet size, sheet size, DPI, margin, gutter, and line style.",
+          "competitorValue": "User chooses from available retail products.",
+          "takeaway": "TextFaker is better for custom layout preparation."
+        },
+        {
+          "aspect": "Physical quality",
+          "ourValue": "Depends on the user's printer or chosen downstream lab.",
+          "competitorValue": "Retail lab paper and finish are part of the product.",
+          "takeaway": "Walmart Photo is better for final physical fulfillment."
+        },
+        {
+          "aspect": "Repeatability",
+          "ourValue": "Same input and settings can generate the same manifest and dimensions.",
+          "competitorValue": "Physical output depends on order and printer pipeline.",
+          "takeaway": "TextFaker is more suitable for automated tests."
+        },
+        {
+          "aspect": "Account flow",
+          "ourValue": "No account needed for client-side generation.",
+          "competitorValue": "Account/order flow may be needed for purchase.",
+          "takeaway": "Local tools reduce friction for quick layout."
+        },
+        {
+          "aspect": "Mixed sheets",
+          "ourValue": "First-class support for different photos in each slot.",
+          "competitorValue": "Retail product pages may focus on standard wallet sets.",
+          "takeaway": "TextFaker addresses scrapbook and journaling pain points."
+        },
+        {
+          "aspect": "Output formats",
+          "ourValue": "PNG, JSON manifest, and JSON manifest can be provided.",
+          "competitorValue": "Physical prints and retail previews.",
+          "takeaway": "The two workflows solve different stages."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "The core need is not only wallet print purchasing. Users want to compose a correctly sized sheet before printing, especially when a retailer kiosk expects a normal 4x6 file."
+          ],
+          "bullets": [
+            "Make 4x6 output a default.",
+            "Offer a visible ruler and slot list.",
+            "Provide cut-line options that are deterministic and testable."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use browser image decoding and canvas drawing, with orientation correction where supported by existing TextFaker image utilities."
+          ],
+          "bullets": [
+            "Normalize source image orientation before layout.",
+            "Use integer pixel coordinates for cells.",
+            "Disable nondeterministic filters or random templates."
+          ]
+        },
+        {
+          "title": "Automated QA",
+          "paragraphs": [
+            "Tests can use synthetic fixture images with known colors to confirm each slot was drawn in the expected rectangle."
+          ],
+          "bullets": [
+            "Check corner pixels for background color.",
+            "Check each slot center pixel matches expected fixture color.",
+            "Check optional cut lines appear at expected pixel positions."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "The comparison page can target users looking for alternatives to retail photo ordering when they only need the wallet sheet file."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-shutterfly",
+      "primaryKeyword": "Open Source Alternatives to Shutterfly",
+      "proprietaryName": "Shutterfly",
+      "proprietaryUrl": "https://support.shutterfly.com/s/article/prints-options-sizes-and-more",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online photo printing and personalized product service",
+      "shortDescription": "Generate wallet photo sheet files locally as an alternative to using a full online print-product workflow for simple sheet layouts.",
+      "ourSummary": "TextFaker can make exact wallet sheets with exportable files and data that prove the output size, slots, and crop settings.",
+      "proprietarySummary": "Shutterfly offers photo prints including wallet prints, with support documentation noting wallet prints are sold in sets of four on uncut sheets.",
+      "bestForOurTool": "Users who want a fast, private, no-account wallet sheet maker with deterministic output.",
+      "bestForProprietaryTool": "Users who want a broad photo product catalog, shipped prints, and professional paper options.",
+      "researchNotes": [
+        "Official Shutterfly support says wallet prints are sold in sets of four and shipped in uncut sheets.",
+        "Reddit users explicitly complain that many wallet print services require buying four copies or extras when they only need individual small photos.",
+        "The TextFaker tool should support both repeated-image sheets and mixed-image sheets to address that demand."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Set control",
+          "ourValue": "User controls whether slots repeat or use unique photos.",
+          "proprietaryValue": "Wallet products are sold as catalog sets."
+        },
+        {
+          "label": "Local file generation",
+          "ourValue": "Output is generated in the browser.",
+          "proprietaryValue": "Photos are uploaded for print ordering."
+        },
+        {
+          "label": "Catalog breadth",
+          "ourValue": "Single-purpose sheet maker.",
+          "proprietaryValue": "Large product catalog for prints, cards, books, and gifts."
+        },
+        {
+          "label": "Testable results",
+          "ourValue": "Manifest and exact pixel dimensions can be asserted.",
+          "proprietaryValue": "Physical print results are not deterministic in browser tests."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Focused on wallet sheets and print layout math.",
+          "competitorValue": "Broad consumer photo commerce platform.",
+          "takeaway": "TextFaker can be simpler for one task."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Photos do not need to leave the device to make the sheet.",
+          "competitorValue": "Upload is part of ordering.",
+          "takeaway": "Local generation is better for sensitive family, school, or ID-adjacent photos."
+        },
+        {
+          "aspect": "Sheet composition",
+          "ourValue": "Explicit mixed-slot and duplicate-slot controls.",
+          "competitorValue": "Catalog wallet print behavior is product-defined.",
+          "takeaway": "TextFaker can reduce duplicate print waste."
+        },
+        {
+          "aspect": "Output verification",
+          "ourValue": "JSON manifest, dimensions, and hash allow deterministic tests.",
+          "competitorValue": "No equivalent local artifact is available before physical fulfillment.",
+          "takeaway": "TextFaker is easier to test."
+        },
+        {
+          "aspect": "Physical delivery",
+          "ourValue": "No delivery built in.",
+          "competitorValue": "Print ordering and shipping are central.",
+          "takeaway": "Shutterfly is stronger when fulfillment matters."
+        },
+        {
+          "aspect": "Offline-like use",
+          "ourValue": "Can work after page load without an account flow.",
+          "competitorValue": "Requires service access for upload and checkout.",
+          "takeaway": "Local sheet generation is useful for quick DIY prep."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Comparison Angle",
+          "paragraphs": [
+            "Shutterfly is a print-commerce product. TextFaker should be framed as the local prepress utility for people who already have a printer or want a standard sheet file."
+          ],
+          "bullets": [
+            "Avoid competing on paper quality claims.",
+            "Compete on privacy, speed, precision, and mixed-photo control.",
+            "Explain that users can still upload the resulting sheet to a lab if desired."
+          ]
+        },
+        {
+          "title": "Feature Notes",
+          "paragraphs": [
+            "Users need a practical layout maker, not a decorative collage editor."
+          ],
+          "bullets": [
+            "2x3 on 4x6, 2.5x3.5 on 5x7, mini-wallet presets.",
+            "Optional crop guides and trim marks.",
+            "Download PNG and JSON manifest with identical layout geometry."
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "A fixture-driven test suite can verify that every preset produces stable geometry."
+          ],
+          "bullets": [
+            "Snapshot the manifest JSON.",
+            "Assert generated dimensions for each preset.",
+            "Assert repeated image count and mixed image count are correct."
+          ]
+        },
+        {
+          "title": "Demand Notes",
+          "paragraphs": [
+            "The demand sources show users want exactly the file-preparation step that sits before online print ordering."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-snapfish",
+      "primaryKeyword": "Open Source Alternatives to Snapfish",
+      "proprietaryName": "Snapfish",
+      "proprietaryUrl": "https://www.snapfish.com/wallet-print-details",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online photo printing service",
+      "shortDescription": "Build a downloadable wallet sheet locally instead of starting inside an online print store.",
+      "ourSummary": "TextFaker can produce exact wallet photo sheets in the browser with local image handling, transparent print math, and repeatable PNG/manifest outputs.",
+      "proprietarySummary": "Snapfish sells wallet print sheets and other print sizes through an online photo ordering service.",
+      "bestForOurTool": "Users who need a quick, private, deterministic sheet file for home printing, school packets, scrapbooks, and journals.",
+      "bestForProprietaryTool": "Users who want shipped photo prints, retail pickup through partners, or a full photo product ordering system.",
+      "researchNotes": [
+        "Official Snapfish page describes wallet print sheets with four 2x3 images.",
+        "Public Reddit threads show people using collage workarounds to print multiple small photos on a standard sheet.",
+        "A TextFaker implementation should make those collage workarounds unnecessary by exposing print-specific presets rather than decorative layouts only."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Workflow",
+          "ourValue": "Upload locally, choose sheet, download.",
+          "proprietaryValue": "Upload, select product, crop, add to cart, order."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "No server upload required for generation.",
+          "proprietaryValue": "Online service upload is required for ordering."
+        },
+        {
+          "label": "Precision",
+          "ourValue": "Exact slot rectangles and DPI-derived pixels.",
+          "proprietaryValue": "Product preview is oriented around ordering, not manifest export."
+        },
+        {
+          "label": "Fulfillment",
+          "ourValue": "Bring your own printer or print service.",
+          "proprietaryValue": "Fulfillment is built into the service."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Small-photo control",
+          "ourValue": "Users can create one-off, mixed, or repeated wallet sheets.",
+          "competitorValue": "Wallet prints are sold as a predefined print product.",
+          "takeaway": "TextFaker supports more DIY sheet patterns."
+        },
+        {
+          "aspect": "Data output",
+          "ourValue": "Exposes manifest JSON and file hash.",
+          "competitorValue": "No local deterministic artifact for tests.",
+          "takeaway": "TextFaker is better for verifiable generation."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Single-purpose responsive UI can be optimized for phone photo libraries.",
+          "competitorValue": "Mobile app or web ordering may include broader commerce steps.",
+          "takeaway": "TextFaker can be faster for sheet creation."
+        },
+        {
+          "aspect": "Print quality",
+          "ourValue": "Depends on downstream printing.",
+          "competitorValue": "Snapfish handles production quality and delivery.",
+          "takeaway": "Snapfish is stronger for finished prints."
+        },
+        {
+          "aspect": "Cost",
+          "ourValue": "No order until user chooses how to print.",
+          "competitorValue": "Print and shipping pricing apply.",
+          "takeaway": "TextFaker helps users decide and preview before spending."
+        },
+        {
+          "aspect": "Use without account",
+          "ourValue": "Possible for local generation.",
+          "competitorValue": "Ordering typically requires service identity and checkout.",
+          "takeaway": "Lower friction for a simple sheet file."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Fit",
+          "paragraphs": [
+            "Snapfish comparisons are useful because users may already know wallet print products but want more control over what goes on each sheet."
+          ],
+          "bullets": [
+            "Support importing multiple images at once.",
+            "Allow drag reorder and duplicate slot actions.",
+            "Keep controls large enough for mobile touch."
+          ]
+        },
+        {
+          "title": "Output Model",
+          "paragraphs": [
+            "The output should be a printable file, not a simulated order receipt."
+          ],
+          "bullets": [
+            "PNG for lab upload.",
+            "PDF for home printing.",
+            "JSON manifest for copy, debug, and tests."
+          ]
+        },
+        {
+          "title": "Deterministic Checks",
+          "paragraphs": [
+            "Every render should include enough metadata for automated validation."
+          ],
+          "bullets": [
+            "Preset name, DPI, page pixels, slot pixels, source filenames, crop mode, and background color.",
+            "Stable filename derived from settings, not current time.",
+            "Optional content hash displayed after generation."
+          ]
+        },
+        {
+          "title": "Research Takeaway",
+          "paragraphs": [
+            "Community workarounds mention Canva, Project Life, and collage prints, which confirms the gap for a dedicated wallet sheet maker."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-mpix",
+      "primaryKeyword": "Open Source Alternatives to Mpix",
+      "proprietaryName": "Mpix",
+      "proprietaryUrl": "https://www.mpix.com/photo-prints/wallet-prints",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Professional consumer photo lab",
+      "shortDescription": "Prepare exact wallet photo sheets locally before choosing whether to use a photo lab or print yourself.",
+      "ourSummary": "TextFaker can handle wallet-sheet layout, cropping, and export with exact dimensions while leaving physical production to the user.",
+      "proprietarySummary": "Mpix offers wallet and mini-wallet print products with professional paper options and delivered print sets.",
+      "bestForOurTool": "DIY users who need exact sheet files, mixed images, and privacy before printing.",
+      "bestForProprietaryTool": "Users who value professional photo paper, color-managed lab output, and mailed prints.",
+      "researchNotes": [
+        "Official Mpix page lists standard wallets and mini wallets with sizes and set counts.",
+        "Demand discussions show scrapbookers and journal users need small prints in flexible quantities and sometimes different images per sheet.",
+        "Implementation should include both standard wallet and mini-wallet presets to match real-world photo-lab product categories without using retailer-specific branding in the UI."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Professional lab output",
+          "ourValue": "Not included; user prints or uploads the exported file elsewhere.",
+          "proprietaryValue": "Core service includes professional photo production."
+        },
+        {
+          "label": "Local composition",
+          "ourValue": "All layout can happen in browser-local state.",
+          "proprietaryValue": "Composition is part of a lab ordering workflow."
+        },
+        {
+          "label": "Preset coverage",
+          "ourValue": "Includes 2x3, 2.5x3.5, 1.75x2.5, and custom wallet sizes.",
+          "proprietaryValue": "Offers specific catalog wallet products."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Exact generated geometry is visible and testable.",
+          "proprietaryValue": "Final physical product is not browser-testable."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Best use",
+          "ourValue": "Generate a clean sheet file with exact cell math.",
+          "competitorValue": "Order polished physical wallet prints.",
+          "takeaway": "The workflows are complementary."
+        },
+        {
+          "aspect": "Customization",
+          "ourValue": "Custom paper size, custom slot count, gutters, cut marks, background.",
+          "competitorValue": "Catalog options provide quality but constrain layout shape.",
+          "takeaway": "TextFaker is better for unusual sheet layouts."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Photos remain local until the user chooses otherwise.",
+          "competitorValue": "Photos must be uploaded for ordering.",
+          "takeaway": "TextFaker fits privacy-sensitive family or school photos."
+        },
+        {
+          "aspect": "Quality control",
+          "ourValue": "Reports low-resolution warnings by pixels per printed inch.",
+          "competitorValue": "Lab output quality is handled by the provider.",
+          "takeaway": "TextFaker should be honest about printer dependence."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Tests can assert manifest fields.",
+          "competitorValue": "Retail ordering is not practical for automated visual regression.",
+          "takeaway": "TextFaker can support deterministic CI."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can be optimized around phone camera roll and one-screen presets.",
+          "competitorValue": "Mobile ordering may be optimized for purchasing.",
+          "takeaway": "TextFaker can reduce steps for creation only."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Lab Comparison",
+          "paragraphs": [
+            "Mpix is a strong lab choice; TextFaker should not imply equivalent paper or color output. The value is preparation and control."
+          ],
+          "bullets": [
+            "Use print-resolution warnings instead of quality claims.",
+            "Let users export a standard sheet for later upload.",
+            "Offer mini-wallet support."
+          ]
+        },
+        {
+          "title": "User Need",
+          "paragraphs": [
+            "Demand sources show small-photo users often want to fill journals, scrapbooks, and family-sharing needs without excess duplicates."
+          ],
+          "bullets": [
+            "Mixed images per sheet are essential.",
+            "Blank placeholders help users reserve slots.",
+            "Filename captions can support proof sheets."
+          ]
+        },
+        {
+          "title": "QA Strategy",
+          "paragraphs": [
+            "Use deterministic rendering settings and avoid random template selection."
+          ],
+          "bullets": [
+            "All preset dimensions are derived from inches times DPI.",
+            "Rounding rules are documented and stable.",
+            "Manifest is generated before and after render and must match the blob dimensions."
+          ]
+        },
+        {
+          "title": "Mobile Design",
+          "paragraphs": [
+            "The page should have a simple vertical flow suitable for phone users selecting camera-roll images."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-nations-photo-lab",
+      "primaryKeyword": "Open Source Alternatives to Nations Photo Lab",
+      "proprietaryName": "Nations Photo Lab",
+      "proprietaryUrl": "https://www.nationsphotolab.com/products/wallet-prints",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Professional photo lab",
+      "shortDescription": "Make reusable wallet photo sheet files with exact print geometry instead of using a lab-only ordering flow.",
+      "ourSummary": "TextFaker can provide flexible wallet sheet presets, local image processing, and deterministic downloadable files for print preparation.",
+      "proprietarySummary": "Nations Photo Lab sells standard, die-cut, signature, and mini wallet print sheets with professional paper and color correction options.",
+      "bestForOurTool": "Users who need private layout, custom sheet geometry, and automated-verifiable output before printing.",
+      "bestForProprietaryTool": "Users who want professional lab paper, die-cut options, color correction services, and shipped prints.",
+      "researchNotes": [
+        "Official Nations Photo Lab page lists multiple wallet sheet types, including standard, die-cut, and mini wallet options.",
+        "The variety of product types shows wallet photos are still a real print category, while community threads show users need simpler DIY composition.",
+        "Implementation can include optional rounded-corner preview masks, but tests should verify only the mathematical mask radius and output geometry, not visual taste."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Wallet variants",
+          "ourValue": "Supports generic standard, mini, square, and custom wallet presets.",
+          "proprietaryValue": "Offers lab-specific standard, mini, die-cut, and signature wallet products."
+        },
+        {
+          "label": "Color correction",
+          "ourValue": "No automatic lab correction; preserve source colors unless user applies simple deterministic settings.",
+          "proprietaryValue": "Color correction can be part of the lab service."
+        },
+        {
+          "label": "Local privacy",
+          "ourValue": "Images can stay on device for composition.",
+          "proprietaryValue": "Photos are uploaded to order."
+        },
+        {
+          "label": "Deterministic masks",
+          "ourValue": "Rounded-corner radius and cut lines can be numeric settings.",
+          "proprietaryValue": "Die-cut output is a physical lab product."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Product breadth",
+          "ourValue": "Focused sheet maker with generic presets.",
+          "competitorValue": "Many wallet product variants and papers.",
+          "takeaway": "Nations Photo Lab wins on finished product selection."
+        },
+        {
+          "aspect": "Layout precision",
+          "ourValue": "Exact coordinates and DPI math are displayed.",
+          "competitorValue": "Product options are print-commerce oriented.",
+          "takeaway": "TextFaker wins on transparent geometry."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local generation is possible.",
+          "competitorValue": "Upload is required for lab production.",
+          "takeaway": "TextFaker fits prepress privacy."
+        },
+        {
+          "aspect": "Custom layouts",
+          "ourValue": "Supports arbitrary slot arrangements that fit a page.",
+          "competitorValue": "Catalog options are predefined.",
+          "takeaway": "TextFaker is better for unusual scrapbook sheets."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can inspect manifest and generated bitmap.",
+          "competitorValue": "Final die-cut or lab print requires physical review.",
+          "takeaway": "TextFaker can be CI-friendly."
+        },
+        {
+          "aspect": "Fulfillment",
+          "ourValue": "No print fulfillment.",
+          "competitorValue": "Professional fulfillment is core.",
+          "takeaway": "Users may use both: TextFaker for layout, a lab for printing."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "Nations Photo Lab shows the professional end of the market. TextFaker should instead serve the lightweight browser utility need."
+          ],
+          "bullets": [
+            "Do not promise lab-grade paper or die cutting.",
+            "Provide generic rounded-corner and cut-line options.",
+            "Support export that can be sent to any printer."
+          ]
+        },
+        {
+          "title": "Deterministic Features",
+          "paragraphs": [
+            "The tool should avoid aesthetic auto-layout decisions that cannot be reliably tested."
+          ],
+          "bullets": [
+            "Use explicit row/column presets.",
+            "Use fixed gutters and margins.",
+            "Expose all calculations in a manifest panel."
+          ]
+        },
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Users asking for wallet sheet help often need a simple mechanical layout, not a full photo lab account."
+          ],
+          "bullets": [
+            "Four 2x3 on 4x6 should be one tap.",
+            "Mini-wallet sheets should support 8-up and 16-up.",
+            "Warnings should show when source resolution is below chosen DPI."
+          ]
+        },
+        {
+          "title": "Implementation Risk",
+          "paragraphs": [
+            "Print DPI metadata can be inconsistent across browsers, so the app should make pixel dimensions and intended print size explicit instead of relying only on embedded metadata."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/create/photo-collages/",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online design and collage platform",
+      "shortDescription": "Create print-accurate wallet photo sheets locally instead of adapting a general-purpose design template.",
+      "ourSummary": "TextFaker can use open browser APIs and open standards to render exact photo sheets with simple presets, no design account required for local generation, and machine-checkable output data.",
+      "proprietarySummary": "Canva offers online photo collage creation with designer-made templates and downloadable designs.",
+      "bestForOurTool": "Users who need exact print dimensions, privacy, and deterministic layout over decorative design variety.",
+      "bestForProprietaryTool": "Users who want rich templates, graphics, branding assets, collaboration, and general design tools.",
+      "researchNotes": [
+        "Official Canva page describes dropping images into designer-made collage templates and downloading designs.",
+        "Reddit users recommend Canva as a workaround for wallet-sized photos, confirming that people use general collage tools when no dedicated print sheet tool is available.",
+        "Implementation should beat template workarounds by making 2x3-on-4x6 and mini-wallet presets explicit and by validating exact slot geometry."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Purpose",
+          "ourValue": "Print-accurate wallet photo sheet utility.",
+          "proprietaryValue": "General collage and design platform."
+        },
+        {
+          "label": "Local processing",
+          "ourValue": "Designed to render locally in the browser.",
+          "proprietaryValue": "Cloud design workspace and account-based platform."
+        },
+        {
+          "label": "Template variety",
+          "ourValue": "Limited deterministic print presets.",
+          "proprietaryValue": "Large library of designer templates and assets."
+        },
+        {
+          "label": "Validation data",
+          "ourValue": "Manifest includes paper, DPI, crop, margin, and slot coordinates.",
+          "proprietaryValue": "Downloadable design output without a print-layout manifest for tests."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Precision",
+          "ourValue": "Exact inch-to-pixel print math.",
+          "competitorValue": "Template design is flexible but less print-utility focused.",
+          "takeaway": "TextFaker is better for wallet sheet accuracy."
+        },
+        {
+          "aspect": "Design freedom",
+          "ourValue": "Restrained controls for predictable output.",
+          "competitorValue": "Rich creative editing and templates.",
+          "takeaway": "Canva is better for decorative collages."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local generation can avoid uploading family photos to a design workspace.",
+          "competitorValue": "Images are commonly uploaded into the service.",
+          "takeaway": "TextFaker fits privacy-first photo prep."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can use a narrow task flow optimized for sheet generation.",
+          "competitorValue": "Mobile app supports many design tasks.",
+          "takeaway": "TextFaker can be faster for this one job."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Output geometry and file properties can be asserted.",
+          "competitorValue": "Template results may vary by user edits and assets.",
+          "takeaway": "TextFaker can be deterministic by design."
+        },
+        {
+          "aspect": "Export",
+          "ourValue": "PNG/manifest plus JSON manifest.",
+          "competitorValue": "Design exports for general use.",
+          "takeaway": "The manifest is the open-source-powered utility differentiator."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Canva Appears",
+          "paragraphs": [
+            "Community users already mention Canva templates to place multiple small images on one standard print. That makes Canva an important comparison even though it is not a wallet-photo-only product."
+          ],
+          "bullets": [
+            "Position TextFaker as faster and more precise for wallet sheets.",
+            "Keep creative features secondary.",
+            "Offer plain white background and cut lines by default."
+          ]
+        },
+        {
+          "title": "Feature Scope",
+          "paragraphs": [
+            "Avoid becoming a full design editor. The user problem is sheet layout accuracy."
+          ],
+          "bullets": [
+            "Photo slots, crop mode, margins, gutters, labels, cut marks.",
+            "No stickers, text effects, or template marketplace needed.",
+            "Optional caption text should be deterministic and simple."
+          ]
+        },
+        {
+          "title": "Validation",
+          "paragraphs": [
+            "A deterministic alternative should have a first-class validation summary."
+          ],
+          "bullets": [
+            "Expected physical size at chosen DPI.",
+            "Actual pixel dimensions.",
+            "Slot count, coordinates, and image assignment list."
+          ]
+        },
+        {
+          "title": "Content Angle",
+          "paragraphs": [
+            "Comparison copy should say open-source-powered or browser-based, not that TextFaker itself is open source unless that is publicly proven."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-adobe-express",
+      "primaryKeyword": "Open Source Alternatives to Adobe Express",
+      "proprietaryName": "Adobe Express",
+      "proprietaryUrl": "https://www.adobe.com/express/create/photo-collage",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online design and photo collage platform",
+      "shortDescription": "Use a focused local wallet sheet generator instead of a broad cloud design editor for simple printable photo sheets.",
+      "ourSummary": "TextFaker can offer deterministic wallet sheet presets, local photo handling, and exact export validation using browser canvas and open file standards.",
+      "proprietarySummary": "Adobe Express offers online photo collage creation, quick actions, editing, templates, and downloadable designs.",
+      "bestForOurTool": "Users who want precise print layout, no account-heavy workflow, and testable PNG/manifest outputs.",
+      "bestForProprietaryTool": "Users who need broad design tools, Adobe ecosystem features, stock assets, and template-driven creative workflows.",
+      "researchNotes": [
+        "Official Adobe Express page describes a free collage generator with uploaded photos and downloadable collage output.",
+        "Adobe Community threads show users asking how to manually create four wallet-size photos on a 4x6 canvas in Adobe tools, indicating the task can be confusing in general editors.",
+        "The TextFaker implementation should convert that multi-step manual canvas process into preset-driven rendering with visible validation."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Task focus",
+          "ourValue": "One-purpose wallet sheet creation.",
+          "proprietaryValue": "General collage and design creation."
+        },
+        {
+          "label": "Local-first",
+          "ourValue": "Photos can be decoded and composed locally.",
+          "proprietaryValue": "Cloud service workflow is central."
+        },
+        {
+          "label": "Manual steps",
+          "ourValue": "Preset calculates page and slot sizes automatically.",
+          "proprietaryValue": "Users may need to choose templates or manually size canvases for print-specific layouts."
+        },
+        {
+          "label": "Deterministic output",
+          "ourValue": "Same inputs and settings produce stable dimensions and manifest data.",
+          "proprietaryValue": "Creative editor state can vary widely."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Ease for wallet sheets",
+          "ourValue": "4-up wallet sheet preset requires minimal choices.",
+          "competitorValue": "Collage maker is broad and template-driven.",
+          "takeaway": "TextFaker can be simpler for print utility work."
+        },
+        {
+          "aspect": "Creative power",
+          "ourValue": "Limited to practical photo sheet controls.",
+          "competitorValue": "Templates, editing, and design assets are richer.",
+          "takeaway": "Adobe Express is better for styled designs."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local generation avoids service upload for the layout step.",
+          "competitorValue": "Uploaded images are part of the web app workflow.",
+          "takeaway": "TextFaker is stronger for private family images."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Manifest, dimensions, slot data, and hash are visible.",
+          "competitorValue": "No dedicated wallet-sheet manifest.",
+          "takeaway": "TextFaker supports automated tests."
+        },
+        {
+          "aspect": "Print readiness",
+          "ourValue": "Print-specific dimensions and DPI warnings are core.",
+          "competitorValue": "General exports may need separate print setup.",
+          "takeaway": "TextFaker is better for mechanical print prep."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Can be optimized around camera-roll selection and sheet download.",
+          "competitorValue": "Mobile design app supports many workflows.",
+          "takeaway": "Focused UI reduces steps."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Evidence",
+          "paragraphs": [
+            "Adobe Community posts show that users struggle with exact 2x3-on-4x6 setup in a professional-style editor. A preset utility can remove that complexity."
+          ],
+          "bullets": [
+            "Auto-create the 4x6 canvas.",
+            "Auto-place four 2x3 cells.",
+            "Let users swap images without layer management."
+          ]
+        },
+        {
+          "title": "Implementation",
+          "paragraphs": [
+            "Use explicit controls and avoid nondeterministic automatic template shuffling."
+          ],
+          "bullets": [
+            "Rows and columns are chosen from presets.",
+            "Crop mode is deterministic: fit, fill, or stretch.",
+            "Export includes the same layout manifest every time for the same inputs."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": ["Synthetic images can make slot verification simple."],
+          "bullets": [
+            "Draw red, green, blue, and yellow fixtures into the four cells.",
+            "Assert center pixels match expected colors.",
+            "Assert cut-line pixels match chosen line color."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison should respect Adobe Express as a creative tool while emphasizing TextFaker as a local print utility."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-fotor",
+      "primaryKeyword": "Open Source Alternatives to Fotor",
+      "proprietaryName": "Fotor",
+      "proprietaryUrl": "https://www.fotor.com/features/collage",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online photo editor and collage maker",
+      "shortDescription": "Generate exact printable wallet sheets locally rather than adapting a general collage maker.",
+      "ourSummary": "TextFaker can provide utility-first wallet sheet presets with local image composition, deterministic export, and copy-ready print math.",
+      "proprietarySummary": "Fotor offers an online collage maker with photo grids, templates, and editing features for many creative layouts.",
+      "bestForOurTool": "Users who need precise wallet print sheets, local privacy, and predictable output for home or lab printing.",
+      "bestForProprietaryTool": "Users who want visual collage templates, photo editing, effects, and broader creative design features.",
+      "researchNotes": [
+        "Official Fotor page describes classic grids, layouts, and collage templates, including structured grid use cases.",
+        "Community discussions show users resort to collage-style tools to assemble small prints for journals and scrapbooks.",
+        "Implementation should distinguish a wallet sheet from a decorative collage by exposing physical dimensions and resolution warnings."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Print precision",
+          "ourValue": "Physical size and DPI are first-class.",
+          "proprietaryValue": "Collage design flexibility is first-class."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser processing for selected photos.",
+          "proprietaryValue": "Online editor workflow."
+        },
+        {
+          "label": "Template style",
+          "ourValue": "Deterministic print presets with minimal styling.",
+          "proprietaryValue": "Many aesthetic templates and grids."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Automated tests can verify dimensions, slots, and hashes.",
+          "proprietaryValue": "Creative output is less suited to deterministic validation."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core job",
+          "ourValue": "Make wallet photo sheets for printing.",
+          "competitorValue": "Make general collages and edit photos.",
+          "takeaway": "TextFaker can be more direct."
+        },
+        {
+          "aspect": "Output data",
+          "ourValue": "Includes manifest and exact print metrics.",
+          "competitorValue": "Primarily design export.",
+          "takeaway": "TextFaker is better for QA and repeatability."
+        },
+        {
+          "aspect": "Local operation",
+          "ourValue": "No upload required for generation.",
+          "competitorValue": "Online platform handles editing and templates.",
+          "takeaway": "TextFaker fits privacy-first users."
+        },
+        {
+          "aspect": "Aesthetic variety",
+          "ourValue": "Limited, practical visual options.",
+          "competitorValue": "Broad creative templates.",
+          "takeaway": "Fotor is better for styled collages."
+        },
+        {
+          "aspect": "Resolution warnings",
+          "ourValue": "Can compute pixels per printed inch per slot.",
+          "competitorValue": "General editor may not focus on wallet print thresholds.",
+          "takeaway": "TextFaker can prevent blurry small prints."
+        },
+        {
+          "aspect": "Mobile simplicity",
+          "ourValue": "Focused workflow with fewer controls.",
+          "competitorValue": "Richer editor UI.",
+          "takeaway": "TextFaker can be easier on small screens."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Comparison Relevance",
+          "paragraphs": [
+            "Fotor is a realistic alternative because users search for photo grids and collages when trying to make wallet print sheets."
+          ],
+          "bullets": [
+            "Target print utility queries, not broad design queries only.",
+            "Use plain, exact presets.",
+            "Keep export controls prominent."
+          ]
+        },
+        {
+          "title": "User Need",
+          "paragraphs": [
+            "The demand is practical: place multiple small photos on a standard paper size without guessing dimensions."
+          ],
+          "bullets": [
+            "Support 4x6 and letter sheets.",
+            "Show actual printable photo size per slot.",
+            "Provide low-resolution warnings."
+          ]
+        },
+        {
+          "title": "QA",
+          "paragraphs": [
+            "Print sheet generation can be verified entirely with generated fixture images."
+          ],
+          "bullets": [
+            "Assert output MIME type is image/png or application/pdf.",
+            "Assert page pixel dimensions match selected DPI.",
+            "Assert every assigned image ID appears exactly once unless duplicated intentionally."
+          ]
+        },
+        {
+          "title": "Scope",
+          "paragraphs": [
+            "Avoid AI enhancement or subjective filters in the initial tool because they weaken deterministic validation."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-picmonkey",
+      "primaryKeyword": "Open Source Alternatives to PicMonkey",
+      "proprietaryName": "PicMonkey",
+      "proprietaryUrl": "https://www.picmonkey.com/collage",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online photo editor and design platform",
+      "shortDescription": "Create wallet-sized printable sheets with exact geometry instead of using a template-heavy design editor.",
+      "ourSummary": "TextFaker can offer a small, privacy-conscious workflow for arranging wallet prints with deterministic PNG/manifest output and a layout manifest.",
+      "proprietarySummary": "PicMonkey provides a collage maker with customizable templates, grids, image editing, stock assets, and design tools.",
+      "bestForOurTool": "Users who need exact photo sheet dimensions, mixed-image slots, and local generation.",
+      "bestForProprietaryTool": "Users who want rich design templates, editing tools, social graphics, and brand-style creative controls.",
+      "researchNotes": [
+        "Official PicMonkey page highlights customizable collage templates and resizable grids.",
+        "Public demand threads show people need small photo sheets for scrapbooks and journals, often asking for practical print sizing rather than decorative design.",
+        "Implementation should include a no-template mode where all slot positions are calculated from selected paper, DPI, margins, and wallet size."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Geometry control",
+          "ourValue": "Exact calculated slots and print-size reporting.",
+          "proprietaryValue": "Flexible collage grids and designer templates."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Images can remain in local browser memory.",
+          "proprietaryValue": "Online design platform workflow."
+        },
+        {
+          "label": "Creative editing",
+          "ourValue": "Minimal, deterministic crop and layout controls.",
+          "proprietaryValue": "Richer editing, graphics, and design features."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Manifest-driven validation.",
+          "proprietaryValue": "Manual visual review of design output."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Wallet sheet accuracy",
+          "ourValue": "Preset print sizes and DPI math.",
+          "competitorValue": "General collage resizing and grid editing.",
+          "takeaway": "TextFaker is better for print-specific certainty."
+        },
+        {
+          "aspect": "Creative range",
+          "ourValue": "Purposefully constrained.",
+          "competitorValue": "Broad design feature set.",
+          "takeaway": "PicMonkey is stronger for creative compositions."
+        },
+        {
+          "aspect": "Mixed photos",
+          "ourValue": "Each slot can be filled, duplicated, or left blank with visible slot IDs.",
+          "competitorValue": "Grids can be customized but may require manual setup.",
+          "takeaway": "TextFaker reduces setup time."
+        },
+        {
+          "aspect": "Export verification",
+          "ourValue": "Dimensions, MIME, manifest, and hash can be checked.",
+          "competitorValue": "Exports are design artifacts without a wallet-specific report.",
+          "takeaway": "TextFaker supports automated verification."
+        },
+        {
+          "aspect": "Account friction",
+          "ourValue": "Local generation can work without a design workspace.",
+          "competitorValue": "Commercial platform flow may involve sign-in or trial prompts.",
+          "takeaway": "TextFaker can be faster for a utility task."
+        },
+        {
+          "aspect": "Print handoff",
+          "ourValue": "Standard PNG/manifest sheet can be printed anywhere.",
+          "competitorValue": "Output depends on selected export and user setup.",
+          "takeaway": "TextFaker is optimized for print handoff."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why It Matters",
+          "paragraphs": [
+            "A wallet sheet maker competes with PicMonkey only for the narrow case where users are using a collage grid as a print utility."
+          ],
+          "bullets": [
+            "Keep the UI narrow and practical.",
+            "Make print presets prominent.",
+            "Avoid decorative defaults that waste ink."
+          ]
+        },
+        {
+          "title": "Implementation Details",
+          "paragraphs": [
+            "The renderer should be deterministic and transparent."
+          ],
+          "bullets": [
+            "Calculate all cells before drawing.",
+            "Use stable rounding rules for pixels.",
+            "Display crop offsets and scale per image."
+          ]
+        },
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Scrapbook and journaling threads show a need for several small images on one sheet, often with different photos instead of repeated sets."
+          ],
+          "bullets": [
+            "Batch import is important.",
+            "Slot-level duplicate controls are important.",
+            "A normal 4x6 output makes retail upload easier."
+          ]
+        },
+        {
+          "title": "Validation",
+          "paragraphs": ["Testing should avoid subjective visual comparisons."],
+          "bullets": [
+            "Check computed rectangles.",
+            "Check image assignment table.",
+            "Check downloadable Blob type and dimensions."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wallet-photo-sheet-maker-open-source-alternatives-to-befunky",
+      "primaryKeyword": "Open Source Alternatives to BeFunky",
+      "proprietaryName": "BeFunky",
+      "proprietaryUrl": "https://www.befunky.com/features/collage-maker/",
+      "category": "Wallet photo sheet maker",
+      "proprietaryType": "Online creative platform and collage maker",
+      "shortDescription": "Use a precise browser-local wallet photo sheet generator when the goal is print layout rather than creative collage design.",
+      "ourSummary": "TextFaker can make exact, reusable wallet sheet files with local processing, open-standard exports, and deterministic layout validation.",
+      "proprietarySummary": "BeFunky offers an online collage maker with customizable layouts, grid styles, and automated collage tools.",
+      "bestForOurTool": "Users who need private, print-accurate, machine-verifiable wallet sheet files.",
+      "bestForProprietaryTool": "Users who want one-click aesthetic collages, creative templates, and broader photo editing tools.",
+      "researchNotes": [
+        "Official BeFunky page describes customizable collage layouts and one-click collage creation.",
+        "Public discussions around wallet-size printing show users care about exact physical sizes, duplicate avoidance, and simple sheet construction more than aesthetic collage generation.",
+        "Implementation should avoid automatic random collage layouts because wallet sheets need stable, measurable geometry."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Auto layout",
+          "ourValue": "Explicit rows, columns, margins, and slot sizes.",
+          "proprietaryValue": "Collage wizard and creative layout tools can arrange images automatically."
+        },
+        {
+          "label": "Print math",
+          "ourValue": "DPI and physical dimensions are central.",
+          "proprietaryValue": "Creative collage presentation is central."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Client-side composition without required upload.",
+          "proprietaryValue": "Online creative platform."
+        },
+        {
+          "label": "Determinism",
+          "ourValue": "Stable geometry and manifest are core features.",
+          "proprietaryValue": "Creative outputs can vary by template and edits."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Predictability",
+          "ourValue": "Fixed layout presets and exact dimensions.",
+          "competitorValue": "Flexible, creative collage generation.",
+          "takeaway": "TextFaker is better for printable wallets."
+        },
+        {
+          "aspect": "Design creativity",
+          "ourValue": "Minimal design controls.",
+          "competitorValue": "Many creative layouts and effects.",
+          "takeaway": "BeFunky is better for visual storytelling collages."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local generation can avoid upload.",
+          "competitorValue": "Online editing service workflow.",
+          "takeaway": "TextFaker fits private photo prep."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can assert slot math and output properties.",
+          "competitorValue": "Subjective visual review is more natural for creative collages.",
+          "takeaway": "TextFaker is more CI-friendly."
+        },
+        {
+          "aspect": "Use case",
+          "ourValue": "School photos, journals, wallets, scrapbooks, ID-adjacent small prints.",
+          "competitorValue": "Collages for sharing, events, graphics, and creative projects.",
+          "takeaway": "The use cases overlap but differ in precision needs."
+        },
+        {
+          "aspect": "Export handoff",
+          "ourValue": "PNG/manifest sheet plus manifest.",
+          "competitorValue": "Downloadable creative collage.",
+          "takeaway": "TextFaker provides more print-utility metadata."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Direction",
+          "paragraphs": [
+            "BeFunky comparisons help define what TextFaker should not become: a broad aesthetic collage tool. The opportunity is a measurable print sheet utility."
+          ],
+          "bullets": [
+            "Use fixed print presets.",
+            "Avoid random one-click arrangements.",
+            "Make all geometry visible."
+          ]
+        },
+        {
+          "title": "User Workflow",
+          "paragraphs": [
+            "A user should be able to select phone photos, choose 4x6 wallet sheet, adjust crop, and download without learning design software."
+          ],
+          "bullets": [
+            "Large mobile crop controls.",
+            "Simple per-slot replace buttons.",
+            "Clear download buttons for PNG and JSON manifest."
+          ]
+        },
+        {
+          "title": "Validation Plan",
+          "paragraphs": [
+            "The renderer should produce a manifest that acts as the contract between UI and tests."
+          ],
+          "bullets": [
+            "Manifest includes version, preset, DPI, page pixels, cells, source image dimensions, and crop mode.",
+            "Tests assert no cells exceed page bounds.",
+            "Tests assert image count equals filled slots."
+          ]
+        },
+        {
+          "title": "Research Summary",
+          "paragraphs": [
+            "Support and community sources confirm the practical need for exact small-photo sheet layouts, while official collage pages show the proprietary tools users may try as workarounds."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/wallet-photo-sheet-maker-preview.webp",
+    "alt": "Wallet Photo Sheet Maker preview showing a printable sheet of small wallet photos",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "A compact square preview for Wallet Photo Sheet Maker, a browser-local tool that arranges uploaded photos into deterministic wallet-size print sheets. Show a clean 4x6 photo paper sheet with four 2x3 wallet-photo slots, light crop guides, trim marks, and a subtle mobile-friendly upload-to-print workflow feel. No brand logos, no real faces, no readable tiny UI text."
+  },
+  "references": [
+    {
+      "label": "MDN HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Reference for exporting browser-rendered canvas content as an image Blob for local download."
+    },
+    {
+      "label": "MDN CSS @page",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40page",
+      "description": "Reference for print page dimensions, orientation, and margins in browser print layouts."
+    },
+    {
+      "label": "W3C CSS Paged Media Module Level 3",
+      "url": "https://www.w3.org/TR/css-page-3/",
+      "description": "Specification for paged media concepts and absolute page sizes used for print-oriented layouts."
+    },
+    {
+      "label": "Walgreens Wallet Prints",
+      "url": "https://photo.walgreens.com/store/wallet-prints-details",
+      "description": "Retail wallet print reference showing 2x3 wallet sets and four images on a single print sheet."
+    },
+    {
+      "label": "CVS Wallet Prints",
+      "url": "https://www.cvs.com/photo/wallet-print",
+      "description": "Retail wallet print reference describing four wallet prints on a 4x6 print."
+    },
+    {
+      "label": "Shutterfly Prints Options and Sizes",
+      "url": "https://support.shutterfly.com/s/article/prints-options-sizes-and-more",
+      "description": "Support reference for wallet prints that cut down to approximately 2.5x3.5 inches."
+    }
+  ],
+  "slug": "wallet-photo-sheet-maker",
+  "title": "Wallet Photo Sheet Maker Online - Make Printable Wallet Photo Sheets"
+}

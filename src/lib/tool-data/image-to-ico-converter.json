@@ -1,0 +1,114 @@
+{
+  "slug": "image-to-ico-converter",
+  "name": "Image to ICO Converter",
+  "title": "Image to ICO Converter Online",
+  "description": "Image to ICO Converter turns PNG, JPG, WebP, SVG, and browser-decodable GIF files into one downloadable multi-size .ico file locally in your browser.",
+  "keywords": [
+    "image to ico converter",
+    "convert image to ico",
+    "PNG to ICO",
+    "JPG to ICO",
+    "WebP to ICO",
+    "SVG to ICO",
+    "favicon ICO converter",
+    "ICO file generator",
+    "multi size ICO converter",
+    "browser local ICO converter"
+  ],
+  "cardDescription": "Convert one image into a real multi-size .ico file in your browser with 16, 24, 32, 48, 64, 128, and 256 px options.",
+  "intro": [
+    "Image to ICO Converter creates a single .ico file from one source image without uploading your file to a server.",
+    "Use this PNG to ICO, JPG to ICO, WebP to ICO, SVG to ICO, or favicon ICO converter to choose sizes, preview each entry, and download one valid ICO file."
+  ],
+  "previewImage": {
+    "src": "/tools/image-to-ico-converter-preview.webp",
+    "alt": "Image to ICO Converter preview showing one uploaded image turned into a multi-size ICO file",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing Image to ICO Converter turning one source image into one multi-size ICO file. Scene/backdrop: a practical web developer desk with a single source artwork card, small square icon previews labeled only with short generic size chips, a transparent checkerboard sample, and one favicon.ico output cue. Subject: hands reviewing a browser-local conversion result with crop and contain controls represented as compact UI shapes, no full favicon pack, no manifest files, and no ZIP bundle. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, developer-focused. Composition/framing: square crop, compact hero preview, one input-to-one-output workflow visible, enough calm negative space, no oversized hero treatment. Lighting/mood: soft natural light with restrained green and blue utility accents. Constraints: no logos, no watermark, no readable brand names, no exact competitor UI, no long readable code strings, no fake exact product interface. Avoid: app icon pack visuals, Apple Touch icon packs, PWA manifest sheets, dark mood, distorted hands, gradients, decorative blobs, and decorative orbs."
+  },
+  "helperTitle": "Convert One Image to One ICO File",
+  "helperSections": [
+    {
+      "title": "What the converter creates",
+      "paragraphs": [
+        "The tool outputs one real ICO binary, not a zip archive, app icon pack, manifest, or folder of separate PNG files. Each selected size is rendered from the same uploaded image and embedded as a PNG payload entry inside the final .ico file.",
+        "Default selected sizes are 16, 32, 48, and 256 px because those cover common favicon.ico and Windows icon needs. Optional sizes include 24, 64, and 128 px for toolbar, desktop, and high-DPI workflows."
+      ],
+      "bullets": [
+        "The 256 px entry is written with the ICO directory size byte set to zero, as required by the ICO container format.",
+        "The filename is normalized to a safe .ico download name.",
+        "The result summary includes source dimensions, selected sizes, fit mode, background setting, and final byte size.",
+        "Copy-all includes every visible result label in one clipboard action."
+      ]
+    },
+    {
+      "title": "Input and browser-local decoding",
+      "paragraphs": [
+        "The converter accepts PNG, JPEG/JPG, WebP, SVG when it can be safely decoded as an image, and GIF when the browser can decode a still first frame. All decoding, resizing, preview rendering, and ICO assembly happen locally with browser image and canvas APIs.",
+        "Unsafe SVG content such as script, event handlers, or external HTTP resources is rejected before browser decoding. Unsupported files, empty files, decode failures, unsafe SVGs, and too-small source images stop before a successful use is recorded."
+      ],
+      "bullets": [
+        "Use a source image at least as large as the largest selected ICO size.",
+        "A 512 x 512 px or larger square source usually produces sharper 256 px and small favicon entries.",
+        "GIF input uses the still frame decoded by the browser, not an animated ICO.",
+        "No upload route or server-side converter is added for this tool."
+      ]
+    },
+    {
+      "title": "Crop, contain, transparency, and matte controls",
+      "paragraphs": [
+        "Square center-crop mode fills each ICO entry and is useful when the important artwork is centered. Contain and pad mode keeps the whole source visible inside each square entry and adds transparent or colored padding around non-square images.",
+        "Transparent PNG, WebP, SVG, and GIF sources can keep transparent pixels when the transparent background option is enabled. Turn that option off to flatten transparent areas and padding onto the chosen background color."
+      ],
+      "bullets": [
+        "Use crop mode for centered logos and marks that can lose edge pixels.",
+        "Use contain and pad mode when the full artwork must remain visible.",
+        "Choose a matte color when the icon will sit on a known light, dark, or brand-colored surface.",
+        "Preview every selected size before download because 16 px icons can hide fine detail."
+      ]
+    },
+    {
+      "title": "How to use the ICO result",
+      "paragraphs": [
+        "For a simple website favicon, download the generated file as favicon.ico and place it where your HTML or site framework expects the favicon. For Windows shortcuts, desktop apps, and legacy compatibility checks, choose the embedded sizes that match the target workflow.",
+        "This tool is intentionally separate from the Favicon App Icon Pack Generator. Use this page when you need one ICO file; use the pack generator when you need PNG app icons, Apple Touch icons, manifest JSON, HTML tags, and a ZIP bundle."
+      ],
+      "bullets": [
+        "Download is enabled only after the generated ICO blob validates.",
+        "Regenerate after changing sizes, fit mode, background, transparency, or filename settings.",
+        "Keep the original source artwork for future edits because ICO output is optimized for icon delivery, not design editing.",
+        "If a small preview looks blurry, start from simpler artwork or a larger source image."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft Learn Windows icon size guidance",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/vis-icons",
+      "description": "Microsoft guidance for Windows icon sizes, .ico usage, alpha support, and 16, 24, 32, 48, 64, and 256 px icon contexts."
+    },
+    {
+      "label": "Microsoft DevBlogs ICO file format",
+      "url": "https://devblogs.microsoft.com/oldnewthing/20101018-00/?p=12513",
+      "description": "Explains ICONDIR, ICONDIRENTRY, image dimensions, offsets, and the ICO file as a collection of alternate image representations."
+    },
+    {
+      "label": "MDN Canvas API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "description": "Browser API reference for drawing, resizing, and exporting image pixels locally with canvas."
+    },
+    {
+      "label": "MDN SVG as an image",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image",
+      "description": "MDN guidance on SVG image decoding and browser security restrictions relevant to safe SVG input handling."
+    },
+    {
+      "label": "IANA image/vnd.microsoft.icon",
+      "url": "https://www.iana.org/assignments/media-types/image/vnd.microsoft.icon",
+      "description": "Registered media type entry for Microsoft icon files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

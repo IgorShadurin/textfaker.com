@@ -1,0 +1,2842 @@
+{
+  "slug": "photo-border-maker",
+  "name": "Photo Border Maker",
+  "title": "Photo Border Maker Online - Add Print and Social Borders Locally",
+  "description": "Photo Border Maker adds precise white, black, or custom-color borders around photos in your browser, with pixel and print-size controls, output dimensions, border measurements, and downloadable PNG, JPG, or WebP files.",
+  "keywords": [
+    "photo border maker",
+    "add border to photo",
+    "white border photo",
+    "add white border to image",
+    "photo print border",
+    "image border maker",
+    "add padding around photo",
+    "print photo with border",
+    "Instagram white border maker",
+    "photo mat border calculator",
+    "add frame to photo online",
+    "browser photo border tool"
+  ],
+  "cardDescription": "Add exact photo borders locally with pixel, percent, or print-size controls and download a verified image file with output dimensions and border values.",
+  "intro": [
+    "Photo Border Maker creates exact borders around an uploaded image locally in your browser, so the source photo does not need to be uploaded to a server.",
+    "Choose equal or custom side borders, print-friendly units, colors, output format, and fit rules, then verify the final canvas size before downloading."
+  ],
+  "previewImage": {
+    "src": "/tools/photo-border-maker-preview.webp",
+    "alt": "Photo Border Maker preview showing a photo with measured white borders and print-safe guides",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "A compact square product preview for Photo Border Maker: a clean browser utility interface with a portrait photo centered on a white canvas, visible border measurement handles, small numeric labels for top/right/bottom/left border sizes, subtle trim and safe-zone guide lines, and a download status chip. Use realistic but generic imagery, no brand logos, no readable competitor UI, crisp modern web-tool styling, mobile-friendly proportions, balanced neutral background with small color swatches."
+  },
+  "helperTitle": "Make Exact Photo Borders",
+  "helperSections": [
+    {
+      "title": "Border Controls",
+      "paragraphs": [
+        "The controls support both quick presets and precise inputs so casual users can make a clean white frame while print users can target exact margins."
+      ],
+      "bullets": [
+        "Equal border mode with one value applied to all sides.",
+        "Custom top, right, bottom, and left border inputs in pixels, percent of image width, inches, millimeters, or centimeters.",
+        "Common print presets such as 1/8 inch, 1/4 inch, 1/2 inch, 3/4 inch, and 1 inch at a selected DPI.",
+        "Border color picker with white, black, sampled-image color, transparent PNG, and custom HEX options."
+      ]
+    },
+    {
+      "title": "Print Output",
+      "paragraphs": [
+        "The tool makes the sizing math explicit because many user questions are about whether the print size grows or the photo shrinks inside the chosen paper size."
+      ],
+      "bullets": [
+        "Canvas expand mode keeps the original image pixels unchanged and add new border pixels around it.",
+        "Fit inside paper mode chooses a target paper size and DPI, shrink or fit the photo, then calculate the border area.",
+        "Show original dimensions, output dimensions, inner image rectangle, border thickness per side, aspect ratio, and estimated print size.",
+        "Warn when a requested paper/DPI combination would require upscaling, cropping, or borders smaller than the selected minimum."
+      ]
+    },
+    {
+      "title": "Download and Batch Flow",
+      "paragraphs": [
+        "The primary workflow remains simple on phones: upload, choose a border preset, check dimensions, download. Batch mode can reuse the same settings across multiple images while still reporting each output separately."
+      ],
+      "bullets": [
+        "Export PNG for transparency or lossless borders, JPG for photo prints, and WebP for smaller social copies when supported.",
+        "Preserve the original image by creating a new rendered file with a clear suffix such as -border.",
+        "For multiple photos, display a result table with filename, input size, output size, border values, MIME type, and generated file size.",
+        "Provide copy buttons for a compact dimension report and a JSON-like settings summary for repeat jobs."
+      ]
+    },
+    {
+      "title": "Validation Messages",
+      "paragraphs": [
+        "Automated and user-facing validation focus on measurable outputs, not whether a border looks good."
+      ],
+      "bullets": [
+        "Report exact output width and height after every setting change.",
+        "Report the crop or fit rectangle as x, y, width, and height when target-paper mode is enabled.",
+        "Report bleed and safe-zone status when a paper preset includes minimum border or trim assumptions.",
+        "Block downloads with deterministic errors for unsupported MIME types, zero-size canvases, impossible negative borders, or browser canvas size limits."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Nations Photo Lab support: adding photo borders to prints",
+      "url": "https://nationsphotolab.zendesk.com/hc/en-us/articles/18693098655131-How-to-add-a-Photo-Border-to-your-photo-print",
+      "description": "Photo print support article showing real border widths, black or white border options, and the important rule that the physical print size stays fixed while the image area shrinks."
+    },
+    {
+      "label": "MDN: HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting a canvas-rendered image to a Blob with PNG, JPEG, or WebP MIME output where supported."
+    },
+    {
+      "label": "MDN: HTMLCanvasElement.toDataURL",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL",
+      "description": "Canvas export reference noting PNG fallback behavior and recommending toBlob for larger images because data URLs can be memory-heavy."
+    },
+    {
+      "label": "MDN: FileReader.readAsDataURL",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL",
+      "description": "Browser file-reading API reference useful for local image preview and client-side processing without server upload."
+    },
+    {
+      "label": "MDN: Window.createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Browser API reference for decoding image sources into bitmaps that can be drawn to canvas, including optional crop parameters."
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "photo-border-maker-vs-canva-photo-borders",
+      "competitorName": "Canva Photo Borders",
+      "competitorUrl": "https://www.canva.com/features/photo-borders/",
+      "category": "Photo borders and social design",
+      "competitorType": "Full design suite",
+      "shortDescription": "Canva provides photo borders and frames inside a broader design editor for presentations, social posts, portfolios, branded content, and print-style layouts.",
+      "ourSummary": "TextFaker Photo Border Maker is a focused browser-local utility for exact border generation with measurable outputs: original dimensions, final canvas size, per-side border values, crop or fit box, export MIME type, file size, and validation messages.",
+      "competitorSummary": "Canva is stronger for people already building social posts, presentations, or branded layouts because it combines borders with templates, stock assets, text, sharing, and design composition.",
+      "conclusion": "TextFaker is strongest when the user wants a precise border file quickly, privately, and repeatably; Canva remains better when the border is one small part of a larger design project.",
+      "ourBestFor": [
+        "Adding exact pixel borders without entering a full design editor",
+        "Checking final image dimensions before upload or print",
+        "Creating deterministic PNG, JPEG, or WebP outputs that tests verify",
+        "Private browser-local processing for personal photos"
+      ],
+      "competitorBestFor": [
+        "Designing full social posts or presentations",
+        "Using templates, graphics, text, and brand assets around the photo",
+        "Collaborative design workflows",
+        "Users already committed to Canva projects"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload one or more photos, choose border math, export a measured result.",
+          "competitorValue": "Open a design canvas, place the photo, apply borders or frame elements, then download the design.",
+          "takeaway": "TextFaker is faster for utility work; Canva is broader for composition."
+        },
+        {
+          "aspect": "Deterministic output",
+          "ourValue": "Reports exact original size, final size, border widths, safe-zone status, and export format.",
+          "competitorValue": "Provides visual editing controls, but the public feature page emphasizes design flexibility rather than machine-checkable border reports.",
+          "takeaway": "TextFaker makes validation a core differentiator."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Runs locally in the browser without uploading the image.",
+          "competitorValue": "Canva is an online design platform with account, cloud, template, and sharing workflows.",
+          "takeaway": "Local processing matters for private family, client, or identity photos."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Should expose large tap targets, numeric steppers, presets, and a simple download path on phones.",
+          "competitorValue": "Canva supports browser and app workflows, with mobile border controls documented in help pages.",
+          "takeaway": "Both serve mobile users, but TextFaker keeps the task narrower."
+        },
+        {
+          "aspect": "Border precision",
+          "ourValue": "Equal or per-side borders in pixels, percentages, inches, or millimeters with DPI-aware print estimates.",
+          "competitorValue": "Canva describes color, width, blur, frames, and rounded corners, but not a dedicated print math report.",
+          "takeaway": "TextFaker targets exact utility and print-prep use cases."
+        },
+        {
+          "aspect": "Testing surface",
+          "ourValue": "Automated tests assert final dimensions, MIME type, filename, border size fields, and validation messages.",
+          "competitorValue": "Canva output quality is primarily assessed visually inside an interactive design environment.",
+          "takeaway": "TextFaker fits the site's deterministic tool pattern better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Canva has a dedicated photo borders feature page and multiple help pages for borders, rounded corners, and mobile controls. Public community discussion also shows users asking how to create a keyline or border around photos, often receiving workaround-style instructions."
+          ],
+          "bullets": [
+            "Demand includes Instagram white borders, photo portfolio polish, Polaroid-style frames, and simple colored outlines.",
+            "The user problem is not only decorative; people want a repeatable way to make photos fit a visual system."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "The TextFaker version does not try to replace Canva's editor. It treats border creation as a file operation with exact numbers and validation."
+          ],
+          "bullets": [
+            "Show input dimensions and final dimensions before export.",
+            "Expose per-side border values and canvas fit mode.",
+            "Validation covers for target aspect ratios, print bleed, and safe-zone margins."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The core can be implemented with browser image decoding and canvas rendering. A deterministic test image verifies that the exported bitmap has the expected width, height, MIME type, and corner pixel colors."
+          ],
+          "bullets": [
+            "Use canvas drawImage after computing destination rectangle.",
+            "Support transparent, solid, and matte backgrounds when the export format allows it.",
+            "For JPEG, flatten transparency over a chosen matte color and report that behavior."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Canva is much more recognizable and includes many creative frame styles. TextFaker avoids competing on template volume and instead competes on clarity, privacy, and exact output."
+          ],
+          "bullets": [
+            "Do not overbuild a design editor.",
+            "Keep border math visible and copyable.",
+            "Avoid aesthetic claims that cannot be tested."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official Canva pages establish that photo borders, white Instagram borders, width, color, blur, and frame styles are a mainstream consumer workflow.",
+        "A public Canva subreddit thread asks about keylines and borders around photos, indicating users still search for direct border instructions even inside a full design suite.",
+        "Best comparison framing: focused local image utility versus full design platform."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-adobe-express-borders",
+      "competitorName": "Adobe Express Borders",
+      "competitorUrl": "https://www.adobe.com/express/feature/design/borders",
+      "category": "Photo borders and online design",
+      "competitorType": "Full design suite",
+      "shortDescription": "Adobe Express offers free online borders and frames as part of a broader design editor with image upload, Adobe Stock options, frame styles, color, size, and placement controls.",
+      "ourSummary": "TextFaker Photo Border Maker focuses on direct local output generation with exact border measurements, print-safe status, and download validation instead of a broader template editor.",
+      "competitorSummary": "Adobe Express is well suited for users who want a polished design environment with stock assets, branded graphics, frames, and a familiar Adobe ecosystem.",
+      "conclusion": "TextFaker can be the better fit for simple, private, measurable borders; Adobe Express is better for creative layouts and users who want a full editor.",
+      "ourBestFor": [
+        "Simple colored, transparent, or matte borders around uploaded photos",
+        "Print-safe and bleed-aware border calculations",
+        "Browser-local generation without project setup",
+        "Repeatable output validation for automated tests"
+      ],
+      "competitorBestFor": [
+        "Users already working in Adobe Express",
+        "Creative frame styles and branded designs",
+        "Combining borders with templates, text, and stock imagery",
+        "Saving work as an editable design project"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow complexity",
+          "ourValue": "Single-purpose upload, configure, validate, and download flow.",
+          "competitorValue": "Design-editor flow with image selection, frames, effects, placement, and project saving.",
+          "takeaway": "TextFaker reduces steps for users who only need a border file."
+        },
+        {
+          "aspect": "Precision reporting",
+          "ourValue": "Reports exact canvas dimensions, per-side border values, destination rectangle, and export checks.",
+          "competitorValue": "Adobe documents border and frame controls, but the official feature positioning is creative rather than measurement-first.",
+          "takeaway": "TextFaker makes exact numeric output visible."
+        },
+        {
+          "aspect": "User feedback signal",
+          "ourValue": "Should address support-style questions with an obvious border tool and no workaround language.",
+          "competitorValue": "Adobe Community threads show users asking how to add borders to objects, images, or the whole graphic and receiving workaround guidance.",
+          "takeaway": "A focused tool satisfies users who expected a simple border button."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Designed for local browser processing with no image upload required.",
+          "competitorValue": "Adobe Express is an online service centered on cloud design workflows.",
+          "takeaway": "TextFaker is more appropriate for private personal or client images."
+        },
+        {
+          "aspect": "Print readiness",
+          "ourValue": "Includes DPI input, inches or millimeters, bleed warning, and safe-zone pass/fail status.",
+          "competitorValue": "Adobe Express is stronger for creative design, but its public border pages do not center print validation math.",
+          "takeaway": "Print utility is an opening for TextFaker."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Test fixtures assert generated Blob MIME, dimensions, border pixel bands, and validation text.",
+          "competitorValue": "Adobe Express results are primarily interactive and visual.",
+          "takeaway": "TextFaker aligns with deterministic testable outputs. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Adobe has official pages for borders and frames, and Adobe Community threads show real users asking how to add borders to images, objects, and whole graphics in Express."
+          ],
+          "bullets": [
+            "One support thread about borders to objects and images had thousands of views.",
+            "Another thread asks for a simple colored border after an app update, showing the need is basic and practical."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "The strongest position is a no-project border generator that gives exact dimensions and downloadable files. The UI ask for measurable intent, not design intent."
+          ],
+          "bullets": [
+            "Borders are set by pixels, percent, print units, or target canvas size.",
+            "Validation panel with pass, warning, and fail states.",
+            "Copyable summary for print shops or upload requirements."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The browser calculates all geometry before rendering. The export path is deterministic for standard test fixtures."
+          ],
+          "bullets": [
+            "Compute outer canvas as input width plus left and right borders, and input height plus top and bottom borders.",
+            "Support target-ratio canvas mode with explicit fit rectangle.",
+            "Expose JSON-like result data in the DOM for tests."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Adobe has brand trust and a mature editor. TextFaker avoids presenting itself as a frame library or creative suite."
+          ],
+          "bullets": [
+            "Keep creative frame presets secondary.",
+            "Prioritize exact border and canvas math.",
+            "Make mobile input controls simpler than a full editor."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official Adobe Express pages confirm border and frame functionality as part of a mainstream consumer design workflow.",
+        "Adobe Community posts provide public demand evidence: users ask for simple border controls and sometimes need workarounds.",
+        "Best comparison framing: local deterministic border utility versus cloud-oriented creative design editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-fotor-photo-frame-editor",
+      "competitorName": "Fotor Photo Frame Editor",
+      "competitorUrl": "https://www.fotor.com/features/frames",
+      "category": "Photo frames and border editor",
+      "competitorType": "Online photo editor",
+      "shortDescription": "Fotor's online frame editor offers curated frames such as Polaroid and film edges, plus controls for colors, aspect ratios, thickness, corner radius, and high-resolution saving.",
+      "ourSummary": "TextFaker Photo Border Maker emphasize plain, exact borders for photos and print layouts, with browser-local processing and deterministic file validation.",
+      "competitorSummary": "Fotor is stronger for users who want a polished photo editor with multiple frame styles, creative effects, and a guided four-step frame workflow.",
+      "conclusion": "TextFaker is a better fit for exact border sizes and private utility output; Fotor is better for visually styled frames and creative effects.",
+      "ourBestFor": [
+        "Exact borders by side with copyable measurements",
+        "Printing and framing prep with DPI and safe-zone checks",
+        "Local processing of private images",
+        "Regression-testable outputs"
+      ],
+      "competitorBestFor": [
+        "Decorative frames and curated style options",
+        "Polaroid, film-edge, and rounded-corner looks",
+        "Users who want a general online photo editor",
+        "High-resolution creative exports"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Feature focus",
+          "ourValue": "Precise border and canvas generation.",
+          "competitorValue": "Creative photo frame editor with multiple frame categories and styling controls.",
+          "takeaway": "TextFaker stays focused on utility rather than style volume."
+        },
+        {
+          "aspect": "Measurable output",
+          "ourValue": "Displays input size, output size, border thickness, fit box, and export metadata.",
+          "competitorValue": "Fotor describes precision controls but its public page is aimed at creative customization and high-resolution saving.",
+          "takeaway": "TextFaker makes the measurement report the main result."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Runs locally in the browser for image privacy.",
+          "competitorValue": "Fotor is a web photo editor service and app ecosystem.",
+          "takeaway": "TextFaker appeals to privacy-conscious users."
+        },
+        {
+          "aspect": "Print use",
+          "ourValue": "Can calculate border sizes in inches or millimeters from DPI and warn if safe margins fail.",
+          "competitorValue": "Fotor is strong for visual frames but does not foreground bleed or safe-zone validation on the cited page.",
+          "takeaway": "TextFaker is more practical for print handoff."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Should use compact controls, presets, and immediate dimension feedback on phones.",
+          "competitorValue": "Fotor has web and app presence, with app listing features including border width, shadow, and rounded corners.",
+          "takeaway": "Both serve mobile users, but TextFaker is lighter."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can validate file type, dimensions, border pixel colors, and warning messages.",
+          "competitorValue": "Fotor's value is more visual and creative, making exact automated verification less central.",
+          "takeaway": "TextFaker better matcheses deterministic TextFaker tool requirements."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Fotor maintains a dedicated photo frame feature page and app marketplace copy that mentions border color, border designs, border width, shadow effects, and rounded corners."
+          ],
+          "bullets": [
+            "The feature set indicates consumer demand for quick frame and border customization.",
+            "Fotor's aspect ratio and thickness language overlaps with a measurable utility use case."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "The tool chooses practical border presets, not a large style catalog. It supports simple matte, outline, transparent padding, rounded-corner clipping, and print border modes."
+          ],
+          "bullets": [
+            "Offer white, black, sampled-color, and transparent border presets.",
+            "Include optional inner stroke and outer matte as separate numeric layers.",
+            "Show exact output dimensions before download."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Canvas rendering creates solid, transparent, and flattened borders. A color picker can include manual HEX input and optional sampled average or corner color from the image."
+          ],
+          "bullets": [
+            "Use deterministic geometry functions independent of UI state.",
+            "Validate all numeric inputs against image and browser canvas limits.",
+            "Expose downloadable Blob checks."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Fotor has stronger creative polish and many styles. TextFaker avoids subjective frame quality and instead makes exactness, privacy, and speed the product."
+          ],
+          "bullets": [
+            "Limit decorative presets.",
+            "Do not require account creation for the core utility.",
+            "Make the output summary copy-ready."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Fotor's official page is a strong competitor source because it explicitly names frame styles, border thickness, color, corner radius, aspect ratios, and high-resolution export.",
+        "The App Store listing reinforces that border controls are expected on mobile photo editors.",
+        "Best comparison framing: exact browser-local border maker versus creative online photo frame editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-kapwing-add-border-to-image",
+      "competitorName": "Kapwing Add Border to Image",
+      "competitorUrl": "https://www.kapwing.com/tools/add-border/image",
+      "category": "Image border and canvas padding",
+      "competitorType": "Online media editor",
+      "shortDescription": "Kapwing's add-border image tool uses a canvas editor workflow where users upload an image, resize or expand the canvas, choose preset sizes, and add padding or borders.",
+      "ourSummary": "TextFaker Photo Border Maker is a smaller local browser tool for exact canvas padding, per-side border sizes, aspect-ratio targets, and verified downloads.",
+      "competitorSummary": "Kapwing is stronger for users working across images, GIFs, and video who need templates, captions, timeline editing, resizing, and cloud media features around the border task.",
+      "conclusion": "TextFaker wins for quick exact image border generation; Kapwing remains better for multimedia projects and social content editing.",
+      "ourBestFor": [
+        "Exact image-only border output",
+        "Private local photo handling",
+        "Simple mobile form controls with downloadable output",
+        "Validation covers target dimensions and aspect ratios"
+      ],
+      "competitorBestFor": [
+        "Adding borders to media projects beyond still images",
+        "Social video and GIF workflows",
+        "Template-driven media editing",
+        "Collaborative or cloud project workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Media scope",
+          "ourValue": "Still-image border generation for PNG, JPEG, WebP, and browser-decodable formats.",
+          "competitorValue": "Kapwing supports image borders and adjacent video or GIF border workflows.",
+          "takeaway": "Kapwing is broader; TextFaker is sharper for still images."
+        },
+        {
+          "aspect": "Canvas control",
+          "ourValue": "Explicit border fields for top, right, bottom, and left plus target aspect ratio or final size.",
+          "competitorValue": "Kapwing describes expanding canvas, preset sizes, padding, and layer adjustment.",
+          "takeaway": "TextFaker makes border math more direct."
+        },
+        {
+          "aspect": "Output report",
+          "ourValue": "Final dimensions, border sizes, fit rectangle, MIME type, file size, and pass/fail validation.",
+          "competitorValue": "Kapwing's public page emphasizes editor workflow and creative control rather than a structured measurement report.",
+          "takeaway": "TextFaker provides more inspectable results."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Runs in-browser locally with no server upload for processing.",
+          "competitorValue": "Kapwing is an online media editing platform with project workflows.",
+          "takeaway": "Local processing differentiates TextFaker for sensitive photos."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Keep controls one-purpose and form-based for phone use.",
+          "competitorValue": "Kapwing's editor is powerful but can involve canvas and layer manipulation.",
+          "takeaway": "TextFaker reduces interaction complexity."
+        },
+        {
+          "aspect": "Automated verification",
+          "ourValue": "Tests assert generated dimensions and border bands from fixed fixtures.",
+          "competitorValue": "Kapwing's full editor makes outcomes more dependent on project state and visual layout.",
+          "takeaway": "TextFaker is easier to test as a deterministic utility."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Kapwing maintains a dedicated image border tool page and help content for outlines, borders, resizing canvas, and lock-ratio behavior. This shows demand for borders as a concrete social media editing task."
+          ],
+          "bullets": [
+            "Users often need to add padding so images fit social canvases without cropping.",
+            "Canvas resizing and lock-ratio issues reveal a practical pain point TextFaker simplifies."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "TextFaker provides the same underlying geometry as a canvas editor, but without requiring users to drag layers."
+          ],
+          "bullets": [
+            "Numeric inputs for exact padding.",
+            "One-click social aspect presets such as square, story, portrait, and landscape.",
+            "Clear warnings appear when target ratio would require uneven borders."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool can compute the destination rectangle and border sizes from a selected fit mode. The UI shows the math before rendering."
+          ],
+          "bullets": [
+            "Modes: add fixed border, fit into target canvas, extend to target aspect ratio, print matte.",
+            "Validation: negative borders, zero-size output, unsupported export, too-large canvas.",
+            "Download: PNG for transparency, JPEG/WebP with quality controls."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Kapwing covers video, GIFs, and social templates, so the TextFaker page avoids claiming parity across media types."
+          ],
+          "bullets": [
+            "Keep the first release image-only.",
+            "Mention browser-decodable formats clearly.",
+            "Use exact output data as the main differentiator."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Kapwing's official tool page is directly adjacent because it explains adding image borders by expanding canvas and using padding.",
+        "Kapwing help content identifies a common issue: resizing canvas can crop or zoom media unless ratio and layer settings are handled carefully.",
+        "Best comparison framing: numeric local image utility versus online multimedia editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-befunky-photo-frames",
+      "competitorName": "BeFunky Photo Frames",
+      "competitorUrl": "https://www.befunky.com/features/photo-frames/",
+      "category": "Photo frames and matte borders",
+      "competitorType": "Online photo editor",
+      "shortDescription": "BeFunky provides photo frames, simple borders of any width and color, drop shadows, Polaroid-style frames, and editor help for frame settings.",
+      "ourSummary": "TextFaker Photo Border Maker focuses on exact local border generation, print matte calculations, safe-zone checking, and downloadable image validation.",
+      "competitorSummary": "BeFunky is stronger for users who want a polished photo editor with frame categories, shadows, overlays, blend modes, and visual styling options.",
+      "conclusion": "TextFaker is preferred for exact border math and privacy; BeFunky is preferred for creative frame effects and a full photo editor experience.",
+      "ourBestFor": [
+        "Matte border sizing for print and framing",
+        "Exact per-side border output",
+        "Private browser-local processing",
+        "Measurable validation messages"
+      ],
+      "competitorBestFor": [
+        "Decorative photo frames and shadows",
+        "Visual photo editing with multiple frame categories",
+        "Users who want a ready-made framed look",
+        "Creative projects beyond border math"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Border model",
+          "ourValue": "Numerical border generator with equal, per-side, target-ratio, and print units.",
+          "competitorValue": "Frame and border editor with visual categories, settings, overlays, position, and opacity.",
+          "takeaway": "TextFaker is utility-first; BeFunky is style-first."
+        },
+        {
+          "aspect": "Print preparation",
+          "ourValue": "Reports print size, DPI, bleed, safe zone, and final canvas size.",
+          "competitorValue": "BeFunky has matte border educational content, but its feature page emphasizes frames and visual effects.",
+          "takeaway": "TextFaker owns practical print validation."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Processes files locally in the browser.",
+          "competitorValue": "BeFunky is an online photo editor service.",
+          "takeaway": "TextFaker has a clearer privacy story for personal photos."
+        },
+        {
+          "aspect": "Customization",
+          "ourValue": "Solid colors, transparency, sampled colors, radius, and optional inner stroke with exact numeric values.",
+          "competitorValue": "BeFunky offers frame categories, color overlays, blend mode, orientation, position, and opacity.",
+          "takeaway": "BeFunky is richer creatively; TextFaker is richer numerically."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "A compact utility keeps all settings visible in a single responsive page.",
+          "competitorValue": "A full editor may require more panels and visual selection steps.",
+          "takeaway": "TextFaker is quicker on mobile for simple borders."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Dimensions, color values, border widths, and validation states can be asserted automatically.",
+          "competitorValue": "Frame appearance is mostly judged visually.",
+          "takeaway": "TextFaker satisfies deterministic tool requirements more directly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "BeFunky has official feature and help pages for frames and borders, including simple borders with any width and color and frame settings such as overlays and opacity."
+          ],
+          "bullets": [
+            "The existence of educational content around matte borders points to print and framing demand.",
+            "Frame categories show demand beyond basic outlines, but not every user needs those extras."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "TextFaker builds around common practical cases: add a white border for social sharing, create a matte border for printing, add transparent padding for stickers, or fit a photo into a target canvas without cropping."
+          ],
+          "bullets": [
+            "Include presets for square social posts and common print sizes.",
+            "Include numeric border fields and an output summary.",
+            "Make download available immediately after successful validation."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A deterministic renderer supports simple shadows later, but the first version makes solid and transparent borders robust."
+          ],
+          "bullets": [
+            "Compute border layers separately from image scaling.",
+            "Use device-independent canvas output, not CSS scaling, for final dimensions.",
+            "Test exported image corners and center placement."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "BeFunky users may expect decorative frame catalogs. TextFaker sets expectations around practical borders and measured outputs."
+          ],
+          "bullets": [
+            "Avoid subjective style labels as primary features.",
+            "Keep decorative presets minimal.",
+            "Lean into exact dimensions and privacy."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "BeFunky's official pages are a direct competitor source because they describe simple borders of any width and color plus frame categories.",
+        "The BeFunky help center confirms users can tune frame-related settings, which overlaps with border customization but is broader than the TextFaker concept.",
+        "Best comparison framing: precise local border maker versus visual photo frame editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-picsart-border-tool",
+      "competitorName": "Picsart Border Tool",
+      "competitorUrl": "https://picsart.com/blog/photography-tutorial-how-to-frame-photos-with-picsart-using-border-option/",
+      "category": "Mobile photo frames and social editing",
+      "competitorType": "Photo editing app",
+      "shortDescription": "Picsart documents border and frame workflows for photos and stickers, including choosing a border, selecting colors, and adjusting border size or thickness with sliders.",
+      "ourSummary": "TextFaker Photo Border Maker provides a browser-based alternative for users who want exact border dimensions and downloadable files without installing or opening a full mobile editor.",
+      "competitorSummary": "Picsart is stronger for app-first creative editing, stickers, masks, social effects, and users who already edit on mobile with a large creative toolkit.",
+      "conclusion": "TextFaker serves users who need predictable border output; Picsart is better for playful mobile edits and sticker-style creative workflows.",
+      "ourBestFor": [
+        "No-install browser workflows",
+        "Exact pixel and print-unit borders",
+        "Transparent padding and export validation",
+        "Simple repeatable utility output"
+      ],
+      "competitorBestFor": [
+        "Mobile creative editing",
+        "Sticker borders and decorative masks",
+        "Social-style photo effects",
+        "Users already using Picsart communities or templates"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Access model",
+          "ourValue": "Runs in a web browser and not require installing an app.",
+          "competitorValue": "Picsart tutorials emphasize app and editor workflows across phones and computers.",
+          "takeaway": "TextFaker is lighter for one-off utility work."
+        },
+        {
+          "aspect": "Control style",
+          "ourValue": "Numerical fields for border size, radius, and final canvas dimensions.",
+          "competitorValue": "Picsart examples use tool selection, color palettes, sliders, masks, and creative adjustments.",
+          "takeaway": "TextFaker is more exact; Picsart is more expressive."
+        },
+        {
+          "aspect": "Sticker use",
+          "ourValue": "Can support transparent PNG padding and optional outline export as a deterministic result.",
+          "competitorValue": "Picsart has documented sticker border features with color and thickness sliders.",
+          "takeaway": "Picsart is strong for stickers, but TextFaker provides exact transparent outputs."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing for selected images.",
+          "competitorValue": "Picsart is a creative platform and app ecosystem.",
+          "takeaway": "TextFaker has a simpler privacy promise."
+        },
+        {
+          "aspect": "Print readiness",
+          "ourValue": "Includes print-size, DPI, bleed, and safe-zone validation.",
+          "competitorValue": "Picsart border tutorials focus on creative framing, not print validation.",
+          "takeaway": "TextFaker targets print and upload requirements."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Fixture image plus numeric settings produce predictable output dimensions and pixel bands.",
+          "competitorValue": "Picsart's slider-driven creative workflows are less suited to deterministic web-page tests.",
+          "takeaway": "TextFaker fits a verifiable utility surface. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Picsart has official tutorials for photo borders, border masks, and sticker borders, showing recurring consumer interest in making images and cutouts stand out with borders."
+          ],
+          "bullets": [
+            "Sticker border content is relevant for transparent PNG and creator workflows.",
+            "Photo border tutorials show demand for color and border-size adjustment."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "The TextFaker tool avoids becoming a mobile effects app. It can instead provide dependable outputs for creators who need exact transparent or solid margins."
+          ],
+          "bullets": [
+            "Transparent border mode for PNG stickers.",
+            "Solid matte mode for photos.",
+            "Validation for final file dimensions and alpha behavior."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Sticker-like outlines can be a later feature, but simple rectangular borders and rounded-corner clipping are enough for a strong first release."
+          ],
+          "bullets": [
+            "Support PNG transparency preservation.",
+            "For JPEG export, flatten transparent input over matte color and explain it.",
+            "Expose output file extension and MIME checks."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Picsart has stronger creative appeal and app familiarity. TextFaker does not compete on filters, masks, or social effects."
+          ],
+          "bullets": [
+            "Keep scope to border and padding math.",
+            "Use practical presets instead of large effect catalogs.",
+            "Make repeatable output the main promise."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Picsart official tutorials establish border controls for photos and stickers, including color and thickness adjustments.",
+        "This is adjacent rather than identical because Picsart is app-first and creative, while TextFaker is browser-local and deterministic.",
+        "Best comparison framing: exact web utility versus mobile creative editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-tuxpi-image-border-editor",
+      "competitorName": "Tuxpi Image Border Editor",
+      "competitorUrl": "https://www.tuxpi.com/photo-effects/borders",
+      "category": "Quick online photo border editor",
+      "competitorType": "Single-purpose web photo effect",
+      "shortDescription": "Tuxpi provides a browser-based image border editor for adding clean borders, adjusting border width and colors, and creating thin outlines, stronger frames, or layered border styles.",
+      "ourSummary": "TextFaker Photo Border Maker offer the same quick utility feel while adding local processing, modern mobile layout, exact dimension reports, print-safe checks, and automated validation data.",
+      "competitorSummary": "Tuxpi is a lightweight online editor for users who want a simple border effect without installing software or learning a full design tool.",
+      "conclusion": "TextFaker improves on the single-purpose utility category by making output math explicit and testable while keeping the workflow fast.",
+      "ourBestFor": [
+        "Privacy-sensitive local border creation",
+        "Exact output dimensions and border measurements",
+        "Print, social, and transparent padding validation",
+        "Modern testable utility interface"
+      ],
+      "competitorBestFor": [
+        "Fast simple border effects",
+        "Users who want minimal editor friction",
+        "Layered border styling without a full design suite",
+        "Basic browser access"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Tool scope",
+          "ourValue": "Single-purpose border maker with structured geometry and validation outputs.",
+          "competitorValue": "Single-purpose border editor focused on adding a visual border effect.",
+          "takeaway": "Both are focused; TextFaker is more measurable."
+        },
+        {
+          "aspect": "Border controls",
+          "ourValue": "Controls include per-side values, equal border lock, color, radius, transparent padding, and target canvas modes.",
+          "competitorValue": "Tuxpi describes border width and color adjustments for clean, stronger, or layered borders.",
+          "takeaway": "TextFaker supports more exact layout cases."
+        },
+        {
+          "aspect": "Processing promise",
+          "ourValue": "Runs locally in the browser without uploading the source image.",
+          "competitorValue": "Tuxpi is an online photo editor; the cited page emphasizes browser access, not local-only processing.",
+          "takeaway": "TextFaker states privacy clearly."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Shows final dimensions, export format, file size, and validation messages.",
+          "competitorValue": "Tuxpi emphasizes editing and visual output rather than machine-checkable reports.",
+          "takeaway": "TextFaker better matches automated test requirements."
+        },
+        {
+          "aspect": "Mobile readiness",
+          "ourValue": "Responsive controls designed for phone upload, numeric input, and download.",
+          "competitorValue": "Tuxpi is simple but older-style online editors can feel less structured on phones.",
+          "takeaway": "A modern mobile-first layout differentiates TextFaker."
+        },
+        {
+          "aspect": "Print readiness",
+          "ourValue": "DPI and print-unit border calculations with bleed and safe-zone status.",
+          "competitorValue": "Tuxpi mentions printing as a possible use but does not foreground print math.",
+          "takeaway": "TextFaker makes print prep concrete. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Tuxpi's dedicated image border editor shows that a small, single-purpose border tool has a clear web search market. Its copy explicitly mentions sharing, printing, and design placement."
+          ],
+          "bullets": [
+            "The use cases overlap strongly with the proposed TextFaker tool.",
+            "A focused competitor validates that not all users want a full design suite."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "TextFaker keeps the same low-friction approach while modernizing the output report and privacy model."
+          ],
+          "bullets": [
+            "No account and no upload for core processing.",
+            "Exact numeric result table.",
+            "Download buttons for PNG, JPEG, and WebP where supported."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A direct canvas implementation is enough for basic and layered borders. Layered borders can be represented as an ordered list of numeric bands."
+          ],
+          "bullets": [
+            "Each band has width, color, and optional alpha.",
+            "Final size is sum of image dimensions plus all border bands.",
+            "Tests verify corner pixels for each band."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Tuxpi already owns a simple border editor search niche. TextFaker must be clearly different through deterministic validation and local processing."
+          ],
+          "bullets": [
+            "Avoid generic-only copy.",
+            "Lead with exact dimensions and privacy.",
+            "Include print and social presets."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Tuxpi is a direct competitor because it is a dedicated browser photo border editor rather than a broad design suite.",
+        "Its official page names sharing, printing, design placement, border width, colors, and layered styles.",
+        "Best comparison framing: modern local deterministic border maker versus simple online effect editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-lunapic-border-tool",
+      "competitorName": "LunaPic Border Tool",
+      "competitorUrl": "https://www.lunapic.com/editor/?action=border",
+      "category": "Online image border effect",
+      "competitorType": "Legacy online photo editor",
+      "shortDescription": "LunaPic offers an online border tool as part of its long-running browser photo editor, with upload-based border and tiled background options.",
+      "ourSummary": "TextFaker Photo Border Maker provides a more focused, mobile-friendly, deterministic border workflow with exact measurements and local browser processing.",
+      "competitorSummary": "LunaPic is useful for users who want a free browser photo editor with many effects and quick edits, including a border action.",
+      "conclusion": "TextFaker is better for modern exact border generation; LunaPic remains useful for broad free-form image effects.",
+      "ourBestFor": [
+        "Focused border and padding workflow",
+        "Mobile-friendly controls with clear download validation",
+        "Local processing and privacy",
+        "Exact print and social sizing reports"
+      ],
+      "competitorBestFor": [
+        "Users familiar with LunaPic's many effects",
+        "Quick online photo edits beyond borders",
+        "Tiled backgrounds and legacy-style editor actions",
+        "Free exploratory image editing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Interface focus",
+          "ourValue": "Purpose-built form and preview for border generation only.",
+          "competitorValue": "Border action within a broader photo editor interface.",
+          "takeaway": "TextFaker reduces distraction and input ambiguity."
+        },
+        {
+          "aspect": "Output math",
+          "ourValue": "Explicitly calculates final dimensions, border thickness, and crop or fit box.",
+          "competitorValue": "LunaPic exposes a border action but does not center a structured output report on the cited page.",
+          "takeaway": "TextFaker makes the math visible."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Designed to run in the browser locally.",
+          "competitorValue": "LunaPic is an online editor with upload workflow language.",
+          "takeaway": "TextFaker has a clearer private-file use case."
+        },
+        {
+          "aspect": "Mobile usability",
+          "ourValue": "Large controls, preset chips, and numeric steppers for phones.",
+          "competitorValue": "Legacy editor pages can be workable but are not as tightly optimized for a single mobile task.",
+          "takeaway": "TextFaker competes on ergonomics."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warnings for unsupported file types, excessive canvas sizes, failed export formats, and print margin problems.",
+          "competitorValue": "LunaPic's public border page is centered on editing, not validation messaging.",
+          "takeaway": "TextFaker better serves requirement-driven uploads."
+        },
+        {
+          "aspect": "Feature breadth",
+          "ourValue": "Narrow but exact: borders, padding, radius, matte, and output files.",
+          "competitorValue": "Broad editor with many effects beyond borders.",
+          "takeaway": "LunaPic is broader; TextFaker is more predictable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "LunaPic's border action is another signal that border creation has long-standing demand in free online photo editing. Its upload prompt and border tool placement indicate a quick-edit use case."
+          ],
+          "bullets": [
+            "Users search for direct border actions, not only design templates.",
+            "Tiled background options also overlap with social padding and blurred-edge use cases."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "A modern TextFaker page takes the same utility problem and makes it exact, responsive, and testable."
+          ],
+          "bullets": [
+            "Show before and after dimensions side by side.",
+            "Target aspect ratio presets.",
+            "Keep all validation text machine-readable in the page."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool avoids server state and use FileReader, createImageBitmap, canvas, and Blob export APIs where possible."
+          ],
+          "bullets": [
+            "Detect decoding failures and show deterministic error messages.",
+            "Keep result data separate from the visual preview.",
+            "Use sample fixtures in tests for exact output verification."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "LunaPic's strength is breadth and familiarity. TextFaker does not mimic its full editor menu."
+          ],
+          "bullets": [
+            "Do not add unrelated effects.",
+            "Keep border tool fast and narrow.",
+            "Make mobile use a first-class requirement."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "LunaPic is an adjacent legacy competitor with an official border tool URL.",
+        "The comparison emphasize single-task clarity, local execution, and deterministic validation rather than number of effects.",
+        "Best comparison framing: modern local utility versus broad legacy online photo editor."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-pinetools-blurred-frame-generator",
+      "competitorName": "PineTools Blurred Frame Images Generator",
+      "competitorUrl": "https://pinetools.com/blurred-frame-images-generator",
+      "category": "Blurred frame and social padding",
+      "competitorType": "Online image utility",
+      "shortDescription": "PineTools offers a blurred frame generator that enlarges images by adding a blurred frame or background, often to make square social images without cropping.",
+      "ourSummary": "TextFaker Photo Border Maker supports solid, transparent, sampled, and optionally blurred border modes while exposing exact final dimensions and validation checks.",
+      "competitorSummary": "PineTools is strong for a specific social workflow: turn an image into a larger or square composition without cropping by adding blurred edges.",
+      "conclusion": "TextFaker is broader and more exact for border math; PineTools is better when the user specifically wants blurred background padding.",
+      "ourBestFor": [
+        "Solid and transparent borders with exact sizes",
+        "Print matte and safe-zone calculations",
+        "Per-side border control",
+        "Download validation and local processing"
+      ],
+      "competitorBestFor": [
+        "Blurred edge social posts",
+        "Creating square images without cropping",
+        "Simple online utility workflows",
+        "Bulk blurred frame generation when using the batch tool"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Border style",
+          "ourValue": "Solid, transparent, matte, optional radius, and possible blurred border preset.",
+          "competitorValue": "Blurred frame or background added around the original image.",
+          "takeaway": "PineTools specializes in blur; TextFaker covers exact border types."
+        },
+        {
+          "aspect": "Target use",
+          "ourValue": "Photo borders for social, print, uploads, and transparent padding.",
+          "competitorValue": "Social profile and square-image padding without cropping.",
+          "takeaway": "TextFaker covers more requirements if target canvas modes are included."
+        },
+        {
+          "aspect": "Measurement",
+          "ourValue": "Reports final size, border widths, fit rectangle, and validation states.",
+          "competitorValue": "PineTools page focuses on transformation purpose rather than a detailed output report.",
+          "takeaway": "TextFaker is more transparent about geometry."
+        },
+        {
+          "aspect": "Batch use",
+          "ourValue": "Could support multiple files later with identical settings and per-file reports.",
+          "competitorValue": "PineTools has a separate bulk blurred frame generator.",
+          "takeaway": "Batch support is a useful future enhancement for TextFaker."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Runs locally in the browser.",
+          "competitorValue": "PineTools is an online tool; local-only processing is not the cited positioning.",
+          "takeaway": "TextFaker appeals to privacy-sensitive photo work."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Solid-color and transparent border outputs are easy to verify pixel-by-pixel.",
+          "competitorValue": "Blurred borders are harder to verify without image-processing tolerances.",
+          "takeaway": "TextFaker keeps deterministic solid modes central. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "PineTools has both single and bulk blurred-frame pages. The official copy names square social images and avoiding cropping, which is a common reason people add borders or padding."
+          ],
+          "bullets": [
+            "The social-fit problem is practical, not just decorative.",
+            "Bulk generation suggests repeat workflows for multiple photos."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "TextFaker treats blurred frame as an optional mode, not the core. The core is exact border and canvas math."
+          ],
+          "bullets": [
+            "Target aspect ratio mode for square, portrait, and story formats.",
+            "Support blurred fill later with deterministic crop and scale metadata.",
+            "Keep solid and transparent modes first for easy verification."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Blurred borders can be generated by drawing a cover-scaled version of the image behind a contain-scaled foreground image and applying canvas filters where supported."
+          ],
+          "bullets": [
+            "Report background scale, foreground fit rectangle, and blur radius.",
+            "Fallback gracefully if canvas filter support is unavailable.",
+            "For tests, use solid border mode as the primary deterministic path."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Blur can become subjective and browser rendering can vary. TextFaker makes blurred mode secondary and keeps deterministic outputs through explicit dimensions and metadata."
+          ],
+          "bullets": [
+            "Do not require visual judgment for core tests.",
+            "Use exact target sizes and fit boxes.",
+            "Warn when export or canvas filter support is limited."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PineTools directly validates the social padding use case: enlarge images with blurred frames to avoid cropping and create square profile images.",
+        "The separate bulk blurred frame tool suggests repeated multi-image demand.",
+        "Best comparison framing: exact border maker versus specialized blurred social frame utility."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-onlinepngtools-add-png-border",
+      "competitorName": "Online PNG Tools Add PNG Border",
+      "competitorUrl": "https://onlinepngtools.com/add-png-border",
+      "category": "PNG border utility",
+      "competitorType": "Format-specific online utility",
+      "shortDescription": "Online PNG Tools provides a focused utility that imports a PNG and adds a border around it, positioning itself as a quick and powerful PNG border creator.",
+      "ourSummary": "TextFaker Photo Border Maker handle PNG plus JPEG, WebP, and other browser-decodable formats while preserving transparent PNG workflows and reporting exact output validation.",
+      "competitorSummary": "Online PNG Tools is useful for users who specifically need to add a border to a PNG with a simple import-and-result workflow.",
+      "conclusion": "TextFaker offers broader image format support and richer deterministic validation; Online PNG Tools is tighter for PNG-only border tasks.",
+      "ourBestFor": [
+        "Mixed photo formats, not only PNG",
+        "Transparent and solid border modes",
+        "Exact file and dimension validation",
+        "Print and social aspect-ratio presets"
+      ],
+      "competitorBestFor": [
+        "PNG-only utility workflows",
+        "Users who want a very direct import-result page",
+        "Transparent PNG border tasks",
+        "Quick browser-based PNG transformations"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Supported input intent",
+          "ourValue": "Designed for photos and browser-decodable image files including PNG, JPEG, and WebP.",
+          "competitorValue": "Focused on PNG input and PNG border output.",
+          "takeaway": "TextFaker serves more general photo users."
+        },
+        {
+          "aspect": "Transparency",
+          "ourValue": "Preserves PNG alpha when exporting PNG and reports alpha-preserving behavior.",
+          "competitorValue": "PNG-focused tooling is naturally suited to transparency.",
+          "takeaway": "TextFaker must handle PNG transparency carefully to compete."
+        },
+        {
+          "aspect": "Border controls",
+          "ourValue": "Controls include per-side sizes, uniform lock, radius, color, transparency, target canvas, and print units.",
+          "competitorValue": "The official page states import a PNG and add a border around it, with quick result positioning.",
+          "takeaway": "TextFaker offers more measurable controls."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Shows MIME type, extension, Blob size, dimensions, border math, and validation messages.",
+          "competitorValue": "Online PNG Tools emphasizes instant transformation rather than a full validation report.",
+          "takeaway": "TextFaker is stronger for requirement-driven uploads."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing without upload.",
+          "competitorValue": "Online PNG Tools is an online tool; the cited page does not position it as local-only.",
+          "takeaway": "Local processing differentiates TextFaker."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "General photo, print, social, and creator utility users.",
+          "competitorValue": "PNG users who know they need a PNG-specific tool.",
+          "takeaway": "TextFaker uses broader language while retaining PNG precision."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Online PNG Tools has a dedicated Add PNG Border page, proving demand for a highly focused import-and-border workflow. Its simplicity is a useful product benchmark for TextFaker."
+          ],
+          "bullets": [
+            "PNG borders matter for transparent assets, stickers, icons, and web graphics.",
+            "A focused utility can rank and serve users without a full editor."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "TextFaker keeps the same directness but expands beyond PNG and add explicit validation. It also avoids accidental alpha loss."
+          ],
+          "bullets": [
+            "Default PNG export when transparency is present.",
+            "Warn when JPEG export would flatten alpha.",
+            "Show transparent, semi-transparent, and opaque border behavior in text."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The implementation uses canvas for most browser-decodable images. PNG output preserve alpha in transparent border mode."
+          ],
+          "bullets": [
+            "Check image/png output Blob type.",
+            "Verify final canvas dimensions exactly.",
+            "Use deterministic test fixtures with transparent corners."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "PNG-specific users may prefer a tool that only speaks PNG. TextFaker clearly explains format handling and alpha preservation."
+          ],
+          "bullets": [
+            "Avoid hiding format conversions.",
+            "Make output format explicit before download.",
+            "Use PNG-first presets for transparent assets."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Online PNG Tools is a direct, format-specific competitor and useful benchmark for minimal UX.",
+        "The official page provides enough evidence for the core transformation: import PNG, add border, get result.",
+        "Best comparison framing: multi-format local photo border maker versus PNG-only online utility."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-addwhiteborder",
+      "competitorName": "Add White Border",
+      "competitorUrl": "https://addwhiteborder.com/",
+      "category": "White border social utility",
+      "competitorType": "Single-purpose social image utility",
+      "shortDescription": "Add White Border is a free online tool focused on adding white borders to photos for Instagram, YouTube, TikTok, desktop, iPhone, and Android users.",
+      "ourSummary": "TextFaker Photo Border Maker includes a one-click white-border preset but also supports exact colors, per-side borders, transparent padding, target aspect ratios, and print validation.",
+      "competitorSummary": "Add White Border is strongest for people who know they want a simple white border for social media and do not need complex controls.",
+      "conclusion": "TextFaker covers the same common white-border use case while adding measurement, privacy, and broader border options.",
+      "ourBestFor": [
+        "White borders plus custom colors and transparency",
+        "Exact target canvas sizes and aspect ratios",
+        "Print and upload validation",
+        "Local browser processing with downloadable files"
+      ],
+      "competitorBestFor": [
+        "Fast white border output",
+        "Instagram, YouTube, and TikTok-oriented border tasks",
+        "Users on phones who want a very narrow tool",
+        "People who do not need print or per-side controls"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core preset",
+          "ourValue": "White border preset plus custom HEX, alpha, sampled color, and transparent modes.",
+          "competitorValue": "Focused on white borders for social platforms.",
+          "takeaway": "TextFaker matches the common preset and extend it."
+        },
+        {
+          "aspect": "Platform targets",
+          "ourValue": "Includes social aspect presets with exact dimensions and pass/fail checks.",
+          "competitorValue": "The site targets Instagram, YouTube, TikTok, desktop, iPhone, and Android users.",
+          "takeaway": "TextFaker turns platform intent into measurable canvas validation."
+        },
+        {
+          "aspect": "Precision",
+          "ourValue": "Controls include per-side borders, uniform lock, target final size, and border percentage controls.",
+          "competitorValue": "The competitor is intentionally simple and white-border oriented.",
+          "takeaway": "TextFaker is better for users with specific requirements."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Runs locally in browser and keeps photos on the device.",
+          "competitorValue": "The official page positions itself as an online tool.",
+          "takeaway": "TextFaker is safer for personal photos."
+        },
+        {
+          "aspect": "Output report",
+          "ourValue": "Shows final pixel size, file type, file size, border values, and validation messages.",
+          "competitorValue": "The competitor's public positioning centers on creating the border, not reporting output metadata.",
+          "takeaway": "TextFaker better supports upload forms and tests."
+        },
+        {
+          "aspect": "Learning curve",
+          "ourValue": "Slightly more controls, mitigated by presets and live validation.",
+          "competitorValue": "Very narrow white-border workflow.",
+          "takeaway": "TextFaker must keep the default path simple. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "A dedicated Add White Border site exists specifically for social-platform white borders. Public discussion around photo borders also repeatedly mentions social posting and avoiding crops."
+          ],
+          "bullets": [
+            "White borders are a high-demand default preset.",
+            "The target audience includes phone users, so mobile layout is important."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "The first visible preset probably be white border for social, followed by black border, transparent padding, print matte, and custom color."
+          ],
+          "bullets": [
+            "Show final social ratio status.",
+            "Offer square and portrait presets.",
+            "Keep one-tap export after upload and preset selection."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "White-border mode is the simplest deterministic case: add equal or computed border bands around the decoded image and export a new file."
+          ],
+          "bullets": [
+            "Default to PNG or JPEG based on source and transparency needs.",
+            "Verify border pixels are white in tests.",
+            "Report exact output width and height."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "A more capable tool can feel slower than a white-border-only site. TextFaker makes the common path immediate and hides advanced options behind clear sections."
+          ],
+          "bullets": [
+            "Make white border a preset, not a form users must build manually.",
+            "Use sensible default border sizes.",
+            "Keep all advanced calculations optional."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Add White Border is direct demand evidence for simple white social borders across desktop and mobile platforms.",
+        "The competitor's narrow positioning suggests TextFaker includes a fast default path, not only advanced settings.",
+        "Best comparison framing: broader local border utility versus white-border-only social tool."
+      ]
+    },
+    {
+      "slug": "photo-border-maker-vs-borderize",
+      "competitorName": "Borderize PNG Border Generator",
+      "competitorUrl": "https://borderize.com/",
+      "category": "PNG border and sticker effect",
+      "competitorType": "Sticker-style PNG utility",
+      "shortDescription": "Borderize focuses on transparent PNG images, adding borders and small shadows to create sticker-like images, and can also convert typed text into transparent PNG output with borders and shadows.",
+      "ourSummary": "TextFaker Photo Border Maker supports transparent PNG border workflows but keeps the core focused on photo borders, exact canvas dimensions, and validation rather than text-to-sticker generation.",
+      "competitorSummary": "Borderize is best for creators who want sticker-style transparent PNGs with outlines and shadows around existing PNG assets or text.",
+      "conclusion": "TextFaker is better for general photo and print border needs; Borderize is more specialized for sticker effects and transparent PNG styling.",
+      "ourBestFor": [
+        "General photos and print borders",
+        "Exact per-side canvas padding",
+        "Transparent PNG padding with validation",
+        "Social and upload-size requirements"
+      ],
+      "competitorBestFor": [
+        "Sticker-style PNG outlines",
+        "Transparent PNG assets",
+        "Small shadow effects",
+        "Text-to-transparent-PNG border generation"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary asset type",
+          "ourValue": "Photos and browser-decodable images, with PNG transparency support.",
+          "competitorValue": "Transparent PNG images and text converted to PNG sticker-style output.",
+          "takeaway": "Borderize is more specialized; TextFaker is more general."
+        },
+        {
+          "aspect": "Effect style",
+          "ourValue": "Solid, transparent, matte, rounded, and exact border modes first.",
+          "competitorValue": "Border plus small shadow for sticker appearance.",
+          "takeaway": "TextFaker can add shadows later but prioritizes exact geometry."
+        },
+        {
+          "aspect": "Output reporting",
+          "ourValue": "Dimensions, border sizes, crop or fit box, MIME type, file size, and validation messages.",
+          "competitorValue": "The official page emphasizes instantly creating bordered PNGs rather than measurement reports.",
+          "takeaway": "TextFaker better supports deterministic requirements."
+        },
+        {
+          "aspect": "Text generation",
+          "ourValue": "Not needed for the core photo border maker.",
+          "competitorValue": "Supports typed text converted into transparent PNG with border and shadows.",
+          "takeaway": "TextFaker avoids unrelated text-to-image scope."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing without uploading source photos.",
+          "competitorValue": "Borderize is an online generator; the cited page does not establish local-only processing.",
+          "takeaway": "TextFaker states local execution as a product constraint."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Tests inspect output dimensions, alpha behavior, and exact border regions.",
+          "competitorValue": "Sticker shadows can require tolerance-based visual checks.",
+          "takeaway": "TextFaker keeps deterministic modes central. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Borderize's official page shows demand for border generation on transparent PNGs and sticker-style output. That is adjacent to photo borders because creators often need outlined assets for social posts, thumbnails, and overlays."
+          ],
+          "bullets": [
+            "Transparent PNG handling is important for creator workflows.",
+            "Shadow and sticker effects are useful, but they introduce less deterministic rendering."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "TextFaker includes transparent border support and alpha reporting, but it does not become a text sticker generator."
+          ],
+          "bullets": [
+            "Transparent padding preset for PNG assets.",
+            "Optional solid outline around the rectangular canvas.",
+            "Alpha preservation and JPEG flattening warnings."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Transparent PNG output can be verified with alpha-channel checks. Shadow effects are optional and clearly separated from exact border math."
+          ],
+          "bullets": [
+            "Use PNG for transparent output.",
+            "Report whether border pixels are transparent, translucent, or opaque.",
+            "Keep shadow blur out of the default deterministic path."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Sticker users may expect contour-aware outlines around non-transparent shapes, which is harder than rectangular borders. The tool name makes clear that it creates photo borders and canvas padding."
+          ],
+          "bullets": [
+            "Avoid promising subject-aware outlines in the first release.",
+            "Use rectangular border terminology.",
+            "Add transparent PNG warnings where useful."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Borderize is an adjacent competitor because it handles PNG borders, shadows, and sticker-like output, not just rectangular photo mattes.",
+        "Its official page helps identify creator demand around transparent PNG border generation.",
+        "Best comparison framing: general exact photo border maker versus sticker-style transparent PNG border generator."
+      ]
+    }
+  ],
+  "openSourceAlternatives": [
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/features/photo-borders/",
+      "category": "Photo border maker",
+      "proprietaryType": "Cloud design suite",
+      "shortDescription": "Browser-local photo border creation for people who need Canva-like borders without uploading the source image.",
+      "ourSummary": "TextFaker Photo Border Maker focuses on exact, testable border generation: upload a photo locally, choose equal or per-side border sizes, set color, fit to print or social presets, and export PNG/JPEG/WebP with reported output dimensions and file size.",
+      "proprietarySummary": "Canva offers a broad cloud design editor with photo borders, frames, social templates, brand assets, and direct publishing workflows.",
+      "bestForOurTool": "Fast private border creation, print margins, exact pixel output, repeatable settings, and automated validation.",
+      "bestForProprietaryTool": "Template-heavy social posts, branded design workflows, team collaboration, and decorative frame libraries.",
+      "researchNotes": [
+        "Official Canva material describes photo borders for presentations, social content, portfolios, Instagram feeds, Polaroid effects, and printing.",
+        "A public Canva discussion asks how to add a keyline or border around photos, with users sharing workaround steps through shadows and glow settings.",
+        "This comparison emphasizes that TextFaker is browser-based and open-source-powered, not that TextFaker itself is open source."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Local browser canvas workflow; no source upload required for core border rendering.",
+          "proprietaryValue": "Cloud account-based editor with uploaded assets and hosted design projects."
+        },
+        {
+          "label": "Deterministic outputs",
+          "ourValue": "Reports source dimensions, output dimensions, per-side border pixels, color value, crop box, MIME type, and file size.",
+          "proprietaryValue": "Optimized for visual editing and templates, with fewer explicit validation fields for automated tests."
+        },
+        {
+          "label": "Mobile workflow",
+          "ourValue": "Single-purpose responsive interface with large numeric controls and downloadable output.",
+          "proprietaryValue": "Full mobile editor with many design features beyond border creation."
+        },
+        {
+          "label": "Precision scope",
+          "ourValue": "Print and social presets expose exact safe-zone and bleed pass/fail messages.",
+          "proprietaryValue": "Strong creative templates, but border setup often rely on editor workarounds."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy",
+          "ourValue": "Keeps photo decoding, canvas drawing, and export in the browser.",
+          "competitorValue": "Uses Canva's hosted editor and asset library.",
+          "takeaway": "TextFaker appeals to users who only need a quick border and do not want to upload personal photos."
+        },
+        {
+          "aspect": "Border controls",
+          "ourValue": "Equal/per-side borders, color, corner radius, fit mode, and preset output size are numeric and copyable.",
+          "competitorValue": "Canva offers many border styles, frames, and creative elements.",
+          "takeaway": "Canva wins on design variety; TextFaker is strongest on exact border math."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Automated tests assert output width equals source width plus left/right border and verify Blob MIME/size.",
+          "competitorValue": "Visual editor output usually requires manual inspection.",
+          "takeaway": "TextFaker exposes machine-readable result fields."
+        },
+        {
+          "aspect": "Use case",
+          "ourValue": "Best for repeatable image padding, print borders, and local export.",
+          "competitorValue": "Best for complete social graphics and layouts.",
+          "takeaway": "Position as a focused utility rather than a full Canva replacement."
+        },
+        {
+          "aspect": "Cost and friction",
+          "ourValue": "No account be required for the core local workflow.",
+          "competitorValue": "Canva's broader features may require sign-in or paid plan access.",
+          "takeaway": "The lightweight path is a useful alternative for one-off border jobs."
+        },
+        {
+          "aspect": "Output confidence",
+          "ourValue": "Shows validation messages like safe for 4x6 at 300 DPI or border too small for bleed.",
+          "competitorValue": "Canva is oriented around design preview and download.",
+          "takeaway": "Deterministic print checks are a differentiator."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Users already search for and discuss Canva border workarounds, especially simple keylines and white borders. This points to a narrow utility need that is faster than opening a full design suite."
+          ],
+          "bullets": [
+            "Support social presets such as square, 4:5, 9:16, and original ratio.",
+            "Expose exact border dimensions in pixels, percent, inches, and millimeters when DPI is known or selected."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use browser image decoding and Canvas or OffscreenCanvas. Keep decorative options secondary to deterministic output and validation."
+          ],
+          "bullets": [
+            "Test equal border math, per-side border math, transparent PNG borders, JPEG matte flattening, and preset output dimensions.",
+            "Return structured results for output width, output height, crop box, border box, safe zone, bleed status, MIME type, and generated filename."
+          ]
+        },
+        {
+          "title": "SEO Positioning",
+          "paragraphs": [
+            "The page targets people who want a Canva-like border result but only need one local operation, not a full project editor."
+          ],
+          "bullets": [
+            "Avoid claiming TextFaker is open source unless the repository and license are public.",
+            "Use open-source-powered and browser-based language."
+          ]
+        },
+        {
+          "title": "Product Boundary",
+          "paragraphs": [
+            "Keep templates, stickers, and brand kits out of the initial scope so the tool remains measurable and reliable."
+          ],
+          "bullets": [
+            "Prioritize border color, size, radius, output format, DPI estimate, and print preset validation."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-adobe-express",
+      "primaryKeyword": "Open Source Alternatives to Adobe Express",
+      "proprietaryName": "Adobe Express",
+      "proprietaryUrl": "https://www.adobe.com/express/feature/design/borders",
+      "category": "Photo border maker",
+      "proprietaryType": "Cloud design and content creation suite",
+      "shortDescription": "A local, testable alternative for adding simple borders and frames without using a full Adobe design project.",
+      "ourSummary": "TextFaker provides a direct upload-to-download path for photo borders, with precise numerical controls and validation messages suitable for print and social assets.",
+      "proprietarySummary": "Adobe Express provides a broad online editor for adding borders, shapes, colors, text, icons, premade options, and additional design edits.",
+      "bestForOurTool": "Private one-off photo border generation with measurable dimensions, safe zones, and exact downloads.",
+      "bestForProprietaryTool": "Creative layouts, Adobe ecosystem users, templates, brand content, and mixed-media projects.",
+      "researchNotes": [
+        "Official Adobe Express pages describe adding borders with shapes, colors, text, icons, and premade options, then downloading or continuing to edit.",
+        "Adobe Community users ask how to add a simple coloured border in the new app, showing a practical gap for a single-purpose workflow.",
+        "Adobe Express Photos help describes frames in Basic, Edges, and Classic Frames categories."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Local rendering for supported browser-readable images.",
+          "proprietaryValue": "Cloud editor tied to Adobe Express projects."
+        },
+        {
+          "label": "Workflow speed",
+          "ourValue": "Upload, set numeric border, validate, download.",
+          "proprietaryValue": "Open a design editor, use border or frame tools, and export from a project."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Shows pass/fail for target aspect ratio, bleed, safe zone, output pixels, and file size.",
+          "proprietaryValue": "Primarily preview-driven with broad editing controls."
+        },
+        {
+          "label": "Audience",
+          "ourValue": "General users preparing a bordered photo for print, listings, social posts, or documents.",
+          "proprietaryValue": "Creators who need a complete design suite."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Precision",
+          "ourValue": "Exact border sizes can be entered and copied as data.",
+          "competitorValue": "Adobe Express emphasizes visual composition and premade border elements.",
+          "takeaway": "TextFaker owns precise border math."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Photos stay in the browser for the core workflow.",
+          "competitorValue": "Adobe Express operates as an online design service.",
+          "takeaway": "Local processing is a clear alternative for sensitive photos."
+        },
+        {
+          "aspect": "Output checks",
+          "ourValue": "Can verify file type, dimensions, and border geometry automatically.",
+          "competitorValue": "The user mostly judges the design visually.",
+          "takeaway": "Automated validation makes the page suitable for TextFaker's tool framework."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Focused border, padding, crop, and print-safe output.",
+          "competitorValue": "Text, icons, templates, animations, and brand workflows.",
+          "takeaway": "TextFaker avoids competing on full creative-suite breadth."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Responsive controls designed around numeric steppers and presets.",
+          "competitorValue": "Mobile-capable Adobe app/editor experience with many panels.",
+          "takeaway": "A narrow mobile workflow can be easier for a quick border task."
+        },
+        {
+          "aspect": "Repeatability",
+          "ourValue": "Settings can be serialized into copy-ready JSON or query state for repeat jobs.",
+          "competitorValue": "Project state lives inside Adobe Express.",
+          "takeaway": "Repeatable local presets are a useful differentiator."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Adobe forum questions around simple borders show that users may not always want a design-suite workaround. A small utility satisfies the narrow task directly."
+          ],
+          "bullets": [
+            "Include presets for simple solid border, mat border, Polaroid-style bottom border, and transparent padding.",
+            "Show exact before and after dimensions immediately after upload."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The deterministic core can be implemented with image decode, canvas drawImage, rectangle fill, optional crop/fit, and Blob export."
+          ],
+          "bullets": [
+            "Validate that left plus right border changes width exactly as expected.",
+            "Validate that JPEG export flattens transparency over the chosen matte color."
+          ]
+        },
+        {
+          "title": "Risk",
+          "paragraphs": [
+            "Adobe Express has strong brand recognition and creative breadth. TextFaker does not position as a full replacement."
+          ],
+          "bullets": [
+            "Position around privacy, precision, and no-project quick export."
+          ]
+        },
+        {
+          "title": "Page Content",
+          "paragraphs": [
+            "The comparison page can explain when a focused browser utility is enough and when Adobe Express is the better choice."
+          ],
+          "bullets": [
+            "Mention open standards such as PNG, JPEG, WebP, CSS color values, and Canvas-based browser rendering."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-fotor",
+      "primaryKeyword": "Open Source Alternatives to Fotor",
+      "proprietaryName": "Fotor",
+      "proprietaryUrl": "https://www.fotor.com/features/frames",
+      "category": "Photo frame and border editor",
+      "proprietaryType": "Online photo editor",
+      "shortDescription": "A browser-local alternative to Fotor-style photo frames for exact border sizes, output dimensions, and print checks.",
+      "ourSummary": "TextFaker focuses on clean borders, matting, aspect-ratio padding, and measurable export data rather than a large decorative frame catalog.",
+      "proprietarySummary": "Fotor's official frame editor offers frame styles, aspect-ratio options, colors, thickness, corner radius, and high-resolution saving.",
+      "bestForOurTool": "Precise, private border creation with deterministic result fields.",
+      "bestForProprietaryTool": "Users who want a larger library of decorative frames, AI editing, and visual styling tools.",
+      "researchNotes": [
+        "Fotor's official page mentions standard, widescreen, and custom ratios plus border color, thickness, and corner radius.",
+        "The App Store listing for Fotor also references border color, border designs, width adjustment, shadow effect, and rounded corners.",
+        "Public photography discussions mention people choosing apps like Picsart, Lightroom, Photoshop, and simple web tools for solid borders, indicating a common workflow rather than a single-product need."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Frame library",
+          "ourValue": "Limited presets optimized for exact output and validation.",
+          "proprietaryValue": "Large style library with decorative frame options."
+        },
+        {
+          "label": "Local privacy",
+          "ourValue": "Source image remains in browser memory until download.",
+          "proprietaryValue": "Online editor workflow."
+        },
+        {
+          "label": "Print readiness",
+          "ourValue": "DPI, inches/mm, bleed, safe-zone, and border status can be explicit.",
+          "proprietaryValue": "Frames and ratios are presented as editor features."
+        },
+        {
+          "label": "Automation",
+          "ourValue": "Exposes copy-ready settings and predictable filenames.",
+          "proprietaryValue": "Better suited to manual design selection."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Border style",
+          "ourValue": "Solid, transparent, rounded, mat, and Polaroid-style borders with exact numeric settings.",
+          "competitorValue": "Many curated frame styles and visual effects.",
+          "takeaway": "Fotor wins on variety; TextFaker is strongest on precision."
+        },
+        {
+          "aspect": "Output data",
+          "ourValue": "Shows generated dimensions, MIME type, Blob size, and validation status.",
+          "competitorValue": "Focuses on visual editor controls and high-resolution export.",
+          "takeaway": "TextFaker makes every output testable."
+        },
+        {
+          "aspect": "Use without account",
+          "ourValue": "Core local operation is immediate.",
+          "competitorValue": "Full Fotor workflows may involve the hosted editor and account features.",
+          "takeaway": "A no-friction tool is useful for quick border tasks."
+        },
+        {
+          "aspect": "Social presets",
+          "ourValue": "Includes exact 1:1, 4:5, 9:16, 16:9, and custom presets.",
+          "competitorValue": "Fotor describes common social ratios and custom dimensions.",
+          "takeaway": "Match the practical preset set while exposing more validation data."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Numeric steppers, sliders, and download buttons are optimized for phones.",
+          "competitorValue": "Fotor has app and web editing experiences.",
+          "takeaway": "TextFaker must stay simple and touch-friendly."
+        },
+        {
+          "aspect": "Aesthetic decisions",
+          "ourValue": "No human judgment needed for tests; verify values and output file properties.",
+          "competitorValue": "Decorative frame selection is subjective.",
+          "takeaway": "Keep automated QA separate from visual taste."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Fotor's own product copy validates a market for border width, color, ratio, and corner controls. User discussions validate the need for simple solid border creation outside one product ecosystem."
+          ],
+          "bullets": [
+            "Support both social and print framing workflows.",
+            "The math is visible enough that users can trust the result before downloading."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For Fotor-like comparisons, the TextFaker feature provides fewer decorative assets and stronger deterministic controls."
+          ],
+          "bullets": [
+            "Use Canvas fillRect for borders and drawImage for fitted/cropped images.",
+            "Expose values in pixels plus physical units when DPI is entered."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Automated tests generate a known fixture image, apply a 20 px border, and verify the output image dimensions and corner pixel color."
+          ],
+          "bullets": [
+            "Test transparent PNG border preservation.",
+            "Test JPEG export matte color for alpha sources."
+          ]
+        },
+        {
+          "title": "Content Angle",
+          "paragraphs": [
+            "The page explains that users choosing Fotor for a full editor may still prefer Fotor, while users who need a precise border uses the focused browser tool."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-befunky",
+      "primaryKeyword": "Open Source Alternatives to BeFunky",
+      "proprietaryName": "BeFunky",
+      "proprietaryUrl": "https://www.befunky.com/features/photo-frames/",
+      "category": "Photo border and frame maker",
+      "proprietaryType": "Online photo editor and design platform",
+      "shortDescription": "A focused, local alternative to BeFunky's frame tools for exact border dimensions and testable exports.",
+      "ourSummary": "TextFaker makes borders predictable: set width, color, inner/outer mat, fit mode, corner radius, and output format, then download with a structured validation report.",
+      "proprietarySummary": "BeFunky offers a full creative platform with photo frames, borders of any width and color, drop shadows, Polaroid frames, and broader editing/design features.",
+      "bestForOurTool": "Users who need exact borders, print margins, private local processing, and validation messages.",
+      "bestForProprietaryTool": "Users who want a broad editor with effects, collage, templates, decorative frames, and creative assets.",
+      "researchNotes": [
+        "BeFunky's official page says users can frame images with borders of any width and color.",
+        "BeFunky support explains frame categories and settings such as color overlay, blend mode, orientation, position, and opacity.",
+        "BeFunky learning content describes matte photo borders for framing and home decor."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Feature depth",
+          "ourValue": "Focused border and print-safe validation.",
+          "proprietaryValue": "Photo editor, collage maker, graphic designer, effects, frames, and templates."
+        },
+        {
+          "label": "Deterministic fields",
+          "ourValue": "Per-side border, inner mat, output dimensions, safe-zone status, and file metadata.",
+          "proprietaryValue": "Editor settings are richer but less structured for automated validation."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser processing for supported images.",
+          "proprietaryValue": "Hosted online creative platform."
+        },
+        {
+          "label": "Print utility",
+          "ourValue": "Can calculate 4x6, 5x7, A4, square, and custom print margins.",
+          "proprietaryValue": "Offers matte border tutorials and visual framing workflows."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Border control",
+          "ourValue": "Precise numeric width per side and optional linked values.",
+          "competitorValue": "Borders and frame settings inside a visual editor.",
+          "takeaway": "TextFaker reduces ambiguity for users preparing files."
+        },
+        {
+          "aspect": "Decorative frames",
+          "ourValue": "Basic presets only, centered on measurable output.",
+          "competitorValue": "Large frame and effects catalog.",
+          "takeaway": "BeFunky remains better for creative styling."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "The tool shows exact pass/fail for target size, bleed, and safe-zone requirements.",
+          "competitorValue": "User checks visually in editor.",
+          "takeaway": "Validation is a core differentiator."
+        },
+        {
+          "aspect": "Export",
+          "ourValue": "Download PNG/JPEG/WebP and report Blob size and MIME type.",
+          "competitorValue": "Export is part of the full BeFunky project workflow.",
+          "takeaway": "A simple download path fits utility intent."
+        },
+        {
+          "aspect": "Mobile simplicity",
+          "ourValue": "Single-screen controls can be touch-first.",
+          "competitorValue": "Full editor interface may require more navigation.",
+          "takeaway": "TextFaker is faster on phones for a single border."
+        },
+        {
+          "aspect": "Repeat use",
+          "ourValue": "Can store local presets in browser storage without account dependency.",
+          "competitorValue": "BeFunky supports broader project and account workflows.",
+          "takeaway": "Local presets support repeatable border jobs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "BeFunky's own content around photo borders for framing and home decor confirms a print-oriented use case beyond social media decoration."
+          ],
+          "bullets": [
+            "Include mat-border presets with different top/side/bottom sizes.",
+            "Add print-size calculators tied to border output."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The browser implementation separates source-image rectangle, border rectangle, crop rectangle, safe zone, and export rectangle so the UI and tests can read the same model."
+          ],
+          "bullets": [
+            "Represent crop as x, y, width, height in source pixels.",
+            "Represent border as top, right, bottom, left in output pixels."
+          ]
+        },
+        {
+          "title": "QA Path",
+          "paragraphs": [
+            "Tests avoids judging whether a border is attractive and instead verify geometry and file properties."
+          ],
+          "bullets": [
+            "Assert output dimensions and sampled border color at deterministic coordinates.",
+            "Assert transparent export only when PNG/WebP alpha is selected."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The alternative page is clear that BeFunky is a fuller creative platform, while TextFaker is a precise, browser-local utility."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-kapwing",
+      "primaryKeyword": "Open Source Alternatives to Kapwing",
+      "proprietaryName": "Kapwing",
+      "proprietaryUrl": "https://www.kapwing.com/tools/add-border/image",
+      "category": "Image border and padding tool",
+      "proprietaryType": "Online media editor",
+      "shortDescription": "A local alternative to Kapwing's add-border workflow for still images with exact padding, aspect-ratio, and download validation.",
+      "ourSummary": "TextFaker offers direct canvas expansion, color or transparent padding, social and print presets, and deterministic output values without creating a hosted media project.",
+      "proprietarySummary": "Kapwing's official tool adds borders by enlarging canvas, using preset sizes, resizing the image, or expanding padding in the editor.",
+      "bestForOurTool": "Private still-image borders, print margins, exact output dimensions, and simple downloads.",
+      "bestForProprietaryTool": "Video, GIF, meme, caption, and multi-layer media projects where borders are part of a larger edit.",
+      "researchNotes": [
+        "Kapwing's official image border page describes adding borders by making the canvas larger and using preset size or padding controls.",
+        "Kapwing help describes outlines or borders for pictures or videos, showing the product spans multiple media types.",
+        "Kapwing resources discuss borders for videos, GIFs, photos, seasonal styling, branded borders, and device frames."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Media scope",
+          "ourValue": "Still images only for a stable, deterministic first release.",
+          "proprietaryValue": "Images, GIFs, videos, templates, captions, and larger projects."
+        },
+        {
+          "label": "Output math",
+          "ourValue": "Exact border and canvas dimensions are first-class result fields.",
+          "proprietaryValue": "Canvas and padding are controlled visually in the editor."
+        },
+        {
+          "label": "Local processing",
+          "ourValue": "No upload needed for browser-supported still images.",
+          "proprietaryValue": "Online editor workflow for media projects."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Fixture images verify pixel colors and dimensions automatically.",
+          "proprietaryValue": "Visual editor behavior is harder to test externally."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core task",
+          "ourValue": "Add borders and padding to one image with exact settings.",
+          "competitorValue": "Add borders as part of a broader online media editor.",
+          "takeaway": "TextFaker is narrower and more predictable."
+        },
+        {
+          "aspect": "Video/GIF",
+          "ourValue": "Out of scope initially unless later added as a separate tool.",
+          "competitorValue": "Kapwing supports video and GIF border workflows.",
+          "takeaway": "Kapwing is stronger for moving media."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local image processing in browser.",
+          "competitorValue": "Hosted editing service.",
+          "takeaway": "TextFaker is attractive for personal or client photos."
+        },
+        {
+          "aspect": "Presets",
+          "ourValue": "Social and print presets expose exact generated dimensions.",
+          "competitorValue": "Kapwing offers preset sizes and editor canvas controls.",
+          "takeaway": "Match common presets, then add validation details."
+        },
+        {
+          "aspect": "Downloads",
+          "ourValue": "Reports output MIME, filename, dimensions, and file size.",
+          "competitorValue": "Download is part of the editor export flow.",
+          "takeaway": "TextFaker makes export status machine-readable."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Use direct upload, sliders, numeric inputs, and large download target.",
+          "competitorValue": "A full media editor interface on mobile.",
+          "takeaway": "The focused utility can be easier for a quick image-only task."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Kapwing's image, GIF, and video border pages show that borders are used for social formats, memes, and presentation context. TextFaker captures the image-only segment with less friction."
+          ],
+          "bullets": [
+            "Include presets for Instagram square/post/story, YouTube thumbnail, Pinterest, and print sizes.",
+            "Allow color, transparent, and blurred-background modes only if each mode has deterministic output fields."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The workflow starts with still images because the existing TextFaker image tooling already favors local browser transforms and deterministic validation."
+          ],
+          "bullets": [
+            "Support PNG, JPEG, WebP, AVIF where browser decode and encode are available.",
+            "Fail with clear validation when the browser cannot decode or export the selected format."
+          ]
+        },
+        {
+          "title": "Automation",
+          "paragraphs": [
+            "The test suite assert the same values the user sees, making this tool suitable for the registry's validation approach."
+          ],
+          "bullets": [
+            "Verify generated width, height, crop box, background color, MIME, extension, and file size range."
+          ]
+        },
+        {
+          "title": "Product Boundary",
+          "paragraphs": [
+            "Do not compete with Kapwing's video editor in the initial page. Keep GIF/video border maker as possible future tools."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-picsart",
+      "primaryKeyword": "Open Source Alternatives to Picsart",
+      "proprietaryName": "Picsart",
+      "proprietaryUrl": "https://picsart.com/blog/create-beautiful-borders-with-photo-editor/",
+      "category": "Mobile photo border editor",
+      "proprietaryType": "Photo editing app and web editor",
+      "shortDescription": "A local browser alternative for Picsart-style photo borders when users need exact dimensions and downloadable output checks.",
+      "ourSummary": "TextFaker offers a simple border workflow across desktop and mobile browsers, avoiding account-based creative editing and prioritizing measurable output.",
+      "proprietarySummary": "Picsart teaches users to add borders from iPhone, Android, Mac, or PC and offers broader photo editing, masks, stickers, and creative effects.",
+      "bestForOurTool": "Quick private border creation with exact output size, color, file type, and validation messages.",
+      "bestForProprietaryTool": "Mobile creative editing, social effects, stickers, masks, and community-style edits.",
+      "researchNotes": [
+        "Picsart's official border article says users adds borders from iPhone, Android, Mac, or PC in seconds.",
+        "Picsart official content also describes border masks and sticker borders, indicating decorative and mobile-first use cases.",
+        "A public AskPhotography discussion lists Picsart among tools people use for creating solid borders around photos."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Mobile-first need",
+          "ourValue": "Responsive web utility with no app install requirement.",
+          "proprietaryValue": "Mature mobile app plus web presence."
+        },
+        {
+          "label": "Creative effects",
+          "ourValue": "Minimal effects; exact border generation is primary.",
+          "proprietaryValue": "Borders, masks, stickers, filters, and broader creative edits."
+        },
+        {
+          "label": "Determinism",
+          "ourValue": "Every border setting maps to testable output geometry.",
+          "proprietaryValue": "Many edits are visual and subjective."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local source processing for supported image files.",
+          "proprietaryValue": "App or online editor workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Ease",
+          "ourValue": "One upload, direct settings, direct download.",
+          "competitorValue": "App/editor workflow with many creative options.",
+          "takeaway": "TextFaker is simpler for utilitarian borders."
+        },
+        {
+          "aspect": "Aesthetic variety",
+          "ourValue": "Basic border presets and exact colors.",
+          "competitorValue": "Broader creative library and effects.",
+          "takeaway": "Picsart is better for stylized social edits."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Reports output dimensions, border pixels, aspect ratio, and file size.",
+          "competitorValue": "Visual result is the primary feedback.",
+          "takeaway": "TextFaker serves users who need certainty."
+        },
+        {
+          "aspect": "Install friction",
+          "ourValue": "Runs in a mobile browser.",
+          "competitorValue": "Often app-centered for the best experience.",
+          "takeaway": "No-install browser access is useful for one-off jobs."
+        },
+        {
+          "aspect": "Print prep",
+          "ourValue": "Includes DPI, inches/mm, bleed, and safe-zone checks.",
+          "competitorValue": "More oriented to creative/social editing.",
+          "takeaway": "Print-focused validation differentiates TextFaker."
+        },
+        {
+          "aspect": "Repeatability",
+          "ourValue": "Save local presets or generate copyable settings.",
+          "competitorValue": "Manual editor setup or saved projects.",
+          "takeaway": "Settings portability supports batch-like manual workflows."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Photo-community discussions mention Picsart for solid borders, while official Picsart content emphasizes fast mobile border creation. That supports a mobile-friendly TextFaker page."
+          ],
+          "bullets": [
+            "Design controls for thumb use: linked sides toggle, four numeric inputs, color picker, and preset chips.",
+            "Provide instant dimensions before the user downloads."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Treat creative masks as out of scope at first. A stable utility needs deterministic border and canvas operations."
+          ],
+          "bullets": [
+            "Sample known output pixels in tests to confirm border color.",
+            "Use source-image aspect ratio calculations rather than visual judgment."
+          ]
+        },
+        {
+          "title": "Content Angle",
+          "paragraphs": [
+            "The page fairly states that Picsart is stronger for artistic effects and TextFaker is stronger for local precision."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation",
+          "paragraphs": [
+            "Mobile users see clear messages when a selected print preset needs more pixels or when a social preset will require cropping."
+          ],
+          "bullets": [
+            "Report crop required, padding required, or no crop needed as deterministic statuses."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-pixelied",
+      "primaryKeyword": "Open Source Alternatives to Pixelied",
+      "proprietaryName": "Pixelied",
+      "proprietaryUrl": "https://pixelied.com/features/add-frame-to-photo",
+      "category": "Photo frame editor",
+      "proprietaryType": "Online graphic design tool",
+      "shortDescription": "A browser-based alternative to Pixelied's frame creator for exact borders, local processing, and output validation.",
+      "ourSummary": "TextFaker provides precise photo padding and frame generation with transparent, color, and print-mat options while keeping the workflow local and testable.",
+      "proprietarySummary": "Pixelied offers a free frame creator with a collection of professionally designed frames and borders for social sharing and graphic design.",
+      "bestForOurTool": "Users who want exact border values, downloadable output, and no hosted design workflow.",
+      "bestForProprietaryTool": "Users who want designed frames, brand graphics, and a broader online design editor.",
+      "researchNotes": [
+        "Pixelied's official page describes a large frame and border collection designed for many styles and occasions.",
+        "Pixelied's editor positioning includes image editing, branded designs, and social/blog content creation.",
+        "Official Pixelied crop-image content also mentions trimming photos and adding borders to highlight a subject."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Design assets",
+          "ourValue": "Small deterministic preset set.",
+          "proprietaryValue": "Professionally designed frame collection."
+        },
+        {
+          "label": "Processing",
+          "ourValue": "Local canvas generation for source images.",
+          "proprietaryValue": "Online design editor."
+        },
+        {
+          "label": "Result data",
+          "ourValue": "Exact output dimensions, border sizes, colors, and validation statuses.",
+          "proprietaryValue": "Frame selection and visual design workflow."
+        },
+        {
+          "label": "Best workflow",
+          "ourValue": "Quick utility export.",
+          "proprietaryValue": "Broader graphic design project."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Frame selection",
+          "ourValue": "Focused presets such as solid, mat, Polaroid, transparent padding, and rounded border.",
+          "competitorValue": "Wide frame collection and design assets.",
+          "takeaway": "Pixelied is stronger for style variety."
+        },
+        {
+          "aspect": "Precision",
+          "ourValue": "Numeric values are central to the UI and result summary.",
+          "competitorValue": "Visual design controls are central.",
+          "takeaway": "TextFaker appeals to people who need exact geometry."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Source file stays local in the browser.",
+          "competitorValue": "Hosted editor workflow.",
+          "takeaway": "Local processing is a meaningful alternative for personal photos."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Flags wrong target aspect ratio, insufficient source pixels, or unsafe bleed margin.",
+          "competitorValue": "The user inspects the composition visually.",
+          "takeaway": "Validation makes TextFaker more utility-like."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Single purpose controls reduce panel switching.",
+          "competitorValue": "Full web editor may be more complex on small screens.",
+          "takeaway": "TextFaker is optimized for phones."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Download with filename, extension, MIME, dimensions, and file size report.",
+          "competitorValue": "Download from an editor after design creation.",
+          "takeaway": "The final artifact be verifiable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Pixelied's official pages validate demand for frame and border options around photos, especially for social and branded content."
+          ],
+          "bullets": [
+            "Social presets are offered while keeping result math explicit.",
+            "Allow user-defined output canvas size to match templates elsewhere."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool uses a shared calculation model for preview and export to avoid drift between UI preview and downloaded image."
+          ],
+          "bullets": [
+            "Calculate contain, cover, stretch, and no-scale modes deterministically.",
+            "Show the crop box when cover mode is used."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Use fixture images and compare result dimensions and sampled pixels rather than screenshots."
+          ],
+          "bullets": [
+            "Assert rounded-corner transparent pixels only for output formats that preserve alpha."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The page can say Pixelied is better when users want a design library, while TextFaker is better when the desired result is a precise bordered image file."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-picmonkey",
+      "primaryKeyword": "Open Source Alternatives to PicMonkey",
+      "proprietaryName": "PicMonkey",
+      "proprietaryUrl": "https://www.picmonkey.com/",
+      "category": "Photo border and design editor",
+      "proprietaryType": "Photo editing and graphic design software",
+      "shortDescription": "A focused browser-local alternative for people who need PicMonkey-like simple borders without a full design editor.",
+      "ourSummary": "TextFaker covers exact border and canvas expansion operations with local preview and deterministic export metadata.",
+      "proprietarySummary": "PicMonkey is a photo editing and design platform for social graphics, ads, logos, covers, and other creative outputs, with tools such as frames, outlines, and border graphics.",
+      "bestForOurTool": "Simple exact borders, print-safe margins, private local export, and repeatable settings.",
+      "bestForProprietaryTool": "Creative graphics, brand assets, social layouts, and decorative frame design.",
+      "researchNotes": [
+        "PicMonkey's official site positions the product as photo editing and graphic design software for social and brand visuals.",
+        "PicMonkey blog content describes outline controls with color and thickness settings and frame assets such as rectangular border clip art.",
+        "Third-party tutorials and user discussions frequently cite PicMonkey for adding white borders to photos and thumbnails, indicating historical demand around this workflow."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Scope",
+          "ourValue": "Dedicated image border maker.",
+          "proprietaryValue": "Photo editor and graphic design maker."
+        },
+        {
+          "label": "Precision",
+          "ourValue": "Numeric border sizes and output validation.",
+          "proprietaryValue": "Visual editor tools and design assets."
+        },
+        {
+          "label": "Local workflow",
+          "ourValue": "Browser-local rendering for supported images.",
+          "proprietaryValue": "Hosted design software."
+        },
+        {
+          "label": "Output checks",
+          "ourValue": "MIME, dimensions, border pixels, crop box, and file size reported.",
+          "proprietaryValue": "Download from editor after manual design work."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Task fit",
+          "ourValue": "Optimized for adding borders to a photo file.",
+          "competitorValue": "Optimized for many design and branding tasks.",
+          "takeaway": "TextFaker is faster for the narrow job."
+        },
+        {
+          "aspect": "Creative library",
+          "ourValue": "Limited deterministic presets.",
+          "competitorValue": "Broader frame, outline, and graphic assets.",
+          "takeaway": "PicMonkey remains better for designed compositions."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests verify border geometry and output metadata.",
+          "competitorValue": "Results are judged mainly in an editor preview.",
+          "takeaway": "TextFaker emphasizes reliable, inspectable output."
+        },
+        {
+          "aspect": "Print",
+          "ourValue": "Can calculate print size from pixels and DPI and flag safe-zone issues.",
+          "competitorValue": "General design editor.",
+          "takeaway": "Print checks are a useful utility feature."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No source upload for the core operation.",
+          "competitorValue": "Cloud design workflow.",
+          "takeaway": "Local processing is a core distinction."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Small control set suitable for mobile browser use.",
+          "competitorValue": "Full editor with more navigation.",
+          "takeaway": "Single-purpose mobile usability matters."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "PicMonkey has long been used for photo borders and social graphics. A TextFaker alternative can target the simpler subtask with clearer output data."
+          ],
+          "bullets": [
+            "Add border presets for thumbnails, listings, social posts, and common print sizes.",
+            "Use a copyable result summary for support teams and repeat workflows."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Avoid building a design editor. Implement canvas expansion, color fill, optional rounded corners, and export format conversion."
+          ],
+          "bullets": [
+            "Keep the preview responsive with downscaled rendering but export from the full-resolution source.",
+            "Expose whether preview scale differs from export scale."
+          ]
+        },
+        {
+          "title": "Validation",
+          "paragraphs": [
+            "Support deterministic warnings such as output exceeds browser canvas limit or selected border makes image smaller than safe-zone requirement."
+          ],
+          "bullets": ["Tests cover browser canvas limits where practical."]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Frame the comparison as focused utility versus full creative editor."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-photoroom",
+      "primaryKeyword": "Open Source Alternatives to PhotoRoom",
+      "proprietaryName": "PhotoRoom",
+      "proprietaryUrl": "https://help.photoroom.com/en/articles/4313171-add-a-frame-to-your-design",
+      "category": "Product photo frame and outline tool",
+      "proprietaryType": "AI product photo editor",
+      "shortDescription": "A local alternative for simple product-photo borders and frames when users need exact downloadable geometry instead of AI design workflows.",
+      "ourSummary": "TextFaker offers clean border, outline, and padding controls for product photos and listings with explicit output dimensions and validation.",
+      "proprietarySummary": "PhotoRoom supports mobile and web design workflows, frames, outlines, templates, and AI backgrounds for product and promotional images.",
+      "bestForOurTool": "Private product image padding, marketplace border consistency, and exact file outputs.",
+      "bestForProprietaryTool": "AI background generation, product templates, batch product-image editing, and commercial creative workflows.",
+      "researchNotes": [
+        "PhotoRoom help describes adding a frame to a design on iPhone, iPad, and Android.",
+        "PhotoRoom official outline pages describe selecting a product or object layer and enabling outline controls.",
+        "This comparison is useful for ecommerce users who need clean border consistency but not AI backgrounds."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "AI features",
+          "ourValue": "No AI required for deterministic border rendering.",
+          "proprietaryValue": "AI backgrounds, product templates, and layer editing."
+        },
+        {
+          "label": "Exact output",
+          "ourValue": "Reports border, canvas, crop, and export fields.",
+          "proprietaryValue": "Frame and outline controls are part of a product design editor."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local image operation for supported files.",
+          "proprietaryValue": "PhotoRoom app/web service workflow."
+        },
+        {
+          "label": "Marketplace use",
+          "ourValue": "Can validate square canvas, minimum pixels, and safe padding for listings.",
+          "proprietaryValue": "Strong product photography and ecommerce design tools."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Product photos",
+          "ourValue": "Consistent borders and padding for marketplace images.",
+          "competitorValue": "AI product-photo editor with templates and backgrounds.",
+          "takeaway": "PhotoRoom is stronger for product scene creation; TextFaker is stronger for exact local padding."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Border math and output properties are explicit.",
+          "competitorValue": "Many creative outcomes are template or AI driven.",
+          "takeaway": "TextFaker keeps the first version deterministic."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "No-install mobile browser workflow.",
+          "competitorValue": "Native mobile app workflow documented by PhotoRoom.",
+          "takeaway": "Both serve mobile users, but TextFaker minimizes steps."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Source photo remains local for core rendering.",
+          "competitorValue": "Service workflow around design projects and AI features.",
+          "takeaway": "Local operation is compelling for product drafts and client images."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Can check square output, transparent background, border thickness, and file size.",
+          "competitorValue": "Editor preview is primary.",
+          "takeaway": "Marketplace-ready checks make the tool practical."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Border maker only.",
+          "competitorValue": "Full product photo creation platform.",
+          "takeaway": "Do not overpromise feature parity."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Product-image tools often include frames and outlines because ecommerce and social assets need consistent padding and subject separation."
+          ],
+          "bullets": [
+            "Include marketplace-style presets: square canvas, transparent PNG, white background, and equal padding.",
+            "Show when a subject crop would violate a selected safe margin if the tool later adds object detection."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For the first version, avoid AI background or automatic subject extraction. Keep operations based on the whole image rectangle unless a user manually selects crop coordinates."
+          ],
+          "bullets": [
+            "Expose manual crop x, y, width, and height.",
+            "Validate output square, minimum dimensions, and file type."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "A fixture product image can be padded to 2000 x 2000 with a 100 px border and verified by dimensions and sampled corner pixels."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison clearly say PhotoRoom is better for full AI product-photo workflows."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-vistacreate",
+      "primaryKeyword": "Open Source Alternatives to VistaCreate",
+      "proprietaryName": "VistaCreate",
+      "proprietaryUrl": "https://support.create.vista.com/hc/en-us/articles/360021480279-How-do-I-add-a-border-around-an-object",
+      "category": "Photo border and design tool",
+      "proprietaryType": "Online design editor",
+      "shortDescription": "A focused local alternative to VistaCreate's photo/object border controls for precise border files.",
+      "ourSummary": "TextFaker lets users add a border around a whole image or fitted image layer with numeric thickness, color, and output-size validation.",
+      "proprietarySummary": "VistaCreate's support page describes adding borders to photos or objects with line type, thickness, and color in its design editor.",
+      "bestForOurTool": "Exact photo borders, no-upload processing, and deterministic print/social validation.",
+      "bestForProprietaryTool": "Complete design projects, templates, animated designs, and object-level editing.",
+      "researchNotes": [
+        "VistaCreate official help describes photo/object borders with line type, thickness, and color.",
+        "VistaCreate official image-editing help covers editing selected photos inside the artboard.",
+        "VistaCreate blog content describes using photo frames in design templates, showing broader template demand."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Editor model",
+          "ourValue": "Single-purpose local image border export.",
+          "proprietaryValue": "Template and artboard-based online design editor."
+        },
+        {
+          "label": "Controls",
+          "ourValue": "Per-side border widths, exact color values, fit mode, output dimensions.",
+          "proprietaryValue": "Line type, thickness, color, and object-level border controls."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Machine-readable dimensions, border geometry, and file checks.",
+          "proprietaryValue": "Visual design workflow."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Source image remains local.",
+          "proprietaryValue": "Cloud editor project workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Border target",
+          "ourValue": "Whole image, crop area, or fitted photo rectangle with explicit coordinates.",
+          "competitorValue": "Photo or object inside a design artboard.",
+          "takeaway": "TextFaker is clearer about which rectangle receives the border."
+        },
+        {
+          "aspect": "Design features",
+          "ourValue": "Minimal presets and utility controls.",
+          "competitorValue": "Templates, artboards, object styling, and animated designs.",
+          "takeaway": "VistaCreate is better for full design creation."
+        },
+        {
+          "aspect": "Output confidence",
+          "ourValue": "Reports exact download dimensions and validation statuses.",
+          "competitorValue": "User exports from the project after visual editing.",
+          "takeaway": "TextFaker is better for measurable outputs."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Simple responsive form and preview.",
+          "competitorValue": "Full editor experience.",
+          "takeaway": "Keep mobile controls compact and direct."
+        },
+        {
+          "aspect": "Print prep",
+          "ourValue": "Can check DPI, physical size, bleed, and safe zones.",
+          "competitorValue": "General design editor features.",
+          "takeaway": "Print validation is a niche advantage."
+        },
+        {
+          "aspect": "Repeatability",
+          "ourValue": "Copyable settings support repeated border jobs.",
+          "competitorValue": "Project/template reuse inside VistaCreate.",
+          "takeaway": "Different repeat-use models be explained."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "VistaCreate's official support for borders around photos or objects validates that border controls are a common design need."
+          ],
+          "bullets": [
+            "Support both outer canvas border and inner stroke modes.",
+            "Clearly label whether border increases canvas size or overlays inside existing dimensions."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Overlay border and expand-canvas border are different deterministic modes and be implemented as separate options."
+          ],
+          "bullets": [
+            "Overlay mode keeps output dimensions unchanged.",
+            "Expand mode increases dimensions by border sums."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Tests uses identical inputs to verify overlay mode preserves dimensions while expand mode increases dimensions."
+          ],
+          "bullets": [
+            "Check sampled edge pixels for overlay border color.",
+            "Check corner pixels and final dimensions for expand mode."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "A fair comparison describes VistaCreate as a better option for template-driven design projects."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-instasize",
+      "primaryKeyword": "Open Source Alternatives to Instasize",
+      "proprietaryName": "Instasize",
+      "proprietaryUrl": "https://play.google.com/store/apps/details?id=com.jsdev.instasize&hl=en_US",
+      "category": "Mobile photo border app",
+      "proprietaryType": "Mobile photo editor and crop app",
+      "shortDescription": "A browser-local alternative to Instasize for white borders, social aspect ratios, and no-crop photo framing.",
+      "ourSummary": "TextFaker supports quick mobile border creation for social posts and prints, with deterministic fit modes and exact output dimensions.",
+      "proprietarySummary": "Instasize's app listing describes photo borders, colorful borders, pattern frames, and more than 100 borders for framing photos and videos into formats.",
+      "bestForOurTool": "No-install browser use, local still-image processing, exact dimensions, and validation.",
+      "bestForProprietaryTool": "Mobile creator workflows, photo/video editing, premium filters, crop presets, and large border collections.",
+      "researchNotes": [
+        "Instasize's official app listing says it created the original white border for square photos and offers 100+ borders for photos or videos.",
+        "Instasize official web content positions the product as an AI photo editor and resizer for creators.",
+        "A public Android photography discussion asks for an easy way to add consistent white borders on Android, which directly matches this mobile need."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Mobile use",
+          "ourValue": "Runs in a mobile browser with no app install required.",
+          "proprietaryValue": "Native mobile app experience."
+        },
+        {
+          "label": "Media scope",
+          "ourValue": "Still images in the first release.",
+          "proprietaryValue": "Photos and videos."
+        },
+        {
+          "label": "Preset focus",
+          "ourValue": "Exact social and print presets with visible math.",
+          "proprietaryValue": "Social crop, filters, premium borders, and creator tools."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Shows no-crop status, padding needed, output size, and file checks.",
+          "proprietaryValue": "Creator-focused editor output."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "White border trend",
+          "ourValue": "Simple white or custom-color border with exact pixel/percent controls.",
+          "competitorValue": "Known for white borders and many mobile border styles.",
+          "takeaway": "Instasize has brand association; TextFaker offers precision and privacy."
+        },
+        {
+          "aspect": "Install friction",
+          "ourValue": "Browser-based and no app install for core use.",
+          "competitorValue": "App-store based mobile workflow.",
+          "takeaway": "TextFaker captures one-off jobs."
+        },
+        {
+          "aspect": "Video",
+          "ourValue": "Not included initially.",
+          "competitorValue": "Supports photo and video creator workflows.",
+          "takeaway": "Instasize is better for video border tasks."
+        },
+        {
+          "aspect": "Output data",
+          "ourValue": "Dimensions, MIME, file size, border widths, and crop box exposed.",
+          "competitorValue": "Visual editor export.",
+          "takeaway": "TextFaker provides stronger deterministic validation."
+        },
+        {
+          "aspect": "Consistency",
+          "ourValue": "Copyable settings help repeat the same border across multiple images manually.",
+          "competitorValue": "App presets and premium styles help repeat looks.",
+          "takeaway": "Both support consistency, but TextFaker exposes numeric repeatability."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local processing for supported image files.",
+          "competitorValue": "App/service workflow.",
+          "takeaway": "Local workflow matters for personal photos."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Public Android discussions and Instasize's own positioning show a durable need for consistent white borders and social-format framing."
+          ],
+          "bullets": [
+            "Prioritize mobile-friendly white border and social aspect presets.",
+            "A no-crop mode pads to target aspect ratio instead of cropping."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For social framing, the calculation choose contain fit, compute padding on two sides, then optionally add a uniform border."
+          ],
+          "bullets": [
+            "Expose computed padding separately from user-requested border.",
+            "Show output ratio and simplified aspect ratio."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Use fixtures to verify no-crop mode preserves all source pixels inside the output bounds and adds expected padding."
+          ],
+          "bullets": [
+            "Test 3:2 to 1:1, 16:9 to 4:5, and portrait to 9:16 cases."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Do not compete with Instasize's filter and video feature set in page copy. Position TextFaker as the precise local utility."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "photo-border-maker-open-source-alternatives-to-snapseed",
+      "primaryKeyword": "Open Source Alternatives to Snapseed",
+      "proprietaryName": "Snapseed",
+      "proprietaryUrl": "https://support.google.com/snapseed/answer/3114255?hl=en",
+      "category": "Mobile photo frame tool",
+      "proprietaryType": "Mobile photo editing app",
+      "shortDescription": "A browser-based alternative to Snapseed Frames for exact border sizes, predictable added pixels, and downloadable file checks.",
+      "ourSummary": "TextFaker provides the parts users need from a frame workflow: add pixels around an image, choose color and size, preserve or change aspect ratio, and export with exact validation.",
+      "proprietarySummary": "Snapseed Frames adds photographic edges or borders to images and adds pixels so the frame can show more of the image, with controls to customize the result.",
+      "bestForOurTool": "Exact border dimensions, local web use, print/social validation, and deterministic export metadata.",
+      "bestForProprietaryTool": "General mobile photo editing with filters, effects, and Snapseed's native editing workflow.",
+      "researchNotes": [
+        "Google Snapseed help says Frames adds a photographic edge or border and adds a proportionate amount of pixels to the image.",
+        "A public Snapseed discussion asks about increasing image size by adding black/white/infilling on sides and wanting independent horizontal or vertical border control.",
+        "This highlights demand for explicit side control and predictable border behavior."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Side control",
+          "ourValue": "Independent top, right, bottom, and left border values.",
+          "proprietaryValue": "Frames are controlled within Snapseed's filter workflow."
+        },
+        {
+          "label": "Output data",
+          "ourValue": "Shows exactly how many pixels were added and where.",
+          "proprietaryValue": "Primarily app preview and filter controls."
+        },
+        {
+          "label": "Install model",
+          "ourValue": "Mobile browser page.",
+          "proprietaryValue": "Native mobile app."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Pass/fail messages show for target dimensions and aspect ratios.",
+          "proprietaryValue": "Creative editing app feedback."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Border behavior",
+          "ourValue": "User chooses exact per-side or linked borders.",
+          "competitorValue": "Frames add a proportionate amount of pixels and use app controls.",
+          "takeaway": "TextFaker solves the independent-side control problem explicitly."
+        },
+        {
+          "aspect": "Photo editing",
+          "ourValue": "Border and frame utility only.",
+          "competitorValue": "Full mobile photo editor with many tools.",
+          "takeaway": "Snapseed is better for general editing."
+        },
+        {
+          "aspect": "Predictability",
+          "ourValue": "Exact output dimensions and added-pixel report.",
+          "competitorValue": "Frame output is edited visually.",
+          "takeaway": "TextFaker is stronger for file-prep tasks."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing for supported images.",
+          "competitorValue": "Native local app workflow from Google.",
+          "takeaway": "Both avoid a full cloud design editor; TextFaker adds web convenience."
+        },
+        {
+          "aspect": "Mobile access",
+          "ourValue": "No install, bookmarkable page.",
+          "competitorValue": "App install required.",
+          "takeaway": "TextFaker is useful when users cannot or do not want to install an app."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests verify side-specific border math.",
+          "competitorValue": "External automated validation is not practical.",
+          "takeaway": "This aligns well with TextFaker's deterministic tool requirement."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Angle",
+          "paragraphs": [
+            "Snapseed's official Frames feature validates that mobile users want photographic borders, while public discussion shows frustration when side-specific expansion is not predictable enough."
+          ],
+          "bullets": [
+            "Make independent side controls prominent.",
+            "Include a linked-side toggle for simple equal borders."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The simplest implementation adds pixels around the decoded source image. A separate fit-to-target mode adds calculated padding based on aspect ratio."
+          ],
+          "bullets": [
+            "Distinguish user border from calculated padding in the result summary.",
+            "Provide undo/reset without relying on a complex edit history."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Fixture tests apply asymmetric borders and verify the new canvas size and sampled edge colors."
+          ],
+          "bullets": [
+            "Example: 100 x 80 source plus 10/20/30/40 borders yields 160 x 120 output."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison page describes Snapseed as a great general mobile editor and TextFaker as a precise web utility for borders."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ]
+}

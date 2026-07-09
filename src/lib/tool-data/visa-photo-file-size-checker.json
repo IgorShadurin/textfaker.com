@@ -1,0 +1,3053 @@
+{
+  "slug": "visa-photo-file-size-checker",
+  "name": "Visa Photo File Size Checker",
+  "title": "Visa Photo File Size Checker Online",
+  "description": "Visa Photo File Size Checker checks a visa or passport-style photo locally in your browser and reports file size, format, dimensions, aspect ratio, and pass/fail status against common upload limits.",
+  "keywords": [
+    "visa photo file size checker",
+    "visa photo KB checker",
+    "US visa photo 240 KB checker",
+    "DS-160 photo size checker",
+    "India visa photo size checker",
+    "UK visa photo file size checker",
+    "passport photo file size checker",
+    "photo size in KB checker"
+  ],
+  "cardDescription": "Check whether a visa photo file fits common upload limits before submitting it, with browser-local size, format, dimensions, aspect ratio, and custom KB target results.",
+  "intro": [
+    "Visa Photo File Size Checker helps you confirm whether a visa or passport-style image is the right file size before an online application rejects it.",
+    "Upload a browser-readable image and get deterministic checks for bytes, KB, MB, dimensions, square-or-portrait fit, format, and selected requirement presets without sending the photo to a server."
+  ],
+  "previewImage": {
+    "src": "/tools/visa-photo-file-size-checker-preview.webp",
+    "alt": "Visa Photo File Size Checker preview showing a local visa photo upload checked against file size and pixel rules",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Tool: Visa Photo File Size Checker. Primary request: a realistic 1:1 editorial image of a visa applicant checking a prepared ID-style photo against upload file rules. Scene/backdrop: a practical travel application desk with a phone camera-roll photo, small neutral ID photo proof, file-size tags, pixel dimension cards, and a browser-local result panel. Subject: hands reviewing a local upload checker showing generic badges for 238 KB, JPEG, square dimensions, and pass status without official seals or application forms. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy. Composition/framing: square crop, compact hero preview, result/workflow cue visible, no oversized hero treatment. Lighting/mood: soft natural light with restrained green and blue accents. Constraints: no logos, no watermark, no readable brand names, no government branding, no passport scans, no fake personal data, no visa approval claim. Avoid: official documents, national symbols, dark mood, distorted hands, gradients, decorative blobs, and decorative orbs."
+  },
+  "helperTitle": "Check Visa Photo Upload Limits Before You Apply",
+  "helperSections": [
+    {
+      "title": "What this checker reports",
+      "paragraphs": [
+        "The checker reads the selected image locally and separates measurable file facts from subjective visa-photo quality rules. It can tell you whether the file size, file type, pixel dimensions, aspect ratio, and orientation match the selected preset.",
+        "The result is a practical preflight report for upload troubleshooting. It does not judge face position, background, expression, clothing, recency, identity, or final official acceptance."
+      ],
+      "bullets": [
+        "Exact bytes, decimal KB, binary KiB, decimal MB, and binary MiB.",
+        "Detected MIME type, filename extension, and whether the format matches the selected rule.",
+        "Pixel width, pixel height, orientation, and simplified aspect ratio.",
+        "Pass, review, or needs-changes rows for each measurable rule.",
+        "A custom mode for application portals with their own minimum KB, maximum KB, dimension, shape, and format instructions."
+      ]
+    },
+    {
+      "title": "Included requirement presets",
+      "paragraphs": [
+        "Visa and immigration portals do not use one worldwide standard, so each preset is a convenience check for a specific published rule set. Always follow the exact instructions shown in the application portal when they differ from a preset.",
+        "The initial presets focus on common numeric limits that can be tested deterministically from a selected file."
+      ],
+      "bullets": [
+        "U.S. visa or Diversity Visa upload: JPEG, square image, 600 x 600 to 1200 x 1200 pixels, 240 KB or less.",
+        "India online visa upload: JPEG, square image, 350 x 350 to 1000 x 1000 pixels, 10 KB to 300 KB.",
+        "UK visa or permission digital photo: JPG or JPEG, at least 600 x 750 pixels, 50 KB to 6 MB, and vertical orientation.",
+        "Australia citizenship online photo: JPEG, 70 KB to 3.5 MB, with 1200 x 1600 pixels treated as the preferred resolution.",
+        "Custom rule: enter the KB range, pixel bounds, allowed formats, and square or portrait requirement from your own portal."
+      ]
+    },
+    {
+      "title": "When the result needs changes",
+      "paragraphs": [
+        "A failed check explains the mechanical reason so you know whether to compress, resize, convert, or choose a different source image. The tool does not silently edit the file, so the photo you inspect is the photo you still have.",
+        "If the file is too large, aim slightly below the maximum rather than exactly on the edge. If the file is too small, re-export from the original image where possible because heavy compression can create visible artifacts even when the KB number passes."
+      ],
+      "bullets": [
+        "Too large usually means the image needs compression, smaller pixel dimensions, or both.",
+        "Wrong dimensions means the file needs a new crop or resize before upload.",
+        "Wrong format means the portal may require JPEG even if the browser can decode PNG, WebP, or AVIF.",
+        "Wrong shape means a square or portrait crop is needed before checking again."
+      ]
+    },
+    {
+      "title": "Privacy and limits",
+      "paragraphs": [
+        "Visa photos are sensitive identity images, so this tool performs the check in your browser. The selected file is decoded locally for dimensions and measured locally for file size; it is not uploaded to TextFaker for analysis.",
+        "A pass result only means the file matches the measurable preset checks implemented here. Government agencies, visa centers, and application portals can still reject a photo for visual, biometric, recency, document, account, or policy reasons that this file-size checker cannot evaluate."
+      ],
+      "bullets": [
+        "Use the copy button when you need to send exact file facts to a photo shop or support contact.",
+        "Use custom mode when your embassy, consulate, VFS, school, employer, or immigration portal lists a different upload limit.",
+        "Recheck after compression or resizing because small changes can alter both file size and dimensions.",
+        "Keep your original photo until the application portal confirms the uploaded version is accepted."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "U.S. Department of State digital image requirements",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html",
+      "description": "Official U.S. visa digital image rules covering JPEG format, square 600-1200 px dimensions, and 240 KB maximum file size."
+    },
+    {
+      "label": "India Visa Online photo upload guidance",
+      "url": "https://indianvisaonline.gov.in/visa/VSS_IMAGE.pdf",
+      "description": "Official India Visa Online PDF showing JPEG format, 10 KB to 300 KB file size, and square 350-1000 px image dimensions."
+    },
+    {
+      "label": "GOV.UK visa or permission photo guidance",
+      "url": "https://www.gov.uk/guidance/how-to-take-a-photo-for-a-visa-application-or-permission",
+      "description": "Official UK guidance listing JPG/JPEG format, at least 600 x 750 px, 50 KB to 6 MB, and vertical orientation."
+    },
+    {
+      "label": "Australian citizenship photo requirements",
+      "url": "https://immi.homeaffairs.gov.au/citizenship/photo-requirements-for-citizenship-applications",
+      "description": "Official Australian guidance for online citizenship photo uploads, including JPEG format, 70 KB to 3.5 MB, and preferred 1200 x 1600 px resolution."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for reading user-selected file names, types, and byte sizes locally."
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "visa-photo-file-size-checker-vs-us-department-of-state-photo-tool",
+      "competitorName": "U.S. Department of State Photo Tool",
+      "competitorUrl": "https://tsg.phototool.state.gov/photo",
+      "category": "Government photo crop tool",
+      "competitorType": "Official government tool",
+      "shortDescription": "Official U.S. tool for cropping a selected image for passport or visa-style photo use.",
+      "ourSummary": "Visa Photo File Size Checker would focus on local, deterministic measurement and pass/fail validation: file bytes, KiB, format, dimensions, aspect ratio, and preset rule status before a user attempts an upload.",
+      "competitorSummary": "The State Department tool is authoritative for U.S. crop framing but is primarily a crop utility and official guidance states that the broader photo decision is still reviewed later.",
+      "conclusion": "Use the official tool when a U.S. applicant needs the government crop workflow. Use TextFaker when the immediate question is whether a file is the right size, format, and pixel dimensions before entering an application portal.",
+      "ourBestFor": [
+        "Checking exact file size before upload",
+        "Comparing one file against multiple visa presets",
+        "Privacy-sensitive users who only need local inspection",
+        "Automated QA with deterministic pass/fail outputs"
+      ],
+      "competitorBestFor": [
+        "U.S. applicants wanting an official crop tool",
+        "Paper-form or in-person workflows that match the tool scope",
+        "Users who prefer government-provided interfaces"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Measure and validate file properties locally.",
+          "competitorValue": "Crop a photo to a required square output.",
+          "takeaway": "The tools answer different parts of the same upload problem."
+        },
+        {
+          "aspect": "File-size output",
+          "ourValue": "Shows exact bytes, decimal KB, binary KiB, threshold, and pass/fail.",
+          "competitorValue": "Not positioned as a detailed file-size reporter.",
+          "takeaway": "TextFaker can make the file-size reason transparent."
+        },
+        {
+          "aspect": "Rule coverage",
+          "ourValue": "Can include multiple country or portal presets plus custom min/max KB rules.",
+          "competitorValue": "Focused on U.S. photo cropping guidance.",
+          "takeaway": "TextFaker can cover broader visa upload constraints."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Designed to run in the browser without upload.",
+          "competitorValue": "Official web tool flow; processing behavior is not framed as a general privacy feature.",
+          "takeaway": "Local-only processing is a differentiator for sensitive identity photos."
+        },
+        {
+          "aspect": "Quality judgment",
+          "ourValue": "Avoids aesthetic or identity judgments; reports only measurable file facts.",
+          "competitorValue": "Official guidance says final acceptability is determined later by staff.",
+          "takeaway": "Both should avoid claiming guaranteed acceptance from visual judgment."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Synthetic fixtures can verify bytes, dimensions, MIME, and threshold status.",
+          "competitorValue": "Crop UI behavior is harder to test as a static comparison page claim.",
+          "takeaway": "TextFaker has a strong deterministic test path."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public discussions show users reaching the U.S. photo tool only after encountering unclear size, compression, or upload failures. They need a quick preflight check before they commit to a government portal step."
+          ],
+          "bullets": [
+            "Source notes mention confusing errors such as overly compressed images and large files.",
+            "Users trade manual workarounds in Paint, Preview, email, and resizing tools."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "The official tool is trusted but narrow. A measurement-first tool can complement it without pretending to replace government review."
+          ],
+          "bullets": [
+            "Show exact measured values.",
+            "Explain which rule failed.",
+            "Link users conceptually to crop/compress steps without performing hidden edits."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use File API metadata plus browser image decoding. For JPEG, PNG, WebP, AVIF, and HEIC when supported, report decoded dimensions; for unsupported formats, still report file bytes and type warnings."
+          ],
+          "bullets": [
+            "Preset: US visa digital image, JPEG, square, 600-1200 px, max 240 KB.",
+            "Deterministic result object: status, failures, warnings, measured values.",
+            "Do not claim face, background, recency, or acceptance validation."
+          ]
+        },
+        {
+          "title": "Mobile Fit",
+          "paragraphs": [
+            "The use case often starts from phone photos. The UI should make file picking, camera roll selection, and immediate result reading comfortable on small screens."
+          ],
+          "bullets": [
+            "Large upload target.",
+            "Compact pass/fail cards.",
+            "Copyable report for support or application notes."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official State Department pages support 600 x 600 crop and 600-1200 px square requirements, while also warning that the tool does not check all quality.",
+        "Reddit demand source: users report passport/photo tool errors and discuss resizing to specific pixels or avoiding over-compression.",
+        "Position TextFaker as a checker, not an official acceptance engine."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-visa-resizer",
+      "competitorName": "Visa Resizer",
+      "competitorUrl": "https://www.visaresizer.com/",
+      "category": "Visa photo resize and compression",
+      "competitorType": "Free web app",
+      "shortDescription": "A web tool for resizing, cropping, compressing, and converting visa photos with custom KB and MB limits.",
+      "ourSummary": "Visa Photo File Size Checker would give a read-only diagnostic result for the selected file, making it clear why a file passes or fails before any edit is attempted.",
+      "competitorSummary": "Visa Resizer is more action-oriented: users upload a photo, set dimensions or file-size limits, and generate a resized or compressed result, including PDF options.",
+      "conclusion": "Visa Resizer is better when the user wants to create a new file. TextFaker is better when the user wants a fast, auditable status check on an existing file.",
+      "ourBestFor": [
+        "Preflight checking an already edited visa photo",
+        "Users who do not want automatic changes",
+        "Explaining exact KB and pixel failures",
+        "Testable local validation"
+      ],
+      "competitorBestFor": [
+        "Resizing or compressing files to a target",
+        "Batch photo or PDF workflows",
+        "Users who want output generation in the same tool"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow type",
+          "ourValue": "Read-only checker.",
+          "competitorValue": "Editor and generator.",
+          "takeaway": "TextFaker can be simpler and lower risk for users who only need diagnosis."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Should process entirely in the browser by design.",
+          "competitorValue": "States files are processed directly in the browser.",
+          "takeaway": "Both can appeal to privacy-sensitive applicants."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Structured report, pass/fail, warnings, and copyable measurements.",
+          "competitorValue": "Resized, compressed, or converted image/PDF output.",
+          "takeaway": "The competitor solves creation; TextFaker solves verification."
+        },
+        {
+          "aspect": "Custom thresholds",
+          "ourValue": "Can support country presets and custom min/max file-size rules.",
+          "competitorValue": "Supports custom KB/MB limits for resizing and compression.",
+          "takeaway": "Both should handle non-U.S. portals with different limits."
+        },
+        {
+          "aspect": "Risk of hidden changes",
+          "ourValue": "No pixel or compression changes in checker mode.",
+          "competitorValue": "Changes image dimensions, compression, or file container.",
+          "takeaway": "Read-only behavior is valuable when users want to preserve an accepted studio photo."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Validate exact known outputs for fixture files.",
+          "competitorValue": "Generation quality may require more varied output assertions.",
+          "takeaway": "TextFaker can provide more deterministic comparison-page promises."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Visa Resizer exists because users face strict KB, MB, dimension, and PDF submission limits. A checker can capture the same demand while avoiding overbroad editing scope."
+          ],
+          "bullets": [
+            "Public forum users ask how to get under small KB limits.",
+            "Some users are not sure whether resolution or compression is the issue."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "TextFaker should not compete on automatic photo editing. Its value is transparent diagnostics and fewer surprises before upload."
+          ],
+          "bullets": [
+            "Measured file-size facts first.",
+            "Clear next-step suggestions second.",
+            "No acceptance guarantee."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Provide presets as data: label, accepted MIME/extensions, min/max dimensions, aspect rule, maxBytes, optional minBytes, and notes."
+          ],
+          "bullets": [
+            "Expose a JSON-like result for tests.",
+            "Use exact byte comparisons, not rounded display values.",
+            "Show rounded KB only as display."
+          ]
+        },
+        {
+          "title": "UX Notes",
+          "paragraphs": [
+            "Users who arrive from a rejection message need a short answer immediately: too large, too small, wrong format, wrong dimensions, or appears OK by measurable rules."
+          ],
+          "bullets": [
+            "Use a result summary at the top.",
+            "List all failures, not just the first one.",
+            "Allow custom KB limit entry."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Visa Resizer claims browser processing, custom KB/MB limits, visa photo compression, resizing, and PDF conversion.",
+        "Reddit r/travel discussion confirms user confusion around compressing visa images below 300 KB without destroying quality.",
+        "Adjacent tool proves the market, while TextFaker can keep scope narrower and easier to verify."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-visafoto-us-visa-photo",
+      "competitorName": "Visafoto US Visa Photo",
+      "competitorUrl": "https://visafoto.com/us-visa-photo",
+      "category": "Passport and visa photo service",
+      "competitorType": "Commercial photo generation service",
+      "shortDescription": "A service that creates U.S. visa photos and lists technical requirements including JPEG format, square dimensions, and a 240 KB maximum.",
+      "ourSummary": "Visa Photo File Size Checker would not edit or certify a face photo; it would measure the existing file and tell the user whether the deterministic file and dimension rules are satisfied.",
+      "competitorSummary": "Visafoto is a photo preparation service that can create a compliant-looking visa photo, fix background and layout issues, and package an output for users.",
+      "conclusion": "Visafoto is stronger for users who want an edited final visa photo. TextFaker is stronger for users who already have a candidate file and need a transparent, local check.",
+      "ourBestFor": [
+        "Checking a studio or self-edited file before DS-160 upload",
+        "Avoiding paid or AI-edited workflows",
+        "Understanding exact byte and pixel failures",
+        "Local privacy-first review"
+      ],
+      "competitorBestFor": [
+        "Creating a ready-to-submit photo from a source image",
+        "Users who want help with background, head size, and eye height",
+        "Applicants comfortable with a hosted photo service"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "File-size and technical metadata checker.",
+          "competitorValue": "Full photo creation and correction service.",
+          "takeaway": "The competitor is broader; TextFaker is more transparent and narrow."
+        },
+        {
+          "aspect": "U.S. 240 KB rule",
+          "ourValue": "Can display exact pass/fail against 245,760 bytes if using binary KiB, plus explain decimal KB separately.",
+          "competitorValue": "States not more than 240 kB for the digital image.",
+          "takeaway": "TextFaker should make unit handling explicit."
+        },
+        {
+          "aspect": "Dimensions",
+          "ourValue": "Checks square ratio and 600-1200 px bounds deterministically.",
+          "competitorValue": "Lists those bounds and prepares photos to match them.",
+          "takeaway": "Both can address core U.S. digital constraints."
+        },
+        {
+          "aspect": "Face composition",
+          "ourValue": "Should not judge head or eye position unless a deterministic overlay-only helper is added later.",
+          "competitorValue": "Positions head size and eye height as part of its service.",
+          "takeaway": "TextFaker should avoid overclaiming visual compliance."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload required.",
+          "competitorValue": "User uploads a photo to the service.",
+          "takeaway": "Local processing is a major differentiator for identity photos."
+        },
+        {
+          "aspect": "Result explainability",
+          "ourValue": "Every failure can map to a measured field and preset threshold.",
+          "competitorValue": "Service-oriented result may be less focused on raw measured diagnostics.",
+          "takeaway": "TextFaker can be better for troubleshooting portal rejections."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Visafoto has a dedicated 240 KB page, which shows the specific file-size pain around U.S. visa and passport submissions."
+          ],
+          "bullets": [
+            "The common target is <=240 KB for U.S. online photo workflows.",
+            "Users also need pixel and JPEG checks."
+          ]
+        },
+        {
+          "title": "Checker Advantage",
+          "paragraphs": [
+            "A checker can coexist with generation services because users often distrust paid or opaque services and just want to know what is wrong with their current file."
+          ],
+          "bullets": [
+            "No account.",
+            "No upload.",
+            "No hidden compression."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "For U.S. preset validation, use measurable checks only: file type JPEG, decoded width equals height, width and height within range, and file size under the configured maximum."
+          ],
+          "bullets": [
+            "Show warning for progressive JPEG only if reliably detected.",
+            "Show warning for non-sRGB only if color profile parsing is already available.",
+            "Keep face analysis out of MVP."
+          ]
+        },
+        {
+          "title": "Testing Plan",
+          "paragraphs": [
+            "Create fixture images: 599 x 599 JPEG, 600 x 600 JPEG under limit, 1201 x 1201 JPEG, PNG with valid dimensions but wrong format, and JPEG one byte over max."
+          ],
+          "bullets": [
+            "Assert failure codes.",
+            "Assert exact byte reporting.",
+            "Assert preset labels and ordering."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Visafoto official pages list U.S. visa image requirements and describe making files within 240 KB.",
+        "Reddit users discuss avoiding paid sites and using manual resizing to pass the photo tool, indicating demand for transparent self-service checks. Uphold neutral comparison; do not call competitor claims inaccurate without direct evidence. Passepartout note intentionally omitted because it is not relevant. ",
+        "Position TextFaker around diagnostics, not edited-photo creation."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-visafoto-240-kb-us-visa-photo",
+      "competitorName": "Visafoto 240 KB US Visa Photo",
+      "competitorUrl": "https://visafoto.com/en/us_visa_photo_240_kb",
+      "category": "240 KB visa photo creator",
+      "competitorType": "Commercial file-size-targeted photo service",
+      "shortDescription": "A Visafoto page specifically focused on making U.S. visa or passport photos that stay within a 240 KB limit.",
+      "ourSummary": "Visa Photo File Size Checker would expose the exact file-size result and related constraints, but leave editing choices to the user or a separate compressor.",
+      "competitorSummary": "The competitor promises to create a correct U.S. visa/passport photo and keep the output within 240 KB while also handling composition-related requirements.",
+      "conclusion": "For users who want a finished edited file, Visafoto’s service is closer to the end goal. For users who need to audit an existing photo or understand a rejection, TextFaker is a better fit.",
+      "ourBestFor": [
+        "Audit before uploading to a visa portal",
+        "Confirming a downloaded file stayed under 240 KB",
+        "Comparing binary and decimal size displays",
+        "Privacy-first local checking"
+      ],
+      "competitorBestFor": [
+        "Generating a fresh 240 KB target photo",
+        "Users who want composition and background work included",
+        "Users who prefer a single service to prepare the final image"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Target specificity",
+          "ourValue": "Can include 240 KB as one preset among many visa limits.",
+          "competitorValue": "Dedicated to the 240 KB U.S. use case.",
+          "takeaway": "The competitor is highly focused; TextFaker can generalize across portals."
+        },
+        {
+          "aspect": "Measurement transparency",
+          "ourValue": "Shows exact byte count and threshold arithmetic.",
+          "competitorValue": "States that it makes sure the file is within 240 KB.",
+          "takeaway": "TextFaker can reduce ambiguity around KB units."
+        },
+        {
+          "aspect": "Editing",
+          "ourValue": "No editing in checker scope.",
+          "competitorValue": "Creates and adjusts the photo.",
+          "takeaway": "The right choice depends on diagnosis versus generation."
+        },
+        {
+          "aspect": "Visual requirements",
+          "ourValue": "Can warn that face/background are not evaluated.",
+          "competitorValue": "Includes head, eyes, and background in its service description.",
+          "takeaway": "TextFaker should be explicit about non-visual limitations."
+        },
+        {
+          "aspect": "Offline/local potential",
+          "ourValue": "Browser-local after page load.",
+          "competitorValue": "Photo service upload flow.",
+          "takeaway": "Local inspection is useful for passport and visa photos."
+        },
+        {
+          "aspect": "Deterministic testing",
+          "ourValue": "Straightforward fixture-based validation.",
+          "competitorValue": "Service outcome depends on uploaded photo and editing behavior.",
+          "takeaway": "TextFaker can support stable automated test coverage."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "A dedicated 240 KB service page is evidence that the exact file-size threshold is a high-intent query, not just a generic image-editing need."
+          ],
+          "bullets": [
+            "The rule is easy to fail with modern phone photos.",
+            "Users need confidence before portal submission."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should make the file-size rule inspectable. The user should see if a 240 KB display means 240,000 bytes or 245,760 bytes in the tool’s logic."
+          ],
+          "bullets": [
+            "Display bytes as authoritative.",
+            "Display KB and KiB as derived fields.",
+            "Use preset notes for official wording."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "When a file is too large, calculate overage in bytes and percentage. When too small, calculate shortage if a preset includes a minimum."
+          ],
+          "bullets": [
+            "Do not automatically recompress in this checker.",
+            "Link internally to compression tools when available.",
+            "Return stable failure codes such as file-too-large and dimensions-too-small."
+          ]
+        },
+        {
+          "title": "Content Strategy",
+          "paragraphs": [
+            "Comparison copy should avoid promising visa acceptance. The page can say it checks measurable technical constraints and that authorities make final decisions."
+          ],
+          "bullets": [
+            "Use official-source language for U.S. constraints.",
+            "Summarize limitations visibly.",
+            "Explain that visual composition still matters."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Visafoto’s 240 KB page explicitly ties the threshold to U.S. visa/passport online workflows.",
+        "Forum users say tiny file limits make images blurry or blocky when they compress blindly; a checker can tell them which constraint is actually failing before edits. ",
+        "Use real measured output instead of subjective quality claims."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-123passportphoto-us-visa",
+      "competitorName": "123PassportPhoto US Visa",
+      "competitorUrl": "https://www.123passportphoto.com/?country=US&type=Visa",
+      "category": "Passport and visa photo maker",
+      "competitorType": "Free/freemium web tool",
+      "shortDescription": "A country and document-based passport photo creator with U.S. visa requirements and printable output workflow.",
+      "ourSummary": "Visa Photo File Size Checker would provide a compact pass/fail report for an existing file without printing sheets, crop steps, or background enhancement.",
+      "competitorSummary": "123PassportPhoto helps create passport and visa photos, including crop and printable sheet steps, and lists detailed U.S. digital image specifications.",
+      "conclusion": "123PassportPhoto is better for making and printing a photo. TextFaker is better for checking whether a candidate digital upload meets file-size and dimension constraints.",
+      "ourBestFor": [
+        "Users with a file already exported from another editor",
+        "Fast checks before DS-160 or similar uploads",
+        "Exact byte reports and copyable diagnostics",
+        "No server upload or account"
+      ],
+      "competitorBestFor": [
+        "DIY passport photo creation",
+        "Printable 4R sheet output",
+        "Users who need crop guidance and optional background enhancement"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input goal",
+          "ourValue": "Validate an existing image file.",
+          "competitorValue": "Create a passport or visa photo from an uploaded source.",
+          "takeaway": "TextFaker sits later in the workflow."
+        },
+        {
+          "aspect": "U.S. technical rules",
+          "ourValue": "Can encode JPEG, square, 600-1200 px, and max-size checks.",
+          "competitorValue": "Lists JPEG, 600-1200 px, and <=240 KB requirements.",
+          "takeaway": "Both can educate users on measurable U.S. rules."
+        },
+        {
+          "aspect": "Print workflow",
+          "ourValue": "Not needed for a file-size checker.",
+          "competitorValue": "Generates printable photo sheets.",
+          "takeaway": "The competitor is stronger for physical print preparation."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local-only design.",
+          "competitorValue": "Web upload flow.",
+          "takeaway": "TextFaker can appeal to users hesitant to upload identity photos."
+        },
+        {
+          "aspect": "Custom portal limits",
+          "ourValue": "Can include custom max KB and min KB fields.",
+          "competitorValue": "Country/document selection drives its workflow.",
+          "takeaway": "TextFaker can handle odd portals and support tickets."
+        },
+        {
+          "aspect": "Validation output",
+          "ourValue": "Machine-readable failures and measurements.",
+          "competitorValue": "Creation steps and final downloadable image.",
+          "takeaway": "TextFaker can support deterministic tests and copy-ready reports."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The competitor’s page includes a specific file-size requirement and upload size notes, confirming that file constraints are part of the user decision process."
+          ],
+          "bullets": [
+            "Users need both dimensions and bytes.",
+            "A printable output workflow does not remove the need for digital preflight checks."
+          ]
+        },
+        {
+          "title": "Checker Scope",
+          "paragraphs": [
+            "Avoid adding a full photo maker in MVP. Existing TextFaker image tools can cover compression or resizing separately; this page should own file-size validation."
+          ],
+          "bullets": [
+            "Fast upload.",
+            "Immediate report.",
+            "No visual acceptance claims."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use a common validation engine shared with social image size checkers where possible, but add visa-specific fields such as document preset and max KB."
+          ],
+          "bullets": [
+            "Require exact failure labels.",
+            "Include human-readable and structured outputs.",
+            "Support drag-and-drop and file picker."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Visa photo requirements vary by country and can change. The tool should label presets as technical preflight checks and keep custom mode prominent."
+          ],
+          "bullets": [
+            "Keep source notes in registry data.",
+            "Avoid over-broad country claims until researched.",
+            "Allow users to override thresholds from their application page."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "123PassportPhoto’s US Visa page lists the exact digital specifications, including <=240 KB and compression ratio guidance.",
+        "Demand source: Reddit r/immigration users ask for free software to verify diversity visa photos, not necessarily to generate a new image. ",
+        "A TextFaker checker can complement, not replace, creator tools."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-photoaid-passport-photo-resizer",
+      "competitorName": "PhotoAiD Passport Photo Resizer",
+      "competitorUrl": "https://photoaid.com/passport-photo-resizer",
+      "category": "Passport photo resizer and checker",
+      "competitorType": "Commercial photo compliance service",
+      "shortDescription": "A passport photo resizer positioned around automatic resizing and expert/compliance checking.",
+      "ourSummary": "Visa Photo File Size Checker would be a no-upload technical preflight for visa photo files, with deterministic file-size and dimension results.",
+      "competitorSummary": "PhotoAiD focuses on resizing and preparing passport photos, with compliance-oriented messaging and paid service paths around accepted final photos.",
+      "conclusion": "PhotoAiD is a better fit for users who want a provider to prepare and review a passport photo. TextFaker is better for users who want a transparent local check without a paid compliance workflow.",
+      "ourBestFor": [
+        "Checking exact KB and dimensions",
+        "Users avoiding third-party uploads",
+        "Support teams diagnosing why a file failed",
+        "Reusable automated validation"
+      ],
+      "competitorBestFor": [
+        "Users seeking a prepared passport photo",
+        "Users who want expert review or acceptance-oriented service",
+        "People needing print templates or delivery options"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Business model",
+          "ourValue": "Free local utility style.",
+          "competitorValue": "Commercial photo preparation and review service.",
+          "takeaway": "TextFaker can occupy a simpler utility niche."
+        },
+        {
+          "aspect": "User control",
+          "ourValue": "User keeps the original file unchanged.",
+          "competitorValue": "Tool changes dimensions or prepares output.",
+          "takeaway": "Checker mode is safer for diagnostics."
+        },
+        {
+          "aspect": "Photo rules",
+          "ourValue": "Measurable fields only in MVP.",
+          "competitorValue": "Compliance messaging extends beyond raw file properties.",
+          "takeaway": "TextFaker should be precise about what it can and cannot check."
+        },
+        {
+          "aspect": "Mobile usage",
+          "ourValue": "Should be optimized for phone uploads and instant result cards.",
+          "competitorValue": "Supports mobile and online usage.",
+          "takeaway": "Both serve phone-photo users."
+        },
+        {
+          "aspect": "File-size feedback",
+          "ourValue": "Exact byte-level pass/fail and over/under amount.",
+          "competitorValue": "Resizer addresses size indirectly through generated output.",
+          "takeaway": "TextFaker can be more diagnostic."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Synthetic local fixtures cover core behavior.",
+          "competitorValue": "Expert-check claims are not directly testable by TextFaker tests.",
+          "takeaway": "Deterministic validation is a product advantage."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoAiD’s existence and search positioning around passport photo resizing reflect a broad consumer need, but user discussions show a more specific pain: knowing which file property is wrong."
+          ],
+          "bullets": [
+            "Users ask about verification software.",
+            "Users struggle with file-size thresholds and compression artifacts."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should focus on evidence and measured output rather than acceptance guarantees. That reduces support risk and fits the existing TextFaker local-tool pattern."
+          ],
+          "bullets": [
+            "No guarantee language.",
+            "No human review dependency.",
+            "Clear measured constraints."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Store presets in registry or tool module data and make the validator pure: input measured file facts, output status and failure array."
+          ],
+          "bullets": [
+            "This supports unit tests without DOM or visual review.",
+            "Use a stable sorted order for failures.",
+            "Add copy report button."
+          ]
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "Comparison pages can target users deciding between paid photo services and a free local checker. The content should make clear that the checker does not create a photo."
+          ],
+          "bullets": [
+            "Best for verification.",
+            "Not for background removal.",
+            "Not official government approval."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PhotoAiD official content says its resizer changes dimensions automatically and positions itself as compliance-oriented.",
+        "Public discussion shows some applicants simply want free verification before submitting a diversity visa photo.",
+        "TextFaker can be useful even when users later use a separate editor or professional photographer."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-passport-photo-online",
+      "competitorName": "Passport Photo Online",
+      "competitorUrl": "https://passport-photo.online/",
+      "category": "Passport and visa photo service",
+      "competitorType": "Commercial AI and expert review service",
+      "shortDescription": "A passport, visa, and ID photo service that uses AI and human expert verification to create application-ready photos.",
+      "ourSummary": "Visa Photo File Size Checker would provide immediate local technical diagnostics for an existing file rather than an AI or human-reviewed final-photo service.",
+      "competitorSummary": "Passport Photo Online offers end-to-end photo creation, AI adjustment, expert verification, digital downloads, and print delivery options.",
+      "conclusion": "Passport Photo Online is better for users who want a full photo service. TextFaker is better for users who already have a photo and need quick local proof that measurable upload rules are satisfied.",
+      "ourBestFor": [
+        "Instant file-size and pixel checks",
+        "Users who do not need photo retouching or delivery",
+        "Privacy-sensitive preflight validation",
+        "Copyable technical reports"
+      ],
+      "competitorBestFor": [
+        "Users needing a finished passport or visa photo",
+        "People who want AI plus human review",
+        "Printed photo delivery workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Service depth",
+          "ourValue": "Single-purpose technical checker.",
+          "competitorValue": "End-to-end photo service.",
+          "takeaway": "The competitor is fuller service; TextFaker is lighter and faster."
+        },
+        {
+          "aspect": "Human review",
+          "ourValue": "No human review; deterministic checks only.",
+          "competitorValue": "Advertises AI and expert verification.",
+          "takeaway": "TextFaker should not compete on subjective compliance."
+        },
+        {
+          "aspect": "Processing location",
+          "ourValue": "Local browser processing.",
+          "competitorValue": "Photo upload to service workflow.",
+          "takeaway": "Identity-photo privacy is a strong TextFaker angle."
+        },
+        {
+          "aspect": "Time to answer",
+          "ourValue": "Immediate after file selection.",
+          "competitorValue": "Depends on service flow and review path.",
+          "takeaway": "For upload troubleshooting, a checker can be quicker."
+        },
+        {
+          "aspect": "Output type",
+          "ourValue": "Pass/fail report with exact measurements.",
+          "competitorValue": "Digital or printed photo product.",
+          "takeaway": "Different outputs serve different moments."
+        },
+        {
+          "aspect": "Verification confidence",
+          "ourValue": "High confidence for file size, dimensions, and format only.",
+          "competitorValue": "Positions itself around broader compliance and acceptance.",
+          "takeaway": "TextFaker should be narrower but more auditable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Large commercial passport-photo services indicate ongoing consumer demand for at-home identity-photo preparation. Discussion sources show some users still want a free or transparent checker instead of a full paid path."
+          ],
+          "bullets": [
+            "Users ask for free software to verify visa photo requirements.",
+            "Users worry about scams or unnecessary paid services."
+          ]
+        },
+        {
+          "title": "Product Boundary",
+          "paragraphs": [
+            "A TextFaker checker should avoid AI review and identity-photo editing in the initial tool. That keeps the output deterministic and aligned with automated tests."
+          ],
+          "bullets": [
+            "No face acceptance score.",
+            "No background judgment score.",
+            "No retouching."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use local decoding and metadata extraction. If EXIF orientation affects dimensions, report raw dimensions and displayed dimensions separately if the existing image utilities support it."
+          ],
+          "bullets": [
+            "Warn if orientation metadata may affect upload interpretation.",
+            "Report actual file extension and detected MIME separately.",
+            "Flag mismatch between extension and magic bytes."
+          ]
+        },
+        {
+          "title": "User Experience",
+          "paragraphs": [
+            "Users should be able to paste the rejection limit from a portal into a custom field and immediately see whether their file is over or under."
+          ],
+          "bullets": [
+            "Custom max size input.",
+            "Preset selector.",
+            "Copy result summary."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Passport Photo Online official page shows a broad full-service competitor with AI and expert verification.",
+        "Reddit r/travel users explicitly discuss not wanting to pay unknown sites when manual resizing solves a technical upload issue.",
+        "This comparison should frame TextFaker as a transparent diagnostic tool, not a replacement for all photo compliance review."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-photogov-us-visa-photo",
+      "competitorName": "PhotoGov US Visa Photo",
+      "competitorUrl": "https://photogov.net/documents/us-visa-photo/",
+      "category": "US visa photo maker",
+      "competitorType": "Online photo maker",
+      "shortDescription": "An online service for creating a U.S. visa photo with auto-crop and document requirement guidance.",
+      "ourSummary": "Visa Photo File Size Checker would not crop or beautify a photo; it would report whether the selected file meets measurable upload requirements and where it fails.",
+      "competitorSummary": "PhotoGov’s US visa tool accepts common image formats, auto-crops the photo to U.S. visa size, and presents requirement guidance for the user.",
+      "conclusion": "PhotoGov is useful when a user wants a made-for-visa photo. TextFaker is useful when the user wants to validate file size, dimensions, and format before upload or after using another editor.",
+      "ourBestFor": [
+        "Preflight validation of PhotoGov or studio outputs",
+        "Checking exact file size after download",
+        "Users who need deterministic no-upload measurements",
+        "Custom portal thresholds"
+      ],
+      "competitorBestFor": [
+        "Users who want auto-cropping",
+        "Users starting from a phone selfie",
+        "People who prefer one guided photo-making flow"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Main action",
+          "ourValue": "Check existing file properties.",
+          "competitorValue": "Create and auto-crop a US visa photo.",
+          "takeaway": "Checker versus maker is the core distinction."
+        },
+        {
+          "aspect": "Upload constraints",
+          "ourValue": "Can accept a file locally and flag both source and candidate output properties.",
+          "competitorValue": "Lists accepted upload formats and a maximum source upload file size.",
+          "takeaway": "TextFaker focuses more on final upload readiness."
+        },
+        {
+          "aspect": "U.S. preset",
+          "ourValue": "Can include U.S. visa 2 x 2, 600-1200 px, JPEG, <=240 KB.",
+          "competitorValue": "Offers a US Visa 2x2 inch 600x600 px page.",
+          "takeaway": "Both map to the same common U.S. demand."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload by design.",
+          "competitorValue": "Online processing flow with uploaded photo.",
+          "takeaway": "TextFaker can be preferred for sensitive documents."
+        },
+        {
+          "aspect": "Editing risk",
+          "ourValue": "No changes to appearance or file.",
+          "competitorValue": "Processes photo to create a new version.",
+          "takeaway": "Some applicants want read-only validation after professional editing."
+        },
+        {
+          "aspect": "Failure explanation",
+          "ourValue": "All measurable failures listed with exact values.",
+          "competitorValue": "Guided creation flow may not emphasize raw diagnostics.",
+          "takeaway": "TextFaker can be stronger for troubleshooting. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoGov and similar tools exist because users want to create visa photos from smartphones. Forum threads show that even after creation, upload portals may reject files for specific technical reasons."
+          ],
+          "bullets": [
+            "File size too large is common with phone images.",
+            "Pixel size and crop dimensions can also fail."
+          ]
+        },
+        {
+          "title": "Complementary Use",
+          "paragraphs": [
+            "TextFaker can be positioned as a final check after using any editor, including PhotoGov, a local editor, a photographer, or a phone app."
+          ],
+          "bullets": [
+            "Check final downloaded image.",
+            "Check before re-uploading to a portal.",
+            "Check against custom embassy limits."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Support upload from camera roll and downloadable report. Keep all calculations pure and visible."
+          ],
+          "bullets": [
+            "Display raw file name, extension, detected MIME, size, dimensions.",
+            "Use deterministic color-coded pass/fail states.",
+            "Do not infer government acceptance."
+          ]
+        },
+        {
+          "title": "Content Notes",
+          "paragraphs": [
+            "Comparison pages should mention that makers can be convenient but may be unnecessary when the user only needs to know whether a file is too large or wrong format."
+          ],
+          "bullets": [
+            "Avoid competitor URL in body copy.",
+            "Keep neutral wording.",
+            "State when TextFaker does less by design."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PhotoGov official page shows a U.S. visa photo creation flow and accepted upload formats/source size constraints.",
+        "Reddit r/nri and r/travel discussions demonstrate that users troubleshoot pixel dimensions and file-size limits across official portals.",
+        "TextFaker should fill the verification layer after photo creation."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-atlys-visa-photo-maker",
+      "competitorName": "Atlys Visa Photo Maker",
+      "competitorUrl": "https://www.atlys.com/tools/visa-photo-maker",
+      "category": "Visa photo maker",
+      "competitorType": "Travel/visa platform tool",
+      "shortDescription": "A free visa photo maker from a visa application platform that resizes and adjusts passport-size photos.",
+      "ourSummary": "Visa Photo File Size Checker would be a neutral local checker for files from any source, including photos produced by a travel app, studio, or phone editor.",
+      "competitorSummary": "Atlys offers a visa photo maker that uploads JPEG/JPG/PNG images, transforms them into passport-size outputs, and gives general visa photo guidance.",
+      "conclusion": "Atlys fits users already in a visa-application ecosystem or needing photo transformation. TextFaker fits users who need independent, deterministic file checks across application portals.",
+      "ourBestFor": [
+        "Independent checking outside a visa platform",
+        "Custom file-size limits from any country portal",
+        "Exact local measurements",
+        "Users wanting no account or upload"
+      ],
+      "competitorBestFor": [
+        "Atlys users preparing visa applications",
+        "Users wanting automated resizing and adjustment",
+        "People who need general visa photo guidance"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Context",
+          "ourValue": "Standalone utility.",
+          "competitorValue": "Tool from a broader visa application platform.",
+          "takeaway": "TextFaker is platform-neutral."
+        },
+        {
+          "aspect": "File handling",
+          "ourValue": "Checks file locally without modifying it.",
+          "competitorValue": "Uploads and transforms JPEG/JPG/PNG input.",
+          "takeaway": "TextFaker is safer for simple verification."
+        },
+        {
+          "aspect": "File-size troubleshooting",
+          "ourValue": "Central feature with exact pass/fail values.",
+          "competitorValue": "Guidance notes that upload problems may happen when file size is too large.",
+          "takeaway": "TextFaker can directly solve the troubleshooting case."
+        },
+        {
+          "aspect": "Country coverage",
+          "ourValue": "Can grow through researched presets and custom limits.",
+          "competitorValue": "General passport-size visa maker with stated guideline updates.",
+          "takeaway": "Both need careful maintenance of requirements."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Should be optimized for phone file selection and compact results.",
+          "competitorValue": "Markets access from tablet, laptop, or smartphone.",
+          "takeaway": "Mobile matters for both."
+        },
+        {
+          "aspect": "Output confidence",
+          "ourValue": "Deterministic technical report only.",
+          "competitorValue": "Ready-to-use photo generation positioning.",
+          "takeaway": "TextFaker is narrower and more auditable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Atlys explicitly addresses the difficulty of getting visa photo size and background right, and notes large file size as a possible upload issue."
+          ],
+          "bullets": [
+            "This supports demand beyond U.S.-only searches.",
+            "Users need simple mobile workflows."
+          ]
+        },
+        {
+          "title": "Product Fit",
+          "paragraphs": [
+            "TextFaker already has image utility patterns, so this tool can reuse existing components for upload, file facts, and copy-ready results."
+          ],
+          "bullets": [
+            "No new AI dependency.",
+            "No server-side storage.",
+            "Shared registry integration."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Expose custom presets for users who copy a file-size limit from an application. The tool can validate against selected preset and custom constraints simultaneously."
+          ],
+          "bullets": [
+            "Example output: pass for custom 300 KB, fail for US 240 KB.",
+            "Make threshold labels explicit.",
+            "Preserve original file."
+          ]
+        },
+        {
+          "title": "Testing Plan",
+          "paragraphs": [
+            "Tests should not rely on a human deciding if a face looks centered. Use generated image blobs with known sizes and dimensions."
+          ],
+          "bullets": [
+            "Mock File objects where possible.",
+            "Use real small fixture images for decode tests.",
+            "Assert warning behavior for unknown MIME."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Atlys official page says the tool resizes and adjusts visa photos and advises users to check large file size when upload fails.",
+        "Reddit demand source: visa applicants say many portals require images under 300 KB and struggle with 5 MB phone photos.",
+        "TextFaker can serve users who want independent verification before using any travel platform."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-idphoto4you",
+      "competitorName": "IDPhoto4You",
+      "competitorUrl": "https://www.idphoto4you.com/",
+      "category": "DIY passport photo maker",
+      "competitorType": "Free web photo generator",
+      "shortDescription": "A free passport photo maker covering many countries, common sizes, print sizes, and manual crop workflow.",
+      "ourSummary": "Visa Photo File Size Checker would skip photo sheet generation and focus on local file facts and deterministic visa upload readiness.",
+      "competitorSummary": "IDPhoto4You lets users choose country, photo type, and print size, upload a JPG/JPEG, manually crop, and download printable photos; it discloses server-side storage during processing.",
+      "conclusion": "IDPhoto4You is better for creating printable passport photos. TextFaker is better for private, immediate validation of an existing digital visa photo file.",
+      "ourBestFor": [
+        "No-upload inspection of identity photos",
+        "Checking files from any maker or photographer",
+        "Exact bytes and dimensions before upload",
+        "Users who only need digital portal readiness"
+      ],
+      "competitorBestFor": [
+        "Manual DIY passport photo creation",
+        "Country and print size selection",
+        "Users comfortable with server-side processing during generation"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow",
+          "ourValue": "Inspect and validate.",
+          "competitorValue": "Create and print.",
+          "takeaway": "TextFaker is a final technical check, not a generator."
+        },
+        {
+          "aspect": "Supported formats",
+          "ourValue": "Can inspect common browser-decodable image formats, with preset-specific format failures.",
+          "competitorValue": "Accepts JPG/JPEG for upload.",
+          "takeaway": "TextFaker can be more informative when the format is wrong."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local-only browser processing.",
+          "competitorValue": "Discloses server storage during processing and deletion timing.",
+          "takeaway": "TextFaker has a stronger privacy story for sensitive photos."
+        },
+        {
+          "aspect": "File-size rules",
+          "ourValue": "Final-output thresholds such as 240 KB or custom portal limits.",
+          "competitorValue": "Source upload limit such as maximum 10 MB is emphasized.",
+          "takeaway": "Input limits and final visa portal limits are different problems."
+        },
+        {
+          "aspect": "Manual effort",
+          "ourValue": "No cropping required to get a diagnostic answer.",
+          "competitorValue": "Manual crop frame adjustment is part of the flow.",
+          "takeaway": "TextFaker is faster for simple checks."
+        },
+        {
+          "aspect": "Authority risk",
+          "ourValue": "States measurable checks only.",
+          "competitorValue": "States photos may still be rejected by authorities.",
+          "takeaway": "Both need clear disclaimers around final acceptance."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "A long-running free DIY generator with many countries indicates persistent consumer demand for passport and visa photo preparation. User discussions show that final upload file constraints remain a separate issue."
+          ],
+          "bullets": [
+            "Applicants often already have a photo.",
+            "They need to know whether upload limits are met."
+          ]
+        },
+        {
+          "title": "Privacy Opportunity",
+          "paragraphs": [
+            "ID photos are sensitive. A local checker can be valuable even if the user chooses a separate service for cropping or printing."
+          ],
+          "bullets": [
+            "No photo leaves the browser.",
+            "No deletion policy needed for user files.",
+            "Works for workplace or public-computer caution."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "For files that cannot be decoded, still report file size and extension, then mark dimension-dependent checks as unavailable rather than pass."
+          ],
+          "bullets": [
+            "Failure code: unsupported-image-decode.",
+            "Warning: dimensions-not-verified.",
+            "Never silently pass unknown dimensions."
+          ]
+        },
+        {
+          "title": "User Education",
+          "paragraphs": [
+            "Explain the difference between source upload limits and final visa application limits. A tool may accept a 10 MB source file even though the final portal needs 240 KB."
+          ],
+          "bullets": [
+            "Show selected preset target.",
+            "Show actual file value.",
+            "Show overage amount."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "IDPhoto4You official page lists source upload requirements and discloses server-side storage during processing.",
+        "Reddit users discuss trying several tools and apps before resolving portal photo upload failures.",
+        "TextFaker should emphasize private diagnostic checking rather than photo generation."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-makepassportphoto-us-visa",
+      "competitorName": "MakePassportPhoto US Visa",
+      "competitorUrl": "https://makepassportphoto.com/en/p/photo-for-united-states-visa",
+      "category": "Passport and visa photo generator",
+      "competitorType": "Commercial/freemium photo generator",
+      "shortDescription": "A document-specific passport photo generator for U.S. visa photos with AI automatic editing and size guidance.",
+      "ourSummary": "Visa Photo File Size Checker would provide a deterministic local report on the downloaded or existing file, including whether its measured file size meets a selected visa target.",
+      "competitorSummary": "MakePassportPhoto offers AI-assisted generation, background and biometric alignment, and document-specific photo creation for many countries and document types.",
+      "conclusion": "MakePassportPhoto is stronger for users who need a photo generated from a source image. TextFaker is stronger for users who need independent, local validation of the generated result.",
+      "ourBestFor": [
+        "Checking generated outputs from any service",
+        "Users who need exact file-size math",
+        "Avoiding server upload for diagnosis",
+        "Custom KB constraints"
+      ],
+      "competitorBestFor": [
+        "Creating a visa photo from a raw image",
+        "AI-assisted background and biometric placement",
+        "Users who want many document templates"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "AI use",
+          "ourValue": "No AI required for file-size checking.",
+          "competitorValue": "Promotes AI automatic edit.",
+          "takeaway": "TextFaker can be predictable and lightweight."
+        },
+        {
+          "aspect": "File-size field",
+          "ourValue": "Central report field with pass/fail.",
+          "competitorValue": "U.S. visa page lists maximum file size as not available on the viewed requirement table, while service copy mentions handling file size generally.",
+          "takeaway": "TextFaker should handle the final digital upload threshold explicitly."
+        },
+        {
+          "aspect": "Document coverage",
+          "ourValue": "Preset library plus custom mode.",
+          "competitorValue": "Many country and document templates.",
+          "takeaway": "The competitor has breadth; TextFaker can add breadth gradually with sources."
+        },
+        {
+          "aspect": "Photo edits",
+          "ourValue": "None.",
+          "competitorValue": "Edits photo position and background depending on plan.",
+          "takeaway": "Different risk profiles."
+        },
+        {
+          "aspect": "Data handling",
+          "ourValue": "No upload.",
+          "competitorValue": "Upload photo to generator.",
+          "takeaway": "Local checking is a privacy and speed advantage."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Pure checks are easy to unit test.",
+          "competitorValue": "AI/photo output quality is not deterministic from outside.",
+          "takeaway": "TextFaker can maintain robust automated tests. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "MakePassportPhoto’s country/document template pages show broad demand for exact official photo formats. User forums add that exact portal upload limits can still block users after editing."
+          ],
+          "bullets": [
+            "Templates solve crop and format needs.",
+            "Checkers solve final file readiness."
+          ]
+        },
+        {
+          "title": "Data Model",
+          "paragraphs": [
+            "For each preset, include source label, source type, format rule, dimension rule, aspect rule, max bytes, and disclaimer text. This makes future maintenance easier."
+          ],
+          "bullets": [
+            "Do not hard-code display strings across components.",
+            "Keep tests tied to data fixtures.",
+            "Support unknown values gracefully."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "If a preset’s official max size is uncertain, do not include it as a pass/fail rule. Use custom mode or clearly label as guidance only."
+          ],
+          "bullets": [
+            "Avoid invented country requirements.",
+            "Prefer official sources for each preset.",
+            "Use competitor pages only as secondary context."
+          ]
+        },
+        {
+          "title": "UX Notes",
+          "paragraphs": [
+            "Add a comparison-friendly report: 'Your file is 312,044 bytes; selected limit is 245,760 bytes; reduce by at least 66,284 bytes.'"
+          ],
+          "bullets": [
+            "Report exact overage.",
+            "Show pass/fail badges.",
+            "Allow one-click copy."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "MakePassportPhoto official page shows a US visa generator with AI editing, document size, and broad country support.",
+        "Use official government rules for TextFaker presets wherever possible; competitor pages can reveal market coverage but should not be sole rule authority.",
+        "Reddit r/nri discussion supports need for exact dimension matching, not just broad photo advice."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-resizepixel",
+      "competitorName": "ResizePixel",
+      "competitorUrl": "https://www.resizepixel.com/",
+      "category": "General image editor",
+      "competitorType": "Free web image utility",
+      "shortDescription": "A general online image editor offering crop, resize, convert, compress, and reduce image size tools.",
+      "ourSummary": "Visa Photo File Size Checker would be visa-specific and validation-first, translating raw image facts into pass/fail results for selected photo upload limits.",
+      "competitorSummary": "ResizePixel is a broad image utility suite that helps users manually resize, crop, compress, convert, rotate, mirror, and reduce image file size.",
+      "conclusion": "ResizePixel is better for manual image edits. TextFaker is better for determining whether an edited file now satisfies visa-photo file-size and dimension rules.",
+      "ourBestFor": [
+        "Visa-specific validation",
+        "Exact threshold reporting",
+        "Users unsure which property failed",
+        "Local no-upload checking if implemented as browser-only"
+      ],
+      "competitorBestFor": [
+        "Manual crop and resize workflows",
+        "General image conversion and compression",
+        "Users who know the exact edit they need"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Specificity",
+          "ourValue": "Visa photo preflight rules and presets.",
+          "competitorValue": "General image editing tools.",
+          "takeaway": "TextFaker can reduce user interpretation work."
+        },
+        {
+          "aspect": "Action model",
+          "ourValue": "Check and report.",
+          "competitorValue": "Edit and export.",
+          "takeaway": "Users may use both sequentially."
+        },
+        {
+          "aspect": "Rule explanation",
+          "ourValue": "Maps file facts to visa upload constraints.",
+          "competitorValue": "Provides editing tools but not necessarily visa-specific pass/fail.",
+          "takeaway": "TextFaker can be clearer for non-technical applicants."
+        },
+        {
+          "aspect": "Custom size limits",
+          "ourValue": "Can validate custom max KB after a user edits elsewhere.",
+          "competitorValue": "Includes reduce image size functionality.",
+          "takeaway": "ResizePixel may help fix; TextFaker confirms."
+        },
+        {
+          "aspect": "Output stability",
+          "ourValue": "No output file changes.",
+          "competitorValue": "Generates new image files.",
+          "takeaway": "TextFaker has less risk of accidental quality loss."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Deterministic measured outputs.",
+          "competitorValue": "Editing outputs may vary by settings and browser encoding.",
+          "takeaway": "Checker behavior is easier to verify robustly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Forum advice often tells applicants to use general tools like Paint, Preview, or online resizers. This shows users are piecing together a workflow without a visa-specific diagnostic layer."
+          ],
+          "bullets": [
+            "Users confuse resolution and compression.",
+            "Users repeatedly resize until under a threshold."
+          ]
+        },
+        {
+          "title": "Product Role",
+          "paragraphs": [
+            "TextFaker can become the after-edit checkpoint: upload, check, edit elsewhere if needed, return and verify."
+          ],
+          "bullets": [
+            "Show all failing rules at once.",
+            "Offer internal links to relevant TextFaker resize/compress tools when available.",
+            "Keep the checker itself read-only."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Because browser JPEG export can vary by encoder, avoid promising a generated target size in this checker. Limit the tool to measuring the actual uploaded file."
+          ],
+          "bullets": [
+            "Use File.size as authoritative.",
+            "Use createImageBitmap or Image decode for dimensions.",
+            "Fallback to header parsers where useful."
+          ]
+        },
+        {
+          "title": "Mobile Fit",
+          "paragraphs": [
+            "On mobile, applicants may not know file properties. The checker should read the file directly from the camera roll and provide a compact diagnosis."
+          ],
+          "bullets": [
+            "Large touch targets.",
+            "No dense tables as the only output.",
+            "Download/copy report optional."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ResizePixel official page lists resize, crop, convert, compress, and reduce image size functions.",
+        "Reddit r/travel commenters advise reducing resolution rather than only increasing compression, confirming need for diagnostics that distinguish dimensions from bytes.",
+        "TextFaker can recommend the type of fix without implementing every editor action in this tool."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-imgsmaller-compress-image-to-240kb",
+      "competitorName": "ImgSmaller Compress Image to 240KB",
+      "competitorUrl": "https://imgsmaller.com/compress-image-to-240kb/en",
+      "category": "Target-size image compressor",
+      "competitorType": "Browser-capable image compression tool",
+      "shortDescription": "A tool for compressing images to a 240 KB target with optional local zero-upload mode and editing controls.",
+      "ourSummary": "Visa Photo File Size Checker would verify an existing file’s measured status against 240 KB or other limits, but would not automatically compress or change the image.",
+      "competitorSummary": "ImgSmaller focuses on producing an image near a requested target size, including 240 KB, with crop, width/height, compression, and format options.",
+      "conclusion": "ImgSmaller is better when a file is already known to be too large and the user wants to reduce it. TextFaker is better for confirming whether a file is actually too large and whether other visa constraints also fail.",
+      "ourBestFor": [
+        "Confirming whether compression is needed",
+        "Checking dimensions and format as well as file size",
+        "Avoiding accidental quality loss",
+        "Generating copyable pass/fail diagnostics"
+      ],
+      "competitorBestFor": [
+        "Reducing file size to 240 KB",
+        "Iterative compression and resizing",
+        "Users who want local compression options"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary outcome",
+          "ourValue": "Pass/fail diagnostic report.",
+          "competitorValue": "Compressed output image.",
+          "takeaway": "Checker first, compressor second is a safer workflow."
+        },
+        {
+          "aspect": "240 KB support",
+          "ourValue": "Can validate exact threshold and overage.",
+          "competitorValue": "Targets 240 KB compression.",
+          "takeaway": "Both address the common U.S.-style threshold differently."
+        },
+        {
+          "aspect": "Other visa rules",
+          "ourValue": "Can check dimensions, aspect ratio, format, and file size together.",
+          "competitorValue": "General target-size compression with optional crop and dimensions.",
+          "takeaway": "TextFaker can tell users if a small file is still wrong format or wrong shape."
+        },
+        {
+          "aspect": "Quality risk",
+          "ourValue": "No compression artifacts because no output is generated.",
+          "competitorValue": "Compression may soften detail depending on target and source.",
+          "takeaway": "TextFaker avoids unnecessary edits."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local-only by product requirement.",
+          "competitorValue": "Claims optional zero-upload mode.",
+          "takeaway": "Both can appeal to privacy needs if implemented as stated."
+        },
+        {
+          "aspect": "Test path",
+          "ourValue": "Validate fixture file states exactly.",
+          "competitorValue": "Compression output size may vary by encoder and settings.",
+          "takeaway": "TextFaker’s promises are more deterministic."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "A dedicated 240 KB compressor exists because many forms and portals impose small file limits. Public discussions show that users often compress too far and damage readability or image quality."
+          ],
+          "bullets": [
+            "Users need to know if they are over by 5 KB or 5 MB.",
+            "They also need to know if dimensions are the real problem."
+          ]
+        },
+        {
+          "title": "Workflow",
+          "paragraphs": [
+            "TextFaker can be the first and last step around compression: check the original, compress elsewhere if needed, then check the result."
+          ],
+          "bullets": [
+            "Show exact overage before compression.",
+            "Show whether compressed file still meets dimensions.",
+            "Warn if file is under size but wrong type."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use exact byte comparison and display dual units. Avoid rounding a failing file into an apparent pass."
+          ],
+          "bullets": [
+            "Example: 245,761 bytes should fail a 245,760-byte binary threshold.",
+            "Display rounded values with enough precision.",
+            "Keep internal comparisons integer-based."
+          ]
+        },
+        {
+          "title": "Content Notes",
+          "paragraphs": [
+            "Comparison pages can emphasize that a target-size compressor is adjacent, not identical. A file can be under 240 KB and still fail because it is PNG, too small, too large, or not square."
+          ],
+          "bullets": [
+            "Focus on measurable multi-rule validation.",
+            "Avoid subjective quality claims.",
+            "Recommend official portal requirements as the source of truth."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ImgSmaller official page describes compressing to 240 KB, optional crop/dimension controls, and zero-upload mode.",
+        "Reddit r/travel thread shows users struggling to compress visa images under 300 KB without blocky results.",
+        "TextFaker should help users avoid unnecessary or excessive compression by checking first."
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-vs-visaphoto-co",
+      "competitorName": "VisaPhoto.co",
+      "competitorUrl": "https://visaphoto.co/",
+      "category": "Private visa photo resizer",
+      "competitorType": "Free browser-based visa photo tool",
+      "shortDescription": "A free private visa photo resizer that supports uploaded images, country/custom dimensions, crop adjustment, output pixel size, KB size, and PPI display.",
+      "ourSummary": "Visa Photo File Size Checker would focus on validating existing files against visa upload rules, with no crop UI or generated photo output in the core checker.",
+      "competitorSummary": "VisaPhoto.co helps users crop and resize visa photos, choose custom units and country dimensions, and download an output with displayed pixels, KB, and PPI.",
+      "conclusion": "VisaPhoto.co is stronger when users need to crop and create an output file. TextFaker is stronger when users want an independent pass/fail check on a file from any source.",
+      "ourBestFor": [
+        "Checking existing final files",
+        "Verifying outputs from any editor",
+        "Exact file-size threshold reports",
+        "Deterministic no-edit behavior"
+      ],
+      "competitorBestFor": [
+        "Cropping to visa dimensions",
+        "Creating a print sheet",
+        "Adjusting background or PPI-related output",
+        "Users who need an integrated maker"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Tool shape",
+          "ourValue": "Diagnostic checker.",
+          "competitorValue": "Crop, resize, and output maker.",
+          "takeaway": "Different workflow stages."
+        },
+        {
+          "aspect": "Displayed metrics",
+          "ourValue": "Detailed bytes, KB, KiB, dimensions, aspect, and preset status.",
+          "competitorValue": "Shows output pixels, KB, and PPI after creation.",
+          "takeaway": "Both can expose useful facts; TextFaker can make them the main product."
+        },
+        {
+          "aspect": "Custom dimensions",
+          "ourValue": "Can validate dimensions against custom or preset rules.",
+          "competitorValue": "Lets users enter sizes in mm, cm, inches, or pixels.",
+          "takeaway": "Competitor is more creation-oriented for custom size setup."
+        },
+        {
+          "aspect": "File-size limits",
+          "ourValue": "Can validate max and optional min size directly.",
+          "competitorValue": "The visible flow shows output KB but is not solely a file-size checker.",
+          "takeaway": "TextFaker can better serve portal rejection troubleshooting."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Must run locally in browser.",
+          "competitorValue": "Positions itself as free and private.",
+          "takeaway": "Both should appeal to sensitive identity-photo use."
+        },
+        {
+          "aspect": "Automated validation",
+          "ourValue": "Pure pass/fail outputs easy to test.",
+          "competitorValue": "Interactive crop and generated output require broader UI/output tests.",
+          "takeaway": "TextFaker can keep quality gates simpler."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "VisaPhoto.co’s flow includes country/custom sizing and immediate KB display, which confirms users care about measured output properties, not only visual cropping."
+          ],
+          "bullets": [
+            "Users need pixels, KB, and PPI explained together.",
+            "Country-specific sizing is a common need."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should avoid duplicating a full crop editor initially. It can specialize in making pass/fail rules explicit for the final file."
+          ],
+          "bullets": [
+            "Works after any editor.",
+            "No manual crop controls required.",
+            "Clear failure reasons."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "A good MVP can include U.S. preset plus custom rules. Broader country presets should be added only when backed by official current sources."
+          ],
+          "bullets": [
+            "Use official sources over competitor pages for requirements.",
+            "Allow custom width, height, and KB fields.",
+            "Save no files or settings server-side."
+          ]
+        },
+        {
+          "title": "Test Strategy",
+          "paragraphs": [
+            "Use table-driven tests for presets and custom rules. Include edge cases exactly at min/max dimension and byte thresholds."
+          ],
+          "bullets": [
+            "At threshold passes.",
+            "One byte over fails.",
+            "Wrong aspect fails even if file size passes."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "VisaPhoto.co official page displays output dimensions, KB size, and PPI in a visa photo workflow.",
+        "Public r/nri discussion shows users resolving portal rejection by matching 35 x 45 mm and 630 x 810 pixels, making deterministic dimension checks valuable.",
+        "TextFaker can be positioned as a neutral checker for outputs from this or any other resizer."
+      ]
+    }
+  ],
+  "openSourceAlternatives": [
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-visafoto",
+      "primaryKeyword": "Open Source Alternatives to Visafoto",
+      "proprietaryName": "Visafoto",
+      "proprietaryUrl": "https://visafoto.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial web-based visa and passport photo maker",
+      "shortDescription": "Browser-local checker for visa photo file size, dimensions, format, and preset rule fit before upload.",
+      "ourSummary": "TextFaker can position this as an open-source-powered, browser-based preflight checker that reads the selected image locally and returns deterministic pass/fail results for file bytes, KB, MIME type, dimensions, aspect ratio, and orientation. It should help users understand whether a photo is technically upload-ready without claiming human biometric approval.",
+      "proprietarySummary": "Visafoto is a commercial service focused on preparing passport, visa, and ID photos for many countries, typically including crop/background/compliance assistance and paid download or service flows.",
+      "bestForOurTool": "Applicants who already have a photo and need a private, fast, testable answer on exact file size and upload constraints before submitting to a visa portal.",
+      "bestForProprietaryTool": "Users who want a guided photo-making service that crops, formats, or prepares a final document photo for a specific country.",
+      "researchNotes": [
+        "Official visa systems commonly enforce deterministic upload properties, so exact byte-size and dimension reporting can solve a real pre-submission problem.",
+        "Public demand appears in traveler forums and Reddit searches where applicants ask why visa photos fail upload or how to meet strict KB limits.",
+        "Do not describe TextFaker as open source unless the project license is public; use browser-based or open-source-powered language.",
+        "Implementation should avoid subjective face-quality scoring and focus on measurable checks that automated tests can verify."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing location",
+          "ourValue": "Runs in the browser with local file inspection",
+          "proprietaryValue": "Commercial hosted photo-preparation workflow"
+        },
+        {
+          "label": "Main output",
+          "ourValue": "Deterministic pass/fail report and exact file metrics",
+          "proprietaryValue": "Prepared visa/passport photo file or print-ready output"
+        },
+        {
+          "label": "Automation fit",
+          "ourValue": "High: byte size, dimensions, MIME, extension, and preset result are testable",
+          "proprietaryValue": "Lower for tests because much of the value is visual compliance and service flow"
+        },
+        {
+          "label": "Privacy posture",
+          "ourValue": "Can inspect without upload",
+          "proprietaryValue": "May require upload for processing"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "File size validation",
+          "ourValue": "Reports exact bytes, decimal KB, binary KiB, and pass/fail against selected minimum and maximum limits.",
+          "competitorValue": "May produce a finished file, but exact preflight reporting is not always the primary feature.",
+          "takeaway": "TextFaker should win on transparent upload-readiness diagnostics."
+        },
+        {
+          "aspect": "Visa preset handling",
+          "ourValue": "Selectable presets plus custom size, dimension, format, and aspect-ratio rules.",
+          "competitorValue": "Country-specific workflows are generally bundled into a photo creation service.",
+          "takeaway": "Keep presets deterministic and auditable."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Image headers and decoded dimensions can be checked locally in the browser.",
+          "competitorValue": "Commercial services commonly process uploaded photos server-side or through account/payment flows.",
+          "takeaway": "Local inspection is a clear privacy differentiator."
+        },
+        {
+          "aspect": "Compliance scope",
+          "ourValue": "Technical upload compliance only, with no guarantee of embassy acceptance.",
+          "competitorValue": "Markets broader visa/passport photo preparation and compliance assistance.",
+          "takeaway": "Set expectations clearly to avoid overclaiming."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Drop zone, file picker, camera import, and compact results can work on phones.",
+          "competitorValue": "Commercial workflows may be optimized for guided creation rather than quick checking.",
+          "takeaway": "A mobile-first preflight view matches real applicant behavior."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Fixtures can assert expected bytes, dimensions, MIME, extension, selected preset, and result code.",
+          "competitorValue": "Visual approval claims are harder to test without human judgment.",
+          "takeaway": "This tool should be built around deterministic outputs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Use this comparison to present TextFaker as a private technical checker, not as a full photo studio. The user uploads or captures a photo, chooses a visa preset, and immediately sees why the file does or does not meet upload constraints."
+          ],
+          "bullets": [
+            "Show exact current file size and the remaining bytes to the limit.",
+            "Separate technical file checks from visual photo requirements.",
+            "Offer a custom rules mode for embassy portals that publish unique limits."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use File API metadata, magic-byte sniffing where practical, createImageBitmap or image decode for dimensions, and a preset rules table. Outputs should include stable result codes such as pass, too_large, too_small, wrong_format, wrong_dimensions, and wrong_ratio."
+          ],
+          "bullets": [
+            "Do not upload the image.",
+            "Do not require face detection for MVP.",
+            "Make every rule result machine-readable for tests."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Official immigration pages and public applicant discussions show repeated friction around getting digital photos into the correct file size and format before submission. This supports a lightweight checker even when users may later use a separate editor or photo service."
+          ],
+          "bullets": [
+            "Use official rules as the source for preset defaults.",
+            "Use community complaints to shape plain-language failure messages."
+          ]
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "The page can target users comparing commercial photo services with a free browser-based way to verify whether an existing file is ready to upload."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-passport-photo-online",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo Online",
+      "proprietaryName": "Passport Photo Online",
+      "proprietaryUrl": "https://passport-photo.online/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial passport and visa photo web service and mobile app",
+      "shortDescription": "Local file-size and dimension checker for visa photos before uploading to government portals.",
+      "ourSummary": "TextFaker should provide a focused open-source-powered alternative for users who do not need a generated passport photo, only a deterministic technical check. It can report whether their image is under the selected KB limit, uses an accepted format, and matches required pixel dimensions or aspect ratio.",
+      "proprietarySummary": "Passport Photo Online offers guided passport and visa photo creation, compliance review, and related commercial photo services across web and mobile channels.",
+      "bestForOurTool": "Checking an existing image privately before a visa, embassy, or immigration upload form rejects it.",
+      "bestForProprietaryTool": "Creating a new compliant document photo with guided background, crop, and acceptance-oriented assistance.",
+      "researchNotes": [
+        "User discussions around visa photo upload failures often center on file size and resizing, which a deterministic checker can address without becoming a full photo editor.",
+        "The primary keyword must use plural Alternatives and correctly name the proprietary product.",
+        "A browser-local workflow should expose the exact image facts users need before deciding whether to compress or remake a photo."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Workflow type",
+          "ourValue": "Inspect-first, no-account technical validator",
+          "proprietaryValue": "Guided commercial photo creation and review"
+        },
+        {
+          "label": "Output guarantee",
+          "ourValue": "Reports measurable upload constraints only",
+          "proprietaryValue": "Markets document-photo compliance services"
+        },
+        {
+          "label": "Data handling",
+          "ourValue": "Designed for local browser processing",
+          "proprietaryValue": "Service flow may involve upload and processing"
+        },
+        {
+          "label": "Best test fixture",
+          "ourValue": "Known-size JPEG and PNG files with expected preset outcomes",
+          "proprietaryValue": "End-to-end visual photo acceptance is less deterministic"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Tell the user if the file is technically eligible for upload.",
+          "competitorValue": "Help create or order a passport or visa photo.",
+          "takeaway": "TextFaker should stay narrow and fast."
+        },
+        {
+          "aspect": "Deterministic outputs",
+          "ourValue": "Exact size, dimensions, MIME, extension, ratio, megapixels, and status codes.",
+          "competitorValue": "Commercial acceptance workflows may combine measurable and subjective checks.",
+          "takeaway": "Make every result copyable and testable."
+        },
+        {
+          "aspect": "Editing",
+          "ourValue": "Can optionally link to local compressors or resizers but should not require editing.",
+          "competitorValue": "Includes creation/editing as the core offer.",
+          "takeaway": "Checker-first positioning avoids overlap with existing compression tools."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload needed for checking.",
+          "competitorValue": "Photo creation services generally need the image to be processed by the service.",
+          "takeaway": "Privacy is a meaningful differentiator for identity photos."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "A single-column preset picker and result summary can work well after camera selection.",
+          "competitorValue": "Mobile apps may provide richer capture guidance.",
+          "takeaway": "TextFaker should optimize the after-capture validation moment."
+        },
+        {
+          "aspect": "Rule transparency",
+          "ourValue": "Display each checked rule and its numeric threshold.",
+          "competitorValue": "May abstract rules behind a country selector.",
+          "takeaway": "Transparent rule rows reduce applicant uncertainty."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "For this comparison, emphasize that users can validate an existing visa photo file without entering a purchase funnel. The result should be a technical readiness report, not a claim that the face pose, lighting, or background will be accepted."
+          ],
+          "bullets": [
+            "Show pass/fail per rule.",
+            "Explain whether the file is too large or too small in bytes.",
+            "Provide preset and custom rule modes."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Automated tests can create image fixtures with known Blob sizes and dimensions, select a preset, and assert the final result object. This is stronger than relying on screenshots or visual judgment."
+          ],
+          "bullets": [
+            "Use stable enum outcomes.",
+            "Expose a JSON-like copy summary.",
+            "Keep official preset data versioned in the registry."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Applicants frequently need to convert phone or studio photos into government-upload limits. Public support discussions indicate that the painful step is often understanding what is wrong with the file, not just making it smaller."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Caution",
+          "paragraphs": [
+            "Avoid implying that TextFaker can guarantee passport or visa acceptance. The page should state that it checks file properties published by application systems."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-photoaid",
+      "primaryKeyword": "Open Source Alternatives to PhotoAiD",
+      "proprietaryName": "PhotoAiD",
+      "proprietaryUrl": "https://photoaid.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial AI-assisted passport, visa, and ID photo service",
+      "shortDescription": "Private browser-based technical checker for document-photo upload limits.",
+      "ourSummary": "TextFaker can offer a no-upload checker that inspects only deterministic file properties: size, dimensions, format, orientation, and selected preset fit. This complements users who already have a photo and only need to know if the file will pass portal constraints.",
+      "proprietarySummary": "PhotoAiD is a commercial AI-assisted service for producing passport, visa, and ID photos with compliance-oriented editing and review features.",
+      "bestForOurTool": "Fast local preflight when the user wants objective metrics before submitting or compressing a photo.",
+      "bestForProprietaryTool": "Users who want AI-assisted photo preparation, background handling, or broader document-photo compliance help.",
+      "researchNotes": [
+        "AI photo services address a broader visual compliance problem, but TextFaker should focus on deterministic checks because they are safer to test and explain.",
+        "Community demand signals show non-technical applicants asking how to satisfy file upload size constraints for visa forms.",
+        "The phrase proprietary software should be used accurately only when comparing commercial closed services, not to describe TextFaker."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "AI dependency",
+          "ourValue": "None required for deterministic file checks",
+          "proprietaryValue": "AI-assisted document photo service"
+        },
+        {
+          "label": "Result type",
+          "ourValue": "Technical validation report",
+          "proprietaryValue": "Edited or prepared document photo"
+        },
+        {
+          "label": "Browser-local feasibility",
+          "ourValue": "Strong fit for File API and image decoding",
+          "proprietaryValue": "Likely service-side processing for full workflow"
+        },
+        {
+          "label": "Testability",
+          "ourValue": "High for size/dimension/format rules",
+          "proprietaryValue": "Visual compliance claims are harder to verify automatically"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Checks whether a file matches published upload constraints.",
+          "competitorValue": "Offers AI-assisted creation and compliance-oriented services.",
+          "takeaway": "TextFaker should not compete on AI acceptance claims."
+        },
+        {
+          "aspect": "User control",
+          "ourValue": "Shows exact measurements and failed thresholds.",
+          "competitorValue": "May hide complexity behind an automated preparation flow.",
+          "takeaway": "Transparent diagnostics are the core advantage."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload for checking.",
+          "competitorValue": "AI processing generally requires submitting the image to the service.",
+          "takeaway": "Local inspection matters for identity images."
+        },
+        {
+          "aspect": "Engineering risk",
+          "ourValue": "Low if limited to deterministic file properties.",
+          "competitorValue": "Broader biometric/photo compliance can be ambiguous and country-specific.",
+          "takeaway": "Keep MVP narrow and reliable."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Pass/fail report plus copyable summary.",
+          "competitorValue": "Downloadable prepared photo or paid result.",
+          "takeaway": "Differentiate by inspection rather than production."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can support camera roll files and immediate numeric feedback.",
+          "competitorValue": "May provide capture guidance and app-like flows.",
+          "takeaway": "Use mobile-friendly validation cards and clear failure reasons."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Frame TextFaker as the technical preflight step before a user uploads or pays for a prepared photo. It should answer: is this file within the size, format, and dimension limits? It should not answer whether the embassy will approve the person’s face or background."
+          ],
+          "bullets": [
+            "Use neutral language around AI competitors.",
+            "Name deterministic checks prominently.",
+            "Offer next-step suggestions like compress, resize, or change format."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The result model should support automated assertions: uploadedFileBytes, displayedKb, imageWidth, imageHeight, detectedMime, extension, selectedPreset, failedRules, passedRules, and recommendedAction."
+          ],
+          "bullets": [
+            "Use decimal KB and binary KiB labels clearly.",
+            "Handle HEIC by reporting unsupported unless browser decoding is available.",
+            "Respect EXIF orientation when reporting displayed dimensions if applicable."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Official and community sources show applicants need to meet exact upload limits. A checker page can capture that demand without entering the crowded full passport-photo editing category."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Caution",
+          "paragraphs": [
+            "Do not use language such as guaranteed visa photo acceptance. Use technical-upload ready or matches selected file constraints."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-epassportphoto",
+      "primaryKeyword": "Open Source Alternatives to ePassportPhoto",
+      "proprietaryName": "ePassportPhoto",
+      "proprietaryUrl": "https://www.epassportphoto.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial online passport and visa photo service",
+      "shortDescription": "Open-source-powered local checker for visa-photo file size and upload constraints.",
+      "ourSummary": "TextFaker can serve users who already have an image and need a quick technical pass/fail report. It should use browser APIs to read file metadata and decoded dimensions, then compare against country or custom presets without uploading the image.",
+      "proprietarySummary": "ePassportPhoto provides online passport and visa photo creation and print/download workflows for document photos.",
+      "bestForOurTool": "Applicants checking whether an existing file will satisfy upload constraints before using a government or embassy form.",
+      "bestForProprietaryTool": "People who need to create or print a formatted document photo from a source image.",
+      "researchNotes": [
+        "ePassportPhoto and similar services show that document-photo workflows are commercially valuable, while TextFaker can target the narrower validation step.",
+        "Public Q&A and forum search results show recurring confusion over photo file size, digital dimensions, and upload rejection.",
+        "The tool should make failure reasons concrete: for example too_large_by_bytes or width_below_min."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Commercial focus",
+          "ourValue": "Free technical checker concept",
+          "proprietaryValue": "Photo generation and printing service"
+        },
+        {
+          "label": "Inputs",
+          "ourValue": "Existing image file from device",
+          "proprietaryValue": "Photo intended for service preparation"
+        },
+        {
+          "label": "Outputs",
+          "ourValue": "Metrics, pass/fail, and suggested next action",
+          "proprietaryValue": "Prepared photo asset or print order"
+        },
+        {
+          "label": "Open standards",
+          "ourValue": "Uses browser File API, image MIME types, and published requirements",
+          "proprietaryValue": "Service-specific processing pipeline"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Before-upload diagnostics",
+          "ourValue": "Designed specifically to explain portal upload readiness.",
+          "competitorValue": "Focused on making passport and visa photos.",
+          "takeaway": "This is a complementary, lighter workflow."
+        },
+        {
+          "aspect": "Rule details",
+          "ourValue": "Each threshold can be shown as a numeric rule row.",
+          "competitorValue": "Country rules may be embedded in the service workflow.",
+          "takeaway": "Transparency helps users fix the file elsewhere if needed."
+        },
+        {
+          "aspect": "Local use",
+          "ourValue": "Works without sending identity images to a server for basic checks.",
+          "competitorValue": "Online service processing may require upload.",
+          "takeaway": "Privacy should be prominent."
+        },
+        {
+          "aspect": "Automated testing",
+          "ourValue": "Preset fixtures can verify every pass/fail branch.",
+          "competitorValue": "Prepared-photo quality is harder to assess automatically.",
+          "takeaway": "Deterministic validation is a strong engineering fit."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Fast camera-roll file check with large status badges.",
+          "competitorValue": "May provide more comprehensive photo capture and print flows.",
+          "takeaway": "Keep TextFaker’s interface compact and immediate."
+        },
+        {
+          "aspect": "Limitations",
+          "ourValue": "Does not judge pose, expression, shadows, or background quality.",
+          "competitorValue": "May provide broader compliance checks or editing.",
+          "takeaway": "State the boundary clearly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This page should capture users searching for alternatives to a document-photo service when their actual need is narrower: checking the technical properties of a file before upload."
+          ],
+          "bullets": [
+            "Offer visa, passport, and custom upload presets.",
+            "Return exact mismatch messages.",
+            "Avoid paid-service framing."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a rules engine that accepts minBytes, maxBytes, allowedMimeTypes, minWidth, maxWidth, minHeight, maxHeight, exactAspectRatio, and tolerance. Tests can feed synthetic files and assert result codes."
+          ],
+          "bullets": [
+            "No visual taste decisions.",
+            "No biometric approval claims.",
+            "Expose deterministic summary text."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Official photo requirements and user forum discussions support the need for preflight checks. Users often have the photo but need confidence that upload rules are met."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Differentiator",
+          "paragraphs": [
+            "TextFaker can be faster and clearer for a narrow check because it does not need to guide the user through purchase, printing, or delivery."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-idphoto4you",
+      "primaryKeyword": "Open Source Alternatives to IDPhoto4You",
+      "proprietaryName": "IDPhoto4You",
+      "proprietaryUrl": "https://www.idphoto4you.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Online passport, visa, and ID photo generator",
+      "shortDescription": "Local visa-photo checker for exact file size, dimensions, and format constraints.",
+      "ourSummary": "TextFaker can provide an open-source-powered file checker that gives applicants a clear, deterministic report before they submit a digital visa photo. The workflow should stay local, mobile-friendly, and limited to measurable properties.",
+      "proprietarySummary": "IDPhoto4You is an online tool for creating passport and ID photos for different countries and document types.",
+      "bestForOurTool": "Users who need to confirm whether an already-prepared image meets file-size and pixel rules.",
+      "bestForProprietaryTool": "Users who need to crop or generate a complete ID photo layout from a raw portrait.",
+      "researchNotes": [
+        "Document photo generators solve preparation; this TextFaker tool should solve validation and explanation.",
+        "Public support discussions show users struggle to interpret KB limits, especially when phone photos are much larger than portal maximums.",
+        "A deterministic checker can also help support teams ask users for clear file metrics instead of screenshots."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Tool depth",
+          "ourValue": "Narrow upload-readiness checker",
+          "proprietaryValue": "Document photo generation workflow"
+        },
+        {
+          "label": "File handling",
+          "ourValue": "Browser-local inspection",
+          "proprietaryValue": "Online preparation service"
+        },
+        {
+          "label": "User outcome",
+          "ourValue": "Know exactly what fails",
+          "proprietaryValue": "Get a formatted document photo"
+        },
+        {
+          "label": "QA suitability",
+          "ourValue": "Strong deterministic output surface",
+          "proprietaryValue": "Visual and service outcomes dominate"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Image creation",
+          "ourValue": "Not required; the user brings an existing image.",
+          "competitorValue": "Helps create a passport or ID photo.",
+          "takeaway": "Keep the checker fast and focused."
+        },
+        {
+          "aspect": "File-size clarity",
+          "ourValue": "Shows bytes, KB, KiB, max limit, and over/under amount.",
+          "competitorValue": "May create an acceptable file but not center diagnostics.",
+          "takeaway": "Exact numbers are the product."
+        },
+        {
+          "aspect": "Format check",
+          "ourValue": "Detects MIME/extension mismatch where possible.",
+          "competitorValue": "Generally outputs a supported final format.",
+          "takeaway": "MIME mismatch detection is useful for portal failures."
+        },
+        {
+          "aspect": "Preset scope",
+          "ourValue": "Can support common visa upload presets and custom rules.",
+          "competitorValue": "Country/document selector is usually tied to photo generation.",
+          "takeaway": "TextFaker can serve obscure portals via custom mode."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload for deterministic checks.",
+          "competitorValue": "Online generation may require upload.",
+          "takeaway": "Identity-photo privacy is a clear reason to choose local."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "All rule outcomes can be fixture-tested.",
+          "competitorValue": "Generated-photo visual acceptability is subjective.",
+          "takeaway": "Build for repeatable automated validation."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The strongest comparison angle is not replacing full ID photo generation. It is giving users a local, explainable preflight report that tells them what to fix before they use any editor or portal."
+          ],
+          "bullets": [
+            "Use a country preset selector.",
+            "Include custom max KB and dimension fields.",
+            "Show a compact mobile summary first."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For image decoding, report both raw file metadata and decoded pixel dimensions. Where EXIF orientation affects visual orientation, include both stored and displayed dimensions if feasible."
+          ],
+          "bullets": [
+            "Handle unsupported file types with clear status codes.",
+            "Do not send images to a server.",
+            "Add tests for boundary values exactly at max size."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Government upload forms and public applicant discussions create a repeated need for file-size confirmation. A local checker can reduce trial-and-error."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Risk",
+          "paragraphs": [
+            "The page should not imply that a passing technical check means the visa authority will accept the image. Visual composition rules remain outside deterministic scope unless implemented with explicit measured logic."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-123passportphoto",
+      "primaryKeyword": "Open Source Alternatives to 123PassportPhoto",
+      "proprietaryName": "123PassportPhoto",
+      "proprietaryUrl": "https://www.123passportphoto.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Online passport photo creator",
+      "shortDescription": "Browser-based technical validator for visa photo file limits.",
+      "ourSummary": "TextFaker can address applicants who only need to check the file they already have. The page should read the image locally, compare it to selected rules, and return exact deterministic status labels that can be tested with fixtures.",
+      "proprietarySummary": "123PassportPhoto is an online passport photo creator focused on cropping and preparing printable or digital passport-style photos.",
+      "bestForOurTool": "Quickly verifying whether a digital photo file satisfies upload-size, format, and dimension requirements.",
+      "bestForProprietaryTool": "Creating a passport-style photo from a raw image when the user needs layout or cropping help.",
+      "researchNotes": [
+        "Many commercial tools focus on photo creation, but user pain often starts with a rejected upload because file size or dimensions are wrong.",
+        "A checker can integrate with existing TextFaker image compression and resizing tools without duplicating them.",
+        "Public discussion sources should be used in page copy to reflect real applicant language around photo rejection and KB limits."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Core action",
+          "ourValue": "Check technical rules",
+          "proprietaryValue": "Create passport photo"
+        },
+        {
+          "label": "Output type",
+          "ourValue": "Metrics and pass/fail diagnostics",
+          "proprietaryValue": "Prepared image for download or print"
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser validation",
+          "proprietaryValue": "Web photo processing flow"
+        },
+        {
+          "label": "Testability",
+          "ourValue": "Deterministic fixture-based testing",
+          "proprietaryValue": "Visual output quality depends on photo content"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "User need",
+          "ourValue": "Best when the user asks why a photo will not upload.",
+          "competitorValue": "Best when the user needs to make a passport photo.",
+          "takeaway": "Different intent, same broad category."
+        },
+        {
+          "aspect": "File-size result",
+          "ourValue": "Explicitly calculates and displays exact size against rule limits.",
+          "competitorValue": "May output a photo suitable for a selected use case.",
+          "takeaway": "TextFaker should make diagnostics central."
+        },
+        {
+          "aspect": "Custom rules",
+          "ourValue": "Can support arbitrary max KB and pixel constraints from any portal.",
+          "competitorValue": "Usually organized around supported countries and documents.",
+          "takeaway": "Custom mode expands long-tail usefulness."
+        },
+        {
+          "aspect": "Local-only checking",
+          "ourValue": "No image upload is required for the checker.",
+          "competitorValue": "Online creation may involve server processing.",
+          "takeaway": "Good for sensitive identity files."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Boundary tests can assert exact pass/fail at 240 KB, 500 KB, or any preset.",
+          "competitorValue": "Photo generation success is not purely numeric.",
+          "takeaway": "Keep the validation engine data-driven."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "A phone user can select an image and immediately see rule failures.",
+          "competitorValue": "May offer a more guided creation workflow.",
+          "takeaway": "Mobile-first results improve applicant flow."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This comparison should emphasize that TextFaker is for validation before upload, not for producing a studio-quality ID photo. It can be useful immediately after a user receives a JPEG from a photographer or saves a phone image."
+          ],
+          "bullets": [
+            "Make the first result card a clear pass or fail.",
+            "Show exact over-limit amount.",
+            "Offer copyable report text for support or personal records."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a pure rule evaluator so tests can run without DOM image judgment. The UI should be a thin layer over deterministic file and image metadata."
+          ],
+          "bullets": [
+            "Test exact limit boundaries.",
+            "Test unsupported formats.",
+            "Test custom rule persistence if implemented."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Applicants commonly search for ways to reduce or validate visa photo file size. Official specification pages provide the numeric constraints that make the tool credible."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Caution",
+          "paragraphs": [
+            "Avoid replacing official instructions. Link users back to the relevant authority for full visual and submission requirements."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-makepassportphoto",
+      "primaryKeyword": "Open Source Alternatives to MakePassportPhoto",
+      "proprietaryName": "MakePassportPhoto",
+      "proprietaryUrl": "https://www.makepassportphoto.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial passport and visa photo maker",
+      "shortDescription": "Private technical checker for visa-photo upload file constraints.",
+      "ourSummary": "TextFaker can offer a browser-only preflight that helps users compare an existing image against the exact upload constraints published by visa portals. It should be transparent, mobile-friendly, and testable without any human decision about whether the photo looks good.",
+      "proprietarySummary": "MakePassportPhoto provides online passport and visa photo creation workflows, including sizing and formatting for different document-photo needs.",
+      "bestForOurTool": "Checking whether a JPEG or PNG meets file-size, dimensions, aspect ratio, and format requirements before submission.",
+      "bestForProprietaryTool": "Generating a formatted document photo when the user does not already have a prepared image.",
+      "researchNotes": [
+        "The requested tool is a general-user media/content utility, so demand should be shown through applicant discussions and official photo requirements, not developer-only sources.",
+        "Commercial competitors validate that users are willing to seek web help for document photos; TextFaker should focus on the narrower technical checker gap.",
+        "Implementation should produce deterministic outputs that automated tests can verify from known image fixtures."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Service model",
+          "ourValue": "Browser-based self-service checker",
+          "proprietaryValue": "Commercial photo maker"
+        },
+        {
+          "label": "Validation depth",
+          "ourValue": "Technical upload constraints",
+          "proprietaryValue": "Photo preparation and formatting"
+        },
+        {
+          "label": "Image transfer",
+          "ourValue": "No upload needed for checking",
+          "proprietaryValue": "Likely upload for online preparation"
+        },
+        {
+          "label": "Result transparency",
+          "ourValue": "Rule-by-rule numeric status",
+          "proprietaryValue": "Final prepared photo emphasis"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "When to use",
+          "ourValue": "Before submitting a file to an online visa form.",
+          "competitorValue": "When creating or formatting a passport/visa photo.",
+          "takeaway": "TextFaker should own the pre-submission check."
+        },
+        {
+          "aspect": "Rule engine",
+          "ourValue": "Data-driven presets and custom thresholds.",
+          "competitorValue": "Document-specific workflow selected by the user.",
+          "takeaway": "Use transparent preset data."
+        },
+        {
+          "aspect": "File size",
+          "ourValue": "Exact byte math and over/under delta.",
+          "competitorValue": "May resize or output a compliant file.",
+          "takeaway": "Checking should be clear even before editing."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local checking keeps identity images on device.",
+          "competitorValue": "Commercial web creation may require transfer.",
+          "takeaway": "This is important for visa and passport photos."
+        },
+        {
+          "aspect": "Limitations",
+          "ourValue": "No guarantee on visual acceptance.",
+          "competitorValue": "May offer broader compliance-oriented preparation.",
+          "takeaway": "Honest boundaries make the tool credible."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can be verified with synthetic files and known expected results.",
+          "competitorValue": "Visual service quality is less suitable for automated tests.",
+          "takeaway": "A deterministic checker fits TextFaker’s QA model."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Use a practical applicant framing: choose a rule set, add a photo, and see exactly which upload requirements pass. Keep full photo-making or background-editing features out of scope unless added as separate tools."
+          ],
+          "bullets": [
+            "Support custom KB limits.",
+            "Report both file extension and detected type.",
+            "Explain decimal KB versus KiB if both are shown."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A clean rules object can drive both UI copy and tests. Each rule should return status, expected value, actual value, and a short deterministic message."
+          ],
+          "bullets": [
+            "Use fixtures around exact max bytes.",
+            "Include mobile camera-import tests where possible.",
+            "Make results copyable as plain text."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Visa applicants often face opaque upload errors. Official pages specify measurable constraints, while community questions reveal that users need simpler preflight checks."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "The open-source alternatives page can target users searching for a free or local alternative to a commercial passport photo maker when they only need file-size validation."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-ivisa-photos",
+      "primaryKeyword": "Open Source Alternatives to iVisa Photos",
+      "proprietaryName": "iVisa Photos",
+      "proprietaryUrl": "https://www.ivisa.com/photos",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial travel-document photo service",
+      "shortDescription": "Local browser checker for visa-photo file-size, format, and dimension readiness.",
+      "ourSummary": "TextFaker should serve users who already have a photo and want to know whether it is technically ready for a visa upload. It can compare exact file metrics against known or custom constraints without sending the identity image to a third party.",
+      "proprietarySummary": "iVisa Photos is a commercial travel-document photo service associated with broader travel and visa application services.",
+      "bestForOurTool": "Prechecking an image before uploading it to a visa application system, especially on mobile.",
+      "bestForProprietaryTool": "Users who want a broader travel-document service or guided document-photo preparation.",
+      "researchNotes": [
+        "Travel-document services are natural comparators because visa applicants are already in a high-friction upload workflow.",
+        "Public user discussions about visa photo upload size support the need for an independent technical checker.",
+        "Keep the result language focused on file readiness, not legal or immigration advice."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Audience",
+          "ourValue": "Applicants checking existing files",
+          "proprietaryValue": "Travelers buying document-photo assistance"
+        },
+        {
+          "label": "Processing",
+          "ourValue": "Local browser file inspection",
+          "proprietaryValue": "Commercial service workflow"
+        },
+        {
+          "label": "Output",
+          "ourValue": "Pass/fail metrics and recommended action",
+          "proprietaryValue": "Prepared travel-document photo"
+        },
+        {
+          "label": "Claims boundary",
+          "ourValue": "Technical upload constraints only",
+          "proprietaryValue": "Broader service-oriented document-photo claims"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Travel workflow fit",
+          "ourValue": "Fits the moment before a user submits a visa form.",
+          "competitorValue": "Fits broader visa/travel document assistance.",
+          "takeaway": "TextFaker can be a fast utility inside a larger applicant workflow."
+        },
+        {
+          "aspect": "File constraints",
+          "ourValue": "Shows exact size and dimension thresholds.",
+          "competitorValue": "May prepare a file without exposing every rule.",
+          "takeaway": "Transparency reduces trial-and-error."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Checks sensitive identity photos locally.",
+          "competitorValue": "Commercial service flows may require upload.",
+          "takeaway": "This is a compelling user-facing benefit."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Can validate photos chosen from camera roll in one screen.",
+          "competitorValue": "May guide users through a fuller service funnel.",
+          "takeaway": "Minimize taps for urgent applicants."
+        },
+        {
+          "aspect": "Custom requirements",
+          "ourValue": "Can support embassy-specific custom constraints.",
+          "competitorValue": "May focus on supported countries and products.",
+          "takeaway": "Custom mode handles long-tail visa portals."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Deterministic outputs can be covered by unit and browser tests.",
+          "competitorValue": "Service result quality is less deterministic.",
+          "takeaway": "Use machine-readable results."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This comparison should make clear that TextFaker is not a visa service. It is a local media utility that helps users understand whether an image file meets the technical requirements they enter or select."
+          ],
+          "bullets": [
+            "Avoid immigration advice.",
+            "Use official source links for presets.",
+            "Offer a custom rule editor."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Represent each preset as jurisdiction, documentType, allowedTypes, minBytes, maxBytes, min/max dimensions, aspect ratio, and notes. The UI can show warning badges for rules that are not checked, such as background or expression."
+          ],
+          "bullets": [
+            "Keep unsupported visual rules separate.",
+            "Make every checked rule deterministic.",
+            "Export copyable results for user records."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Visa applicants are time-sensitive and often use phones. Community discussions around upload failures and official rules around file properties justify a mobile-friendly local checker."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Caution",
+          "paragraphs": [
+            "Do not imply affiliation with iVisa or government agencies. Use comparator naming only in open-source-alternative context."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-persofoto",
+      "primaryKeyword": "Open Source Alternatives to PersoFoto",
+      "proprietaryName": "PersoFoto",
+      "proprietaryUrl": "https://www.persofoto.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial passport and visa photo service",
+      "shortDescription": "Browser-based deterministic checker for document-photo upload file requirements.",
+      "ourSummary": "TextFaker can provide a lightweight alternative for users who do not need a full photo service. It should inspect an uploaded image locally and produce exact, repeatable technical compliance results for visa-photo file limits.",
+      "proprietarySummary": "PersoFoto is a commercial passport photo service that helps users create passport, visa, and ID photos for official documents.",
+      "bestForOurTool": "Users who already have a file and need to know whether it meets measurable upload requirements.",
+      "bestForProprietaryTool": "Users who need the full document-photo creation or ordering process.",
+      "researchNotes": [
+        "Commercial passport photo services are not direct substitutes for a checker, but they are realistic products users compare when searching for document-photo help.",
+        "Official requirements plus public applicant questions create the evidence base for a local checker focused on file size and dimensions.",
+        "The page should mention that some rules are not machine-checked unless the implementation supports them deterministically."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Workflow length",
+          "ourValue": "One-file check and immediate result",
+          "proprietaryValue": "Photo service workflow"
+        },
+        {
+          "label": "Measurable checks",
+          "ourValue": "File size, type, dimensions, ratio, orientation",
+          "proprietaryValue": "Photo preparation and compliance assistance"
+        },
+        {
+          "label": "Upload requirement",
+          "ourValue": "No upload for checking",
+          "proprietaryValue": "Online service may require image upload"
+        },
+        {
+          "label": "Automated validation",
+          "ourValue": "Designed for deterministic test coverage",
+          "proprietaryValue": "Human or AI review may be part of the value"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Speed",
+          "ourValue": "Immediate local metrics after file selection.",
+          "competitorValue": "Full service workflow can take more steps.",
+          "takeaway": "TextFaker should optimize for quick answers."
+        },
+        {
+          "aspect": "Transparency",
+          "ourValue": "Displays each rule and actual value.",
+          "competitorValue": "May present a prepared result without detailed diagnostics.",
+          "takeaway": "Rule transparency is central."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local analysis is possible because file properties are available in browser APIs.",
+          "competitorValue": "Commercial preparation generally processes the image through the service.",
+          "takeaway": "Good differentiator for identity photos."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Technical upload readiness only.",
+          "competitorValue": "Broader photo creation and acceptance help.",
+          "takeaway": "Avoid overpromising."
+        },
+        {
+          "aspect": "Custom rules",
+          "ourValue": "Users can type the exact KB and dimension limits from their application portal.",
+          "competitorValue": "Preset service coverage may not include every portal variant.",
+          "takeaway": "Custom mode handles edge cases."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Stable unit tests can validate every rule state.",
+          "competitorValue": "Visual service output is less objective.",
+          "takeaway": "Deterministic outputs support reliable QA."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The page should meet users who search for a passport or visa photo service but only need a technical validation tool. The copy should be practical and low-friction."
+          ],
+          "bullets": [
+            "First screen: file picker, preset selector, result.",
+            "Avoid marketing-heavy layout.",
+            "Show copyable diagnostics."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For mobile, use a large file input area and collapsed advanced rules. Results should be readable without comparing thumbnails visually."
+          ],
+          "bullets": [
+            "Use numeric badges, not visual-only cues.",
+            "Provide accessible status text.",
+            "Keep image preview optional."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Applicants repeatedly encounter strict digital photo upload rules. Community discussions reveal confusion about exact size limits, making numeric validation useful."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Risk",
+          "paragraphs": [
+            "Because visa requirements change, preset data should include source labels and last-reviewed dates if implemented."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-idphotodiy",
+      "primaryKeyword": "Open Source Alternatives to IDPhotoDIY",
+      "proprietaryName": "IDPhotoDIY",
+      "proprietaryUrl": "https://www.idphotodiy.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Online passport and ID photo maker",
+      "shortDescription": "Open-source-powered local checker for visa photo file size and upload compatibility.",
+      "ourSummary": "TextFaker should give users a simple way to validate an existing photo file before upload, using deterministic browser-local checks rather than a service-side photo-making workflow.",
+      "proprietarySummary": "IDPhotoDIY is an online service for creating passport, visa, and ID photos from user images.",
+      "bestForOurTool": "Checking whether a saved or camera-roll image meets technical upload constraints for a visa or passport application.",
+      "bestForProprietaryTool": "Making a formatted ID photo from a raw portrait when cropping and layout are needed.",
+      "researchNotes": [
+        "ID photo maker competitors prove that users seek help online for document photos, but TextFaker can specialize in preflight file diagnostics.",
+        "Applicant forum questions often mention needing to reduce or fit photo file size before submission.",
+        "A deterministic implementation should provide both human-readable text and machine-readable result fields."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Primary value",
+          "ourValue": "Upload readiness diagnostics",
+          "proprietaryValue": "DIY document photo creation"
+        },
+        {
+          "label": "Data flow",
+          "ourValue": "Local browser only for checks",
+          "proprietaryValue": "Online generation workflow"
+        },
+        {
+          "label": "Rule handling",
+          "ourValue": "Transparent preset/custom rules",
+          "proprietaryValue": "Country/document template selection"
+        },
+        {
+          "label": "Output",
+          "ourValue": "Status report and next-step recommendation",
+          "proprietaryValue": "Generated document photo file"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Existing photo support",
+          "ourValue": "Ideal for verifying a file from a photographer, phone, or scanner.",
+          "competitorValue": "Starts from making an ID photo through a service workflow.",
+          "takeaway": "TextFaker fills a different point in the journey."
+        },
+        {
+          "aspect": "Size limits",
+          "ourValue": "Can show exact delta to target size limits.",
+          "competitorValue": "May output a suitable file after processing.",
+          "takeaway": "Diagnostics are more transparent."
+        },
+        {
+          "aspect": "Dimension checks",
+          "ourValue": "Reports exact width, height, ratio, and matching preset status.",
+          "competitorValue": "Templates may crop to expected dimensions.",
+          "takeaway": "A checker helps users understand existing files."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No transfer needed for local checks.",
+          "competitorValue": "Online maker may require upload.",
+          "takeaway": "Private validation is valuable for IDs."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Works well as a quick file picker plus results sheet.",
+          "competitorValue": "May focus on editing controls.",
+          "takeaway": "Keep mobile UI simple."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Result codes and numeric fields are easy to test.",
+          "competitorValue": "Visual document-photo quality is subjective.",
+          "takeaway": "Build an automated validation path from the start."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "For users comparing against a DIY photo maker, the TextFaker message should be: if you already have the image, check the file facts locally first."
+          ],
+          "bullets": [
+            "Use plain failure messages.",
+            "Support common country presets and custom rules.",
+            "Link to resize/compress tools where relevant."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A robust checker can use File.size for bytes, file.type plus magic-byte detection for format hints, and image decoding for pixel dimensions. These are deterministic enough for automated testing."
+          ],
+          "bullets": [
+            "Report unsupported decode failures clearly.",
+            "Separate detected MIME from file extension.",
+            "Allow custom max file size in KB."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public applicant questions and official upload specs indicate a need for a narrow, practical checker. The tool can reduce failed uploads without replacing official guidance."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Caution",
+          "paragraphs": [
+            "Do not claim photo compliance beyond the measurable rules the tool actually checks."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-mypassportphotos",
+      "primaryKeyword": "Open Source Alternatives to MyPassportPhotos",
+      "proprietaryName": "MyPassportPhotos",
+      "proprietaryUrl": "https://www.mypassportphotos.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial passport and visa photo printing and digital delivery service",
+      "shortDescription": "Local technical preflight for visa and passport photo upload files.",
+      "ourSummary": "TextFaker can be positioned as a browser-based checker for users who want immediate file metrics and pass/fail results before choosing whether they need a commercial photo service.",
+      "proprietarySummary": "MyPassportPhotos provides passport and visa photo services, including digital and print-oriented offerings for official document photos.",
+      "bestForOurTool": "Users who only need to validate size, dimensions, and format of an existing photo.",
+      "bestForProprietaryTool": "Users who want a completed document-photo product or printed photos.",
+      "researchNotes": [
+        "A print/digital passport photo service is a realistic comparator because users may search for paid services after an upload rejection.",
+        "A local checker can intervene earlier by showing whether the problem is simply file size or dimensions.",
+        "For deterministic testing, avoid any pass/fail claim based on human appearance, lighting, or background unless implemented as objective measured rules."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Product type",
+          "ourValue": "Browser-based validation utility",
+          "proprietaryValue": "Commercial photo delivery and printing service"
+        },
+        {
+          "label": "User stage",
+          "ourValue": "Before upload or before buying a service",
+          "proprietaryValue": "During photo production or order flow"
+        },
+        {
+          "label": "Metrics",
+          "ourValue": "Exact file and image metadata",
+          "proprietaryValue": "Prepared document photo result"
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Can run without upload",
+          "proprietaryValue": "Service workflow may process uploaded identity photos"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Cost-sensitive users",
+          "ourValue": "Helps users decide whether a simple resize/compress is enough.",
+          "competitorValue": "Provides paid or service-oriented document-photo solutions.",
+          "takeaway": "A checker can reduce unnecessary service use."
+        },
+        {
+          "aspect": "Technical clarity",
+          "ourValue": "Shows exact rule failure and next action.",
+          "competitorValue": "May focus on the final photo product.",
+          "takeaway": "TextFaker should be diagnostic."
+        },
+        {
+          "aspect": "Print vs upload",
+          "ourValue": "Best for digital upload file constraints.",
+          "competitorValue": "Often supports print and delivery workflows.",
+          "takeaway": "Keep the tool focused on online application files."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "No upload for file checks.",
+          "competitorValue": "Photo service likely needs the photo submitted.",
+          "takeaway": "Privacy differentiates."
+        },
+        {
+          "aspect": "Custom limits",
+          "ourValue": "Can match any portal limit the user enters.",
+          "competitorValue": "Service templates may not expose arbitrary constraints.",
+          "takeaway": "Custom mode is valuable."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can verify numeric output and rule status.",
+          "competitorValue": "Service quality depends on output photo review.",
+          "takeaway": "Deterministic validation is the implementation anchor."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This comparison should target people who need to know if their file is upload-ready before spending money or time on a full passport photo service."
+          ],
+          "bullets": [
+            "Highlight no-upload checking.",
+            "Show all numeric file details.",
+            "Make the custom rule workflow prominent."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The UI should return an overall status plus individual rule rows. Automated tests should assert both the aggregate status and each rule’s actual and expected values."
+          ],
+          "bullets": [
+            "Include accepted, warning, and failed result states.",
+            "Use exact byte comparisons internally.",
+            "Avoid rounding in machine-readable outputs."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Official digital photo specifications and public applicant conversations show that file-size limits are a common stumbling block in visa and passport workflows."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Boundary",
+          "paragraphs": [
+            "If the tool links to compression or resizing, keep those as next actions rather than silently modifying the original file inside the checker."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "visa-photo-file-size-checker-open-source-alternatives-to-passport-photo-maker",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo Maker",
+      "proprietaryName": "Passport Photo Maker",
+      "proprietaryUrl": "https://passport-photo-software.com/",
+      "category": "Visa and passport photo file preflight",
+      "proprietaryType": "Commercial desktop passport and ID photo software",
+      "shortDescription": "Browser-local visa-photo technical checker with deterministic upload-rule validation.",
+      "ourSummary": "TextFaker can provide a lightweight browser alternative for users who do not want desktop photo software and only need to check file constraints. It should run on mobile and desktop without installing software.",
+      "proprietarySummary": "Passport Photo Maker is commercial desktop software for creating passport, visa, and ID photos, including layout and photo-processing workflows.",
+      "bestForOurTool": "Users validating a single digital upload file on phone, tablet, or desktop.",
+      "bestForProprietaryTool": "Photo studios or users needing desktop production, batch layout, printing, and advanced editing workflows.",
+      "researchNotes": [
+        "Including a desktop software comparator broadens the proprietary product types beyond web-only services.",
+        "TextFaker’s advantage is not replacing studio production software; it is quick browser-local validation for everyday applicants.",
+        "The deterministic validation path should be independent of any visual editor or print-layout feature."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Install required",
+          "ourValue": "No install; browser-based",
+          "proprietaryValue": "Desktop software installation"
+        },
+        {
+          "label": "Audience",
+          "ourValue": "General applicants checking one file",
+          "proprietaryValue": "Photo studios or power users creating document photos"
+        },
+        {
+          "label": "Core capability",
+          "ourValue": "Technical file preflight",
+          "proprietaryValue": "Photo production, layout, and printing"
+        },
+        {
+          "label": "Mobile fit",
+          "ourValue": "Can be mobile-friendly",
+          "proprietaryValue": "Desktop-first software"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform",
+          "ourValue": "Runs in modern browsers, including mobile browsers.",
+          "competitorValue": "Desktop software product.",
+          "takeaway": "TextFaker is better for quick phone-based checks."
+        },
+        {
+          "aspect": "Complexity",
+          "ourValue": "Single-purpose validation flow.",
+          "competitorValue": "Full document-photo production suite.",
+          "takeaway": "Narrow scope improves ease of use."
+        },
+        {
+          "aspect": "File-size checking",
+          "ourValue": "Exact byte-level comparison against selected rules.",
+          "competitorValue": "May include output settings as part of production.",
+          "takeaway": "Make file preflight the first-class feature."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser checks without upload.",
+          "competitorValue": "Desktop local processing may also be private, depending on workflow.",
+          "takeaway": "The differentiator is convenience and no install."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Rule results can be verified in unit and browser tests.",
+          "competitorValue": "Desktop UI and visual output are outside TextFaker’s scope.",
+          "takeaway": "Keep outputs machine-readable."
+        },
+        {
+          "aspect": "Best use case",
+          "ourValue": "One-off visa upload troubleshooting.",
+          "competitorValue": "Repeated professional passport photo creation.",
+          "takeaway": "Do not overbuild for studio workflows."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This comparison should make clear that TextFaker is a lightweight web utility, not a replacement for professional studio software. The value is immediate file validation from any device."
+          ],
+          "bullets": [
+            "No installation.",
+            "No account required for checks.",
+            "Mobile-friendly result summary."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Because the competitor may be local desktop software, TextFaker should emphasize browser convenience and deterministic rule transparency rather than privacy alone."
+          ],
+          "bullets": [
+            "Use progressive enhancement for image decoding.",
+            "Keep preset logic independent from UI.",
+            "Test desktop and mobile viewport result layout."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Applicants and photo studios both deal with numeric file constraints, but the strongest general-user demand is one-off upload troubleshooting shown in public travel and visa discussions."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Scope",
+          "paragraphs": [
+            "Batch processing, studio print sheets, and biometric face measurement should be treated as out of scope for the initial checker."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ]
+}

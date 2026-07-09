@@ -1,0 +1,107 @@
+{
+  "slug": "rotate-image-90-180-270",
+  "name": "Rotate Image 90/180/270",
+  "title": "Rotate Image 90/180/270 Online",
+  "description": "Rotate Image 90/180/270 turns JPG, PNG, WebP, AVIF, and BMP images in your browser with exact 90 degree, 180 degree, and 270 degree rotation presets.",
+  "keywords": [
+    "rotate image 90 180 270",
+    "rotate image 90 degrees online",
+    "rotate photo 90 degrees",
+    "rotate image 180 degrees",
+    "rotate image 270 degrees",
+    "rotate jpg online",
+    "rotate png online",
+    "turn image sideways online"
+  ],
+  "cardDescription": "Rotate images locally by 90, 180, or 270 degrees and download a fresh JPG, PNG, or WebP file.",
+  "intro": [
+    "Rotate Image 90/180/270 fixes sideways photos and upside-down images with exact 90 degree, 180 degree, and 270 degree presets.",
+    "Rotate photo online without uploading by choosing an image, selecting the turn direction, picking JPG, PNG, or WebP output, and downloading the rotated file."
+  ],
+  "previewImage": {
+    "src": "/tools/rotate-image-90-180-270-preview.webp",
+    "alt": "Rotate Image 90/180/270 preview showing a person turning a sideways photo on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using Rotate Image 90/180/270 to turn a sideways photo upright and download a rotated image. Scene/backdrop: clean modern desk with a laptop, a visible photo before/after rotation preview, and simple 90, 180, 270 degree controls on screen. Subject: human hands using a laptop where a result panel shows original orientation, rotated orientation, output format, dimensions, and download. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained green, blue, and black accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "Image Rotation Guide",
+  "helperSections": [
+    {
+      "title": "When to rotate an image by 90, 180, or 270 degrees",
+      "paragraphs": [
+        "Exact quarter-turn rotation is useful when a phone photo, scanned page, product image, receipt, profile picture, or screenshot appears sideways or upside down. A 90 degree turn rotates the image clockwise, a 180 degree turn flips it upside down, and a 270 degree turn is the same as a 90 degree counterclockwise turn.",
+        "This tool is built for simple orientation fixes. It creates a new image with the pixels physically rotated, so the downloaded file no longer depends on a viewer respecting hidden orientation metadata."
+      ],
+      "bullets": [
+        "Use 90 degrees when the image needs one clockwise turn.",
+        "Use 180 degrees when the image is upside down.",
+        "Use 270 degrees when the image needs one counterclockwise turn.",
+        "Use PNG output for screenshots, graphics, transparency, or text-heavy images."
+      ]
+    },
+    {
+      "title": "How browser-local image rotation works",
+      "paragraphs": [
+        "The selected file is decoded locally by the browser, drawn to a canvas with the selected rotation transform, and exported as a new JPG, PNG, or WebP file. The original file is not uploaded to a server and is not modified on your device.",
+        "For 90 and 270 degree rotations, the output width and height are swapped. For 180 degrees, the output keeps the same pixel dimensions. The result is a new raster image, so browser canvas export normally strips original camera metadata, GPS tags, and editor-specific metadata."
+      ],
+      "bullets": [
+        "JPG and JPEG input default to JPEG output for broad compatibility.",
+        "PNG and BMP input default to PNG output for sharp graphics and text.",
+        "WebP input defaults to WebP output when browser encoding supports it.",
+        "AVIF can be rotated only when the browser can decode it through image APIs."
+      ]
+    },
+    {
+      "title": "Choosing the output format",
+      "paragraphs": [
+        "JPEG is usually the practical choice for normal photos because it works almost everywhere and produces smaller files than PNG for photographic content. PNG is better for screenshots, transparent graphics, logos, diagrams, and images with sharp text. WebP can be smaller for web use, but some older upload forms still require JPG or PNG.",
+        "If the image has transparency and you choose JPEG, transparent pixels are drawn over a white background because JPEG does not support alpha transparency. Choose PNG or WebP when transparent areas must remain transparent."
+      ],
+      "bullets": [
+        "Choose JPEG for photos, profile pictures, marketplace uploads, and broad compatibility.",
+        "Choose PNG for screenshots, scans, UI captures, transparency, and crisp text.",
+        "Choose WebP for web pages and modern CMS workflows when accepted.",
+        "Keep the original file if you need untouched metadata or exact archival quality."
+      ]
+    },
+    {
+      "title": "Limits to know before downloading",
+      "paragraphs": [
+        "Canvas-based rotation is a practical browser workflow, but it still depends on browser image decoding and memory limits. Very large camera images can fail on older phones or low-memory browsers, and animated image formats are treated as a single decoded frame rather than preserved as animation.",
+        "Because the output is a newly encoded image, file size may change even when the only intended edit is rotation. For strict file-size requirements, rotate first, then use a dedicated compressor or target-size tool on the rotated output."
+      ],
+      "bullets": [
+        "The tool counts only successful rotated downloads as value-producing uses.",
+        "Animated images are not preserved as animation.",
+        "Metadata may be removed by the fresh canvas export.",
+        "For print or archive workflows, inspect dimensions and output format before replacing the original."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN CanvasRenderingContext2D.rotate",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/rotate",
+      "description": "Browser API reference for rotating canvas drawing operations around the canvas origin."
+    },
+    {
+      "label": "MDN HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting rotated canvas pixels as image blobs."
+    },
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Browser API reference for decoding local image files before drawing to canvas."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for user-selected local files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

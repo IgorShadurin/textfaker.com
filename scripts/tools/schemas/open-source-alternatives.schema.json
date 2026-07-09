@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "toolName",
+    "slug",
+    "researchSummary",
+    "sources",
+    "openSourceAlternatives"
+  ],
+  "properties": {
+    "toolName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "researchSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "openSourceAlternatives": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/alternative"
+      }
+    }
+  },
+  "$defs": {
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "primaryKeyword",
+        "proprietaryName",
+        "proprietaryUrl",
+        "category",
+        "proprietaryType",
+        "shortDescription",
+        "ourSummary",
+        "proprietarySummary",
+        "bestForOurTool",
+        "bestForProprietaryTool",
+        "researchNotes",
+        "alternativeSignals",
+        "comparisonRows",
+        "analysisSections"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "primaryKeyword": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proprietaryName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proprietaryUrl": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proprietaryType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ourSummary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proprietarySummary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bestForOurTool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bestForProprietaryTool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "researchNotes": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "alternativeSignals": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/alternativeSignal"
+          }
+        },
+        "comparisonRows": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "$ref": "#/$defs/comparisonRow"
+          }
+        },
+        "analysisSections": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/contentSection"
+          }
+        }
+      }
+    },
+    "alternativeSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "ourValue", "proprietaryValue"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ourValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proprietaryValue": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "comparisonRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aspect", "ourValue", "competitorValue", "takeaway"],
+      "properties": {
+        "aspect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ourValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competitorValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "contentSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "paragraphs", "bullets"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url", "notes"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

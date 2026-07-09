@@ -1,0 +1,3057 @@
+{
+  "cardDescription": "Split a wide photo or design into numbered Instagram carousel slides with browser-local crop math, dimensions, and downloads.",
+  "comparisons": [
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-panoslice",
+      "competitorName": "Panoslice",
+      "competitorUrl": "https://apps.apple.com/us/app/panoslice-carousel-splitter/id1592547810",
+      "category": "Instagram carousel and panorama splitting",
+      "competitorType": "iOS mobile app",
+      "shortDescription": "Compare a browser-local TextFaker panorama splitter with Panoslice, an iOS carousel maker with templates, collage tools, and slide design features.",
+      "ourSummary": "TextFaker is a focused, no-install browser tool for splitting one wide image into deterministic Instagram carousel slices. It can expose exact dimensions, crop boxes, slide count, output filenames, MIME types, and validation messages so users and tests can confirm the output without visual judgment.",
+      "competitorSummary": "Panoslice is a mobile-first creative app for Instagram carousels, photo dumps, scrapbook styles, text overlays, background removal, and templates. It is stronger for designed carousel compositions than for transparent browser-local slice math.",
+      "conclusion": "Choose TextFaker for quick, private, deterministic panorama slicing in any modern browser; choose Panoslice when the job is more about creative layout templates and mobile editing than verifiable crop output.",
+      "ourBestFor": [
+        "Splitting a finished panorama or long carousel design without installing an app",
+        "Checking exact 1080 x 1350, 1080 x 1080, or 3:4 slide math before posting",
+        "Downloading ordered image files or a ZIP with testable filenames and dimensions",
+        "Privacy-sensitive users who prefer local browser processing"
+      ],
+      "competitorBestFor": [
+        "iPhone users who want carousel templates and scrapbook-style layouts",
+        "Creators who want text, collage, and visual effects in the same app",
+        "Users comfortable working inside a mobile app workflow",
+        "Posts that require design composition rather than only slicing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload one wide image, choose an Instagram slide preset and slice count, then export ordered slices.",
+          "competitorValue": "Build carousel layouts using templates, collage, photo dump styles, text, and editing tools.",
+          "takeaway": "TextFaker can be simpler for users who already have the panorama and only need reliable slices."
+        },
+        {
+          "aspect": "Install requirement",
+          "ourValue": "Runs in the browser with no app-store install.",
+          "competitorValue": "Requires an iOS app install.",
+          "takeaway": "TextFaker is more accessible on desktop, Android, school, and shared machines."
+        },
+        {
+          "aspect": "Deterministic outputs",
+          "ourValue": "Can show crop boxes, per-slice pixel dimensions, output count, filenames, and ZIP manifest.",
+          "competitorValue": "App listing emphasizes creative carousel creation rather than machine-readable crop details.",
+          "takeaway": "TextFaker has a stronger testing and QA story."
+        },
+        {
+          "aspect": "Privacy posture",
+          "ourValue": "Designed to process the image locally in the browser.",
+          "competitorValue": "Mobile app behavior depends on app permissions and platform storage flow.",
+          "takeaway": "TextFaker can make privacy explicit and easy to verify."
+        },
+        {
+          "aspect": "Instagram presets",
+          "ourValue": "Can include square, 4:5 portrait, 3:4 portrait, and custom slide width presets with validation.",
+          "competitorValue": "Targets Instagram carousel design but does not expose detailed preset math in the listing.",
+          "takeaway": "TextFaker can lead with exact dimensions and warnings."
+        },
+        {
+          "aspect": "Mobile usability",
+          "ourValue": "Can support touch upload, preview, slice-count stepper, and one-tap ZIP or individual downloads.",
+          "competitorValue": "Native mobile app likely provides strong phone ergonomics.",
+          "takeaway": "Panoslice may feel richer on iPhone, while TextFaker can stay lightweight and cross-platform."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public user discussions show that people want to split panoramas for Instagram swipe posts without learning manual slicing tools. One shortcut creator said they built their own workflow after failing to find an app that matched their desired output shape. Adobe Community users also report visible seams after manual slicing."
+          ],
+          "bullets": [
+            "The user problem is not just cropping; it is preserving continuity across adjacent carousel slides.",
+            "A deterministic splitter can address common complaints by showing the exact boundary positions before export."
+          ]
+        },
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "The TextFaker page can avoid becoming a full carousel design suite. Its advantage is a narrow workflow: take a finished panorama, compute exact Instagram-ready slices, and export them with transparent numbers."
+          ],
+          "bullets": [
+            "Use presets for square, 4:5, and 3:4 slide targets.",
+            "Allow 2 to 20 slices, with warnings when output exceeds common posting workflows.",
+            "Show source-to-output scaling and crop decisions explicitly."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use browser image decoding and canvas or OffscreenCanvas to crop and encode each slide locally. The core function can be pure enough to unit test with synthetic dimensions before UI tests exercise file upload and downloads."
+          ],
+          "bullets": [
+            "Return an array of crop boxes with x, y, width, and height in source pixels.",
+            "Return output dimensions for every slide.",
+            "Return validation messages for too-small images, unsupported files, invalid slice counts, and non-wide inputs.",
+            "Generate stable filenames such as panorama-slide-01.png."
+          ]
+        },
+        {
+          "title": "Automated Testing",
+          "paragraphs": [
+            "Tests can avoid visual judgment by uploading a generated test image with known dimensions and asserting the computed crop boxes and exported image dimensions."
+          ],
+          "bullets": [
+            "Assert a 5400 x 1350 input at 4:5 and 5 slices exports five 1080 x 1350 files.",
+            "Assert crop boxes are contiguous with no gap or overlap after rounding.",
+            "Assert ZIP contains the expected filenames in order.",
+            "Assert mobile viewport controls remain reachable and do not require drag precision."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "This tool fits TextFaker's existing browser-local image utility cluster and complements the Instagram Image Size Checker. It can target queries around Instagram panorama splitter, carousel image splitter, swipeable panorama, and split long image for Instagram."
+          ],
+          "bullets": [
+            "The page can explain that it does not post to Instagram directly.",
+            "Comparison content can stress local processing and exact output reporting."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Panoslice is a strong creative competitor but less direct for users who only need a transparent slicing calculator.",
+        "Public Reddit and Adobe Community sources reveal repeated pain around exact slices, seams, crop math, and tool reliability after Instagram layout changes.",
+        "The implementation can avoid aesthetic promises and instead verify dimensions, slice count, and boundaries."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-panorasplit",
+      "competitorName": "PanoraSplit",
+      "competitorUrl": "https://apps.apple.com/us/app/panorasplit-for-instagram/id1463280209",
+      "category": "Instagram panorama splitting",
+      "competitorType": "iOS mobile app",
+      "shortDescription": "Compare TextFaker with PanoraSplit, an iOS app that splits photos into 2 to 9 images for swipeable Instagram panoramas.",
+      "ourSummary": "TextFaker provides a browser-local splitter with explicit output math, ordered downloads, and validation for Instagram carousel presets.",
+      "competitorSummary": "PanoraSplit focuses on making swipeable panoramas from photos on iPhone, splitting any photo into multiple high-resolution pieces for Instagram posting.",
+      "conclusion": "PanoraSplit is a direct mobile-app competitor; TextFaker can differentiate through no-install access, broader device support, and transparent deterministic crop data.",
+      "ourBestFor": [
+        "Desktop and Android users who do not want an iOS-only workflow",
+        "Users who need exact crop-box and dimension reporting",
+        "Creators exporting ZIP files for scheduling or later posting",
+        "People comparing square, 4:5, and 3:4 slice choices"
+      ],
+      "competitorBestFor": [
+        "iPhone users who want a dedicated panorama split app",
+        "Users who prefer saving directly into the iOS photo workflow",
+        "Simple 2 to 9 piece swipeable panoramas",
+        "Quick app-based preview before posting"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Slice range",
+          "ourValue": "Can support configurable slice counts up to Instagram carousel limits with validation.",
+          "competitorValue": "App listing says it splits photos into 2 to 9 photos.",
+          "takeaway": "TextFaker can cover longer carousel designs and warn about platform constraints."
+        },
+        {
+          "aspect": "Platform",
+          "ourValue": "Browser-based and cross-platform.",
+          "competitorValue": "iOS app listing.",
+          "takeaway": "TextFaker can serve users outside the Apple app ecosystem."
+        },
+        {
+          "aspect": "Output transparency",
+          "ourValue": "Displays slice count, crop boxes, dimensions, and downloadable file metadata.",
+          "competitorValue": "Focuses on high-resolution split output and posting instructions.",
+          "takeaway": "TextFaker is better suited for deterministic QA and repeatable workflows."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing can be explicit on the page.",
+          "competitorValue": "Native app flow uses local device images but app permissions are separate from web transparency.",
+          "takeaway": "TextFaker can make privacy a first-class feature."
+        },
+        {
+          "aspect": "Posting workflow",
+          "ourValue": "Exports files for manual upload or scheduling tools.",
+          "competitorValue": "Guides users to post split photos with Instagram's multiple selection flow.",
+          "takeaway": "Both require Instagram upload, but TextFaker can better support desktop preparation."
+        },
+        {
+          "aspect": "Advanced validation",
+          "ourValue": "Can warn when an image is too narrow, too low-resolution, or will require scaling.",
+          "competitorValue": "Listing emphasizes ease rather than detailed validation messages.",
+          "takeaway": "TextFaker can win for users who want predictable output before export."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Need",
+          "paragraphs": [
+            "Public discussions ask for ways to split one panorama into multiple Instagram carousel images while keeping the full scene visible. Users mention needing a set aspect ratio and a chosen number of slices."
+          ],
+          "bullets": [
+            "The core job is slicing and ordering, not image enhancement.",
+            "A validation-first UI reduces failed Instagram uploads and visible seams."
+          ]
+        },
+        {
+          "title": "Feature Scope",
+          "paragraphs": [
+            "The page can stay focused on panorama splitting. Add controls only when they affect measurable output, such as aspect ratio, slice count, fit mode, output format, and quality."
+          ],
+          "bullets": [
+            "Include per-slide previews but make numeric outputs primary.",
+            "Offer a copyable manifest for all slices.",
+            "Support PNG and JPEG export with deterministic MIME labels."
+          ]
+        },
+        {
+          "title": "Local Processing",
+          "paragraphs": [
+            "Image decoding, scaling, crop calculation, and encoding can all happen in the browser. No server upload is necessary for normal JPG, PNG, WebP, AVIF, or BMP inputs that the browser can decode."
+          ],
+          "bullets": [
+            "Use object URLs for preview and revoke them after replacement.",
+            "Keep maximum megapixel limits to protect mobile memory.",
+            "Show a clear message when the browser cannot decode a file."
+          ]
+        },
+        {
+          "title": "Test Strategy",
+          "paragraphs": [
+            "Automated tests can use generated images and deterministic dimensions, then inspect output blobs rather than subjective appearance."
+          ],
+          "bullets": [
+            "Assert slice count and dimensions match the selected preset.",
+            "Assert crop boxes cover the chosen panorama region exactly once.",
+            "Assert filenames preserve left-to-right order.",
+            "Assert invalid slice counts produce stable warning text."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "TextFaker can position this as a practical utility for photographers, designers, and social media managers who already made the artwork and want reliable slices."
+          ],
+          "bullets": [
+            "Do not claim automatic engagement improvement.",
+            "Do highlight no account, no install, and local processing."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PanoraSplit's App Store copy validates the exact use case: split wide photos into swipeable Instagram panoramas without losing important details.",
+        "A TextFaker version can include more explicit numeric outputs than typical mobile apps expose.",
+        "The comparison can avoid saying TextFaker posts directly; it exports files for the user to upload."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-unsquared",
+      "competitorName": "Unsquared",
+      "competitorUrl": "https://apps.apple.com/us/app/unsquared-for-instagram/id1234798312",
+      "category": "Instagram panorama splitting",
+      "competitorType": "iOS mobile app",
+      "shortDescription": "Compare TextFaker with Unsquared, an iOS app for posting panoramic pictures in full size on Instagram by splitting them into pieces.",
+      "ourSummary": "TextFaker is a free-style utility that runs in the browser, computes exact carousel slices, and reports every measurable output for QA.",
+      "competitorSummary": "Unsquared is a simple iPhone app that lets users choose a photo, set the number of pieces, and adjust a cropping window to prepare dynamic Instagram panorama posts.",
+      "conclusion": "Unsquared is close in simplicity, but TextFaker can differentiate by being install-free, cross-platform, and richer in deterministic reporting.",
+      "ourBestFor": [
+        "People who want the same tool on phone, desktop, Chromebook, or tablet",
+        "Users preparing uploads for clients or scheduled posts",
+        "Creators who need exact slide dimensions and crop coordinates",
+        "Testing workflows that need stable validation messages"
+      ],
+      "competitorBestFor": [
+        "iPhone users who want a simple two-step app",
+        "Users who prefer adjusting a crop window on a phone",
+        "Casual posters making occasional panorama posts",
+        "People already comfortable with iOS photo-library workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow complexity",
+          "ourValue": "Focused upload, preset, slice count, export flow with numeric feedback.",
+          "competitorValue": "Two-step mobile workflow with photo choice, piece count, and crop adjustment.",
+          "takeaway": "Both can be simple; TextFaker can emphasize verifiable output details."
+        },
+        {
+          "aspect": "Device support",
+          "ourValue": "Works anywhere a modern browser can decode and export the image.",
+          "competitorValue": "Distributed as an iOS app.",
+          "takeaway": "TextFaker can reach more users and shared devices."
+        },
+        {
+          "aspect": "Crop controls",
+          "ourValue": "Can offer fit, fill, center crop, and manual crop with exact coordinate readout.",
+          "competitorValue": "Offers a cropping window according to the App Store listing.",
+          "takeaway": "TextFaker can turn crop adjustment into numeric data users can trust."
+        },
+        {
+          "aspect": "Output packaging",
+          "ourValue": "Can export individual files and a ZIP with ordered names.",
+          "competitorValue": "Mobile apps generally save pieces into the photo library for selection.",
+          "takeaway": "ZIP export is useful for desktop creators and schedulers."
+        },
+        {
+          "aspect": "Automation readiness",
+          "ourValue": "Every result can be asserted in Playwright or unit tests.",
+          "competitorValue": "Native app output is not designed around web test automation.",
+          "takeaway": "TextFaker is better aligned with TextFaker's deterministic tool standard."
+        },
+        {
+          "aspect": "Instagram guidance",
+          "ourValue": "Can show preset explanations and warnings without requiring an account connection.",
+          "competitorValue": "Focused on making full-size panoramic Instagram posts.",
+          "takeaway": "TextFaker can educate while keeping the tool local and practical."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Unsquared's existence and marketplace copy show a consumer need for posting panoramas without squeezing them into one square frame. Reddit threads echo the same problem in plain language: users want wide panoramas split for carousel swiping."
+          ],
+          "bullets": [
+            "Users care about preserving the whole image.",
+            "Users also care about selecting how many pieces the panorama becomes."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker can avoid competing on mobile polish alone. It can compete on exactness, transparency, and immediate access."
+          ],
+          "bullets": [
+            "No app-store install.",
+            "No account required.",
+            "No hidden design layer before export.",
+            "Clear generated file list."
+          ]
+        },
+        {
+          "title": "Validation UX",
+          "paragraphs": [
+            "The UI can calculate whether the selected slice count and aspect ratio can be produced cleanly from the source. When scaling is needed, it can disclose the scale factor and final dimensions."
+          ],
+          "bullets": [
+            "Warn when source height is below the target export height.",
+            "Warn when computed slices would exceed selected maximum count.",
+            "Show whether crop is center, top, bottom, or custom."
+          ]
+        },
+        {
+          "title": "Testing Plan",
+          "paragraphs": [
+            "Use synthetic source images with known width and height to test all presets. Tests can assert the JSON-like result model before checking download blobs."
+          ],
+          "bullets": [
+            "Square preset: output width equals height.",
+            "4:5 preset: output width-to-height ratio equals 4:5.",
+            "3:4 preset: output width-to-height ratio equals 3:4.",
+            "All crop rectangles are integer pixel rectangles."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Unsquared validates the simple consumer language: full-size panoramas on Instagram without squeezing into a square.",
+        "TextFaker can provide the same simple outcome while exposing more details for repeatability.",
+        "Public community demand suggests the crop-window result must be predictable, not just visually plausible."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-panocut",
+      "competitorName": "PanoCut",
+      "competitorUrl": "https://apps.apple.com/us/app/panocut-carousel-grid-maker/id1524841057",
+      "category": "Carousel, grid, and panorama maker",
+      "competitorType": "iOS mobile app",
+      "shortDescription": "Compare TextFaker with PanoCut, an iOS app for photo grids, carousel posts, and swipeable panorama slides.",
+      "ourSummary": "TextFaker specializes in deterministic browser-local panorama-to-carousel splitting with exact slide metrics and exports.",
+      "competitorSummary": "PanoCut offers broader Instagram feed tools, including square grids, no-crop outputs, collage features, and panorama splitting for swipeable slides.",
+      "conclusion": "PanoCut is broader and more creative; TextFaker can be narrower, faster, and easier to verify for pure panorama splitting.",
+      "ourBestFor": [
+        "One finished panorama that needs precise Instagram carousel slices",
+        "Creators who need downloadable files for non-phone workflows",
+        "Users who want exact dimensions and warnings",
+        "Teams that want repeatable browser-based QA"
+      ],
+      "competitorBestFor": [
+        "iPhone users making both grids and carousels",
+        "Creators who want no-crop and collage options in one app",
+        "People designing feed layouts from a phone",
+        "Users who value a native app preview over numeric output"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Single-purpose panorama carousel splitter.",
+          "competitorValue": "All-in-one grid, carousel, no-crop, and collage maker.",
+          "takeaway": "TextFaker can be faster when users do not need a full design suite."
+        },
+        {
+          "aspect": "Result data",
+          "ourValue": "Can show crop boxes, output dimensions, slice count, and file metadata.",
+          "competitorValue": "Listing focuses on visual creation and preserving details.",
+          "takeaway": "TextFaker can win for transparent crop math."
+        },
+        {
+          "aspect": "Export flow",
+          "ourValue": "Download ordered images or ZIP directly from the browser.",
+          "competitorValue": "Likely saves results through the iOS photo workflow.",
+          "takeaway": "TextFaker is better for desktop social media teams."
+        },
+        {
+          "aspect": "Grid support",
+          "ourValue": "Can include a simple 1-row carousel mode and avoid profile-grid complexity.",
+          "competitorValue": "Supports feed grids and carousel posts.",
+          "takeaway": "PanoCut is broader for profile layout planning."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Responsive web interface with touch-safe controls.",
+          "competitorValue": "Native iOS interface.",
+          "takeaway": "PanoCut may feel better on iPhone; TextFaker can remain device-neutral."
+        },
+        {
+          "aspect": "Deterministic validation",
+          "ourValue": "Explicit messages for source size, target aspect, slice count, and export format.",
+          "competitorValue": "Marketplace copy does not describe testable validation outputs.",
+          "takeaway": "TextFaker can align with automated tests and user confidence."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Market Signal",
+          "paragraphs": [
+            "Multiple mobile apps package panorama splitting together with grid and collage features, showing that creators recognize carousel slices as part of a broader Instagram workflow."
+          ],
+          "bullets": [
+            "The TextFaker opportunity is to extract the utility part and make it immediate.",
+            "Comparison pages can acknowledge app advantages without overstating TextFaker's design features."
+          ]
+        },
+        {
+          "title": "Core Controls",
+          "paragraphs": [
+            "A practical splitter needs few controls, but those controls must be exact. The recommended interface is source file, slide aspect ratio, slice count, crop alignment, output format, and quality when JPEG or WebP is selected."
+          ],
+          "bullets": [
+            "Use a stepper for slice count.",
+            "Use segmented controls for aspect ratio.",
+            "Show a read-only result table for every slide."
+          ]
+        },
+        {
+          "title": "Edge Cases",
+          "paragraphs": [
+            "Wide images can have awkward ratios. The tool can decide whether to crop, pad, or scale based on an explicit user option and report the consequences."
+          ],
+          "bullets": [
+            "Crop mode cuts away pixels and reports removed margins.",
+            "Fit mode pads or resizes and reports matte color when padding exists.",
+            "Exact mode fails with a validation message if dimensions cannot match the preset."
+          ]
+        },
+        {
+          "title": "QA Path",
+          "paragraphs": [
+            "The deterministic output model can be exported internally before image encoding, so unit tests can cover rounding and boundary behavior independent of canvas encoding differences."
+          ],
+          "bullets": [
+            "Test integer rounding at widths not divisible by slice count.",
+            "Test no gaps and no duplicate columns.",
+            "Test mobile layout at narrow viewport widths.",
+            "Test ZIP order and naming."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PanoCut's App Store listing reinforces that panorama splitting is often bundled with grid-making, but TextFaker can focus on the precise slice job.",
+        "The tool can not try to replace native collage features.",
+        "Public demand around broken tools after grid updates suggests TextFaker can keep presets maintainable."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-panorama-scroll-carousel-maker",
+      "competitorName": "Panorama Scroll Carousel Maker",
+      "competitorUrl": "https://play.google.com/store/apps/details?id=com.scroll.post.for.instagram.panorama.caro",
+      "category": "Instagram carousel and collage creation",
+      "competitorType": "Android mobile app",
+      "shortDescription": "Compare TextFaker with Panorama Scroll Carousel Maker, an Android app for panorama crops, carousel posts, and collage layouts.",
+      "ourSummary": "TextFaker provides a browser-based utility for taking one image and producing exact carousel slices with clear validation and downloads.",
+      "competitorSummary": "Panorama Scroll Carousel Maker is an Android app that combines panorama crop, split picture, collage maker, templates, and themed layouts for Instagram-style content.",
+      "conclusion": "The Android app is better for themed collage creation; TextFaker can win when users want a quick browser-local splitter with measurable outputs.",
+      "ourBestFor": [
+        "Users on any platform who want no app install",
+        "Creators with a completed panorama or Canva export",
+        "Exact output dimension checks before posting",
+        "Privacy-focused browser-local processing"
+      ],
+      "competitorBestFor": [
+        "Android users who want templates and collage styles",
+        "Users making themed social media layouts from scratch",
+        "People who prefer app-store mobile workflows",
+        "Creators who want creative effects bundled with splitting"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Operating system",
+          "ourValue": "Cross-platform browser tool.",
+          "competitorValue": "Android app distributed through Google Play.",
+          "takeaway": "TextFaker can serve users regardless of mobile platform."
+        },
+        {
+          "aspect": "Creative features",
+          "ourValue": "Minimal, output-focused controls.",
+          "competitorValue": "Templates, themes, collage, and layout features.",
+          "takeaway": "The app is richer creatively; TextFaker can be cleaner operationally."
+        },
+        {
+          "aspect": "Slice verification",
+          "ourValue": "Result table can list every slide's coordinates and dimensions.",
+          "competitorValue": "Listing describes easy creation but not numeric verification.",
+          "takeaway": "TextFaker can better support users worried about seams and crop errors."
+        },
+        {
+          "aspect": "Download behavior",
+          "ourValue": "Individual files and ZIP from the browser.",
+          "competitorValue": "Mobile app save/share flow.",
+          "takeaway": "TextFaker is useful for desktop planning and client handoff."
+        },
+        {
+          "aspect": "Input support",
+          "ourValue": "Can accept browser-decodable images and reject unsupported files with deterministic messages.",
+          "competitorValue": "Google Play copy describes app features but not a browser decoder matrix.",
+          "takeaway": "TextFaker can be explicit about supported formats."
+        },
+        {
+          "aspect": "Maintenance risk",
+          "ourValue": "Presets can be updated in one web tool as Instagram changes.",
+          "competitorValue": "App users depend on app updates through the store.",
+          "takeaway": "A web tool can respond quickly to platform-size changes."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Audience",
+          "paragraphs": [
+            "This competitor targets mobile creators who want visually styled carousel posts. TextFaker can target creators, photographers, and social media managers who need the utility of exact splitting more than decoration."
+          ],
+          "bullets": [
+            "Keep the first screen as the usable splitter.",
+            "Avoid marketing-only onboarding.",
+            "Make touch interactions large enough for mobile use."
+          ]
+        },
+        {
+          "title": "Demand Proof",
+          "paragraphs": [
+            "Community threads show users asking how to split photos for carousels and looking for apps that handle panorama posts. The demand is broad enough to support both native apps and browser tools."
+          ],
+          "bullets": [
+            "Some users want app recommendations.",
+            "Others want a direct image splitter or manual math."
+          ]
+        },
+        {
+          "title": "Deterministic Behavior",
+          "paragraphs": [
+            "Every selected option can map to a predictable result. The tool can not silently choose a different aspect ratio or number of slides."
+          ],
+          "bullets": [
+            "Display target slide size before export.",
+            "Disable impossible options or explain why they fail.",
+            "Report if scaling changes source dimensions."
+          ]
+        },
+        {
+          "title": "Tests",
+          "paragraphs": [
+            "A Playwright test can generate an image file in the page, select 4:5 and four slices, then inspect the result table and downloaded blobs."
+          ],
+          "bullets": [
+            "Assert four result rows.",
+            "Assert crop x values increase monotonically.",
+            "Assert all output heights match target height.",
+            "Assert validation message disappears after valid upload."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Android marketplace copy confirms the same user promise: turn regular photos into carousel posts and split one photo into a carousel.",
+        "TextFaker can not compete on themes; it can compete on transparent local file generation.",
+        "Discussion sources suggest users also need reliability after Instagram layout changes."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-canva-image-splitter",
+      "competitorName": "Canva Image Splitter",
+      "competitorUrl": "https://www.canva.com/apps/AAGRBT0C7xk/image-splitter",
+      "category": "Design-platform image splitting",
+      "competitorType": "Canva app integration",
+      "shortDescription": "Compare TextFaker with Canva Image Splitter, a Canva app that splits images into grid or carousel formats inside the Canva design environment.",
+      "ourSummary": "TextFaker is a standalone browser-local tool that accepts exported images and returns exact carousel slices with dimensions and downloadable files.",
+      "competitorSummary": "Canva Image Splitter works inside Canva to split images into grid or carousel format and batch-add them to a design, making it convenient for users already designing in Canva.",
+      "conclusion": "Canva is stronger inside a full design workflow; TextFaker can be better for no-login, post-export, privacy-forward, testable splitting.",
+      "ourBestFor": [
+        "Users who already exported a final long design",
+        "People who do not want to sign in or open a design platform",
+        "Local processing with exact crop-box reporting",
+        "Fast validation of Instagram-ready dimensions"
+      ],
+      "competitorBestFor": [
+        "Canva users who want splitting inside their design file",
+        "Teams already collaborating in Canva",
+        "Creators who need design edits and splitting together",
+        "Users who prefer platform templates before export"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow location",
+          "ourValue": "Standalone browser page focused on uploaded source image.",
+          "competitorValue": "Canva app inside the Canva editor ecosystem.",
+          "takeaway": "TextFaker is simpler after a design is already final."
+        },
+        {
+          "aspect": "Account dependency",
+          "ourValue": "Can work without account creation.",
+          "competitorValue": "Canva workflows generally happen inside a signed-in design platform.",
+          "takeaway": "TextFaker can reduce friction for one-off tasks."
+        },
+        {
+          "aspect": "Local processing promise",
+          "ourValue": "Designed around browser-local processing and explicit file handling.",
+          "competitorValue": "Canva app workflow is tied to Canva's platform environment.",
+          "takeaway": "TextFaker can make privacy and no-upload expectations clearer."
+        },
+        {
+          "aspect": "Output files",
+          "ourValue": "Exports ordered PNG, JPEG, or ZIP files.",
+          "competitorValue": "Can batch add split pieces to a Canva design.",
+          "takeaway": "Canva is useful before design export; TextFaker is useful for final posting assets."
+        },
+        {
+          "aspect": "Deterministic metadata",
+          "ourValue": "Reports dimensions, crop boxes, slice count, filenames, and validation messages.",
+          "competitorValue": "Listing emphasizes convenience, not detailed metadata tables.",
+          "takeaway": "TextFaker is better for exact checks and automated tests."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Responsive web controls for quick upload and download.",
+          "competitorValue": "Canva mobile experience may be powerful but heavier.",
+          "takeaway": "TextFaker can feel lighter for a single splitting job."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Competitive Context",
+          "paragraphs": [
+            "Canva is likely where many users create long carousel designs. A standalone splitter can complement that workflow by handling final slicing after export."
+          ],
+          "bullets": [
+            "Include copy that mentions exported long designs without depending on any one platform.",
+            "Do not require templates or design editing to complete the task."
+          ]
+        },
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "A Reddit Canva tutorial describes making one long carousel canvas and then using an external splitter. That pattern supports a TextFaker tool specifically designed for the export-and-split step."
+          ],
+          "bullets": [
+            "Users need to multiply slide width by slide count.",
+            "Users need the split lines to match the design boundaries."
+          ]
+        },
+        {
+          "title": "Feature Recommendations",
+          "paragraphs": [
+            "Offer a calculator mode before upload so users can see recommended source canvas sizes. After upload, compare actual source size against the target and report whether it matches."
+          ],
+          "bullets": [
+            "Show recommended total width for selected slide width and count.",
+            "Flag one-pixel rounding mismatches.",
+            "Offer exact crop-box export as copyable text."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Tests can cover the calculator and the file workflow separately. The calculator can be pure math; the file workflow can assert export dimensions."
+          ],
+          "bullets": [
+            "Assert 5 slides at 1080 x 1350 recommends 5400 x 1350.",
+            "Assert mismatch warnings for a 5399 x 1350 source.",
+            "Assert generated slices remain the requested output size."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Canva's app listing validates the grid/carousel image splitter category for general creators.",
+        "Community tutorials show users designing a long canvas first, then needing a splitter.",
+        "TextFaker can meet users at the final asset stage, not try to replace Canva."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-designhub-instagram-grid-maker",
+      "competitorName": "DesignHub Instagram Grid Maker",
+      "competitorUrl": "https://designhub.co/instagram-grid-maker/",
+      "category": "Online Instagram grid and carousel splitter",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with DesignHub's online splitter for Instagram grids, carousels, puzzle layouts, and ZIP downloads.",
+      "ourSummary": "TextFaker provides a privacy-forward browser-local panorama splitter with exact per-slice data, validation, and ordered downloads.",
+      "competitorSummary": "DesignHub offers a free online Instagram image splitter for grids, carousels, and custom layouts with row/column settings, PNG or JPG output, and individual or ZIP downloads.",
+      "conclusion": "DesignHub is a strong adjacent web competitor; TextFaker can stand out by focusing more tightly on panorama carousel math, local-processing transparency, and automated validation details.",
+      "ourBestFor": [
+        "Users who want exact carousel slice math rather than broader grid options",
+        "Privacy-conscious creators who want local processing emphasized",
+        "Testing and QA workflows that need deterministic result tables",
+        "People checking new Instagram aspect-ratio presets"
+      ],
+      "competitorBestFor": [
+        "Users who want both grid and carousel splitting in one free web tool",
+        "People making Instagram puzzle feeds",
+        "Creators who want row and column grid layouts",
+        "Users who value an existing walkthrough and size recommendations"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Tool breadth",
+          "ourValue": "Dedicated panorama carousel splitter.",
+          "competitorValue": "Grid, carousel, puzzle, and custom layout splitter.",
+          "takeaway": "DesignHub is broader; TextFaker can be more specialized and exact."
+        },
+        {
+          "aspect": "Downloads",
+          "ourValue": "Can support individual downloads and ZIP with stable manifest.",
+          "competitorValue": "Offers individual and ZIP downloads according to its page.",
+          "takeaway": "Both can meet download needs; TextFaker can add more file metadata."
+        },
+        {
+          "aspect": "Mobile claim",
+          "ourValue": "Must be mobile-friendly by design and tested at mobile viewport sizes.",
+          "competitorValue": "Page says it works well on mobile devices in a phone browser.",
+          "takeaway": "Mobile usability is table stakes for this category."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Can expose deterministic warnings for input dimensions, aspect ratio, and slice count.",
+          "competitorValue": "Provides recommendations and settings, but detailed validation is not the main positioning.",
+          "takeaway": "TextFaker can differentiate through testable validation."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing can be a visible product promise.",
+          "competitorValue": "Page is online and free, but local-only processing is not the central claim in the search result snippet.",
+          "takeaway": "TextFaker can make no-upload behavior explicit if implemented that way."
+        },
+        {
+          "aspect": "Instagram presets",
+          "ourValue": "Can include square, 4:5, 3:4, and custom slide presets with exact canvas-size calculator.",
+          "competitorValue": "Lists grid dimensions and carousel instructions.",
+          "takeaway": "TextFaker can go deeper on carousel-specific presets."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Competitor Strength",
+          "paragraphs": [
+            "DesignHub is one of the clearest web competitors because it already covers grids, carousels, output format choice, and ZIP download. It confirms that users expect a web-based splitter, not only mobile apps."
+          ],
+          "bullets": [
+            "Do not underbuild the export flow.",
+            "Include ZIP and per-file download from the start."
+          ]
+        },
+        {
+          "title": "TextFaker Angle",
+          "paragraphs": [
+            "A future TextFaker page can be narrower and more analytical: panorama in, slide series out, with a result manifest that is easy to test and copy."
+          ],
+          "bullets": [
+            "Show an ordered slide table.",
+            "Show crop boxes in source pixels.",
+            "Show output dimensions and MIME type for each file."
+          ]
+        },
+        {
+          "title": "Content Strategy",
+          "paragraphs": [
+            "Comparison content can explain when grid makers are better and when a carousel panorama splitter is faster. The distinction is important because grid tools and carousel tools overlap in search results."
+          ],
+          "bullets": [
+            "Grid tools split for profile layout.",
+            "Carousel panorama tools split for swipe continuity.",
+            "This tool can prioritize one-row carousel output."
+          ]
+        },
+        {
+          "title": "QA Guidance",
+          "paragraphs": [
+            "Automated tests can confirm the exact behaviors users care about: no missing columns, no extra columns, and stable file names."
+          ],
+          "bullets": [
+            "Use a source width divisible by slice count for baseline tests.",
+            "Use non-divisible widths for rounding tests.",
+            "Assert rows and columns do not appear when carousel mode is selected."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "DesignHub's page supplies direct evidence that online Instagram carousel splitting is an established competitor category.",
+        "Its FAQ language mirrors common user questions about turning one picture into carousel slides.",
+        "TextFaker can compete by being more transparent and deterministic, not necessarily broader."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-carouselmaker",
+      "competitorName": "CarouselMaker Image Splitter",
+      "competitorUrl": "https://carouselmaker.co/en/tools/free-instagram-image-splitter",
+      "category": "Online Instagram image splitter",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with CarouselMaker's free image splitter for Instagram grids, carousels, and custom layouts.",
+      "ourSummary": "TextFaker offers no-install, browser-local carousel slicing with explicit dimensions, crop boxes, slice counts, and downloadable assets.",
+      "competitorSummary": "CarouselMaker provides a free online image splitter for Instagram grids, carousels, and custom layouts with a user-friendly upload workflow and no sign-up requirement.",
+      "conclusion": "CarouselMaker validates no-sign-up demand; TextFaker can compete through local-processing clarity, richer validation, and precise panorama presets.",
+      "ourBestFor": [
+        "Users who want exact output reporting after upload",
+        "Creators splitting a single wide panorama into a swipeable series",
+        "People who want local browser processing stated clearly",
+        "Automated QA around dimensions and filenames"
+      ],
+      "competitorBestFor": [
+        "Users looking for a simple free online splitter",
+        "Creators who also need grid or custom layout splitting",
+        "People already using CarouselMaker's broader carousel product",
+        "One-off users who just need a quick web upload flow"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Sign-up friction",
+          "ourValue": "Can require no sign-up.",
+          "competitorValue": "Page states no sign-up is required.",
+          "takeaway": "No-account access is expected among web competitors."
+        },
+        {
+          "aspect": "Focus",
+          "ourValue": "Panorama carousel splitting with Instagram presets.",
+          "competitorValue": "Grids, carousels, and custom layouts.",
+          "takeaway": "TextFaker can be easier for the panorama-specific task."
+        },
+        {
+          "aspect": "Result details",
+          "ourValue": "Can include a deterministic manifest of slides and crop rectangles.",
+          "competitorValue": "Marketing copy emphasizes effortless splitting, not detailed result data.",
+          "takeaway": "TextFaker can expose more precise outputs."
+        },
+        {
+          "aspect": "Local execution",
+          "ourValue": "Designed to run locally in the browser.",
+          "competitorValue": "The page is an online tool; local-only behavior is not the primary search-result claim.",
+          "takeaway": "Local processing can be a key TextFaker differentiator."
+        },
+        {
+          "aspect": "Validation messages",
+          "ourValue": "Can show testable messages for unsupported type, too-small image, and invalid count.",
+          "competitorValue": "No detailed validation model is described in the snippet.",
+          "takeaway": "TextFaker can improve confidence before export."
+        },
+        {
+          "aspect": "Adjacent product ecosystem",
+          "ourValue": "Fits TextFaker's growing local media utility registry.",
+          "competitorValue": "Part of a carousel creation product site.",
+          "takeaway": "CarouselMaker may be stronger for broader social content creation."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Market Position",
+          "paragraphs": [
+            "CarouselMaker shows that free online splitters are already competing for this search intent. The TextFaker opportunity is not novelty; it is a better utility implementation and clearer privacy promise."
+          ],
+          "bullets": [
+            "Use practical SEO language around carousel splitter and image splitter.",
+            "Avoid vague creative claims that cannot be tested."
+          ]
+        },
+        {
+          "title": "User Workflow",
+          "paragraphs": [
+            "Most users likely arrive with an exported JPG or PNG from a camera, phone, Canva, Photoshop, or another editor. The tool can not require them to recreate the design."
+          ],
+          "bullets": [
+            "Accept drag and drop and file picker.",
+            "Show source filename and dimensions immediately.",
+            "Let users change slice count without re-uploading."
+          ]
+        },
+        {
+          "title": "Deterministic Core",
+          "paragraphs": [
+            "The splitter can make a single, explainable crop plan before rendering output files. Users can be able to see whether the plan crops, scales, or pads the image."
+          ],
+          "bullets": [
+            "Expose plan summary.",
+            "Expose slide-by-slide rows.",
+            "Allow copying the plan as JSON-like text if useful."
+          ]
+        },
+        {
+          "title": "Verification",
+          "paragraphs": [
+            "The verification path can inspect exported blob dimensions by loading each result into an image object. This catches encoder or canvas mistakes that pure math tests might miss."
+          ],
+          "bullets": [
+            "Assert actual blob dimensions equal planned output dimensions.",
+            "Assert blob MIME type matches selected format.",
+            "Assert file size is greater than zero."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "CarouselMaker is a direct web competitor with no-sign-up positioning.",
+        "A TextFaker tool can meet that baseline and exceed it with more transparent deterministic outputs.",
+        "Community sources indicate users want correctness, not just convenience."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-renderfire-instagram-carousel-splitter",
+      "competitorName": "Renderfire Instagram Carousel Splitter",
+      "competitorUrl": "https://renderfire.com/free-tools/image/instagram/instagram-carousel-splitter",
+      "category": "Online Instagram carousel splitter",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with Renderfire's free tool for splitting panoramic and wide images into Instagram carousel slides.",
+      "ourSummary": "TextFaker splits panoramic images locally in the browser, provide exact crop math, and export ordered files or ZIPs with validation messages.",
+      "competitorSummary": "Renderfire offers a free online Instagram carousel splitter for panoramic and wide images, with custom slide counts and aspect ratios.",
+      "conclusion": "Renderfire is a close direct web competitor; TextFaker can differentiate with a stronger local-processing promise and deeper machine-readable output details.",
+      "ourBestFor": [
+        "Users who need clear crop boxes and output dimensions",
+        "Privacy-sensitive local processing",
+        "Regression-tested splitting behavior",
+        "Creators who want a concise utility without extra publishing features"
+      ],
+      "competitorBestFor": [
+        "Users seeking a dedicated free online carousel splitter",
+        "Creators who need custom slide counts and aspect ratios",
+        "People already using Renderfire's free tool set",
+        "Quick web-based panorama splitting"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Directness",
+          "ourValue": "Dedicated Instagram carousel panorama splitter.",
+          "competitorValue": "Dedicated Instagram carousel splitter for panoramic and wide images.",
+          "takeaway": "This is one of the closest competitors."
+        },
+        {
+          "aspect": "Custom controls",
+          "ourValue": "Can support custom counts and aspect ratios with explicit validation.",
+          "competitorValue": "Page advertises custom slide counts and aspect ratios.",
+          "takeaway": "TextFaker must match custom controls to be competitive."
+        },
+        {
+          "aspect": "Privacy promise",
+          "ourValue": "Can process locally in the browser and say so near upload.",
+          "competitorValue": "Search result does not foreground local-only processing.",
+          "takeaway": "Local privacy is a differentiator if implemented and verified."
+        },
+        {
+          "aspect": "Output evidence",
+          "ourValue": "Shows result table and stable file metadata.",
+          "competitorValue": "Page emphasizes splitting into sized slides.",
+          "takeaway": "TextFaker can provide more reassurance for exactness."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Built with deterministic outputs for automated tests.",
+          "competitorValue": "External tool behavior is not designed for TextFaker tests.",
+          "takeaway": "TextFaker can keep implementation auditable."
+        },
+        {
+          "aspect": "Format support",
+          "ourValue": "Can document supported browser-decodable inputs and selected export formats.",
+          "competitorValue": "Search result mentions JPG, PNG, WebP, HEIC and max size.",
+          "takeaway": "Renderfire may have broader stated input support; TextFaker can be explicit and honest."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Close Competitor",
+          "paragraphs": [
+            "Renderfire uses nearly the same product wording: panoramic and wide images split into Instagram carousel slides. This confirms both the search phrase and the expected user outcome."
+          ],
+          "bullets": [
+            "The TextFaker page title and description can clearly include panorama and carousel splitting.",
+            "Feature parity requires custom count and aspect-ratio controls."
+          ]
+        },
+        {
+          "title": "Differentiation Plan",
+          "paragraphs": [
+            "Because the feature set overlaps, differentiation can come from trust: local processing, transparent crop calculations, stable filenames, and validation that catches bad inputs before export."
+          ],
+          "bullets": [
+            "Show the exact target slide size.",
+            "Show source crop region.",
+            "Show all output files before download."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a deterministic crop planner that accepts source width, source height, target aspect ratio, slice count, and fit mode. Rendering can follow the plan exactly."
+          ],
+          "bullets": [
+            "Avoid recalculating crop boxes separately in the UI and renderer.",
+            "Keep rounding in one shared helper.",
+            "Add tests for non-divisible widths."
+          ]
+        },
+        {
+          "title": "User Education",
+          "paragraphs": [
+            "The page can explain that a seamless carousel depends on uploading the exported slices in order and using the same crop/aspect setting for the carousel."
+          ],
+          "bullets": [
+            "Provide ordered filenames.",
+            "Include a short upload-order note in the result area.",
+            "Do not imply TextFaker can control Instagram's final compression."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Renderfire is direct evidence of current tool demand and competitor maturity.",
+        "The TextFaker implementation can match custom slide count and aspect ratio while being more inspectable.",
+        "Official Instagram and Meta docs can be used for platform constraint language."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-futc-instagram-panorama-slicer",
+      "competitorName": "FUTC Instagram Panorama Slicer",
+      "competitorUrl": "https://pano.futc.de/",
+      "category": "Browser-local Instagram panorama slicer",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with FUTC's Instagram Panorama Slicer, a browser-local tool for 3:4 Instagram carousel posts.",
+      "ourSummary": "TextFaker provides local browser processing with multiple Instagram presets, deterministic result tables, and downloadable ordered files.",
+      "competitorSummary": "FUTC's slicer targets panorama images for Instagram-friendly 3:4 carousel posts and states that photos never leave the user's computer.",
+      "conclusion": "FUTC has a strong local-processing message; TextFaker can match that privacy clarity while adding broader presets, export metadata, and validation depth.",
+      "ourBestFor": [
+        "Users who want square, 4:5, 3:4, and custom carousel targets",
+        "People who need exact per-slice crop boxes and dimensions",
+        "Creators who want ZIP export and ordered filenames",
+        "Automated test coverage of output math"
+      ],
+      "competitorBestFor": [
+        "Users specifically wanting 3:4 carousel slices",
+        "People who value a simple local browser slicer",
+        "Quick panorama-only processing with minimal controls",
+        "Users who want explicit no-upload reassurance"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Local processing",
+          "ourValue": "Can process images entirely in the browser.",
+          "competitorValue": "Page says photos never leave the user's computer.",
+          "takeaway": "TextFaker must match this privacy standard."
+        },
+        {
+          "aspect": "Preset range",
+          "ourValue": "Can support 1:1, 4:5, 3:4, and custom output ratios.",
+          "competitorValue": "Search result emphasizes 3:4 aspect ratio.",
+          "takeaway": "TextFaker can be broader while still staying focused."
+        },
+        {
+          "aspect": "Input validation",
+          "ourValue": "Can show structured messages for non-wide images, unsupported files, and insufficient resolution.",
+          "competitorValue": "Page displays a message requiring a horizontal aspect ratio when needed.",
+          "takeaway": "FUTC already validates orientation; TextFaker can expand validation categories."
+        },
+        {
+          "aspect": "Output details",
+          "ourValue": "Result rows can list crop coordinates, dimensions, filenames, and MIME type.",
+          "competitorValue": "Page appears preview-oriented from the search result.",
+          "takeaway": "TextFaker can add more numeric transparency."
+        },
+        {
+          "aspect": "Download packaging",
+          "ourValue": "Can offer individual files and ZIP download.",
+          "competitorValue": "Search result does not specify ZIP behavior.",
+          "takeaway": "ZIP export can be included for multi-slide workflows."
+        },
+        {
+          "aspect": "Testing fit",
+          "ourValue": "Built to expose deterministic outputs for automated tests.",
+          "competitorValue": "External page is not part of TextFaker's test harness.",
+          "takeaway": "TextFaker can implement verifiability as a product feature."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Privacy Baseline",
+          "paragraphs": [
+            "FUTC directly states local processing, which is important for personal photos and client work. TextFaker can not bury this; the promise can appear near the upload control and be true in implementation."
+          ],
+          "bullets": [
+            "No server upload for the image file.",
+            "Use browser APIs for decoding and encoding.",
+            "Avoid remote processing dependencies."
+          ]
+        },
+        {
+          "title": "Preset Strategy",
+          "paragraphs": [
+            "A 3:4 preset is increasingly relevant, but 4:5 and square remain common carousel choices. The tool can let the user select the intended display style instead of forcing one ratio."
+          ],
+          "bullets": [
+            "Square for classic carousel posts.",
+            "4:5 for taller feed presence.",
+            "3:4 for phone-camera-style images where supported.",
+            "Custom for advanced users."
+          ]
+        },
+        {
+          "title": "Validation Model",
+          "paragraphs": [
+            "Validation can be deterministic and copy-ready. Examples include source too narrow, source too small for requested export, invalid slice count, and unsupported image type."
+          ],
+          "bullets": [
+            "Each validation can have a stable id for tests.",
+            "User-facing messages can explain the next action.",
+            "Warnings can not block export unless output cannot be generated."
+          ]
+        },
+        {
+          "title": "QA Tests",
+          "paragraphs": [
+            "Because local processing is a core claim, tests can verify that export works with network disabled after the app loads where feasible."
+          ],
+          "bullets": [
+            "Load the page, disable network, upload a generated PNG, and export slices.",
+            "Assert result table values remain stable.",
+            "Assert no upload request is made during processing."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "FUTC is an important benchmark because it already claims local processing.",
+        "TextFaker can match the no-upload posture and expand the deterministic output model.",
+        "The competitor's horizontal-image validation supports adding clear orientation checks."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-splitimage-im",
+      "competitorName": "SplitImage.im Instagram Carousel Splitter",
+      "competitorUrl": "https://splitimage.im/instagram-carousel-splitter/",
+      "category": "Browser-local Instagram carousel splitter",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with SplitImage.im, a browser-local 4:5 Instagram carousel splitter with crop, split, and ZIP download.",
+      "ourSummary": "TextFaker is a browser-local panorama splitter with exact crop planning, multiple Instagram presets, ordered exports, and validation messages.",
+      "competitorSummary": "SplitImage.im turns one wide design into seamless 4:5 swipeable Instagram carousel slides, with crop, split, and ZIP download entirely in the browser.",
+      "conclusion": "SplitImage.im is a strong direct competitor for 4:5 browser-local splitting; TextFaker can compete by adding more presets, richer crop metadata, and TextFaker's shared testable tool conventions.",
+      "ourBestFor": [
+        "Users comparing 4:5 with square or 3:4 outputs",
+        "Creators who need crop-box and file metadata tables",
+        "People who want a TextFaker-style local utility alongside other image tools",
+        "QA workflows requiring deterministic validation"
+      ],
+      "competitorBestFor": [
+        "Users specifically making 4:5 swipeable Instagram carousels",
+        "People who want a browser-local ZIP workflow",
+        "Creators with one wide design ready to split",
+        "Users who prefer a narrowly focused existing web splitter"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Local processing",
+          "ourValue": "Can process locally in the browser.",
+          "competitorValue": "Page states crop, split, and ZIP happen entirely in the browser.",
+          "takeaway": "This privacy claim is direct parity requirement."
+        },
+        {
+          "aspect": "Aspect ratio",
+          "ourValue": "Can support 4:5 plus square, 3:4, and custom ratios.",
+          "competitorValue": "Page focuses on seamless 4:5 swipeable slides.",
+          "takeaway": "TextFaker can serve more Instagram carousel variants."
+        },
+        {
+          "aspect": "ZIP support",
+          "ourValue": "Can include ZIP plus individual file downloads.",
+          "competitorValue": "Page advertises ZIP download.",
+          "takeaway": "ZIP is expected for direct web competitors."
+        },
+        {
+          "aspect": "Metadata",
+          "ourValue": "Shows source dimensions, output dimensions, crop boxes, filenames, and MIME type.",
+          "competitorValue": "Search result emphasizes crop, split, and download rather than metadata reporting.",
+          "takeaway": "TextFaker can make verification more visible."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Stable warnings for invalid files, bad counts, and low resolution.",
+          "competitorValue": "The page likely validates through the upload workflow, but detailed testable messages are not in the snippet.",
+          "takeaway": "TextFaker can make validation a core output."
+        },
+        {
+          "aspect": "Tool ecosystem",
+          "ourValue": "Part of TextFaker's local image and social-size tools.",
+          "competitorValue": "Part of a site dedicated to image splitting.",
+          "takeaway": "TextFaker can cross-link to Instagram size checking and image conversion tools."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Direct Benchmark",
+          "paragraphs": [
+            "SplitImage.im is one of the strongest direct references because it combines 4:5 carousel splitting, local processing, and ZIP export. TextFaker can not ship without those baseline capabilities."
+          ],
+          "bullets": [
+            "Local browser processing.",
+            "4:5 swipeable slides.",
+            "ZIP download.",
+            "Wide-image upload workflow."
+          ]
+        },
+        {
+          "title": "Feature Expansion",
+          "paragraphs": [
+            "The main feature expansion can be controlled, not bloated. Add aspect-ratio presets and exact reporting before adding creative templates."
+          ],
+          "bullets": [
+            "Square and 4:5 presets are essential.",
+            "3:4 preset is useful for newer Instagram photo support.",
+            "Custom ratio can be advanced and validated."
+          ]
+        },
+        {
+          "title": "Deterministic Output",
+          "paragraphs": [
+            "The result table can be the center of the tool after export planning. It can support both user trust and automated tests."
+          ],
+          "bullets": [
+            "Slide number.",
+            "Crop x and y.",
+            "Crop width and height.",
+            "Output width and height.",
+            "Filename."
+          ]
+        },
+        {
+          "title": "Test Cases",
+          "paragraphs": [
+            "Test both the ideal case and awkward source dimensions. The awkward case can prove that rounding rules produce contiguous, complete slices."
+          ],
+          "bullets": [
+            "Ideal: 4320 x 1350 into four 1080 x 1350 slides.",
+            "Awkward: 4319 x 1350 into four slides with documented rounding.",
+            "Low resolution: warning but optional export if possible."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "SplitImage.im proves that browser-local 4:5 ZIP-based carousel splitting is a real competitor pattern.",
+        "TextFaker can compete on broader presets and stronger output transparency.",
+        "Do not omit ZIP export; it is a common expectation for multi-image tools."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-pinetools-split-image",
+      "competitorName": "PineTools Split Image",
+      "competitorUrl": "https://pinetools.com/split-image",
+      "category": "General image splitter",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with PineTools Split Image, a general-purpose web tool for splitting images horizontally, vertically, or both by size or quantity.",
+      "ourSummary": "TextFaker specializes in Instagram carousel panorama slicing with social presets, local-first positioning, and exact download outputs.",
+      "competitorSummary": "PineTools provides a broad online image splitter where users can choose horizontal, vertical, or both-direction splitting and control generated image quantity or sizes.",
+      "conclusion": "PineTools is useful for generic image splitting; TextFaker can be better for Instagram-specific carousel dimensions, posting order, and platform validation.",
+      "ourBestFor": [
+        "Instagram panorama and swipeable carousel posts",
+        "Users who need ordered slide filenames for upload",
+        "Creators who want Instagram aspect-ratio presets",
+        "People who need validation against social-media output sizes"
+      ],
+      "competitorBestFor": [
+        "Generic image splitting not tied to Instagram",
+        "Users who need horizontal and vertical grid chops",
+        "Simple quantity- or size-based splitting",
+        "Non-social image slicing tasks"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Specificity",
+          "ourValue": "Instagram carousel panorama presets and validation.",
+          "competitorValue": "General horizontal, vertical, or both-direction image splitting.",
+          "takeaway": "TextFaker is better for social carousel workflows."
+        },
+        {
+          "aspect": "Output order",
+          "ourValue": "Names files in left-to-right carousel upload order.",
+          "competitorValue": "General split output may not focus on Instagram posting order.",
+          "takeaway": "Ordered naming reduces posting mistakes."
+        },
+        {
+          "aspect": "Aspect presets",
+          "ourValue": "Built-in 1:1, 4:5, 3:4, and custom carousel ratios.",
+          "competitorValue": "Controls split direction and quantity or size, not Instagram-specific presets.",
+          "takeaway": "TextFaker reduces manual ratio math."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warns about too-small images, non-wide inputs, and unsupported carousel choices.",
+          "competitorValue": "General splitter validation is not Instagram-aware.",
+          "takeaway": "TextFaker gives more relevant feedback."
+        },
+        {
+          "aspect": "Local privacy",
+          "ourValue": "Can process files in the browser if implemented as specified.",
+          "competitorValue": "PineTools is an online web tool; local-only behavior is not the central claim in the snippet.",
+          "takeaway": "TextFaker can make privacy clearer."
+        },
+        {
+          "aspect": "Adjacent uses",
+          "ourValue": "Narrow social creator output.",
+          "competitorValue": "Broad image chopping for many use cases.",
+          "takeaway": "PineTools remains better when the target is not Instagram."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Compare",
+          "paragraphs": [
+            "General image splitters appear in user advice threads for Instagram carousel problems. They can solve the raw splitting task but often require users to know the exact aspect-ratio math themselves."
+          ],
+          "bullets": [
+            "TextFaker can remove manual calculations.",
+            "Comparison copy can explain generic splitter limitations neutrally."
+          ]
+        },
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "A general splitter may cut an image into equal pieces, but Instagram users still need each piece to fit the carousel display format and upload order."
+          ],
+          "bullets": [
+            "The tool can show the final slide ratio.",
+            "The tool can expose upload order in filenames.",
+            "The tool can warn when source art was built at the wrong total width."
+          ]
+        },
+        {
+          "title": "Implementation",
+          "paragraphs": [
+            "Use generic splitting math internally but wrap it in Instagram-specific presets and result labels. The core can be simple enough to test independently."
+          ],
+          "bullets": [
+            "Vertical-only slicing for panorama mode.",
+            "Optional crop to target slide aspect.",
+            "No multi-row grid unless added as a separate mode later."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Tests can prove that TextFaker does more than a generic splitter by validating Instagram target dimensions and ordered filenames."
+          ],
+          "bullets": [
+            "Assert preset labels appear in the result summary.",
+            "Assert filenames include slide numbers with leading zeros.",
+            "Assert invalid ratio inputs generate stable errors."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PineTools is an adjacent competitor because public users are often told to search for generic image splitters.",
+        "TextFaker can convert the generic split task into an Instagram-aware workflow.",
+        "The comparison can avoid implying PineTools is only for Instagram; it is broader."
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-vs-postcron-imagesplitter",
+      "competitorName": "Postcron ImageSplitter",
+      "competitorUrl": "https://postcron.com/image-splitter/en/",
+      "category": "Online image splitter and Instagram grid tool",
+      "competitorType": "Web app",
+      "shortDescription": "Compare TextFaker with Postcron ImageSplitter, an online tool for slicing images and creating Instagram grid-style collages.",
+      "ourSummary": "TextFaker does focus on one-row carousel panorama output with local browser processing, exact crop planning, and ordered downloads.",
+      "competitorSummary": "Postcron ImageSplitter lets users upload images and slice them, with positioning around Instagram grid collage creation and multiple input formats.",
+      "conclusion": "Postcron is a broader image/grid splitter; TextFaker can be stronger for swipeable panorama carousels, local processing, and deterministic output reporting.",
+      "ourBestFor": [
+        "Swipeable panorama carousel posts",
+        "Users who need per-slide dimensions and crop boxes",
+        "Local no-upload processing in a browser",
+        "Social media managers preparing ordered files"
+      ],
+      "competitorBestFor": [
+        "Instagram grid collage workflows",
+        "Generic uploaded image slicing",
+        "Users who already know their desired grid layout",
+        "People using Postcron's social media ecosystem"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Instagram use case",
+          "ourValue": "Carousel panorama posts that swipe left to right.",
+          "competitorValue": "Instagram grid collage and general slicing workflow.",
+          "takeaway": "TextFaker targets carousel continuity rather than profile-grid mosaics."
+        },
+        {
+          "aspect": "Processing model",
+          "ourValue": "Can be local in the browser.",
+          "competitorValue": "Online upload-oriented web tool.",
+          "takeaway": "TextFaker can better address private photos and client assets."
+        },
+        {
+          "aspect": "Result detail",
+          "ourValue": "Shows source dimensions, target ratio, crop boxes, slide dimensions, and filenames.",
+          "competitorValue": "Focuses on slice creation and upload wizard flow.",
+          "takeaway": "TextFaker is more transparent for QA."
+        },
+        {
+          "aspect": "File formats",
+          "ourValue": "Can support browser-decodable images and chosen export formats with MIME verification.",
+          "competitorValue": "Page lists several upload formats and a maximum file size.",
+          "takeaway": "TextFaker can document format support clearly."
+        },
+        {
+          "aspect": "Carousel order",
+          "ourValue": "Explicit left-to-right slide numbering for Instagram upload.",
+          "competitorValue": "Grid workflows may emphasize tile arrangement instead.",
+          "takeaway": "TextFaker reduces carousel posting mistakes."
+        },
+        {
+          "aspect": "Automated validation",
+          "ourValue": "Built around testable warnings and output properties.",
+          "competitorValue": "External tool does not expose TextFaker's deterministic result model.",
+          "takeaway": "TextFaker fits the requested implementation standard better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Adjacent Demand",
+          "paragraphs": [
+            "Postcron's splitter confirms that Instagram-related image slicing has existed as a web workflow for years. However, grid collage and swipeable carousel workflows have different success criteria."
+          ],
+          "bullets": [
+            "Grid success depends on profile arrangement.",
+            "Carousel success depends on seamless horizontal continuity and ordered upload."
+          ]
+        },
+        {
+          "title": "Product Boundary",
+          "paragraphs": [
+            "The future TextFaker tool can avoid absorbing a full grid maker unless the registry later adds a separate grid tool. For this tool, one-row carousel output is the key promise."
+          ],
+          "bullets": [
+            "Keep controls focused on carousel slices.",
+            "Cross-link to size checker tools for platform specs.",
+            "Do not require social account connection."
+          ]
+        },
+        {
+          "title": "Implementation Path",
+          "paragraphs": [
+            "A source image can be loaded once, then the crop plan can be recomputed instantly when the user changes count or aspect ratio. Export can use the current plan."
+          ],
+          "bullets": [
+            "Debounce preview rendering on mobile.",
+            "Keep the numeric result table synchronized with the plan.",
+            "Use stable generated filenames."
+          ]
+        },
+        {
+          "title": "Validation Tests",
+          "paragraphs": [
+            "Validation can be visible before export and reflected in disabled/enabled download states."
+          ],
+          "bullets": [
+            "Unsupported file shows a stable error.",
+            "Non-wide image shows an orientation warning for panorama mode.",
+            "Too many slices shows a count warning.",
+            "Successful export shows a stable success summary."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Postcron is adjacent because it is known for image splitting and Instagram grid collage workflows.",
+        "TextFaker can explain the difference between grid tiles and carousel slides.",
+        "The implementation can make upload order explicit, which generic splitters may not prioritize."
+      ]
+    }
+  ],
+  "description": "Instagram Carousel Panorama Splitter splits one wide image into swipe-ready carousel slides locally, with exact crop boxes, dimensions, ZIP download, and copyable output labels.",
+  "helperSections": [
+    {
+      "title": "Carousel Presets",
+      "paragraphs": [
+        "The tool can focus on feed carousel workflows where each exported slide has the same width, height, and aspect ratio. Useful presets include square, portrait, landscape, and a custom ratio mode for creators who already know the canvas size they need."
+      ],
+      "bullets": [
+        "Square slide: 1080 x 1080 for 1:1 carousel posts.",
+        "Portrait slide: 1080 x 1350 for 4:5 feed posts.",
+        "Landscape slide: 1080 x 566 for 1.91:1-style wide feed posts.",
+        "Custom mode: user-entered slide width, slide height, and slide count."
+      ]
+    },
+    {
+      "title": "Exact Slice Outputs",
+      "paragraphs": [
+        "For every generated panel, show the deterministic crop rectangle used against the source image. This makes the tool useful for both casual creators and teams checking whether text or product details cross a slice boundary."
+      ],
+      "bullets": [
+        "Report source width and height after image decoding.",
+        "Report slide count, output width, output height, and final export MIME type.",
+        "For each slide, report x, y, width, height, output filename, and sequence number.",
+        "Warn when the source aspect ratio requires padding, center-cropping, or scaling to match the selected carousel format."
+      ]
+    },
+    {
+      "title": "Mobile Workflow",
+      "paragraphs": [
+        "The primary path can work on a phone: choose an image, select the number of slides, review numbered panels, and download either individual files or a ZIP. Controls can avoid tiny drag handles as the only way to set a crop."
+      ],
+      "bullets": [
+        "Use large stepper controls for slide count, with a supported range such as 2 to 20.",
+        "Offer fit modes such as cover, contain with background color, and exact-width split when the source already matches the panorama canvas.",
+        "Keep the preview scrollable and numbered so users can upload panels to Instagram in order.",
+        "Include a copyable filename list to reduce posting-order mistakes."
+      ]
+    },
+    {
+      "title": "Validation Messages",
+      "paragraphs": [
+        "Validation can be factual and testable rather than aesthetic. The page can explain what will happen before export and block only cases the browser cannot process."
+      ],
+      "bullets": [
+        "Show a clear error for unsupported or undecodable image files.",
+        "Show when the chosen slide count would create panels below a minimum useful pixel width.",
+        "Show whether all exported panels have identical dimensions.",
+        "Show whether total generated panels match the selected slide count."
+      ]
+    }
+  ],
+  "helperTitle": "Split a Panorama Into Carousel Slides",
+  "intro": [
+    "Instagram Carousel Panorama Splitter turns one wide photo or finished design into swipe-ready carousel slides for Instagram.",
+    "Upload an image, choose the slide count and post ratio, then get numbered files, crop boxes, dimensions, and a ZIP without sending the image to a server."
+  ],
+  "keywords": [
+    "instagram carousel panorama splitter",
+    "split panorama for instagram carousel",
+    "seamless instagram carousel maker",
+    "instagram image splitter",
+    "instagram carousel crop tool",
+    "split photo into carousel slides",
+    "panorama carousel Instagram",
+    "1080 x 1350 carousel splitter"
+  ],
+  "name": "Instagram Carousel Panorama Splitter",
+  "openSourceAlternatives": [
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-panorasplit",
+      "primaryKeyword": "Open Source Alternatives to PanoraSplit",
+      "proprietaryName": "PanoraSplit",
+      "proprietaryUrl": "https://apps.apple.com/us/app/panorasplit-for-instagram/id1463280209",
+      "category": "Instagram carousel panorama splitter",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "Browser-local splitter for turning one wide image into exact Instagram carousel slices with deterministic crop boxes and downloads.",
+      "ourSummary": "TextFaker can focus on transparent, local processing: the image stays in the browser, the selected slide count produces exact source crop rectangles, and every exported slide reports width, height, MIME type, filename, and order.",
+      "proprietarySummary": "PanoraSplit is a dedicated mobile app for splitting photos into 2 to 9 carousel-ready parts and posting them through Instagram's multi-select workflow.",
+      "bestForOurTool": "Users who want a no-install browser workflow, testable output metadata, desktop and mobile support, and direct ZIP or individual slide downloads.",
+      "bestForProprietaryTool": "Users who prefer a native phone app and a simple guided mobile flow for quick panorama splitting.",
+      "researchNotes": [
+        "The official listing says PanoraSplit splits photos into 2 to 9 photos and keeps high-resolution quality.",
+        "A Reddit shortcuts user built a slicer because existing apps did not fit their square-output needs, showing demand for configurable slice counts.",
+        "Deterministic implementation can expose selected slice count, output ratio, crop boxes, slide dimensions, and ordered filenames."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing location",
+          "ourValue": "Local browser canvas processing with no upload required",
+          "proprietaryValue": "Native mobile app workflow"
+        },
+        {
+          "label": "Output proof",
+          "ourValue": "Shows exact crop boxes, dimensions, MIME type, file size, and order",
+          "proprietaryValue": "App listing emphasizes visual preview and easy posting"
+        },
+        {
+          "label": "Install requirement",
+          "ourValue": "Works in a mobile or desktop browser",
+          "proprietaryValue": "Requires app installation"
+        },
+        {
+          "label": "Automation fit",
+          "ourValue": "Validation messages can be asserted in tests",
+          "proprietaryValue": "Primarily user-driven mobile UI"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Carousel splitting",
+          "ourValue": "Choose 2 to 20 slides, then calculate equal-width or ratio-constrained slices deterministically.",
+          "competitorValue": "Splits into a smaller app-defined range described as 2 to 9 on the App Store.",
+          "takeaway": "TextFaker can cover current carousel limits while keeping the math visible."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Decode and crop in the browser without server upload.",
+          "competitorValue": "Runs as an installed mobile app; storage and sharing behavior depends on the app platform.",
+          "takeaway": "A local web tool is easier to explain for privacy-sensitive images."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Every result can be checked by dimensions, crop coordinates, output count, and filenames.",
+          "competitorValue": "Quality is mostly assessed by preview and Instagram posting flow.",
+          "takeaway": "TextFaker can make machine-checkable output part of the UI."
+        },
+        {
+          "aspect": "Device reach",
+          "ourValue": "Responsive web interface for desktop preparation and phone use.",
+          "competitorValue": "Phone-first app store distribution.",
+          "takeaway": "The browser version helps creators who design on desktop and post from mobile."
+        },
+        {
+          "aspect": "Implementation scope",
+          "ourValue": "Use Canvas or OffscreenCanvas, JSZip, EXIF orientation handling, and deterministic crop calculations.",
+          "competitorValue": "Dedicated app handles the full guided experience internally.",
+          "takeaway": "The browser-based alternative can stay narrow and auditable."
+        },
+        {
+          "aspect": "No human visual judgment path",
+          "ourValue": "Automated tests can upload a fixture and assert N output blobs with expected width, height, and crop boxes.",
+          "competitorValue": "User confirms the result by looking at the app preview.",
+          "takeaway": "TextFaker's QA can rely on exact metadata instead of visual taste."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "PanoraSplit is one of the clearest direct competitors because it promises the exact job: make a swipeable panorama by splitting one photo into multiple carousel images. Public discussions show users want control over slice counts and easy posting order, not a full design suite."
+          ],
+          "bullets": [
+            "Position TextFaker around transparent slice math and local browser output.",
+            "Support common Instagram ratios such as square, 4:5 portrait, and 3:4 where supported.",
+            "Show a numbered slide list so upload order is unambiguous."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The browser tool can normalize EXIF orientation, optionally fit the source to a selected carousel ratio, and compute left-to-right crop rectangles. Output can be stable for a fixed image, slide count, ratio, and format."
+          ],
+          "bullets": [
+            "Return validation when the source is too small for 1080px-wide output.",
+            "Expose crop boxes as x, y, width, and height for every slide.",
+            "Export files such as slide-01.png through slide-N.png plus a ZIP."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Community questions ask how to split a single image into two or more swipeable Instagram carousel slides, and another user specifically asks for a substitute for SCRL because paid carousel apps feel expensive."
+          ],
+          "bullets": [
+            "Source demand comes from Reddit creator, Instagram, and photography communities.",
+            "The user problem is practical: make one wide image swipe naturally without manual crop mistakes."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "The page can not claim TextFaker itself is open source unless that is separately proven. The safer claim is that the workflow can be browser-based and open-source-powered using standard web APIs and well-known client-side libraries."
+          ],
+          "bullets": [
+            "Use open standards: Canvas, Blob, File, and ZIP downloads.",
+            "Avoid requiring Instagram account login or cloud storage."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-panocut",
+      "primaryKeyword": "Open Source Alternatives to PanoCut",
+      "proprietaryName": "PanoCut",
+      "proprietaryUrl": "https://apps.apple.com/us/app/panocut-carousel-grid-maker/id1524841057",
+      "category": "Instagram carousel and grid maker",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "Local browser carousel splitter that produces exact slices, crop reports, and downloadable slide files without installing a phone app.",
+      "ourSummary": "TextFaker can serve creators who already have a finished panorama or wide design and only need deterministic slicing, resizing, and validation.",
+      "proprietarySummary": "PanoCut is a mobile carousel and grid maker that promotes panorama splitting, no-crop layouts, alignment, and grid posts for Instagram.",
+      "bestForOurTool": "Creators who want a narrow utility that outputs exact carousel assets and metadata from any browser-readable image.",
+      "bestForProprietaryTool": "Creators who want a mobile app with broader grid, no-crop, and layout features.",
+      "researchNotes": [
+        "The official App Store listing describes PanoCut as a panorama splitter for Instagram and a carousel/grid maker.",
+        "A Reddit photography thread names apps such as panorama splitters as common answers when users ask how to split photos for Instagram.",
+        "TextFaker can differentiate by returning deterministic crop geometry and validation results."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Primary workflow",
+          "ourValue": "Upload, choose slide count and ratio, split, download",
+          "proprietaryValue": "Mobile carousel, grid, and no-crop creator"
+        },
+        {
+          "label": "Output data",
+          "ourValue": "Exact dimensions and crop boxes for each slide",
+          "proprietaryValue": "Visual layout and app export flow"
+        },
+        {
+          "label": "Platform",
+          "ourValue": "Browser on desktop and mobile",
+          "proprietaryValue": "iOS app"
+        },
+        {
+          "label": "Use case fit",
+          "ourValue": "Finished panoramas and precise resizing",
+          "proprietaryValue": "Creator layouts, grids, and social design"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Precision",
+          "ourValue": "Computes fixed crop boxes from source dimensions and selected presets.",
+          "competitorValue": "Guides users through aligning and splitting in the app.",
+          "takeaway": "TextFaker can appeal to users who want predictable, repeatable outputs."
+        },
+        {
+          "aspect": "Feature breadth",
+          "ourValue": "Focused on panorama-to-carousel splitting.",
+          "competitorValue": "Includes grid and no-crop creator features.",
+          "takeaway": "The alternative can be intentionally simpler."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Responsive browser UI with large upload and download controls.",
+          "competitorValue": "Native mobile UI.",
+          "takeaway": "TextFaker needs excellent mobile ergonomics to compete."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warns when source width cannot support requested slide dimensions.",
+          "competitorValue": "Primarily framed as a creative app.",
+          "takeaway": "Validation can be a clear TextFaker advantage."
+        },
+        {
+          "aspect": "Download format",
+          "ourValue": "Individual numbered files and ZIP download generated locally.",
+          "competitorValue": "Exports through mobile app sharing or save flow.",
+          "takeaway": "ZIP and predictable filenames are better for desktop workflows."
+        },
+        {
+          "aspect": "Automated checks",
+          "ourValue": "Fixture-based tests can assert slice count and exact slide dimensions.",
+          "competitorValue": "Manual app QA depends on visual review.",
+          "takeaway": "TextFaker can ship with robust deterministic tests."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "PanoCut sits close to the requested tool because it combines panorama splitting with carousel and grid creation. A browser alternative can not try to clone every layout feature; the sharper opportunity is exact, local slicing for finished images."
+          ],
+          "bullets": [
+            "Keep presets visible and predictable.",
+            "Use numbered previews but make metadata the source of truth.",
+            "Include a copyable summary for upload order and dimensions."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For a selected target ratio, calculate the total target canvas as slideWidth multiplied by slideCount and slideHeight. Fit or crop the source into that total canvas, then slice it into equal slide canvases."
+          ],
+          "bullets": [
+            "Expose fit mode: cover, contain with matte, or crop-only.",
+            "Show source-to-output scale factor.",
+            "Warn when upscaling exceeds a configured threshold."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public Reddit discussions show users ask for easy ways to split images into carousel posts and mention specific app alternatives. That confirms the need is not limited to developers or marketers."
+          ],
+          "bullets": [
+            "The practical pain is avoiding manual crop alignment errors.",
+            "The requested output is concrete: separate images that line up when swiped."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "TextFaker can describe this as an open-source-powered browser workflow because it can rely on web platform APIs and client-side libraries for ZIP creation and image decoding."
+          ],
+          "bullets": [
+            "Do not require social login.",
+            "Do not upload private photos.",
+            "Make every transformation reproducible."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-scrl",
+      "primaryKeyword": "Open Source Alternatives to SCRL",
+      "proprietaryName": "SCRL",
+      "proprietaryUrl": "https://scrl.com/",
+      "category": "Social carousel design platform",
+      "proprietaryType": "Creator design platform and mobile app",
+      "shortDescription": "A focused browser-based alternative for splitting finished panoramic carousel artwork into verified Instagram-ready slides.",
+      "ourSummary": "TextFaker can compete with SCRL only on the utility layer: local splitting, deterministic crop reports, and downloads for creators who do not need templates or a full design platform.",
+      "proprietarySummary": "SCRL positions itself as a social media design platform for creators, with carousel posts, panoramic layouts, precise alignment, transitions, and photo editing workflows.",
+      "bestForOurTool": "Users with finished artwork who want a free, private, deterministic splitter and do not need a template marketplace or design editor.",
+      "bestForProprietaryTool": "Creators who want templates, collage layouts, editing tools, and a polished social design app.",
+      "researchNotes": [
+        "SCRL's official site describes a purpose-built social media design platform used by creators.",
+        "The Google Play listing says SCRL helps make panoramic carousel posts and scroll-through collage layouts.",
+        "A Reddit user asked for a substitute for SCRL because it is expensive, which directly supports an alternatives page.",
+        "Use the phrase proprietary software only to explain comparison context, not to imply TextFaker is fully open source."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Scope",
+          "ourValue": "Single-purpose panorama splitter",
+          "proprietaryValue": "Full social media design platform"
+        },
+        {
+          "label": "Cost pressure",
+          "ourValue": "Browser utility with limited free uses and a one-time upgrade",
+          "proprietaryValue": "Community discussions mention SCRL cost concerns"
+        },
+        {
+          "label": "Local processing",
+          "ourValue": "No upload required for splitting",
+          "proprietaryValue": "App/platform workflow"
+        },
+        {
+          "label": "Deterministic outputs",
+          "ourValue": "Crop boxes, slide dimensions, count, and filenames",
+          "proprietaryValue": "Creative layout and visual editing output"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Design features",
+          "ourValue": "No full design editor; focuses on slicing uploaded artwork.",
+          "competitorValue": "Templates, panoramic layouts, transitions, and editing workflow.",
+          "takeaway": "TextFaker can not overbuild beyond precise splitting."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "All crop and export work happens in the browser.",
+          "competitorValue": "Uses app/platform account and storage model depending on user setup.",
+          "takeaway": "Local processing is a strong differentiator for personal images."
+        },
+        {
+          "aspect": "User demand",
+          "ourValue": "Addresses people asking for free or simpler substitutes.",
+          "competitorValue": "Known paid or premium app category in creator communities.",
+          "takeaway": "The page can credibly target users searching for SCRL alternatives."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can verify output blob dimensions and names.",
+          "competitorValue": "The value is mostly judged by creative result quality.",
+          "takeaway": "TextFaker is better framed as a utility than a design suite."
+        },
+        {
+          "aspect": "Output control",
+          "ourValue": "Lets users choose slide count, ratio, format, and crop mode with visible math.",
+          "competitorValue": "Optimizes for visual composition and creator templates.",
+          "takeaway": "Transparent settings serve users who already know the layout they need."
+        },
+        {
+          "aspect": "Mobile browser fit",
+          "ourValue": "Large touch targets, sticky export controls, and direct file save/share support.",
+          "competitorValue": "Native app interaction is naturally mobile-first.",
+          "takeaway": "The web UI must be designed carefully for phones."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "SCRL is a broader creator app, but users searching for alternatives often only need one capability: make a seamless carousel. TextFaker can own the precise splitter niche without competing on templates or social scheduling."
+          ],
+          "bullets": [
+            "Lead with no-install local splitting.",
+            "Make the slide order impossible to confuse.",
+            "Show a technical summary after export."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The deterministic test path can use fixture images with known dimensions. For example, a 5400 by 1350 image split into five 1080 by 1350 slides can produce five crop boxes with x positions 0, 1080, 2160, 3240, and 4320."
+          ],
+          "bullets": [
+            "Add tests for square and 4:5 presets.",
+            "Add tests for invalid slice count and too-small images.",
+            "Add tests for ZIP member names and MIME output."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The strongest demand source is the public Reddit post asking for a substitute for SCRL because it is expensive. This is exactly the kind of user who would compare a browser-based utility with proprietary software."
+          ],
+          "bullets": [
+            "The user problem is cost plus simple seamless carousel output.",
+            "The alternative can avoid feature creep and solve the split accurately."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "Position the tool as browser-based and powered by open web standards. Avoid claiming the TextFaker product is open source unless the site's public repository and license are proven."
+          ],
+          "bullets": [
+            "Use transparent algorithms instead of opaque export magic.",
+            "Document the crop math in the UI."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-swipemix",
+      "primaryKeyword": "Open Source Alternatives to SwipeMix",
+      "proprietaryName": "SwipeMix",
+      "proprietaryUrl": "https://apps.apple.com/us/app/carousel-post-collage-swipemix/id1460724055",
+      "category": "Carousel, panorama, and collage maker",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A browser-based, open-source-powered utility for splitting panoramic artwork into numbered Instagram carousel slides with exact dimensions.",
+      "ourSummary": "TextFaker can offer a lower-friction workflow for users who do not need collage templates: upload one image, pick slide count and ratio, review computed output, and download files.",
+      "proprietarySummary": "SwipeMix is an all-in-one mobile tool for carousel posts, seamless panoramas, layouts, and collages for Instagram-style content.",
+      "bestForOurTool": "Creators who want precise split output, no installation, no account dependency, and local file handling.",
+      "bestForProprietaryTool": "Creators who want a native app with collage and layout design features in addition to splitting.",
+      "researchNotes": [
+        "The official App Store listing presents SwipeMix as a carousel, panorama, and collage maker.",
+        "Community carousel tutorials and Reddit posts show users want simple splitting after creating a full-width design elsewhere.",
+        "TextFaker can provide deterministic download names and crop metadata so the result can be tested."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Feature focus",
+          "ourValue": "Precise panorama splitting",
+          "proprietaryValue": "Carousel, panorama, layout, and collage creation"
+        },
+        {
+          "label": "Install",
+          "ourValue": "No app install",
+          "proprietaryValue": "iOS app install"
+        },
+        {
+          "label": "Output metadata",
+          "ourValue": "Visible dimensions, count, crop boxes, and file names",
+          "proprietaryValue": "Creator-facing export flow"
+        },
+        {
+          "label": "Privacy posture",
+          "ourValue": "Local browser processing",
+          "proprietaryValue": "Mobile app processing and sharing"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input stage",
+          "ourValue": "Designed for a finished wide image or design export.",
+          "competitorValue": "Supports making carousel and collage content inside the app.",
+          "takeaway": "TextFaker can integrate well with Canva, Figma, Photoshop, or camera exports."
+        },
+        {
+          "aspect": "Output checks",
+          "ourValue": "Reports exact slide count and per-slide dimensions before download.",
+          "competitorValue": "Focuses on a visual carousel result.",
+          "takeaway": "TextFaker can reduce upload mistakes through validation."
+        },
+        {
+          "aspect": "Format handling",
+          "ourValue": "Can export PNG, JPEG, or WebP when the browser supports encoding.",
+          "competitorValue": "App output format depends on native implementation.",
+          "takeaway": "Explicit MIME and extension checks are useful for tests and users."
+        },
+        {
+          "aspect": "Accessibility",
+          "ourValue": "Works from desktop browser, mobile browser, and keyboard-accessible controls.",
+          "competitorValue": "Native mobile app workflow.",
+          "takeaway": "A responsive web tool expands where the job can be done."
+        },
+        {
+          "aspect": "Batch clarity",
+          "ourValue": "Outputs slide-01 through slide-N in upload order.",
+          "competitorValue": "May save or share images through the mobile photo library.",
+          "takeaway": "Predictable filenames help avoid posting in the wrong order."
+        },
+        {
+          "aspect": "Validation path",
+          "ourValue": "Test fixture can assert crop rectangles and output size without visual inspection.",
+          "competitorValue": "Manual preview confirms visual continuity.",
+          "takeaway": "TextFaker can make the non-visual QA path explicit."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "SwipeMix overlaps with the panorama and carousel maker category, but it is broader than the requested utility. TextFaker can win on transparency and speed for people who simply need to cut an image correctly."
+          ],
+          "bullets": [
+            "Avoid a template-heavy product promise.",
+            "Make settings compact for mobile use.",
+            "Provide an export summary that can be copied."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The core algorithm can create a virtual output canvas for the entire carousel, fit the source image into that canvas, and then slice equal-width slide canvases. The UI can show whether pixels were cropped, padded, or scaled."
+          ],
+          "bullets": [
+            "Support matte color for contain mode padding.",
+            "Support PNG for lossless output and JPEG/WebP with quality controls.",
+            "Show warnings for non-integer scaling or heavy upscaling."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public discussions describe users designing a long carousel image and then needing a splitter to cut it into columns. That is a utility task, not necessarily a full app subscription task."
+          ],
+          "bullets": [
+            "Users care about alignment across swipe boundaries.",
+            "Users also care about the correct number of columns and upload order."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "The page can present TextFaker as an open-source-powered alternative workflow because the transformation can be implemented with standard browser APIs and auditable crop math."
+          ],
+          "bullets": [
+            "Keep all work local to the device.",
+            "Expose enough output data for deterministic tests."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-photosplit",
+      "primaryKeyword": "Open Source Alternatives to PhotoSplit",
+      "proprietaryName": "PhotoSplit",
+      "proprietaryUrl": "https://apps.apple.com/us/app/photosplit-for-instagram/id1210179946",
+      "category": "Instagram photo grid splitter",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A browser-local alternative for splitting one image into carousel slides or grid-like segments with exact output dimensions and ordered downloads.",
+      "ourSummary": "TextFaker can cover carousel panorama splitting and adjacent grid slicing by exposing row and column math, but the main product can stay centered on carousel-ready horizontal slices.",
+      "proprietarySummary": "PhotoSplit is a mobile app for splitting photos into Instagram grid layouts such as 1x2, 1x3, 2x3, 3x3, 4x3, and 5x3 while preserving resolution.",
+      "bestForOurTool": "Users who need an install-free splitter with exact validation and downloads from desktop or mobile browser.",
+      "bestForProprietaryTool": "Users focused on profile-grid mosaics and direct mobile posting workflows.",
+      "researchNotes": [
+        "The official PhotoSplit listing calls it a popular app for splitting photos into grids and posting them to Instagram.",
+        "DesignHub and community tutorials explain 1-row carousel splitting as a common variant of image splitting.",
+        "TextFaker can support carousel mode first, with any grid mode kept secondary if added later."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Main layout",
+          "ourValue": "Carousel panorama slices with optional grid-adjacent settings",
+          "proprietaryValue": "Instagram profile grid slices"
+        },
+        {
+          "label": "Output ordering",
+          "ourValue": "Left-to-right numbered carousel files",
+          "proprietaryValue": "Grid posting order depends on Instagram profile layout workflow"
+        },
+        {
+          "label": "Processing",
+          "ourValue": "Browser-local",
+          "proprietaryValue": "Native app"
+        },
+        {
+          "label": "Testability",
+          "ourValue": "Rows, columns, crop boxes, and file list are deterministic",
+          "proprietaryValue": "Manual grid preview and posting flow"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Carousel fit",
+          "ourValue": "Optimized for one-row swipeable carousel output.",
+          "competitorValue": "Optimized for grid and multi-row Instagram profile layouts.",
+          "takeaway": "TextFaker can clearly name carousel mode to avoid grid confusion."
+        },
+        {
+          "aspect": "Output metadata",
+          "ourValue": "Shows row, column, slide index, crop coordinates, and dimensions.",
+          "competitorValue": "Emphasizes high-resolution grid slices.",
+          "takeaway": "Metadata makes the browser tool easier to validate."
+        },
+        {
+          "aspect": "No upload",
+          "ourValue": "Runs locally in the browser.",
+          "competitorValue": "Runs inside a mobile app.",
+          "takeaway": "Both can be private, but TextFaker can state local browser processing plainly."
+        },
+        {
+          "aspect": "User workflow",
+          "ourValue": "Download files and upload them to Instagram in numbered order.",
+          "competitorValue": "May support posting directly to Instagram through mobile flows.",
+          "takeaway": "TextFaker can provide clear order labels and previews."
+        },
+        {
+          "aspect": "Source constraints",
+          "ourValue": "Can warn when source aspect ratio does not match requested carousel shape.",
+          "competitorValue": "Uses predefined grid layouts.",
+          "takeaway": "Explicit warnings reduce distorted or cropped output surprises."
+        },
+        {
+          "aspect": "Automated verification",
+          "ourValue": "Assert rows, columns, crop boxes, and output file count from known fixture dimensions.",
+          "competitorValue": "Grid correctness is commonly checked visually.",
+          "takeaway": "TextFaker's registry tests can cover this cleanly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "PhotoSplit is adjacent rather than identical: it is known for Instagram grids, but the same user intent appears in carousel splitting because both require chopping one image into ordered posts. A TextFaker page can distinguish carousel swiping from profile-grid mosaics."
+          ],
+          "bullets": [
+            "Use language such as carousel slides, not only grid tiles.",
+            "Offer one-row horizontal splitting as the default.",
+            "Keep grid rows optional if included."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A robust splitter can generalize to rows and columns internally, while the user-facing carousel mode sets rows to 1. That makes crop math reusable without complicating the primary interface."
+          ],
+          "bullets": [
+            "For carousel mode, require rows = 1 and columns = slide count.",
+            "For each slice, expose index, row, column, x, y, width, and height.",
+            "Generate predictable filenames with zero-padded numbering."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Reddit users ask how to split a single image into two carousel images and how to make seamless carousel posts. This indicates demand for simple slicing, even when existing apps market themselves around grids."
+          ],
+          "bullets": [
+            "The user problem is exact segmentation.",
+            "The success condition is a seamless swipe or correctly ordered post sequence."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "The comparison can emphasize local browser processing and open web APIs, not make unsupported claims about TextFaker's source license."
+          ],
+          "bullets": [
+            "Use Canvas for pixel extraction.",
+            "Use Blob downloads for files.",
+            "Use generated JSON-like summaries for deterministic QA."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/instagram-posts/templates/carousel/",
+      "category": "Online design suite",
+      "proprietaryType": "Template-based design platform",
+      "shortDescription": "A focused local utility for splitting finished Canva-style wide carousel exports into exact Instagram slides without using a full design platform.",
+      "ourSummary": "TextFaker can not compete with Canva as a design editor. It can serve the post-design step: users export one long image from any editor, then split it locally into exact carousel files.",
+      "proprietarySummary": "Canva provides customizable Instagram carousel templates and a broad visual design platform for creating social content.",
+      "bestForOurTool": "Users who already designed a panorama or carousel strip and need exact, local slicing and validation.",
+      "bestForProprietaryTool": "Users who need templates, brand kits, stock assets, collaborative editing, and social design workflows.",
+      "researchNotes": [
+        "Canva's official page offers Instagram carousel post templates to personalize and share.",
+        "A Reddit Canva tutorial explains designing one long canvas by multiplying 1080px by the number of slides, then using a splitter afterward.",
+        "This supports a complementary open-source-powered TextFaker utility for the split/export step."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Product scope",
+          "ourValue": "Image splitting utility",
+          "proprietaryValue": "Full design platform"
+        },
+        {
+          "label": "Best input",
+          "ourValue": "Finished wide export from any editor",
+          "proprietaryValue": "Design starts inside Canva templates"
+        },
+        {
+          "label": "Output validation",
+          "ourValue": "Exact slide dimensions and crop boxes",
+          "proprietaryValue": "Template and design export workflow"
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser file processing",
+          "proprietaryValue": "Cloud design platform"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Design creation",
+          "ourValue": "Does not create layouts from templates; it splits existing images.",
+          "competitorValue": "Provides thousands of templates and design assets.",
+          "takeaway": "TextFaker is a utility companion, not a Canva clone."
+        },
+        {
+          "aspect": "Carousel math",
+          "ourValue": "Calculates slide count, target canvas, and crop boxes explicitly.",
+          "competitorValue": "Users often manually create wide designs and use external splitters.",
+          "takeaway": "TextFaker can solve the error-prone export step."
+        },
+        {
+          "aspect": "Local workflow",
+          "ourValue": "Uploaded file remains in the browser during splitting.",
+          "competitorValue": "Design assets live in Canva's cloud workflow.",
+          "takeaway": "Local splitting is useful after export."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Test with a fixed 3240 by 1080 export and assert three 1080 by 1080 outputs.",
+          "competitorValue": "Template rendering and visual quality are not deterministic in the same way.",
+          "takeaway": "TextFaker has a clean deterministic test path."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Mobile-friendly upload, settings, and share/download controls.",
+          "competitorValue": "Canva has mature mobile and web apps.",
+          "takeaway": "TextFaker can keep the mobile flow very short."
+        },
+        {
+          "aspect": "Pricing and accounts",
+          "ourValue": "Can work without design accounts or cloud assets.",
+          "competitorValue": "Advanced platform features may depend on account or plan.",
+          "takeaway": "The utility can appeal to users who only need splitting. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "Many tutorials teach users to design a seamless carousel in Canva, then split the long image elsewhere. That makes Canva an important comparison even though it is a design platform rather than a pure splitter."
+          ],
+          "bullets": [
+            "Position TextFaker as the export-finishing step.",
+            "Include a preset for Canva-style long canvases.",
+            "Warn when total width is not evenly divisible by slide count."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A useful Canva-adjacent workflow can accept a long PNG or JPEG, infer likely slide count when width is a multiple of 1080, and let users confirm or override the count."
+          ],
+          "bullets": [
+            "Auto-detect 2160, 3240, 4320, 5400, and similar widths.",
+            "Show inferred slide dimensions before export.",
+            "Flag fractional slice widths as a validation warning."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The Reddit Canva tutorial shows a clear workflow: create a wide canvas, align content across split boundaries, then use an image splitter. This is a public general-user creator source, not a developer-only need."
+          ],
+          "bullets": [
+            "The pain point is post-design slicing.",
+            "The user wants seamless alignment without manual cropping."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "TextFaker can fairly describe itself as a browser-based, open-source-powered alternative to the splitter step in Canva workflows. It can not imply it replaces Canva's design suite."
+          ],
+          "bullets": [
+            "Use local Canvas rendering.",
+            "Keep export math visible.",
+            "Support direct downloads without account setup."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-adobe-express",
+      "primaryKeyword": "Open Source Alternatives to Adobe Express",
+      "proprietaryName": "Adobe Express",
+      "proprietaryUrl": "https://www.adobe.com/express/create/post/instagram",
+      "category": "Online social design platform",
+      "proprietaryType": "Template-based design and publishing platform",
+      "shortDescription": "A narrow browser-local splitter for turning exported Instagram carousel artwork into exact numbered slides, without a cloud design workspace.",
+      "ourSummary": "TextFaker can complement or replace the splitting part of Adobe Express carousel workflows by using local browser APIs to crop and export deterministic image files.",
+      "proprietarySummary": "Adobe Express offers Instagram post creation with templates, stock graphics, effects, sharing, and scheduling features.",
+      "bestForOurTool": "Users who need local splitting and validation after creating artwork in any editor.",
+      "bestForProprietaryTool": "Users who need a full creative suite with templates, assets, editing effects, and content scheduling.",
+      "researchNotes": [
+        "Adobe's official page describes Instagram post creation with templates, uploaded photos, stock assets, effects, sharing, and scheduling.",
+        "External tutorials show creators using Adobe Express for carousel creation, but deterministic splitting remains a separate utility need.",
+        "TextFaker can focus on measurable outputs: slide count, dimensions, crop boxes, and downloadable files."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Scope",
+          "ourValue": "Exact local splitter",
+          "proprietaryValue": "Full social design and publishing platform"
+        },
+        {
+          "label": "Account dependency",
+          "ourValue": "No account needed for local processing",
+          "proprietaryValue": "Adobe account/platform workflow for many features"
+        },
+        {
+          "label": "Determinism",
+          "ourValue": "Output metadata is part of the result",
+          "proprietaryValue": "Creative design output is judged visually"
+        },
+        {
+          "label": "Format",
+          "ourValue": "PNG/JPEG/WebP downloads and ZIP",
+          "proprietaryValue": "Platform export and sharing tools"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Split one exported image into carousel-ready slices.",
+          "competitorValue": "Create, edit, and share Instagram posts.",
+          "takeaway": "TextFaker can be marketed as a specialist utility."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload for local image processing.",
+          "competitorValue": "Cloud platform features require hosted design workflows.",
+          "takeaway": "The local model is useful for private photos and draft campaigns."
+        },
+        {
+          "aspect": "Output inspection",
+          "ourValue": "Shows exact values that tests and users can verify.",
+          "competitorValue": "Visual templates and editor previews dominate the workflow.",
+          "takeaway": "TextFaker can make numerical correctness easy to inspect."
+        },
+        {
+          "aspect": "Creator workflow",
+          "ourValue": "Works after export from Adobe Express, Photoshop, Canva, Figma, or camera panorama.",
+          "competitorValue": "Best when creation remains inside Adobe's product ecosystem.",
+          "takeaway": "An editor-agnostic splitter is more flexible for this narrow job."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Responsive web page with direct file input and downloads.",
+          "competitorValue": "Adobe Express has native and web experiences.",
+          "takeaway": "TextFaker needs a short workflow to compete with polished apps."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Automated upload fixture, choose four slides, assert four output files and crop boxes.",
+          "competitorValue": "Full editor behavior is harder to reduce to deterministic output tests.",
+          "takeaway": "The utility scope improves reliability. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "Adobe Express is a likely comparison because creators search broadly for carousel makers, but TextFaker's opportunity is narrower: exact post-export splitting with local validation."
+          ],
+          "bullets": [
+            "Avoid broad claims about replacing Adobe Express.",
+            "Mention compatibility with exported designs.",
+            "Show deterministic output summaries."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Support image decoding through browser APIs, normalize orientation, crop or fit into a target total carousel canvas, and export each slice with stable naming. Include a validation panel that changes only from input settings and source metadata."
+          ],
+          "bullets": [
+            "Validation: source dimensions, target slide dimensions, slide count, total output canvas.",
+            "Warnings: upscaling, unsupported MIME, uneven natural slicing.",
+            "Downloads: individual files and ZIP."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Creator tutorials and community posts show people use general design tools to build seamless carousel artwork, then need a reliable splitter. The problem is practical and testable."
+          ],
+          "bullets": [
+            "Users do not need a designer when artwork is already done.",
+            "Users need correct exports that Instagram will accept."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "The page can call the workflow browser-based and open-source-powered, using open standards such as Canvas and Blob downloads. It can not say TextFaker itself is open source unless independently documented."
+          ],
+          "bullets": [
+            "Keep third-party platform names only in comparison context.",
+            "Do not require Adobe account authentication."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-kapwing",
+      "primaryKeyword": "Open Source Alternatives to Kapwing",
+      "proprietaryName": "Kapwing",
+      "proprietaryUrl": "https://www.kapwing.com/templates/instagram-post/carousel",
+      "category": "Online media editor and template platform",
+      "proprietaryType": "Cloud-based creative editor",
+      "shortDescription": "A local browser utility for splitting panorama images into exact Instagram carousel files, aimed at users who do not need a cloud editor.",
+      "ourSummary": "TextFaker can offer a simple alternative for creators who only need image slicing, not video editing, template libraries, or collaborative media editing.",
+      "proprietarySummary": "Kapwing provides Instagram carousel templates and a broader online media editing environment for creators and social media managers.",
+      "bestForOurTool": "Users who want deterministic local image slicing with no cloud project setup.",
+      "bestForProprietaryTool": "Users who need templates, collaboration, video/image editing, and broader social media production tools.",
+      "researchNotes": [
+        "Kapwing's official carousel template page targets creators, small businesses, and social media managers making multi-slide posts.",
+        "Kapwing's carousel resources discuss using carousel posts for stories, product views, galleries, and events.",
+        "TextFaker can address the narrower demand for splitting a single wide image into slices."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Tool type",
+          "ourValue": "Local image utility",
+          "proprietaryValue": "Cloud media editor and template library"
+        },
+        {
+          "label": "Output contract",
+          "ourValue": "Exact file count, dimensions, and crop rectangles",
+          "proprietaryValue": "Template-based creative output"
+        },
+        {
+          "label": "Setup",
+          "ourValue": "Upload one file and export",
+          "proprietaryValue": "Edit in a hosted project workflow"
+        },
+        {
+          "label": "Audience overlap",
+          "ourValue": "Creators with finished images",
+          "proprietaryValue": "Creators and social media managers producing multi-slide content"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Carousel creation",
+          "ourValue": "Splits one source image into a swipeable panorama.",
+          "competitorValue": "Provides editable carousel templates.",
+          "takeaway": "TextFaker can focus on precision after design."
+        },
+        {
+          "aspect": "Cloud dependency",
+          "ourValue": "Local browser transformation.",
+          "competitorValue": "Hosted editor workflow.",
+          "takeaway": "Local processing is attractive for quick one-off image jobs."
+        },
+        {
+          "aspect": "Deterministic results",
+          "ourValue": "Numerical crop and output metadata are visible.",
+          "competitorValue": "Template results depend on user edits and design choices.",
+          "takeaway": "TextFaker is better suited to automated validation."
+        },
+        {
+          "aspect": "Export simplicity",
+          "ourValue": "Numbered files and ZIP with stable names.",
+          "competitorValue": "Exports from the editor's project system.",
+          "takeaway": "Stable file naming helps Instagram upload order."
+        },
+        {
+          "aspect": "Feature breadth",
+          "ourValue": "Does not attempt video or template editing.",
+          "competitorValue": "Broader media creation platform.",
+          "takeaway": "A smaller tool can be faster and easier to test."
+        },
+        {
+          "aspect": "Implementation validation",
+          "ourValue": "Use fixed image fixtures to assert exact slices and Blob MIME values.",
+          "competitorValue": "Creative editor output is not primarily a numerical utility.",
+          "takeaway": "TextFaker can include test IDs for every result field."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "Kapwing appears in carousel searches because it offers templates and creator workflows. Users with a completed panoramic image, however, may only need a splitter and will value a faster local page."
+          ],
+          "bullets": [
+            "Use comparison copy that separates template creation from slicing.",
+            "Include drag-and-drop and mobile file picker support.",
+            "Make export order visible on every slide."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool can be able to infer likely carousel settings from the image's natural dimensions, especially when width equals a multiple of common slide widths. It can still let users override the count and target ratio."
+          ],
+          "bullets": [
+            "Detect common widths such as 2160, 3240, 4320, and 5400.",
+            "Show computed total canvas and per-slide output size.",
+            "Fail clearly when the requested count is outside supported bounds."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Kapwing's own positioning confirms a mainstream creator audience for multi-slide posts. Public Reddit posts confirm the more specific demand for slicing single images into carousel parts."
+          ],
+          "bullets": [
+            "Demand spans creators, small businesses, and social media managers.",
+            "The narrow utility need is exact splitting, not necessarily full editing."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "A TextFaker alternative page can frame the tool as a local, open-source-powered utility for deterministic image slicing, not as an open-source clone of Kapwing."
+          ],
+          "bullets": [
+            "Avoid account-gated workflows.",
+            "Avoid cloud rendering for the core split.",
+            "Expose result data for automated tests."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-postcron-imagesplitter",
+      "primaryKeyword": "Open Source Alternatives to Postcron ImageSplitter",
+      "proprietaryName": "Postcron ImageSplitter",
+      "proprietaryUrl": "https://postcron.com/image-splitter/en/",
+      "category": "Online image splitter",
+      "proprietaryType": "Web-based image splitting tool",
+      "shortDescription": "A browser-based Instagram carousel splitter with transparent crop math, local processing, validation, and numbered downloads.",
+      "ourSummary": "TextFaker can compete directly with generic web image splitters by specializing in Instagram carousel panorama presets and by making all validation fields visible and testable.",
+      "proprietarySummary": "Postcron ImageSplitter is an online image splitter that slices images for Instagram grids and collage-style layouts.",
+      "bestForOurTool": "Users who need Instagram-specific carousel ratios, local processing, and deterministic output metadata.",
+      "bestForProprietaryTool": "Users who want a general web splitter associated with social publishing workflows.",
+      "researchNotes": [
+        "Postcron's page says ImageSplitter can slice an image to create Instagram grids and collages.",
+        "DesignHub's FAQ describes using one row and multiple columns to turn one picture into carousel slides, which validates the target workflow.",
+        "TextFaker can specialize the generic splitting concept around swipeable panorama carousels."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Specialization",
+          "ourValue": "Instagram carousel panorama presets",
+          "proprietaryValue": "General image splitter for grids and collages"
+        },
+        {
+          "label": "Processing claim",
+          "ourValue": "Explicit local browser processing",
+          "proprietaryValue": "Online upload-oriented workflow"
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Machine-checkable warnings and output fields",
+          "proprietaryValue": "Tool-driven split result"
+        },
+        {
+          "label": "Download naming",
+          "ourValue": "Stable slide-01 naming and ZIP manifest",
+          "proprietaryValue": "Generated split images"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Instagram carousel preset",
+          "ourValue": "Defaults to one-row, multi-slide carousel with square, 4:5, and 3:4 options.",
+          "competitorValue": "Presents broader image splitting and grid use cases.",
+          "takeaway": "TextFaker can be clearer for carousel users."
+        },
+        {
+          "aspect": "Local privacy",
+          "ourValue": "No upload needed for image decoding and crop export.",
+          "competitorValue": "Online splitter model may imply upload or server handling.",
+          "takeaway": "Local processing can be prominent."
+        },
+        {
+          "aspect": "Deterministic metadata",
+          "ourValue": "Reports every crop rectangle and output dimension.",
+          "competitorValue": "Focuses on splitting workflow rather than test metadata.",
+          "takeaway": "TextFaker can be more QA-friendly."
+        },
+        {
+          "aspect": "Validation messages",
+          "ourValue": "Warns for unsupported file type, too-small source, uneven slices, and invalid count.",
+          "competitorValue": "May handle errors inside the web tool without a transparent contract.",
+          "takeaway": "Visible validation helps both users and automated tests."
+        },
+        {
+          "aspect": "Download package",
+          "ourValue": "Individual slides plus ZIP with manifest-like summary.",
+          "competitorValue": "Download split images from the online tool.",
+          "takeaway": "A ZIP is practical when slide count is high."
+        },
+        {
+          "aspect": "Implementation path",
+          "ourValue": "Use browser image decode, Canvas drawImage crop, and JSZip output.",
+          "competitorValue": "Implementation details are proprietary.",
+          "takeaway": "Open-source-powered building blocks are enough for the core job."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "Postcron ImageSplitter is a direct comparison because users searching for image splitters often need Instagram grid or carousel assets. TextFaker can win by being specific to carousel panoramas and transparent about local output."
+          ],
+          "bullets": [
+            "Make carousel mode the default.",
+            "Use Instagram terminology: slide, swipe, upload order.",
+            "Avoid forcing users through grid terminology first."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The page can produce a deterministic result object that the UI renders and tests can inspect. That object can include source metadata, settings, crop boxes, warnings, and output file descriptors."
+          ],
+          "bullets": [
+            "Include sourceWidth and sourceHeight.",
+            "Include slideWidth, slideHeight, slideCount, and ratio.",
+            "Include each output filename, MIME, width, height, and crop rectangle."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The demand is supported by web splitter products and public user questions asking how to split photos into swipeable carousels. The job is common enough that multiple general splitters and app-store products target it."
+          ],
+          "bullets": [
+            "Users need fewer manual steps.",
+            "Users need predictable output order."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "TextFaker can explain that the algorithm is simple and auditable: fit the source, crop fixed rectangles, encode output images, and package downloads in the browser."
+          ],
+          "bullets": [
+            "No proprietary server-side transformation required.",
+            "No social account connection required."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-designhub-instagram-grid-maker",
+      "primaryKeyword": "Open Source Alternatives to DesignHub Instagram Grid Maker",
+      "proprietaryName": "DesignHub Instagram Grid Maker",
+      "proprietaryUrl": "https://designhub.co/instagram-grid-maker/",
+      "category": "Instagram grid and carousel splitter",
+      "proprietaryType": "Web-based image splitter",
+      "shortDescription": "A local, deterministic Instagram carousel splitter for mobile and desktop browsers with exact crop reports and ZIP export.",
+      "ourSummary": "TextFaker can offer the same practical one-row carousel split workflow while making local processing, output dimensions, validation, and automated-test readiness first-class.",
+      "proprietarySummary": "DesignHub's web tool splits images into Instagram grids, carousels, puzzles, and custom layouts, with FAQ guidance for one-row carousel splitting.",
+      "bestForOurTool": "Users who need precise local slicing and clear validation rather than a broader social grid maker.",
+      "bestForProprietaryTool": "Users who want a free web splitter with grid, carousel, and puzzle maker terminology in one place.",
+      "researchNotes": [
+        "DesignHub's FAQ explicitly says a carousel layout can be made with one row and the number of columns needed, then downloading the images.",
+        "The same page says the tool works on mobile browsers, which sets a competitive expectation for TextFaker.",
+        "TextFaker can match mobile friendliness while adding deterministic result details."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Workflow",
+          "ourValue": "Carousel-first panorama split",
+          "proprietaryValue": "Grid, carousel, puzzle, and custom layout splitter"
+        },
+        {
+          "label": "Mobile expectation",
+          "ourValue": "Responsive browser UI with testable controls",
+          "proprietaryValue": "Page says it works well on mobile browsers"
+        },
+        {
+          "label": "Output details",
+          "ourValue": "Crop boxes and file descriptors shown",
+          "proprietaryValue": "Download split images"
+        },
+        {
+          "label": "Privacy language",
+          "ourValue": "Explicit browser-local processing",
+          "proprietaryValue": "Online web tool"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Carousel clarity",
+          "ourValue": "Starts with slide count and Instagram ratio.",
+          "competitorValue": "Explains carousel through row and column settings.",
+          "takeaway": "TextFaker can be more direct for carousel users."
+        },
+        {
+          "aspect": "Deterministic validation",
+          "ourValue": "Shows computed values and warnings before export.",
+          "competitorValue": "Guides users through split and download steps.",
+          "takeaway": "TextFaker can provide more measurable confidence."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Must include touch-friendly inputs and download/share options.",
+          "competitorValue": "States mobile browser support.",
+          "takeaway": "Mobile friendliness is table stakes for this tool."
+        },
+        {
+          "aspect": "Output package",
+          "ourValue": "Numbered slide files and optional ZIP.",
+          "competitorValue": "Downloads split images after splitting.",
+          "takeaway": "ZIP plus stable names helps high slide counts."
+        },
+        {
+          "aspect": "Test fixture",
+          "ourValue": "Automated test can split a 4320 by 1080 fixture into four exact slides.",
+          "competitorValue": "User confirms by inspecting outputs.",
+          "takeaway": "TextFaker can define expected values for test fixtures."
+        },
+        {
+          "aspect": "Scope control",
+          "ourValue": "Prioritizes carousel panorama splitting over puzzle grids.",
+          "competitorValue": "Covers grids, puzzles, and custom layouts.",
+          "takeaway": "A narrower UI can be faster for the target job."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "DesignHub is one of the most direct web competitors because it documents the one-row, multi-column carousel workflow. TextFaker can adopt the useful mental model while simplifying the interface around Instagram carousels."
+          ],
+          "bullets": [
+            "Default rows to one.",
+            "Call columns slides.",
+            "Show upload order labels on every output."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "If the source image already has the exact total carousel ratio, the tool can split without cropping. Otherwise, it can offer cover crop or contain padding and clearly state which pixels are used."
+          ],
+          "bullets": [
+            "Show natural source ratio and target total ratio.",
+            "Compute crop area before producing slices.",
+            "Let users download a summary JSON or copy result text if useful."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "DesignHub's own FAQ captures the common user question: how to turn one picture into two or more carousel slides. Reddit discussions independently show users asking the same thing."
+          ],
+          "bullets": [
+            "Users want a sequence of images, not a vague preview.",
+            "Users want to do the task on phones as well as desktops."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "TextFaker can credibly offer a browser-based, open-source-powered implementation of this geometry problem using open web APIs and client-side packaging libraries."
+          ],
+          "bullets": [
+            "Keep all image bytes local during processing.",
+            "Make every warning deterministic."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-carouselmaker",
+      "primaryKeyword": "Open Source Alternatives to CarouselMaker",
+      "proprietaryName": "CarouselMaker",
+      "proprietaryUrl": "https://carouselmaker.co/en/tools/free-instagram-image-splitter",
+      "category": "Instagram carousel and grid maker",
+      "proprietaryType": "Web-based creator tool",
+      "shortDescription": "A privacy-forward browser splitter for Instagram panoramas with exact slice counts, dimensions, crop boxes, and downloadable files.",
+      "ourSummary": "TextFaker can compete with CarouselMaker's free splitter by emphasizing local-only processing, open-source-powered internals, and a richer deterministic validation surface.",
+      "proprietarySummary": "CarouselMaker offers a web-based Instagram image splitter and grid maker for grids, carousels, and custom layouts with upload and download workflow.",
+      "bestForOurTool": "Users who want transparent local processing and exact output metadata for browser-readable images.",
+      "bestForProprietaryTool": "Users already using CarouselMaker's broader carousel generation and related product workflow.",
+      "researchNotes": [
+        "CarouselMaker's official page says it splits images into Instagram grids, carousels, and custom layouts with no sign-up required.",
+        "Public tutorials and community posts show the common pattern of creating a long carousel design and then splitting it into slides.",
+        "TextFaker can match the no-sign-up simplicity and add stronger local-processing language."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Upload model",
+          "ourValue": "Browser-local file processing",
+          "proprietaryValue": "Web upload tool experience"
+        },
+        {
+          "label": "Output transparency",
+          "ourValue": "Detailed crop and output metadata",
+          "proprietaryValue": "User-friendly split and download"
+        },
+        {
+          "label": "Scope",
+          "ourValue": "Instagram panorama carousel splitter",
+          "proprietaryValue": "Grid, carousel, custom layout, and product ecosystem"
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Explicit messages for dimensions and fit",
+          "proprietaryValue": "Guided tool UI"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "No sign-up friction",
+          "ourValue": "Can work without account creation.",
+          "competitorValue": "Official page advertises no sign-up for the free splitter.",
+          "takeaway": "TextFaker must keep the first-use flow just as fast."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Core processing stays in the browser.",
+          "competitorValue": "Web tool details may not foreground local processing.",
+          "takeaway": "Local processing is a key differentiator."
+        },
+        {
+          "aspect": "Deterministic output",
+          "ourValue": "Every file has known dimensions, MIME, size, and crop box.",
+          "competitorValue": "Downloads split images from the tool.",
+          "takeaway": "TextFaker can be stronger for validation and QA."
+        },
+        {
+          "aspect": "Instagram-specific presets",
+          "ourValue": "Presets for square, 4:5, 3:4, and custom slide size where appropriate.",
+          "competitorValue": "General grid, carousel, and custom layout workflow.",
+          "takeaway": "Specific presets reduce decision load."
+        },
+        {
+          "aspect": "Mobile design",
+          "ourValue": "Mobile-friendly controls and direct share/download behavior.",
+          "competitorValue": "Web product aimed at creators.",
+          "takeaway": "Phone usability remains essential."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can assert output from known images without visual judgment.",
+          "competitorValue": "End-user visual confirmation is the main confidence step.",
+          "takeaway": "TextFaker can expose test IDs for output results. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "CarouselMaker is a direct web comparison because it names Instagram image splitting, grids, and carousels. TextFaker can offer a cleaner alternative for users who want a deterministic local splitter rather than a broader carousel product."
+          ],
+          "bullets": [
+            "Start with upload, slide count, ratio, and export.",
+            "Keep custom layouts secondary.",
+            "Do not require account or project creation."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A practical implementation can support drag-and-drop, mobile file input, image decoding error handling, orientation correction, target-ratio fitting, and export progress for multiple slides."
+          ],
+          "bullets": [
+            "Expose result fields for automated tests.",
+            "Use stable output naming.",
+            "Show a validation summary before enabling download."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The existence of multiple free web splitters plus public Reddit questions confirms a mainstream user problem. Users need a way to convert one wide graphic into a set of separate Instagram-ready files."
+          ],
+          "bullets": [
+            "The demand is creator-facing, not developer-only.",
+            "The result can be validated with dimensions and file counts."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "Use open web standards and common client-side libraries. Avoid claiming TextFaker is open source unless the project license is public and verified."
+          ],
+          "bullets": [
+            "Canvas handles crop rendering.",
+            "Blob and object URLs handle downloads.",
+            "A ZIP library can package files locally."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-carousel-panorama-splitter-open-source-alternatives-to-pinetools-split-image",
+      "primaryKeyword": "Open Source Alternatives to PineTools Split Image",
+      "proprietaryName": "PineTools Split Image",
+      "proprietaryUrl": "https://pinetools.com/split-image",
+      "category": "Generic online image splitter",
+      "proprietaryType": "Web-based image utility",
+      "shortDescription": "An Instagram-specific local browser alternative to generic image splitters, with carousel presets and deterministic output validation.",
+      "ourSummary": "TextFaker can improve on generic splitting by making Instagram carousel dimensions, slide order, and panorama crop decisions explicit rather than asking users to translate horizontal split settings themselves.",
+      "proprietarySummary": "PineTools Split Image is a general web utility for splitting an image horizontally, vertically, or both by size or quantity.",
+      "bestForOurTool": "Instagram creators who need carousel-ready horizontal slices and clear social-post validation.",
+      "bestForProprietaryTool": "Users who need a generic image splitter for non-Instagram tasks or arbitrary horizontal/vertical partitions.",
+      "researchNotes": [
+        "PineTools' official page supports splitting an image horizontally, vertically, or both, with generated-image quantity or size choices.",
+        "Public Instagram carousel questions show that generic splitters are not always enough because users need Instagram-specific ratios and upload order.",
+        "TextFaker can differentiate with social presets and validation messages."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Specialization",
+          "ourValue": "Instagram carousel panorama splitting",
+          "proprietaryValue": "Generic image splitting"
+        },
+        {
+          "label": "Presets",
+          "ourValue": "Square, portrait, and custom Instagram-oriented slide sizes",
+          "proprietaryValue": "Horizontal, vertical, or both-direction split controls"
+        },
+        {
+          "label": "Output contract",
+          "ourValue": "Slide order, crop boxes, dimensions, filenames, and ZIP",
+          "proprietaryValue": "Generated split image pieces"
+        },
+        {
+          "label": "Audience",
+          "ourValue": "Social creators and general image users",
+          "proprietaryValue": "General image utility users"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "User setup",
+          "ourValue": "Ask for slide count and Instagram ratio directly.",
+          "competitorValue": "Ask for split direction and quantity or sizes.",
+          "takeaway": "TextFaker removes translation work for carousel users."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Checks Instagram-relevant dimensions and aspect ratio.",
+          "competitorValue": "Generic splitter may not know social platform constraints.",
+          "takeaway": "Social validation is the main product advantage."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Browser-local processing can be part of the promise.",
+          "competitorValue": "Online tool implementation details are not the focus.",
+          "takeaway": "Local privacy can stand out."
+        },
+        {
+          "aspect": "Output names",
+          "ourValue": "slide-01 through slide-N in left-to-right upload order.",
+          "competitorValue": "Generic split-piece downloads.",
+          "takeaway": "Correct upload order matters for Instagram carousels."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Tests can assert exact social preset outputs.",
+          "competitorValue": "Generic splitters can be correct but not Instagram-aware.",
+          "takeaway": "TextFaker tests can encode platform presets."
+        },
+        {
+          "aspect": "Feature boundary",
+          "ourValue": "Avoid arbitrary complex grids unless they support carousel use.",
+          "competitorValue": "Offers broader split directions.",
+          "takeaway": "A specialized tool can be simpler for creators."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Why Users Compare It",
+          "paragraphs": [
+            "PineTools is a likely search competitor for people looking for any image splitter. TextFaker can be easier for Instagram carousel work because it speaks in slides, ratios, and upload order rather than generic image partitions."
+          ],
+          "bullets": [
+            "Use labels such as slide count and Instagram ratio.",
+            "Show per-slide preview and exact output values.",
+            "Add a warning if a generic split would produce non-Instagram-friendly dimensions."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The deterministic engine can still be a generic splitter internally, but the public UI can constrain settings around carousel outputs. That makes tests and user expectations clearer."
+          ],
+          "bullets": [
+            "Allow custom slide width and height for advanced users.",
+            "Default to 1080px-wide outputs where possible.",
+            "Compute total target canvas as slideWidth times slideCount by slideHeight."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Users asking how to split images into swipeable Instagram posts often need more than a generic cut tool. They need the right dimensions, order, and ratio for the platform."
+          ],
+          "bullets": [
+            "Community demand focuses on avoiding manual cropping mistakes.",
+            "Official Instagram and Meta sources provide platform constraints to validate against."
+          ]
+        },
+        {
+          "title": "Open-Source-Powered Angle",
+          "paragraphs": [
+            "A browser-based alternative can rely on transparent crop calculations and standard APIs, making the output more explainable than a generic online form."
+          ],
+          "bullets": [
+            "Keep transformations deterministic.",
+            "Expose calculations in the UI.",
+            "Use local downloads instead of server-generated files."
+          ]
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/instagram-carousel-panorama-splitter-preview.webp",
+    "alt": "Instagram Carousel Panorama Splitter preview showing a wide photo divided into swipeable carousel slices",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact 1:1 preview for a browser-local Instagram carousel panorama splitter. Show a wide landscape photo represented as a clean horizontal panorama across the center, divided into five equal vertical slices with subtle crop guide lines and small numbered download tiles underneath. Include a mobile social-post context without using real Instagram branding: phone frame, swipe dots, image tiles, dimension labels like 1080 x 1350 and 5 slices. Style can match a practical web tool preview: crisp, friendly, high contrast, deterministic, no logos, no real people, no copyrighted UI."
+  },
+  "references": [
+    {
+      "label": "Instagram Help Center - Share a post with multiple photos or videos",
+      "url": "https://help.instagram.com/269314186824048/",
+      "description": "Official Instagram help page for selecting and sharing multiple photos or videos in one post."
+    },
+    {
+      "label": "Instagram Creators - Carousel limit update",
+      "url": "https://creators.instagram.com/blog/new-text-tools-to-help-you-personalize-your-content",
+      "description": "Official Instagram Creators update noting that carousel posts can include up to 20 photos and videos."
+    },
+    {
+      "label": "Meta Business Help Center - Carousel ad design specifications",
+      "url": "https://www.facebook.com/business/help/1114358518575630",
+      "description": "Official Meta guidance for carousel card counts and supported aspect ratios in paid carousel formats."
+    },
+    {
+      "label": "MDN - CanvasRenderingContext2D.drawImage()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
+      "description": "Browser API reference for drawing source image regions into slide canvases."
+    },
+    {
+      "label": "MDN - HTMLCanvasElement.toBlob()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting canvas output as downloadable image Blob files."
+    }
+  ],
+  "slug": "instagram-carousel-panorama-splitter",
+  "title": "Instagram Carousel Panorama Splitter Online"
+}

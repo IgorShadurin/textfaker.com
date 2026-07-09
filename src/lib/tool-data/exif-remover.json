@@ -1,0 +1,91 @@
+{
+  "slug": "exif-remover",
+  "name": "EXIF Remover",
+  "title": "EXIF Remover for Photos and Images",
+  "description": "EXIF Remover removes EXIF metadata, GPS location, camera details, XMP, IPTC, and thumbnail data from supported images by creating a clean browser-local copy.",
+  "keywords": [
+    "exif remover",
+    "remove exif metadata",
+    "remove metadata from photo",
+    "remove gps data from image",
+    "photo metadata remover",
+    "image metadata remover",
+    "remove exif data online"
+  ],
+  "cardDescription": "Remove EXIF metadata, GPS location, camera details, XMP, IPTC, and thumbnails from JPG, PNG, WebP, and AVIF images in the browser.",
+  "intro": [
+    "EXIF Remover strips hidden image metadata from JPG, JPEG, PNG, WebP, and AVIF files by re-encoding a clean copy in your browser.",
+    "Remove EXIF metadata, GPS location, camera model, timestamps, XMP, IPTC, and thumbnail data before sharing photos online."
+  ],
+  "helperTitle": "EXIF Removal and Photo Privacy Guide",
+  "helperSections": [
+    {
+      "title": "What EXIF removal does",
+      "paragraphs": [
+        "EXIF metadata is hidden information that cameras and phones can store inside image files. It can include GPS coordinates, camera make and model, capture time, orientation, lens details, exposure settings, embedded thumbnails, software names, author fields, copyright fields, and editing history.",
+        "This tool removes metadata by decoding the visible pixels in the browser and exporting a new image file. That clean export keeps the visible picture while dropping the original metadata containers that normally hold EXIF, GPS, XMP, IPTC, thumbnails, and similar image metadata."
+      ],
+      "bullets": [
+        "JPG and JPEG files download as clean JPG copies.",
+        "PNG files download as clean PNG copies.",
+        "WebP files download as clean WebP copies.",
+        "AVIF files download as clean WebP copies because browser AVIF export support is inconsistent."
+      ]
+    },
+    {
+      "title": "When to remove image metadata",
+      "paragraphs": [
+        "Removing photo metadata is useful before posting images publicly, sending photos to strangers, attaching photos to marketplace listings, sharing screenshots from private devices, or publishing images taken near sensitive places. GPS metadata can reveal a home, workplace, school, hotel, route, or exact capture location.",
+        "Metadata removal is also useful when the image should not expose device information, creation time, editing software, embedded previews, or author fields. A clean browser export is simple for personal privacy checks, but high-stakes legal, newsroom, or enterprise workflows should still use a dedicated metadata policy and verify the final file."
+      ],
+      "bullets": [
+        "Remove GPS before sharing original phone photos.",
+        "Remove camera and lens details before posting private images.",
+        "Remove embedded thumbnails because they can preserve an older crop or preview.",
+        "Recheck the downloaded clean copy if the file will be published widely."
+      ]
+    },
+    {
+      "title": "Limits of browser metadata stripping",
+      "paragraphs": [
+        "A browser-local image re-export is designed for supported image formats, not every possible file. It does not clean PDFs, Office files, videos, RAW camera files, HEIC files, TIFF files, steganographic content, visible watermarks, or information that is part of the image pixels themselves.",
+        "Re-encoding can slightly change file size, compression, color handling, and format. If exact archival fidelity is required, keep the original private and use professional metadata tooling on a copy. If visual appearance is more important than preserving the original container, the browser export is a practical privacy step."
+      ],
+      "bullets": [
+        "Unsupported formats are not listed in the upload area.",
+        "The clean file is a new export, not an in-place edit of the original.",
+        "The original file stays on your device and is not changed by the tool.",
+        "Metadata that is visually printed into the image cannot be removed by EXIF stripping."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "CIPA Exif standards",
+      "url": "https://www.cipa.jp/e/std/std-sec.html",
+      "description": "Official Exif standards page for camera and image metadata specifications."
+    },
+    {
+      "label": "IPTC Photo Metadata",
+      "url": "https://iptc.org/standards/photo-metadata/",
+      "description": "Official IPTC reference for publishing and rights metadata in image workflows."
+    },
+    {
+      "label": "Adobe XMP documentation",
+      "url": "https://developer.adobe.com/xmp/docs/",
+      "description": "Official XMP documentation for metadata commonly embedded in images and sidecar files."
+    },
+    {
+      "label": "MDN Canvas toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting a canvas-created image Blob."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for user-selected local files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

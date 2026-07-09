@@ -1,0 +1,97 @@
+{
+  "slug": "remove-camera-serial-model-from-photo",
+  "name": "Remove Camera Serial and Model From Photo",
+  "title": "Remove Camera Serial and Model From Photo Online",
+  "description": "Remove Camera Serial and Model From Photo creates a clean browser-local image copy without original camera make, model, body serial, lens model, lens serial, or device identity metadata for supported JPG, PNG, WebP, and AVIF photos.",
+  "keywords": [
+    "remove camera serial number from photo",
+    "remove camera model from photo",
+    "remove camera info from photo",
+    "remove device model from exif",
+    "remove camera metadata",
+    "remove lens serial number from photo",
+    "remove camera make and model",
+    "photo camera metadata remover"
+  ],
+  "cardDescription": "Remove camera make, model, serial number, lens model, lens serial, and device identity metadata from supported photos in the browser.",
+  "intro": [
+    "Remove Camera Serial and Model From Photo creates a clean copy of a supported image without original camera identity metadata.",
+    "Remove camera serial number from photo files, remove camera model from EXIF, and strip lens or device model fields from JPG, PNG, WebP, and AVIF images before sharing."
+  ],
+  "previewImage": {
+    "src": "/tools/remove-camera-serial-model-from-photo-preview.webp",
+    "alt": "Remove Camera Serial and Model From Photo preview showing camera identity metadata being removed from an image copy",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "A compact square preview for a browser-local photo privacy tool. Show a clean, modern interface with a photo thumbnail on the left and metadata chips on the right labeled Make, Model, Body Serial, Lens Model, and Lens Serial. The chips are visibly cleared or redacted as the image is exported into a clean copy. Avoid brand names, real serial numbers, camera logos, and any readable proprietary product names. The scene should communicate local privacy, image metadata removal, and a safe exported copy without implying cloud upload or forensic guarantees."
+  },
+  "helperTitle": "Camera Serial and Model Metadata Guide",
+  "helperSections": [
+    {
+      "title": "What camera identity removal does",
+      "paragraphs": [
+        "Digital cameras and phones can store camera make, camera model, body serial number, lens make, lens model, lens serial number, device profile fields, host computer, software version, thumbnails, and editing metadata inside image files. This tool removes camera identity metadata by decoding the visible pixels in the browser and exporting a new clean image copy, which also drops the original EXIF, XMP, IPTC, thumbnail, and similar metadata containers from supported formats."
+      ],
+      "bullets": [
+        "JPG and JPEG files download as clean JPG copies.",
+        "PNG files download as clean PNG copies.",
+        "WebP files download as clean WebP copies.",
+        "AVIF files download as clean WebP copies because browser AVIF export support is inconsistent.",
+        "The original file stays unchanged on your device."
+      ]
+    },
+    {
+      "title": "When to remove camera model and serial metadata",
+      "paragraphs": [
+        "Remove camera model and serial metadata before publishing anonymous photos, sharing images from a private device, posting investigative or workplace photos, sending client files, or uploading images where camera identity could connect separate photos to the same phone, camera body, lens, or editing setup. Camera fields can be useful for photography workflows, but they are unnecessary and sometimes risky for public sharing."
+      ],
+      "bullets": [
+        "Remove camera make and model before anonymous publishing.",
+        "Remove body serial number and lens serial number before public release.",
+        "Remove host computer and software fields when device identity should stay private.",
+        "Use the EXIF Viewer tool to inspect the clean copy when verification matters."
+      ]
+    },
+    {
+      "title": "Limits of browser camera metadata removal",
+      "paragraphs": [
+        "This tool supports image formats that browsers can reliably decode and re-export, but it does not clean HEIC, HEIF, TIFF, RAW, PDF, video, Office files, animated files, or the original file in place. The clean export can slightly change compression, file size, color handling, or file format, and visible camera reflections, watermarks, captions, screenshots, or device names printed into the image pixels are not metadata and cannot be removed by metadata stripping."
+      ],
+      "bullets": [
+        "Keep the original private if you need an archival copy.",
+        "Use dedicated desktop tools for RAW files, HEIC files, batch jobs, or forensic workflows.",
+        "Review visible image content as well as hidden metadata.",
+        "Recheck the downloaded clean copy before high-risk publication."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Photometadata Exif standards overview",
+      "url": "https://photometadata.org/meta-resources-metadata-types-standards-exif",
+      "description": "Overview explaining that Exif metadata can include camera make, model, serial number, capture settings, and related fields."
+    },
+    {
+      "label": "CIPA Exif 3.0 overview",
+      "url": "https://cipa.jp/std/documents/e/Exif3.0-Overview_E.pdf",
+      "description": "Official Exif overview describing metadata groups including camera owner and serial number information."
+    },
+    {
+      "label": "ExifTool EXIF tag names",
+      "url": "https://exiftool.sourceforge.net/TagNames/EXIF.html",
+      "description": "ExifTool reference listing EXIF tags such as BodySerialNumber, LensModel, LensSerialNumber, LensMake, and related camera fields."
+    },
+    {
+      "label": "MDN Canvas toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting a canvas-created image Blob."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API",
+      "description": "Browser API reference for reading user-selected local files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

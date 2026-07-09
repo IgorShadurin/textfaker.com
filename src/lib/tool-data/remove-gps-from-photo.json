@@ -1,0 +1,89 @@
+{
+  "slug": "remove-gps-from-photo",
+  "name": "Remove GPS From Photo",
+  "title": "Remove GPS From Photo Online",
+  "description": "Remove GPS From Photo creates a clean browser-local image copy without original GPS location metadata for supported JPG, PNG, WebP, and AVIF photos.",
+  "keywords": [
+    "remove gps from photo",
+    "remove gps data from photo",
+    "remove location from photo",
+    "remove geotag from photo",
+    "remove photo location metadata",
+    "photo gps remover",
+    "strip gps from image",
+    "remove exif gps"
+  ],
+  "cardDescription": "Remove GPS location metadata from supported photos by creating a clean browser-local copy before sharing.",
+  "intro": [
+    "Remove GPS From Photo creates a clean copy of a supported image without the original GPS location metadata.",
+    "Remove location from photo files, remove geotags, and strip GPS data from JPG, PNG, WebP, and AVIF images before sharing online."
+  ],
+  "helperTitle": "Photo GPS Removal Guide",
+  "helperSections": [
+    {
+      "title": "What photo GPS removal does",
+      "paragraphs": [
+        "Phones and GPS-enabled cameras can store latitude, longitude, altitude, direction, timestamp, camera details, thumbnails, and editing metadata inside image files. This tool removes GPS location metadata by decoding the visible pixels in the browser and exporting a new clean image copy, which also drops the original EXIF, XMP, IPTC, thumbnail, and similar metadata containers from supported formats."
+      ],
+      "bullets": [
+        "JPG and JPEG files download as clean JPG copies.",
+        "PNG files download as clean PNG copies.",
+        "WebP files download as clean WebP copies.",
+        "AVIF files download as clean WebP copies because browser AVIF export support is inconsistent."
+      ]
+    },
+    {
+      "title": "When to remove location from a photo",
+      "paragraphs": [
+        "Remove photo location metadata before posting images publicly, selling items from home, sharing pictures with strangers, sending travel photos, or publishing anything taken near a private address, school, workplace, hotel, clinic, or sensitive site. A missing map pin on a social site does not always prove the original file is clean, so the safer workflow is to remove GPS data, download the clean copy, and recheck the exported file before publishing."
+      ],
+      "bullets": [
+        "Remove geotags from original phone photos before public sharing.",
+        "Remove location metadata from marketplace and rental listing images.",
+        "Remove GPS fields before sending images into client, legal, or newsroom workflows.",
+        "Use the EXIF Viewer tool to inspect the clean copy when verification matters."
+      ]
+    },
+    {
+      "title": "Limits of browser GPS removal",
+      "paragraphs": [
+        "This tool supports image formats that browsers can reliably decode and re-export, but it does not remove GPS from HEIC, HEIF, TIFF, RAW, PDF, video, Office files, animated files, or the original file in place. AVIF photos are exported as clean WebP copies, and the clean export can slightly change compression, file size, color handling, or file format. Visible addresses, landmarks, screenshots of maps, or location text printed into the pixels are not metadata and cannot be removed by GPS stripping."
+      ],
+      "bullets": [
+        "Keep the original private if you need an archival copy.",
+        "Use dedicated desktop tools for unsupported formats or batch workflows.",
+        "Review visible image content as well as hidden metadata.",
+        "Recheck the downloaded clean copy before high-risk publication."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "CIPA Exif standards",
+      "url": "https://www.cipa.jp/e/std/std-sec.html",
+      "description": "Official Exif standards page for camera and GPS metadata specifications."
+    },
+    {
+      "label": "IPTC Photo Metadata",
+      "url": "https://iptc.org/standards/photo-metadata/",
+      "description": "Official IPTC reference for publishing and rights metadata in photo workflows."
+    },
+    {
+      "label": "Adobe XMP documentation",
+      "url": "https://developer.adobe.com/xmp/docs/",
+      "description": "Official XMP documentation for metadata commonly embedded in images and sidecar files."
+    },
+    {
+      "label": "MDN Canvas toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting a canvas-created image Blob."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for user-selected local files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

@@ -1,0 +1,2925 @@
+{
+  "cardDescription": "Make a print-ready sheet of exact-size ID photos from one image, with measurable sheet geometry, cut guides, and PNG or PDF export generated locally.",
+  "comparisons": [
+    {
+      "slug": "id-photo-print-sheet-maker-vs-passportgrid",
+      "competitorName": "PassportGrid",
+      "competitorUrl": "https://www.passportgrid.com/",
+      "category": "ID photo print sheet maker",
+      "competitorType": "Free browser print-grid tool",
+      "shortDescription": "PassportGrid generates a 4x6 printable sheet from an already prepared 2x2 passport photo.",
+      "ourSummary": "TextFaker should cover the same low-cost print-sheet job while adding broader paper presets, explicit layout metadata, deterministic validation, mobile controls, and local-only output checks.",
+      "competitorSummary": "PassportGrid is tightly focused on arranging six 2x2 photos on a 4x6 sheet with an optional cutting guide and a static-page privacy claim.",
+      "conclusion": "PassportGrid proves the core demand, but TextFaker can differentiate by making the layout engine testable, configurable, and usable beyond one 2x2-on-4x6 case.",
+      "ourBestFor": [
+        "Users who need exact sheet dimensions with downloadable PNG/PDF outputs",
+        "People printing ID photos on 4x6, 5x7, A4, Letter, or custom paper",
+        "Automated validation of slot count, DPI, margins, and crop-box coordinates"
+      ],
+      "competitorBestFor": [
+        "Users who already have a compliant 2x2 image",
+        "Fast six-up 4x6 U.S. passport-style grids",
+        "People who want a minimal free static page"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload one prepared photo, choose ID size, paper size, DPI, copies, margin, gap, guides, and export.",
+          "competitorValue": "Upload a 2x2 image and generate a 4x6 grid.",
+          "takeaway": "TextFaker can handle more print scenarios while preserving the quick 4x6 path."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Should run entirely in the browser with no upload requirement and visible local-processing status.",
+          "competitorValue": "States that uploaded photos are not saved and that the page is static.",
+          "takeaway": "Both can satisfy privacy-sensitive users; TextFaker should make this testable through no-network processing in implementation tests."
+        },
+        {
+          "aspect": "Paper presets",
+          "ourValue": "Should include 4x6, 5x7, A4, Letter, and custom millimeter/inch sheets.",
+          "competitorValue": "Centers on 4x6 output.",
+          "takeaway": "Broader presets help international and home-printer use cases."
+        },
+        {
+          "aspect": "ID size presets",
+          "ourValue": "Should support U.S. 2x2, U.K. 35x45 mm, India 35x45 mm, Schengen 35x45 mm, and custom dimensions.",
+          "competitorValue": "Assumes a prepared 2x2 source.",
+          "takeaway": "TextFaker should own the sheet layout, not only one passport-photo format."
+        },
+        {
+          "aspect": "Deterministic validation",
+          "ourValue": "Can expose output pixel size, DPI, slot rectangles, cut-line coordinates, and SHA-256 hash for sample fixtures.",
+          "competitorValue": "Visual grid output is the main confirmation.",
+          "takeaway": "TextFaker has a stronger path for automated tests without visual judgment."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Should offer large touch controls, camera-roll upload, compact presets, and responsive preview.",
+          "competitorValue": "Simple upload flow likely works on mobile but has limited controls.",
+          "takeaway": "TextFaker can serve phone-first users preparing files for same-day photo labs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public user discussions describe a very specific money-saving behavior: prepare a passport photo, place multiple copies on a normal 4x6 print, then cut them at home. PassportGrid is frequently referenced in that workflow."
+          ],
+          "bullets": [
+            "Users care about avoiding expensive counter services.",
+            "They need confidence that a 4x6 lab print produces true 2x2 photos.",
+            "They prefer a simple tool when the photo has already been cropped elsewhere."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "PassportGrid is excellent at a narrow job, but it leaves room for a more general print-sheet maker with verifiable measurements and more paper formats."
+          ],
+          "bullets": [
+            "Add A4, Letter, 5x7, and custom sheets.",
+            "Add millimeter and inch ID-photo presets.",
+            "Add explicit measurement readouts and machine-readable layout JSON."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use canvas or SVG-to-PDF generation locally. The app should compute physical dimensions from selected DPI and export both an image/PDF and a structured manifest."
+          ],
+          "bullets": [
+            "For a 4x6 inch sheet at 300 DPI, assert 1200 x 1800 pixels.",
+            "For six 2x2 inch slots at 300 DPI, assert each slot is 600 x 600 pixels.",
+            "Assert slot coordinates, margin sizes, gap sizes, and guide-line positions exactly."
+          ]
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "The page should target users searching for a passport photo grid, ID photo print sheet, 4x6 passport photo maker, and printable ID photo layout."
+          ],
+          "bullets": [
+            "Position as browser-local and print-size precise.",
+            "Clarify that compliance still depends on the source portrait meeting official rules.",
+            "Emphasize ordinary photo-lab 4x6 printing and home-printer use."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official requirements establish why exact physical output matters, especially 2 x 2 inch U.S. photos and 35 x 45 mm U.K. photos.",
+        "Reddit users explicitly mention using free photo grids to print multiple passport photos cheaply on 4x6 paper.",
+        "A deterministic test fixture can use a known 600 x 600 source image and verify a 1200 x 1800 six-up output without human visual judgment."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-idphoto4you",
+      "competitorName": "IDPhoto4You",
+      "competitorUrl": "https://www.idphoto4you.com/",
+      "category": "Passport, visa, and ID photo maker",
+      "competitorType": "Free browser ID photo generator",
+      "shortDescription": "IDPhoto4You creates passport, visa, and ID photos with country standards, multiple print sizes, manual crop, and image adjustments.",
+      "ourSummary": "TextFaker should be narrower and more deterministic: make printable sheets from a user-provided image, report exact dimensions, and avoid compliance claims that require human face judgment.",
+      "competitorSummary": "IDPhoto4You covers many countries and document types, helping users crop and adjust a source photo before creating a printable result.",
+      "conclusion": "IDPhoto4You is broader for compliance-oriented photo preparation; TextFaker can win for transparent print-layout generation and automated verification.",
+      "ourBestFor": [
+        "People who already have a usable ID portrait and need a print sheet",
+        "Users who want exact output dimensions and layout data",
+        "Privacy-conscious users who want local browser processing"
+      ],
+      "competitorBestFor": [
+        "Users who need country and document templates",
+        "Users who want crop and brightness controls",
+        "People creating passport or visa photos from scratch"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Print-sheet layout and output verification.",
+          "competitorValue": "Photo preparation, crop, adjustments, and country templates.",
+          "takeaway": "The competitor is a fuller photo-prep workflow; TextFaker should be the precise sheet-production utility."
+        },
+        {
+          "aspect": "Country templates",
+          "ourValue": "Should include common ID-size presets but avoid promising official acceptance.",
+          "competitorValue": "Advertises standards for many countries.",
+          "takeaway": "TextFaker can reduce risk by separating dimension presets from compliance certification."
+        },
+        {
+          "aspect": "Image editing",
+          "ourValue": "Should offer basic crop/fit, rotate, background color fill, and optional guides only if deterministic.",
+          "competitorValue": "Includes manual crop plus brightness and contrast adjustment.",
+          "takeaway": "TextFaker should avoid subjective photo enhancement as the core feature."
+        },
+        {
+          "aspect": "Output formats",
+          "ourValue": "Should produce PNG and PDF with manifest data.",
+          "competitorValue": "Provides printable photo output through its workflow.",
+          "takeaway": "TextFaker can make exports easier to test and compare."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Should explicitly run locally in the browser with no server upload.",
+          "competitorValue": "Works online; public page emphasizes ease and free use more than local processing.",
+          "takeaway": "Local-only processing is a clear differentiator."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Automated tests can validate computed rectangles, pixel sizes, manifest values, and file MIME types.",
+          "competitorValue": "Validation is mostly user-facing visual alignment and final printable image.",
+          "takeaway": "TextFaker aligns well with the site's deterministic-tool pattern."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The existence and longevity of IDPhoto4You indicate broad demand for DIY passport and ID photo preparation, especially across countries and document types."
+          ],
+          "bullets": [
+            "Users need low-cost alternatives to studios.",
+            "Users want document-size templates.",
+            "Users often work from phone or camera photos."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should not try to become a full compliance checker. It should focus on the part users can verify mechanically: sheet size, photo size, spacing, and export format."
+          ],
+          "bullets": [
+            "Use measured output over acceptance guarantees.",
+            "Show source image dimensions and effective print DPI.",
+            "Allow exact copies per sheet calculation."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "A robust layout engine should accept dimensions in inches or millimeters, convert to pixels through DPI, and render image slots with deterministic rounding rules."
+          ],
+          "bullets": [
+            "Use one rounding policy for every unit conversion.",
+            "Expose overflow warnings when margins and gaps cannot fit requested copies.",
+            "Add a copy-ready summary such as paper size, DPI, photo size, and copy count."
+          ]
+        },
+        {
+          "title": "Content Guidance",
+          "paragraphs": [
+            "The comparison should describe IDPhoto4You neutrally as a broad ID photo tool while framing TextFaker as the exact print-sheet maker for users who already know their required dimensions."
+          ],
+          "bullets": [
+            "Avoid saying either tool guarantees government acceptance.",
+            "Link official requirements only in source fields, not body copy.",
+            "Use plain-language warnings about printer scaling."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "IDPhoto4You advertises free use, multiple print sizes, manual crop, brightness and contrast, and standards for 73 countries.",
+        "The requested TextFaker tool should keep implementation simpler and more testable by making sizing and placement the authoritative output.",
+        "A local test can load a known PNG, choose U.S. 2x2 on 4x6 at 300 DPI, and assert exact output dimensions and six identical slot rectangles."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-123passportphoto",
+      "competitorName": "123PassportPhoto",
+      "competitorUrl": "https://www.123passportphoto.com/",
+      "category": "Passport photo print sheet generator",
+      "competitorType": "Browser passport photo maker",
+      "shortDescription": "123PassportPhoto guides users through selecting a country and photo type, cropping, then downloading a 4R or 4x6 printable sheet.",
+      "ourSummary": "TextFaker should provide a more transparent and configurable print-layout tool with explicit DPI, margin, and sheet metadata.",
+      "competitorSummary": "123PassportPhoto focuses on turning a source image into a printable passport picture suitable for 4R or 4x6 photo paper.",
+      "conclusion": "123PassportPhoto covers the classic passport workflow; TextFaker can be stronger for users who need precise control, custom sizes, and deterministic export checks.",
+      "ourBestFor": [
+        "Exact 4x6, 5x7, A4, Letter, and custom sheets",
+        "Users who need transparent calculations before printing",
+        "Testable output for browser-local image tools"
+      ],
+      "competitorBestFor": [
+        "Users looking for a guided passport photo flow",
+        "People who want a country/photo-type selection step",
+        "Users comfortable with a simple crop-and-download process"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Guided setup",
+          "ourValue": "Preset picker plus manual dimension fields and live fit calculation.",
+          "competitorValue": "Country and photo-type selection followed by crop and download.",
+          "takeaway": "TextFaker should support both quick presets and custom technical control."
+        },
+        {
+          "aspect": "Printable sheet",
+          "ourValue": "Should calculate sheet geometry from physical units and selected DPI.",
+          "competitorValue": "Outputs a 4R or 4x6 printable picture.",
+          "takeaway": "Both address print sheets, but TextFaker should disclose more layout detail."
+        },
+        {
+          "aspect": "Custom dimensions",
+          "ourValue": "Should allow arbitrary ID-photo width, height, margins, gaps, and copy count.",
+          "competitorValue": "Template-driven passport and visa dimensions.",
+          "takeaway": "Custom dimensions make TextFaker useful for school, work, permit, and badge photos."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Should show file MIME, pixel dimensions, physical dimensions, DPI assumption, and manifest.",
+          "competitorValue": "The user downloads the printable sheet after crop.",
+          "takeaway": "TextFaker can reduce print-scale mistakes through measurable checks."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Must run in-browser and avoid uploads.",
+          "competitorValue": "Online workflow; local-only behavior is not the main positioning.",
+          "takeaway": "TextFaker can appeal to privacy-conscious users handling identity photos."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Should be optimized for phone uploads and thumb-friendly sheet controls.",
+          "competitorValue": "Traditional web flow.",
+          "takeaway": "A modern responsive UI can improve same-day mobile printing workflows."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "123PassportPhoto explicitly describes the path from crop to 4R sheet and printing at home or a photo center, matching the intended TextFaker workflow."
+          ],
+          "bullets": [
+            "Users want standard photo-paper output.",
+            "Users want the cheapest path after preparing a photo.",
+            "Users need printable multiples rather than a single digital file."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "The main opportunity is not another generic passport maker, but a precise print imposition tool for identity photos."
+          ],
+          "bullets": [
+            "Add layout manifest download.",
+            "Add printer scaling checklist.",
+            "Add cut guides and optional crop marks as deterministic overlays."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Treat every output as a layout problem. Given paper size, DPI, photo size, copy count, gap, and margin, the same input should always produce the same rectangles."
+          ],
+          "bullets": [
+            "Assert no slot exceeds the page boundary.",
+            "Assert all generated slots have identical dimensions.",
+            "Assert output file extension and MIME match the selected export."
+          ]
+        },
+        {
+          "title": "Risk Notes",
+          "paragraphs": [
+            "ID-photo acceptance depends on face position, background, expression, paper, and print settings. TextFaker should avoid implying that a correctly sized sheet guarantees official acceptance."
+          ],
+          "bullets": [
+            "Use official sources for requirements references.",
+            "Warn users to disable fit-to-page scaling.",
+            "Distinguish printable layout from biometric compliance."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "123PassportPhoto states that after crop the user gets a printable picture suitable for 4R or 4x6 photo paper.",
+        "The competitor validates market demand for a simple browser sheet-generation flow.",
+        "TextFaker can provide stronger machine-verifiable output by exposing the computed layout values."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-idphotodiy",
+      "competitorName": "IDPhotoDIY",
+      "competitorUrl": "https://www.idphotodiy.com/",
+      "category": "Passport and visa photo maker",
+      "competitorType": "Online ID photo creator with printable downloads",
+      "shortDescription": "IDPhotoDIY lets users choose a country and photo type, crop a photo, optionally handle the background, then download and print a passport or visa photo.",
+      "ourSummary": "TextFaker should focus on the downstream sheet-making problem: arranging one or more already prepared ID photos onto exact paper sizes locally in the browser.",
+      "competitorSummary": "IDPhotoDIY positions itself around saving money and time by creating printable passport or visa photos with many templates and 4x6 print economics.",
+      "conclusion": "IDPhotoDIY is useful for guided photo creation; TextFaker should serve users who want exact print layout, transparent measurements, and offline-friendly privacy.",
+      "ourBestFor": [
+        "Users with an existing approved or prepared ID photo file",
+        "People who need several exact-size copies on common paper",
+        "Users who want no-upload browser-local processing"
+      ],
+      "competitorBestFor": [
+        "Users needing country and visa templates",
+        "Users who want a guided crop and enhancement flow",
+        "People preparing baby or family passport photos at home"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow stage",
+          "ourValue": "Post-crop layout maker for printing.",
+          "competitorValue": "End-to-end photo creation, crop, enhancement, and print download.",
+          "takeaway": "TextFaker can be simpler and more precise by owning one stage well."
+        },
+        {
+          "aspect": "Template breadth",
+          "ourValue": "Common size presets plus custom dimensions.",
+          "competitorValue": "Over 50 templates and many country/visa pages.",
+          "takeaway": "Competitor is better for discovering requirements; TextFaker is better for exact custom layout."
+        },
+        {
+          "aspect": "Background handling",
+          "ourValue": "Could include optional solid matte fill only when user selects it, but should not depend on AI.",
+          "competitorValue": "Mentions removing or changing the background.",
+          "takeaway": "Avoiding AI makes TextFaker more deterministic and local."
+        },
+        {
+          "aspect": "Print economy",
+          "ourValue": "Should calculate copies per sheet and show cost-saving print-ready summary.",
+          "competitorValue": "Emphasizes low-cost 4R or 4x6 printing.",
+          "takeaway": "Both appeal to price-sensitive users."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Runs locally in the browser.",
+          "competitorValue": "Online system workflow.",
+          "takeaway": "Identity-photo privacy is a meaningful TextFaker differentiator."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Supports tests for dimensions, slot count, file type, and layout JSON.",
+          "competitorValue": "Human preview and final download are the practical checks.",
+          "takeaway": "TextFaker fits the existing deterministic TextFaker tool pattern better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "IDPhotoDIY's messaging around saving money, printing on 4R paper, and avoiding a studio aligns directly with user discussions about cheap passport photo printing."
+          ],
+          "bullets": [
+            "Users want to take photos at home.",
+            "Users want multiple copies on one cheap print.",
+            "Users care about baby and family use cases where retakes matter."
+          ]
+        },
+        {
+          "title": "TextFaker Positioning",
+          "paragraphs": [
+            "Position TextFaker as the print-sheet maker that does not judge face compliance. The user brings the image; the tool guarantees the math of the sheet."
+          ],
+          "bullets": [
+            "Exact photo slots in inches or millimeters.",
+            "Optional cut lines and labels.",
+            "Downloadable manifest for repeatable output."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "The tool should calculate maximum copies automatically but let users override rows and columns when possible."
+          ],
+          "bullets": [
+            "Show an error when requested rows and columns do not fit.",
+            "Show unused paper area as a numeric value.",
+            "Support portrait and landscape sheet orientation."
+          ]
+        },
+        {
+          "title": "Testing Guidance",
+          "paragraphs": [
+            "Use synthetic fixtures rather than face photos. A colored square or checkerboard can verify scaling, placement, and repeated rendering."
+          ],
+          "bullets": [
+            "Assert top-left pixel of each slot matches the input fixture.",
+            "Assert white margins and cut-line color values at known coordinates.",
+            "Assert PDF page size metadata when PDF export is implemented."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "IDPhotoDIY lists home printing, thumb-drive photo-center printing, and online printing as user paths.",
+        "Community posts show people are actively trying to avoid higher passport-photo prices by printing ordinary 4x6 sheets.",
+        "TextFaker should make printer scaling warnings prominent because exact paper output is the key user risk."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-epassportphoto",
+      "competitorName": "ePassportPhoto",
+      "competitorUrl": "https://epassportphoto.com/",
+      "category": "Passport photo maker and service",
+      "competitorType": "Online editor with print and delivery options",
+      "shortDescription": "ePassportPhoto offers passport photo creation, compares retail photo options, and describes printing a 4x6 template as a cheaper alternative.",
+      "ourSummary": "TextFaker should be a free, local, deterministic layout tool for users who want to prepare their own print sheet without ordering a service.",
+      "competitorSummary": "ePassportPhoto combines a photo maker with acceptance-focused service messaging, price comparisons, and options around digital or printed photos.",
+      "conclusion": "ePassportPhoto competes for the broader passport photo task; TextFaker can compete on privacy, cost, and measurable layout output.",
+      "ourBestFor": [
+        "Users who do not want to upload identity photos",
+        "Users who only need the 4x6 or sheet layout file",
+        "People who want exact, repeatable layout metadata"
+      ],
+      "competitorBestFor": [
+        "Users who want a service to handle photo acceptance concerns",
+        "Users comparing retail passport-photo prices",
+        "People who want delivery or expert-oriented support"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Business model",
+          "ourValue": "Free browser-local utility, suitable for ad-supported or content-driven tool pages.",
+          "competitorValue": "Service-oriented passport photo maker with paid or delivery-related offerings.",
+          "takeaway": "TextFaker should emphasize no account, no order, and no upload."
+        },
+        {
+          "aspect": "Print sheet focus",
+          "ourValue": "Core product is the generated print sheet.",
+          "competitorValue": "4x6 template printing is one path inside a broader service.",
+          "takeaway": "TextFaker can give the sheet controls more attention."
+        },
+        {
+          "aspect": "Acceptance support",
+          "ourValue": "Should provide official-size references and warnings, not human review.",
+          "competitorValue": "Uses acceptance and expert-service positioning.",
+          "takeaway": "Competitor is better for users who want reassurance; TextFaker is better for DIY precision."
+        },
+        {
+          "aspect": "Cost sensitivity",
+          "ourValue": "Helps users produce a normal photo print layout for low-cost local printing.",
+          "competitorValue": "Highlights cost differences between passport-photo counters and 4x6 prints.",
+          "takeaway": "The competitor's own content validates the money-saving use case."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Fixed inputs produce fixed sheet dimensions, rectangles, guides, and file checksums in tests.",
+          "competitorValue": "AI or service decisions may not be deterministic from a test perspective.",
+          "takeaway": "TextFaker should avoid non-deterministic compliance scoring."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Should support direct phone image upload and simple preset-first controls.",
+          "competitorValue": "Promotes smartphone convenience and app-like use.",
+          "takeaway": "Mobile parity is required to compete in this category."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "ePassportPhoto explicitly frames 4x6 template printing as a way to get passport photos for very little money compared with retail passport-photo services."
+          ],
+          "bullets": [
+            "Price comparisons are a strong commercial demand signal.",
+            "Users want to print at familiar retail photo locations.",
+            "Users need simple instructions after producing the sheet."
+          ]
+        },
+        {
+          "title": "Product Opportunity",
+          "paragraphs": [
+            "A local print-sheet maker can sit between official crop tools and retail printing: it prepares the exact sheet file but does not take custody of the user's identity image."
+          ],
+          "bullets": [
+            "No upload or account required.",
+            "Download PNG/PDF immediately.",
+            "Copy-ready print instructions based on selected paper size."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Include a print-scaling checklist that is deterministic and content-based: expected paper size, expected output pixel dimensions, and whether the generated file has borders or cut guides."
+          ],
+          "bullets": [
+            "Show 'print at actual size' guidance.",
+            "Warn if selected DPI is below a practical threshold.",
+            "Report expected individual photo dimensions in pixels and physical units."
+          ]
+        },
+        {
+          "title": "Comparison Page Angle",
+          "paragraphs": [
+            "The comparison should be respectful: ePassportPhoto is a broader passport service, while TextFaker is a measurement-first sheet maker."
+          ],
+          "bullets": [
+            "Avoid challenging acceptance-rate claims.",
+            "Emphasize privacy and deterministic local output.",
+            "Focus on users who already have a compliant photo."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ePassportPhoto lists common retail passport photo prices and contrasts them with low-cost 4x6 print-template fees.",
+        "This supports a TextFaker page aimed at users searching for cheaper print-your-own passport photo workflows.",
+        "Automated validation should use fixture images and assert the output manifest rather than judge whether a face looks acceptable."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-passport-photo-online",
+      "competitorName": "Passport Photo Online",
+      "competitorUrl": "https://passport-photo.online/",
+      "category": "AI passport photo service",
+      "competitorType": "Online and mobile app with expert review and delivery",
+      "shortDescription": "Passport Photo Online uses AI and in-house review to prepare passport, visa, student ID, green card, and driver license photos, with digital or printed delivery options.",
+      "ourSummary": "TextFaker should serve users who do not need AI review or delivery, only a local exact-size printable sheet from their image.",
+      "competitorSummary": "Passport Photo Online is a full-service compliance-oriented product that adjusts photos, checks requirements, and offers email or mail delivery.",
+      "conclusion": "Passport Photo Online is stronger for done-for-you compliance; TextFaker is stronger for private, local, deterministic print-sheet generation.",
+      "ourBestFor": [
+        "DIY users with a prepared image",
+        "Privacy-sensitive identity-photo handling",
+        "Exact local sheet output for home or retail printing"
+      ],
+      "competitorBestFor": [
+        "Users who want AI and human review",
+        "Users who want mailed printed copies",
+        "People preparing official photos from a casual phone picture"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core promise",
+          "ourValue": "Exact printable sheet layout and measurable output.",
+          "competitorValue": "Compliant passport and ID photos through AI and expert checks.",
+          "takeaway": "The products solve adjacent but different risk points."
+        },
+        {
+          "aspect": "Processing location",
+          "ourValue": "Local browser processing should be a core requirement.",
+          "competitorValue": "Online upload workflow with service processing.",
+          "takeaway": "TextFaker can appeal to users uncomfortable uploading ID images."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Download PNG or PDF sheet and machine-readable layout summary.",
+          "competitorValue": "Digital photo or printed copies by mail depending on selection.",
+          "takeaway": "TextFaker is better when the user wants to use a local printer or photo lab."
+        },
+        {
+          "aspect": "Subjective checks",
+          "ourValue": "Avoids subjective compliance decisions and focuses on deterministic geometry.",
+          "competitorValue": "AI and in-house experts assess and adjust the photo.",
+          "takeaway": "Competitor offers reassurance; TextFaker offers repeatable math."
+        },
+        {
+          "aspect": "International coverage",
+          "ourValue": "Should include common dimensions plus custom presets, with official-source references where available.",
+          "competitorValue": "Supports many document categories and countries.",
+          "takeaway": "TextFaker should not compete on exhaustive compliance coverage at launch."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Can be tested through pixel dimensions, slot coordinates, exported file types, and manifest values.",
+          "competitorValue": "Human review and AI results are not readily testable without human judgment.",
+          "takeaway": "TextFaker better fits automated site verification. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Passport Photo Online's broad document coverage and app positioning show that users increasingly expect to handle ID photos from home or phone."
+          ],
+          "bullets": [
+            "Users want passport, visa, student ID, and license photo support.",
+            "Users want either digital files or printed copies.",
+            "Users value not visiting a physical booth."
+          ]
+        },
+        {
+          "title": "TextFaker Fit",
+          "paragraphs": [
+            "TextFaker should pick a narrower promise that avoids service logistics: generate a local sheet file that the user can print anywhere."
+          ],
+          "bullets": [
+            "No delivery workflow.",
+            "No acceptance guarantee.",
+            "No server-side AI dependency."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "The tool should separate image-fit controls from layout controls. Image-fit choices can include contain, cover, manual crop box, and background fill, each reflected in deterministic output metadata."
+          ],
+          "bullets": [
+            "Record crop rectangle in source-image pixels.",
+            "Record destination slot rectangle in output pixels.",
+            "Record scaling mode and background color in the manifest."
+          ]
+        },
+        {
+          "title": "User Warnings",
+          "paragraphs": [
+            "The product page should remind users that official acceptance depends on the underlying portrait and print settings, not just sheet generation."
+          ],
+          "bullets": [
+            "Use high-quality photo paper when printed requirements call for it.",
+            "Disable printer auto-scaling.",
+            "Check the source portrait against the relevant authority's rules."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Passport Photo Online states that users can upload or take a photo, get AI adjustment and expert review, then receive digital or printed photos.",
+        "Public discussion demand is especially price-driven, while Passport Photo Online is service-driven; TextFaker can target users choosing the DIY route.",
+        "A deterministic validation path should use synthetic images and assert exported sheet size rather than evaluate passport compliance."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-photoaid",
+      "competitorName": "PhotoAiD",
+      "competitorUrl": "https://photoaid.com/",
+      "category": "Passport size photo maker",
+      "competitorType": "AI photo maker with checker and print delivery",
+      "shortDescription": "PhotoAiD creates passport, visa, driver license, and other ID photos with AI cropping, resizing, background removal, expert checking, digital download, and print delivery.",
+      "ourSummary": "TextFaker should not compete as an acceptance-guaranteed AI checker; it should provide a transparent local print sheet for prepared images.",
+      "competitorSummary": "PhotoAiD is a robust, commercial passport-size photo service for users who want automated edits, review, and fulfillment.",
+      "conclusion": "PhotoAiD is best for hands-off compliance help; TextFaker is best for users who want privacy, exact sizing, and a downloadable layout file.",
+      "ourBestFor": [
+        "Users avoiding uploads of identity images",
+        "Users who already have a compliant crop",
+        "Home-printer and retail-photo-lab sheet preparation"
+      ],
+      "competitorBestFor": [
+        "Users who want AI background removal and expert review",
+        "Users who want print delivery",
+        "Users who need broad official-document support"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "AI features",
+          "ourValue": "Should avoid AI dependency for core output; optional local crop aids only.",
+          "competitorValue": "AI crops, resizes, removes background, and is paired with expert checking.",
+          "takeaway": "TextFaker can be simpler and fully deterministic."
+        },
+        {
+          "aspect": "Fulfillment",
+          "ourValue": "User downloads and prints independently.",
+          "competitorValue": "Digital download or mailed prints.",
+          "takeaway": "Competitor offers convenience; TextFaker offers control and low cost."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser-only workflow.",
+          "competitorValue": "Upload-based online service.",
+          "takeaway": "Identity-photo privacy is a clear TextFaker benefit."
+        },
+        {
+          "aspect": "Measurement transparency",
+          "ourValue": "Should show exact paper, DPI, slot, margin, and guide-line measurements.",
+          "competitorValue": "Focuses on final compliant result rather than exposing layout internals.",
+          "takeaway": "TextFaker should surface the math."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Responsive web tool usable from a phone without installing an app.",
+          "competitorValue": "Web and app-oriented experience.",
+          "takeaway": "A no-install mobile web workflow can reduce friction."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Can use deterministic geometry assertions and output metadata snapshots.",
+          "competitorValue": "AI/expert workflow is not suitable for no-human visual validation.",
+          "takeaway": "TextFaker should stay geometry-first."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoAiD's scale-oriented messaging and app presence show strong consumer demand for at-home ID photo workflows, including phone-based creation."
+          ],
+          "bullets": [
+            "Users want to avoid a studio visit.",
+            "Users want document-specific photos.",
+            "Users value delivery, but DIY users may prefer local printing."
+          ]
+        },
+        {
+          "title": "Narrower Product Bet",
+          "paragraphs": [
+            "The TextFaker tool can succeed as a utility even if it does not solve the entire compliance problem. Many users already use official or third-party crop tools and only need printable imposition."
+          ],
+          "bullets": [
+            "Input can be a single finished ID photo.",
+            "Output can be a sheet and manifest.",
+            "Compliance text should remain conservative."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use deterministic layout generation with clear presets. If a user selects U.S. passport, the tool should set 2 x 2 inches but still label it as a size preset, not an acceptance guarantee."
+          ],
+          "bullets": [
+            "Add 'custom size' for schools, badges, and non-passport uses.",
+            "Allow duplicate count or auto-fill mode.",
+            "Include optional crop marks that can be toggled and tested."
+          ]
+        },
+        {
+          "title": "Quality Risks",
+          "paragraphs": [
+            "Users may print with fit-to-page scaling or use unsuitable paper. TextFaker should provide numeric checks they can compare against a ruler after printing."
+          ],
+          "bullets": [
+            "Show expected cut photo width and height.",
+            "Offer a calibration ruler on the sheet.",
+            "Report selected DPI and physical sheet size."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PhotoAiD advertises AI passport-size photo creation, passport photo checking, digital download, and ordering prints.",
+        "The comparison should present PhotoAiD as a service alternative, not just a tool alternative.",
+        "TextFaker automated tests should avoid any face, background, or expression assessment."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-cutout-pro-passport-photo-maker",
+      "competitorName": "Cutout.Pro Passport Photo Maker",
+      "competitorUrl": "https://www.cutout.pro/passport-photo-maker",
+      "category": "AI passport and ID photo maker",
+      "competitorType": "AI image editing web service",
+      "shortDescription": "Cutout.Pro offers an online passport, visa, and ID photo maker with background handling and size options such as 2x2 and 4x6.",
+      "ourSummary": "TextFaker should provide a privacy-first local layout tool with deterministic sizing, rather than a server-side AI photo-editing service.",
+      "competitorSummary": "Cutout.Pro is oriented around fast AI editing and document photo creation, including automated background changes and common ID photo sizes.",
+      "conclusion": "Cutout.Pro is stronger for AI-assisted photo cleanup; TextFaker is stronger for local print-sheet control and testable geometry.",
+      "ourBestFor": [
+        "Users with sensitive identity images who prefer no upload",
+        "Users who need exact sheet output, not AI retouching",
+        "People preparing sheets for common printer or photo-lab sizes"
+      ],
+      "competitorBestFor": [
+        "Users who need background removal or replacement",
+        "Users who want one-click AI passport photo preparation",
+        "People who want broader image-editing services alongside ID photos"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Processing model",
+          "ourValue": "Browser-local layout generation.",
+          "competitorValue": "Online AI service workflow.",
+          "takeaway": "TextFaker can make privacy the default."
+        },
+        {
+          "aspect": "Editing depth",
+          "ourValue": "Basic deterministic fit, crop, rotate, and background fill.",
+          "competitorValue": "AI-powered background and portrait adjustments.",
+          "takeaway": "Competitor is better for cleanup; TextFaker is better for repeatable output."
+        },
+        {
+          "aspect": "Print formats",
+          "ourValue": "Should support explicit paper presets and custom paper sizes.",
+          "competitorValue": "Mentions proper sizes including 2x2 and 4x6.",
+          "takeaway": "TextFaker should expose more print-layout controls."
+        },
+        {
+          "aspect": "Compliance framing",
+          "ourValue": "Size preset and print-layout assistant with official-source caveats.",
+          "competitorValue": "Professional passport photo maker positioning.",
+          "takeaway": "Conservative claims reduce risk for TextFaker."
+        },
+        {
+          "aspect": "Output metadata",
+          "ourValue": "Manifest with paper size, DPI, slots, crop, margins, and guides.",
+          "competitorValue": "Final edited image is the main output.",
+          "takeaway": "Metadata is a strong TextFaker differentiator."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Fixture-based pixel and PDF assertions.",
+          "competitorValue": "AI output is variable and visually judged.",
+          "takeaway": "TextFaker's deterministic design is better for automated tests."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Cutout.Pro's inclusion of passport, visa, ID, 2x2, and 4x6 language shows that general image-editing users also need print-ready identity-photo outputs."
+          ],
+          "bullets": [
+            "Users associate ID photo making with background and size fixes.",
+            "4x6 remains a common bridge to retail printing.",
+            "Fast browser workflows are expected."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should avoid entering the AI retouching market and instead be the precise print-layout utility that can accept outputs from any editor."
+          ],
+          "bullets": [
+            "Works with any prepared JPG, PNG, or WebP the browser can decode.",
+            "No face detection required for the core MVP.",
+            "No image leaves the device."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Make the layout calculations inspectable. A preview alone is not enough for this category because the core failure mode is wrong physical size after printing."
+          ],
+          "bullets": [
+            "Display output pixel size for selected DPI.",
+            "Display individual photo physical size.",
+            "Add optional calibration marks in inches and millimeters."
+          ]
+        },
+        {
+          "title": "Testing Guidance",
+          "paragraphs": [
+            "Automated tests can generate a sheet from a known source image and compare manifest snapshots and selected sample pixels."
+          ],
+          "bullets": [
+            "Validate that guide lines appear only when enabled.",
+            "Validate that background fill uses exact selected RGB values.",
+            "Validate that changing DPI changes pixel dimensions while preserving physical dimensions."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Cutout.Pro advertises passport, visa, and ID photo creation with size examples such as 2x2 and 4x6.",
+        "This confirms adjacent demand, but its AI-service nature leaves room for a local deterministic tool.",
+        "A TextFaker implementation should keep all geometry values serializable for regression tests."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-visafoto",
+      "competitorName": "Visafoto",
+      "competitorUrl": "https://visafoto.com/",
+      "category": "Passport, visa, and ID photo generator",
+      "competitorType": "Online ID photo service",
+      "shortDescription": "Visafoto lets users upload a smartphone photo, choose country and document, and receive a professional passport, visa, or ID photo with options such as head-tilt, background, and contrast fixes.",
+      "ourSummary": "TextFaker should target the print-layout stage after photo preparation, making exact sheets locally with deterministic measurements and downloads.",
+      "competitorSummary": "Visafoto is optimized for transforming a casual photo into a document-specific image through an online service workflow.",
+      "conclusion": "Visafoto is better for preparing the portrait; TextFaker is better for arranging a prepared portrait onto a print sheet safely and privately.",
+      "ourBestFor": [
+        "Users who already have a document-ready image",
+        "Custom printable sheets and repeated copies",
+        "No-upload local browser workflows"
+      ],
+      "competitorBestFor": [
+        "Users starting from a casual smartphone photo",
+        "Users who need country/document selection and image fixes",
+        "People who want automated portrait adjustment"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input assumption",
+          "ourValue": "Prepared or user-cropped ID photo image.",
+          "competitorValue": "Smartphone image against almost any background.",
+          "takeaway": "TextFaker should be explicit that it is not a full portrait-correction service."
+        },
+        {
+          "aspect": "Document selection",
+          "ourValue": "Common size presets plus custom dimensions.",
+          "competitorValue": "Country and document selector.",
+          "takeaway": "Competitor is stronger for requirement discovery."
+        },
+        {
+          "aspect": "Image correction",
+          "ourValue": "Deterministic fit and sheet layout only.",
+          "competitorValue": "Head tilt, background, and contrast options.",
+          "takeaway": "TextFaker avoids subjective or non-deterministic edits."
+        },
+        {
+          "aspect": "Print sheet control",
+          "ourValue": "Margins, gaps, paper size, copy count, cut guides, and calibration marks.",
+          "competitorValue": "Final document photo generation is the main focus.",
+          "takeaway": "TextFaker can own the printing detail."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload required.",
+          "competitorValue": "Upload-based service.",
+          "takeaway": "Local handling matters for identity images."
+        },
+        {
+          "aspect": "Verification",
+          "ourValue": "Structured manifest and exact geometry assertions.",
+          "competitorValue": "Result is judged by user and service output.",
+          "takeaway": "TextFaker can support automated tests and clearer user checks."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Visafoto's simple country/document upload flow reflects mainstream demand for at-home passport, visa, and ID photo creation."
+          ],
+          "bullets": [
+            "Users start from smartphone photos.",
+            "Users need document-specific sizing.",
+            "Users value quick results."
+          ]
+        },
+        {
+          "title": "TextFaker Role",
+          "paragraphs": [
+            "TextFaker should be positioned as compatible with outputs from tools like Visafoto: once the user has a prepared ID photo, TextFaker turns it into an exact print sheet."
+          ],
+          "bullets": [
+            "Accept single-photo uploads.",
+            "Support repeated copies per sheet.",
+            "Avoid storing or transmitting the file."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "A practical MVP can omit face detection entirely and still be valuable if it makes the physical print math reliable."
+          ],
+          "bullets": [
+            "Paper preset selector.",
+            "ID size preset selector.",
+            "Auto-fill copies plus manual rows and columns."
+          ]
+        },
+        {
+          "title": "Validation Guidance",
+          "paragraphs": [
+            "Tests should check geometry and file generation, not photo compliance. This keeps the tool maintainable and aligned with TextFaker's deterministic-output requirement."
+          ],
+          "bullets": [
+            "Assert slot dimensions from unit conversion.",
+            "Assert generated download filename includes paper and photo size.",
+            "Assert warnings appear when print scaling or low DPI risks are detected."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Visafoto advertises smartphone upload, country/document selection, and additional fixes such as background and contrast.",
+        "The tool is adjacent rather than identical because it focuses on portrait preparation more than sheet imposition.",
+        "TextFaker should include examples for users bringing images from any passport-photo editor."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-passport-booth",
+      "competitorName": "Passport Booth",
+      "competitorUrl": "https://www.passportbooth.com/",
+      "category": "Mobile passport and ID photo app",
+      "competitorType": "iPhone-focused app and print workflow",
+      "shortDescription": "Passport Booth helps users take free United States 2x2 passport and ID photos on an iPhone, then print at home or locally for a low cost.",
+      "ourSummary": "TextFaker should offer a no-install browser alternative that works across desktop and mobile and focuses on exact sheet layout outputs.",
+      "competitorSummary": "Passport Booth is a mobile-first app centered on capturing, saving, sharing, and printing U.S. 2x2 passport or ID photos cheaply.",
+      "conclusion": "Passport Booth is strong for iPhone capture; TextFaker should be stronger for cross-platform print-sheet generation from existing images.",
+      "ourBestFor": [
+        "Users on Android, desktop, or shared computers",
+        "Users who already captured the photo elsewhere",
+        "Users needing non-U.S. or custom sheet dimensions"
+      ],
+      "competitorBestFor": [
+        "iPhone users taking a U.S. 2x2 photo from scratch",
+        "People who prefer an app-guided camera workflow",
+        "Users who want a very simple shoot-print-done experience"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform",
+          "ourValue": "Responsive browser tool for mobile and desktop.",
+          "competitorValue": "iPhone-oriented app workflow.",
+          "takeaway": "TextFaker can be more accessible without installation."
+        },
+        {
+          "aspect": "Capture",
+          "ourValue": "Upload existing image; optional browser camera capture could be future enhancement.",
+          "competitorValue": "Built around taking the photo on iPhone.",
+          "takeaway": "Competitor is stronger at capture; TextFaker should focus on layout."
+        },
+        {
+          "aspect": "Supported sizes",
+          "ourValue": "U.S., U.K., Schengen-style, common ID sizes, and custom dimensions.",
+          "competitorValue": "Emphasizes U.S. 2x2 passport and ID photos.",
+          "takeaway": "TextFaker can serve more documents."
+        },
+        {
+          "aspect": "Printing",
+          "ourValue": "Exact paper presets, cut guides, calibration marks, and file exports.",
+          "competitorValue": "Print at home or at a local store for low cost.",
+          "takeaway": "Both serve local printing; TextFaker should make measurements more explicit."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser-only image handling.",
+          "competitorValue": "App workflow; privacy depends on app implementation and platform behavior.",
+          "takeaway": "TextFaker can state and test local processing clearly."
+        },
+        {
+          "aspect": "Deterministic validation",
+          "ourValue": "Automated tests can validate generated sheet geometry.",
+          "competitorValue": "App output is user-experience driven rather than public-testable.",
+          "takeaway": "TextFaker better supports site-level verification. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Passport Booth's message about avoiding overpayment and printing locally for less than a dollar matches public user discussions around cheap passport photo printing."
+          ],
+          "bullets": [
+            "Phone-first users want to avoid studios.",
+            "Low-cost local printing is a recurring value proposition.",
+            "Retakes matter for children and difficult photo sessions."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A web tool can avoid app-install friction and support users who already have a photo file on desktop, cloud storage, or camera roll."
+          ],
+          "bullets": [
+            "No app store dependency.",
+            "Works with drag-and-drop on desktop.",
+            "Works with file picker on mobile."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Design controls for mobile first: preset chips, numeric steppers, and a preview that reports measurements without requiring fine visual inspection."
+          ],
+          "bullets": [
+            "Use large upload and download targets.",
+            "Keep the preview responsive and scroll-safe.",
+            "Make advanced margin and gap controls collapsible."
+          ]
+        },
+        {
+          "title": "Testing Guidance",
+          "paragraphs": [
+            "Mobile-friendly behavior can be tested with viewport snapshots and deterministic output checks."
+          ],
+          "bullets": [
+            "Assert controls remain visible at narrow widths.",
+            "Assert generated file metadata is unchanged across viewport sizes.",
+            "Assert the same input and options produce the same manifest on mobile and desktop."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Passport Booth advertises free save/share and printing at home or a local store for less than a dollar.",
+        "Reddit discussions show users actively ask where and how to print prepared passport photo sheets cheaply.",
+        "TextFaker should include a mobile-first design requirement because many users will start from phone photos."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-passport-photo-apps",
+      "competitorName": "Passport Photo Apps",
+      "competitorUrl": "https://www.passport-photo-app.com/",
+      "category": "Passport photo app ecosystem",
+      "competitorType": "Desktop, mobile, and plugin software suite",
+      "shortDescription": "Passport Photo Apps offers tools for creating and printing biometric passport photos across Windows, macOS, mobile, and Adobe Photoshop or Lightroom workflows.",
+      "ourSummary": "TextFaker should provide a lightweight browser-based alternative that does not require installing platform-specific software or creative-suite plugins.",
+      "competitorSummary": "Passport Photo Apps targets users who want dedicated software or plugins for formatting, saving, and printing passport photos.",
+      "conclusion": "Passport Photo Apps is stronger for installed and professional workflows; TextFaker is stronger for quick cross-platform browser use and deterministic web testing.",
+      "ourBestFor": [
+        "One-off users who do not want to install software",
+        "People on Chromebooks, shared computers, or phones",
+        "Users needing clear local browser export validation"
+      ],
+      "competitorBestFor": [
+        "Users who regularly create passport photos",
+        "Users working inside Photoshop or Lightroom",
+        "People who prefer installed desktop apps"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Installation",
+          "ourValue": "No install; runs in the browser.",
+          "competitorValue": "Offers platform-specific apps and plugins.",
+          "takeaway": "TextFaker reduces setup friction for occasional users."
+        },
+        {
+          "aspect": "Professional workflow",
+          "ourValue": "Simple upload, layout, export.",
+          "competitorValue": "Includes plugin workflows for Adobe tools.",
+          "takeaway": "Competitor is better for photo professionals."
+        },
+        {
+          "aspect": "Print controls",
+          "ourValue": "Focused sheet controls with exact page geometry and manifest.",
+          "competitorValue": "Can format, print, or save passport photos through app workflows.",
+          "takeaway": "TextFaker should make its print math more visible."
+        },
+        {
+          "aspect": "Platform coverage",
+          "ourValue": "Modern browsers across desktop and mobile.",
+          "competitorValue": "Separate Windows, macOS, mobile, and plugin products.",
+          "takeaway": "Browser delivery simplifies support."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing with no upload.",
+          "competitorValue": "Installed software may process locally, depending on product.",
+          "takeaway": "Both can appeal to privacy, but TextFaker should communicate it clearly."
+        },
+        {
+          "aspect": "Automated verification",
+          "ourValue": "Web tests can validate deterministic output directly.",
+          "competitorValue": "Installed app outputs are not part of TextFaker's test surface.",
+          "takeaway": "TextFaker is easier to maintain as a web tool."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The existence of apps across desktop, mobile, and Adobe plugin contexts indicates that printing biometric photos is a repeated workflow for both consumers and semi-professional users."
+          ],
+          "bullets": [
+            "Some users need recurring print workflows.",
+            "Some users are already in photo-editing software.",
+            "Others only need a quick one-time browser tool."
+          ]
+        },
+        {
+          "title": "TextFaker Positioning",
+          "paragraphs": [
+            "TextFaker should be the fast web option, not a replacement for professional batch software."
+          ],
+          "bullets": ["No install.", "No account.", "Immediate download."]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Keep the MVP focused on a single-sheet generator. Batch mode can be added later if demand emerges, but the first version should make one source photo repeat reliably on one sheet."
+          ],
+          "bullets": [
+            "Support one source image at launch.",
+            "Support repeated copies and auto-fill.",
+            "Export layout manifest for automated tests."
+          ]
+        },
+        {
+          "title": "Testing Guidance",
+          "paragraphs": [
+            "Because installed competitors are harder to inspect, TextFaker can build trust by making every calculation visible and test-backed."
+          ],
+          "bullets": [
+            "Unit-test unit conversion helpers.",
+            "Snapshot-test common preset manifests.",
+            "End-to-end test file upload and download metadata."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Passport Photo Apps describes Windows, macOS, and Adobe plugin workflows for creating, formatting, printing, or saving biometric passport photos.",
+        "This competitor supports the idea that print formatting is a distinct user need, not only a photo-taking need.",
+        "TextFaker should prioritize a low-friction browser path for occasional users."
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-vs-us-state-department-photo-tool",
+      "competitorName": "U.S. Department of State Photo Tool",
+      "competitorUrl": "https://tsg.phototool.state.gov/photo",
+      "category": "Official passport photo crop tool",
+      "competitorType": "Government crop and guidance tool",
+      "shortDescription": "The U.S. Department of State Photo Tool helps users crop a passport photo for in-person or mail applications, but it is not a general multi-copy print sheet maker.",
+      "ourSummary": "TextFaker should complement official crop guidance by arranging a prepared 2x2 photo onto a printable sheet with exact dimensions and downloadable outputs.",
+      "competitorSummary": "The State Department tool is an official adjacent resource for cropping and passport photo guidance, with explicit limitations for online renewal use.",
+      "conclusion": "The official tool is authoritative for U.S. crop guidance; TextFaker should avoid competing on official compliance and instead solve print-sheet layout after cropping.",
+      "ourBestFor": [
+        "Generating multi-copy print sheets from a prepared image",
+        "Choosing paper size, DPI, margins, gaps, and cut guides",
+        "Testing exact layout outputs without face-compliance judgment"
+      ],
+      "competitorBestFor": [
+        "Users needing official U.S. passport crop guidance",
+        "Users applying in person or by mail",
+        "Users checking official photo requirement resources"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Authority",
+          "ourValue": "Unofficial utility with links to official requirements.",
+          "competitorValue": "Official U.S. government tool and guidance.",
+          "takeaway": "TextFaker should defer requirement interpretation to official sources."
+        },
+        {
+          "aspect": "Core function",
+          "ourValue": "Print-sheet layout generation.",
+          "competitorValue": "Photo cropping for certain U.S. passport workflows.",
+          "takeaway": "The tools are complementary."
+        },
+        {
+          "aspect": "Paper sheet output",
+          "ourValue": "Should produce 4x6, Letter, A4, and custom sheets with multiple copies.",
+          "competitorValue": "Does not focus on multi-copy print sheets.",
+          "takeaway": "TextFaker fills the downstream printing gap."
+        },
+        {
+          "aspect": "International support",
+          "ourValue": "Can support multiple common ID sizes and custom dimensions.",
+          "competitorValue": "U.S. passport-focused.",
+          "takeaway": "TextFaker can serve broader identity-photo printing needs."
+        },
+        {
+          "aspect": "Compliance risk",
+          "ourValue": "Should clearly state that exact sheet size does not guarantee official acceptance.",
+          "competitorValue": "Official guidance for U.S. passport photo requirements.",
+          "takeaway": "Use conservative copy and official sources."
+        },
+        {
+          "aspect": "Deterministic validation",
+          "ourValue": "Tests can assert file dimensions, slot rectangles, and guide coordinates.",
+          "competitorValue": "Cropping guidance and user alignment are not the same as sheet-layout validation.",
+          "takeaway": "TextFaker's value is measurable print output."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public user discussions mention using official crop resources and then needing a separate grid or sheet tool for cheap 4x6 printing."
+          ],
+          "bullets": [
+            "Users trust official crop guidance.",
+            "They still need a way to print multiple exact copies.",
+            "They worry about retail lab acceptance and printer scaling."
+          ]
+        },
+        {
+          "title": "Complementary Position",
+          "paragraphs": [
+            "The TextFaker page should present official tools as requirement references and avoid implying government affiliation."
+          ],
+          "bullets": [
+            "Use wording like size preset and print sheet.",
+            "Do not use official logos or marks.",
+            "Tell users to confirm current requirements with the issuing authority."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "The tool can include a U.S. 2x2 preset based on official dimensions, but all layout outputs should be calculated from user-selectable physical size and DPI."
+          ],
+          "bullets": [
+            "Default U.S. preset: 2 x 2 inches.",
+            "Default 4x6 sheet at 300 DPI: 1200 x 1800 pixels.",
+            "Optional six-up grid with known 600 x 600 pixel slots."
+          ]
+        },
+        {
+          "title": "Validation Guidance",
+          "paragraphs": [
+            "Automated tests should prove that a selected official-size preset produces the expected physical dimensions in the output manifest."
+          ],
+          "bullets": [
+            "Do not test whether a portrait meets official face rules.",
+            "Test preset values and conversion math.",
+            "Test warnings when users select nonstandard scaling or low DPI."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The State Department page states U.S. printed passport photos are 2 x 2 inches and gives head-size guidance, making exact physical dimensions central to user success.",
+        "The Photo Tool states it is intended for cropping for in-person or mail use, not for every passport workflow.",
+        "TextFaker should use official dimensions as presets while making the print sheet a separate, unofficial utility."
+      ]
+    }
+  ],
+  "description": "ID Photo Print Sheet Maker arranges one prepared passport, visa, or ID photo into an exact-size printable sheet such as 4x6, 5x7, A4, or Letter, locally in your browser.",
+  "helperSections": [
+    {
+      "title": "Choose The ID Photo Size",
+      "paragraphs": [
+        "Start from common printed photo sizes such as US 2 x 2 inch passport photos, UK-style 35 x 45 mm photos, or Canada-style 50 x 70 mm photos. The tool should also allow custom width and height so users can match visa, school, employee badge, or other document instructions."
+      ],
+      "bullets": [
+        "Show both physical dimensions and computed pixel dimensions at the selected DPI.",
+        "Keep the image crop separate from the print layout so users can confirm the source photo is already prepared before making the sheet.",
+        "Warn that the sheet maker creates print geometry but does not guarantee government acceptance of pose, background, lighting, or facial proportions."
+      ]
+    },
+    {
+      "title": "Lay Out A Printable Sheet",
+      "paragraphs": [
+        "Users need a simple way to place multiple exact-size copies onto common print paper without fighting photo-app contact sheets, printer scaling, or store kiosk defaults. The layout engine should calculate how many copies fit from paper size, margins, spacing, and rotation settings."
+      ],
+      "bullets": [
+        "Support common paper presets including 4 x 6 in, 5 x 7 in, Letter, and A4, plus custom paper dimensions.",
+        "Display copy count, rows, columns, remaining margin, final pixel size, and physical output size before export.",
+        "Offer optional cut lines, corner marks, safe borders, labels, and background color for easier trimming."
+      ]
+    },
+    {
+      "title": "Export For Home Or Store Printing",
+      "paragraphs": [
+        "The main output should be a flat sheet image or PDF that can be printed at 100 percent scale. A clear measurement summary helps users check that photo labs, home printers, and mobile print dialogs are not resizing the file."
+      ],
+      "bullets": [
+        "Export PNG for photo-lab upload and PDF for direct printing.",
+        "Include a printable calibration ruler or scale check option that can be turned on for home printing.",
+        "Name files predictably, such as id-photo-sheet-4x6-300dpi.png or id-photo-sheet-letter-300dpi.pdf."
+      ]
+    },
+    {
+      "title": "Privacy And Local Processing",
+      "paragraphs": [
+        "ID photos are sensitive personal images, so the tool should decode, crop, compose, and export entirely in the browser. No server upload is needed for the core workflow."
+      ],
+      "bullets": [
+        "Use browser image decoding, canvas rendering, and client-side PDF generation.",
+        "Remove original metadata from exported sheets by rendering a fresh raster output.",
+        "Keep mobile controls usable with large upload, preset, spacing, and export controls."
+      ]
+    }
+  ],
+  "helperTitle": "Make Exact-Size ID Photo Sheets",
+  "intro": [
+    "ID Photo Print Sheet Maker turns one prepared ID photo into a print-ready sheet with repeated copies sized in inches or millimeters.",
+    "Choose a document preset, paper size, DPI, margins, spacing, cut guides, and export format, then download a deterministic PNG or PDF without uploading the photo."
+  ],
+  "keywords": [
+    "id photo print sheet maker",
+    "passport photo print sheet",
+    "print passport photos 4x6",
+    "2x2 photo sheet maker",
+    "visa photo print layout",
+    "35x45 mm photo sheet",
+    "50x70 mm photo sheet",
+    "passport photo collage for printing",
+    "id photo sheet PDF",
+    "print multiple passport photos"
+  ],
+  "name": "ID Photo Print Sheet Maker",
+  "openSourceAlternatives": [
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-photoaid",
+      "primaryKeyword": "Open Source Alternatives to PhotoAiD",
+      "proprietaryName": "PhotoAiD",
+      "proprietaryUrl": "https://photoaid.com/",
+      "category": "ID photo and passport photo print sheet maker",
+      "proprietaryType": "Paid web and mobile AI passport photo service",
+      "shortDescription": "Create deterministic printable ID photo sheets locally from an already-cropped photo, with verifiable paper size, DPI, copy count, margins, and crop marks.",
+      "ourSummary": "TextFaker can position itself as a browser-based, open-source-powered print sheet generator focused on predictable layout output instead of paid AI compliance review. The workflow can run locally after image load and produce PNG or PDF sheets for 4 x 6, A4, Letter, and common ID photo sizes.",
+      "proprietarySummary": "PhotoAiD offers an online and app-based passport-size photo maker with AI checks, background handling, digital downloads, and print delivery options.",
+      "bestForOurTool": "Users who already have an acceptable ID photo and want a private, repeatable, low-cost printable sheet without account, upload, or human review.",
+      "bestForProprietaryTool": "Users who want a compliance guarantee, background help, or expert review before submitting official passport or visa photos.",
+      "researchNotes": [
+        "Official PhotoAiD pages emphasize AI passport photo creation, digital download, print ordering, and acceptance-oriented claims.",
+        "A Google Play review for the Passport Photo Online app describes paying to download a 4 x 6 sheet and printing it successfully at a store, proving users value printable output but dislike app payment friction.",
+        "Reddit users discuss avoiding $15-$20 retail passport photo fees by placing 2 x 2 photos into a 4 x 6 sheet for inexpensive photo-lab printing.",
+        "Deterministic validation path: tests can generate a 1200 x 1800 px 4 x 6 inch sheet at 300 DPI, assert six 600 x 600 px photo rectangles for U.S. 2 x 2 output, verify margin and gutter values, and inspect the exported Blob MIME type and filename."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Runs locally after upload",
+          "ourValue": "Yes, target workflow can render with Canvas or PDF libraries in the browser after the image is decoded.",
+          "proprietaryValue": "No public guarantee that all processing is local; the service centers on online AI and ordering workflows."
+        },
+        {
+          "label": "Deterministic print geometry",
+          "ourValue": "Core feature: exact paper pixels, photo rectangles, crop marks, and layout metadata are copyable and testable.",
+          "proprietaryValue": "Focused on compliant photo generation and delivery, with less emphasis on exposing layout internals."
+        },
+        {
+          "label": "Compliance review",
+          "ourValue": "Can provide size and layout checks, but should avoid promising government acceptance.",
+          "proprietaryValue": "Markets AI or expert-backed compliance and acceptance guarantees."
+        },
+        {
+          "label": "Mobile friendliness",
+          "ourValue": "Responsive upload, preset selection, preview, and download controls can be built for phone-to-photo-lab workflows.",
+          "proprietaryValue": "Strong mobile app and web experience."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy",
+          "ourValue": "Image can stay in the browser, with no server upload required for sheet layout.",
+          "competitorValue": "The official product is an online service built around upload, processing, and optional delivery.",
+          "takeaway": "Local layout is a strong differentiator for users who already prepared the photo."
+        },
+        {
+          "aspect": "Output verification",
+          "ourValue": "Expose exact sheet dimensions, DPI, placed-photo size, copy count, margins, gutters, and checksum-like layout JSON.",
+          "competitorValue": "User typically receives a finished photo or print order without machine-readable geometry details.",
+          "takeaway": "Automated tests can verify TextFaker output without judging visual quality."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Best as a layout and print-sheet maker, not a full passport acceptance service.",
+          "competitorValue": "Broader compliance, background, and delivery service.",
+          "takeaway": "Position around predictable printing and privacy, not guaranteed acceptance."
+        },
+        {
+          "aspect": "Cost model",
+          "ourValue": "Free browser utility model with local downloads.",
+          "competitorValue": "Paid digital downloads, app purchases, or print delivery may apply.",
+          "takeaway": "Users comparing costs get a lightweight alternative for the final sheet step."
+        },
+        {
+          "aspect": "Offline resilience",
+          "ourValue": "Can continue working after page load if implemented as client-side logic.",
+          "competitorValue": "Depends on hosted service and account/payment/order flow for full value.",
+          "takeaway": "Useful for travel, government forms, and last-minute print preparation."
+        },
+        {
+          "aspect": "Testing strategy",
+          "ourValue": "Unit tests can assert pixel dimensions and PDF page boxes from fixed fixtures.",
+          "competitorValue": "External proprietary behavior is not testable by TextFaker.",
+          "takeaway": "Determinism is the implementation advantage."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public discussions show the user problem is not just making a passport photo, but making a correctly sized, inexpensive print sheet. Users describe arranging multiple 2 x 2 photos on one 4 x 6 print for local lab printing and complain when desktop photo apps no longer make this easy."
+          ],
+          "bullets": [
+            "Support both U.S. 2 x 2 inch and metric presets such as 35 x 45 mm.",
+            "Include 4 x 6, A4, Letter, 5 x 7, and custom paper sizes.",
+            "Add crop marks and optional spacing so users can cut prints accurately."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Build a deterministic layout engine that converts physical dimensions to pixels from a selected DPI, places repeated image rectangles, and exports a raster PNG plus optionally a PDF with matching page size. Avoid face-detection claims unless a local model and test fixtures are added later."
+          ],
+          "bullets": [
+            "Use fixed formulas for inch/mm to pixel conversion.",
+            "Expose a layout report with paper size, DPI, photo size, copy count, margins, gutters, and export MIME type.",
+            "Automated tests should compare numeric rectangles and generated image dimensions, not visual attractiveness."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The open-source-powered alternative message should focus on local processing, transparent geometry, and print-lab-ready files. It should not claim TextFaker itself is open source unless that is separately proven."
+          ],
+          "bullets": [
+            "Avoid acceptance guarantees.",
+            "Link to official government requirements as user guidance.",
+            "Make privacy and deterministic output the main comparison points."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Passport and visa photo rules vary by country and can change. The tool should describe presets as layout aids and encourage users to check official requirements before submitting documents."
+          ],
+          "bullets": [
+            "Do not alter identity-critical facial appearance.",
+            "Warn that background removal or beautification can cause rejection.",
+            "Keep a manual custom-size mode for non-passport ID cards."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-passport-photo-online",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo Online",
+      "proprietaryName": "Passport Photo Online",
+      "proprietaryUrl": "https://passport-photo.online/",
+      "category": "Passport photo maker and print sheet generator",
+      "proprietaryType": "Paid web and mobile passport photo service with AI and expert verification",
+      "shortDescription": "Generate private, print-lab-ready ID photo sheets in the browser using deterministic paper and photo-size presets.",
+      "ourSummary": "TextFaker can cover the final printable-sheet workflow for users who do not need paid AI or expert verification. It can turn a prepared image into exact 4 x 6, A4, Letter, or custom print sheets using local browser rendering.",
+      "proprietarySummary": "Passport Photo Online provides a guided passport photo app and website that creates official document photos with AI processing, expert verification, and digital or printed delivery options.",
+      "bestForOurTool": "Users who need a fast local print sheet from a photo they have already checked or cropped.",
+      "bestForProprietaryTool": "Users who want the service to check compliance, adjust the image, and provide acceptance-focused support.",
+      "researchNotes": [
+        "The official Passport Photo Online page describes taking or uploading a photo, AI checking, expert verification, and receiving a digital photo or printed copies.",
+        "The Google Play listing includes user feedback about paying for a 4 x 6 download, printing it at a store, and having it accepted, which directly validates print-sheet demand.",
+        "Reddit discussions show users seeking low-cost 4 x 6 print hacks instead of paying retail passport-photo prices.",
+        "Deterministic validation path: fixture tests can choose U.S. 2 x 2 on 4 x 6 at 300 DPI, verify output dimensions of 1200 x 1800 px, and assert every photo placement rectangle is exactly 600 x 600 px."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Local processing",
+          "ourValue": "Designed to run in the browser with no upload after the app loads.",
+          "proprietaryValue": "Online service and app workflow processes uploaded photos."
+        },
+        {
+          "label": "Human or expert verification",
+          "ourValue": "No; can show official-rule reminders and numeric layout checks only.",
+          "proprietaryValue": "Yes, the product markets AI plus expert verification."
+        },
+        {
+          "label": "Print sheet focus",
+          "ourValue": "Primary workflow is making a deterministic sheet for home or lab printing.",
+          "proprietaryValue": "Print sheet is one output option within a broader compliance service."
+        },
+        {
+          "label": "Automated testability",
+          "ourValue": "High, because layout math is explicit and deterministic.",
+          "proprietaryValue": "Low from TextFaker's perspective, because verification behavior is proprietary."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "User control",
+          "ourValue": "User chooses paper, DPI, count, spacing, margins, and crop marks directly.",
+          "competitorValue": "Service abstracts much of the process behind a guided passport-photo flow.",
+          "takeaway": "TextFaker fits users who want transparent output settings."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "A local implementation avoids transmitting sensitive ID photos.",
+          "competitorValue": "The user uploads the photo to receive service output.",
+          "takeaway": "Sensitive ID imagery makes local processing especially valuable."
+        },
+        {
+          "aspect": "Compliance",
+          "ourValue": "Can help with sizes and official links, but cannot guarantee acceptance.",
+          "competitorValue": "Markets acceptance and verification support.",
+          "takeaway": "The page should distinguish layout accuracy from biometric acceptance."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Can be optimized for phone upload, preset selection, and file download to a local print lab app.",
+          "competitorValue": "Has a mobile-first app and website.",
+          "takeaway": "Mobile usability is required to compete credibly."
+        },
+        {
+          "aspect": "Output metadata",
+          "ourValue": "Can expose a JSON layout report for tests and user confidence.",
+          "competitorValue": "Typically exposes a final image or order rather than full geometry data.",
+          "takeaway": "Transparent layout is a differentiator."
+        },
+        {
+          "aspect": "Cost",
+          "ourValue": "Useful as a no-account browser tool for printable sheets.",
+          "competitorValue": "Digital downloads or printed delivery may be paid.",
+          "takeaway": "Cost-sensitive users are a clear audience."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Users in public forums describe having a digital passport image and needing to arrange or print it cheaply. The recurring phrase is essentially: make a 4 x 6 sheet with multiple 2 x 2 photos, then print it as a normal photo."
+          ],
+          "bullets": [
+            "Support repeated copies of one image.",
+            "Support multiple different people on one sheet as a later enhancement.",
+            "Show the exact printable dimensions before download."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Keep the first version centered on deterministic output. A browser Canvas layout plus a PDF export path can be validated by reading output dimensions and layout metadata from generated fixtures."
+          ],
+          "bullets": [
+            "Preset: U.S. passport 2 x 2 inch at 300 DPI.",
+            "Preset: 35 x 45 mm at 300 or 600 DPI.",
+            "Assertions: output MIME, filename, page size, copy count, photo rectangle coordinates, crop mark positions."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Frame TextFaker as the privacy-friendly print-sheet step, not a replacement for expert passport review. This is more defensible and easier to test."
+          ],
+          "bullets": [
+            "Say browser-based or open-source-powered.",
+            "Do not say TextFaker is open source.",
+            "Do not promise approval by government agencies."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "A photo can be laid out perfectly and still fail official requirements for expression, lighting, background, recency, or head size. The UI needs warnings and links to official rules."
+          ],
+          "bullets": [
+            "Separate layout validity from document-photo validity.",
+            "Avoid automatic face edits in the core feature.",
+            "Let users download a layout report for records."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-epassportphoto",
+      "primaryKeyword": "Open Source Alternatives to ePassportPhoto",
+      "proprietaryName": "ePassportPhoto",
+      "proprietaryUrl": "https://epassportphoto.com/",
+      "category": "Online passport and ID photo print maker",
+      "proprietaryType": "Hosted passport, visa, and ID photo service",
+      "shortDescription": "Make exact printable ID photo sheets locally, including 4 x 6 photo-lab layouts and custom copy counts.",
+      "ourSummary": "TextFaker can offer a local sheet-composition workflow for users comparing against hosted passport-photo services. The output can be a deterministic PNG or PDF with clear paper and photo measurements.",
+      "proprietarySummary": "ePassportPhoto is an online passport, visa, and ID photo service that creates government-compliant photos and discusses cheaper alternatives to retail passport photo providers.",
+      "bestForOurTool": "Users who have a compliant crop and want to generate a standard print sheet without sending a sensitive photo to a hosted service.",
+      "bestForProprietaryTool": "Users who want an end-to-end hosted passport photo service with compliance-oriented processing and guidance.",
+      "researchNotes": [
+        "The official ePassportPhoto site presents itself as a long-running online service for passport, visa, and ID photos.",
+        "Its passport-size photo maker materials mention printable templates for people who prefer to print photos themselves.",
+        "Reddit users specifically cite online services that output 4 x 6 printable files for cheap local printing.",
+        "Deterministic validation path: automated tests can inspect layout JSON for paperWidthIn, paperHeightIn, dpi, photoWidthIn, photoHeightIn, rows, columns, and actual rectangle coordinates."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Hosted versus local",
+          "ourValue": "Local browser layout generation after file selection.",
+          "proprietaryValue": "Hosted web service."
+        },
+        {
+          "label": "Primary job",
+          "ourValue": "Arrange exact-size photos on a print sheet.",
+          "proprietaryValue": "Create or adjust official passport, visa, and ID photos."
+        },
+        {
+          "label": "Print economy",
+          "ourValue": "Designed to maximize copies on common paper sizes with transparent spacing.",
+          "proprietaryValue": "Mentions cheaper options than retail services but remains a hosted service."
+        },
+        {
+          "label": "Testable output",
+          "ourValue": "Deterministic numeric layout can be unit-tested.",
+          "proprietaryValue": "Service output is proprietary and variable."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Sensitive photo handling",
+          "ourValue": "Can avoid upload entirely.",
+          "competitorValue": "User uses an online service flow.",
+          "takeaway": "Local processing is a meaningful privacy benefit."
+        },
+        {
+          "aspect": "Layout transparency",
+          "ourValue": "Show exact dimensions and rectangles before export.",
+          "competitorValue": "User relies on the service-generated final result.",
+          "takeaway": "TextFaker should make print math visible."
+        },
+        {
+          "aspect": "Feature breadth",
+          "ourValue": "Narrow and predictable sheet-making workflow.",
+          "competitorValue": "Broader passport-photo service.",
+          "takeaway": "Narrow scope keeps implementation reliable."
+        },
+        {
+          "aspect": "Government requirements",
+          "ourValue": "Can link official requirements and validate numeric size only.",
+          "competitorValue": "Markets government-compliant photo creation.",
+          "takeaway": "Avoid overstating TextFaker's role."
+        },
+        {
+          "aspect": "Output formats",
+          "ourValue": "PNG and PDF exports can be generated in browser.",
+          "competitorValue": "Digital or printed service outputs vary by product flow.",
+          "takeaway": "Offer common print-lab formats."
+        },
+        {
+          "aspect": "Regression testing",
+          "ourValue": "Golden fixtures can assert exact output dimensions.",
+          "competitorValue": "No comparable local test surface.",
+          "takeaway": "Good fit for TextFaker's deterministic tool pattern."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The user problem appears in public forums as price avoidance and exact layout confusion: people know a 4 x 6 print is cheap, but need a reliable way to fit passport-size photos without wrong scaling."
+          ],
+          "bullets": [
+            "Include warnings about print dialog scaling.",
+            "Export a sheet that is already the final print size.",
+            "Provide a testable dimensions summary users can copy."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use physical units internally, then derive pixels from DPI. Keep any visual preview secondary to the numeric layout report."
+          ],
+          "bullets": [
+            "Use millimeter and inch conversion constants.",
+            "Represent every placement as x, y, width, height in pixels and physical units.",
+            "Test crop marks as coordinates rather than screenshots."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "TextFaker can compete by being a privacy-first utility for the printable sheet step. It should avoid competing on biometric review unless future local models are added."
+          ],
+          "bullets": [
+            "Use official requirements as references, not guarantees.",
+            "Make local processing obvious near the upload control.",
+            "Offer custom presets for visas and school IDs."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Print services and browser print dialogs can scale images unexpectedly. The safest path is downloadable files at exact pixel dimensions plus guidance to print at 100 percent or upload as a normal photo print."
+          ],
+          "bullets": [
+            "Show expected paper size and pixel size on the download button.",
+            "Warn against fit-to-page scaling.",
+            "Include a calibration ruler only as an optional aid."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-persofoto",
+      "primaryKeyword": "Open Source Alternatives to PersoFoto",
+      "proprietaryName": "PersoFoto",
+      "proprietaryUrl": "https://www.persofoto.com/lexicon/passport-photo-generator/",
+      "category": "Biometric passport photo generator and print layout tool",
+      "proprietaryType": "Web and mobile passport photo generator",
+      "shortDescription": "Create measurable print sheets for passport, visa, school, and ID card photos with local rendering and no account.",
+      "ourSummary": "TextFaker can serve people who want PersoFoto-like sizing and sheet preparation but need a simpler local utility focused on exact print geometry. It can support country-size presets while keeping the output deterministic.",
+      "proprietarySummary": "PersoFoto provides a passport photo generator for aligning a photo to a biometric template, cropping to the correct size and aspect ratio, and creating ID or passport pictures from home.",
+      "bestForOurTool": "Users who want exact paper layout, repeatable exports, and privacy for an existing ID photo.",
+      "bestForProprietaryTool": "Users who want a guided biometric template workflow and broader passport-photo preparation features.",
+      "researchNotes": [
+        "PersoFoto's official materials describe aligning photos to biometric templates and cropping to required size and aspect ratio.",
+        "The PersoPhoto app listing presents a mobile passport photo studio for passports, ID cards, driver's licenses, visas, applications, and health cards.",
+        "Apple Support users ask how to print multiple 2 x 2 pictures after older iPhoto behavior changed, showing demand for a direct sheet layout tool.",
+        "Deterministic validation path: tests can load a square fixture, choose a 35 x 45 mm preset on A4, and verify millimeter-to-pixel conversion, number of placements, and PDF media box dimensions."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Biometric template",
+          "ourValue": "Can include non-authoritative overlay guides later, but first version should focus on exact final photo rectangles.",
+          "proprietaryValue": "Core part of the PersoFoto workflow."
+        },
+        {
+          "label": "Local sheet export",
+          "ourValue": "Primary differentiator.",
+          "proprietaryValue": "Service-led generator workflow."
+        },
+        {
+          "label": "Country presets",
+          "ourValue": "Can include size presets as data-driven JSON with tests.",
+          "proprietaryValue": "Supports passport and visa formats."
+        },
+        {
+          "label": "Auditability",
+          "ourValue": "Preset data and output math can be tested and reviewed.",
+          "proprietaryValue": "Implementation and checks are proprietary."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow boundary",
+          "ourValue": "Starts after the user has a crop or source image to place.",
+          "competitorValue": "Guides the user through biometric alignment and crop.",
+          "takeaway": "TextFaker should be explicit about being a print sheet maker."
+        },
+        {
+          "aspect": "Preset quality",
+          "ourValue": "Data-driven presets can be unit-tested for dimensions.",
+          "competitorValue": "Proprietary preset implementation.",
+          "takeaway": "A small verified preset set is better than many unverified presets."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser layout avoids server upload.",
+          "competitorValue": "Web generator workflow may involve upload to the service.",
+          "takeaway": "ID photos are sensitive enough that privacy is a selling point."
+        },
+        {
+          "aspect": "Output repeatability",
+          "ourValue": "Same input and settings should produce the same layout every time.",
+          "competitorValue": "AI or service behavior may change over time.",
+          "takeaway": "Repeatability helps automated tests and user trust."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Needs compact controls, big upload target, and simple preset flow.",
+          "competitorValue": "PersoFoto has mobile app positioning.",
+          "takeaway": "Phone-first layout is important for this category."
+        },
+        {
+          "aspect": "Compliance claims",
+          "ourValue": "Numeric layout validation only.",
+          "competitorValue": "Biometric passport photo positioning is a product promise.",
+          "takeaway": "Keep legal and acceptance language conservative."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Support threads show people struggle with exact-size printing when general photo apps hide or remove multi-up layout controls. A dedicated layout engine solves a narrower but common pain point."
+          ],
+          "bullets": [
+            "Make copy count automatic based on paper size and margins.",
+            "Let users override rows, columns, and spacing.",
+            "Show whether the requested copies fit before export."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Presets should be structured data with unit tests. The renderer should not depend on manual visual inspection to confirm that photos are exactly 2 x 2 inches or 35 x 45 mm at the selected DPI."
+          ],
+          "bullets": [
+            "Test each preset's physical dimensions.",
+            "Test exact rectangle placement.",
+            "Test export dimensions for PNG and PDF."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Use 'open-source-powered' to describe the browser workflow and libraries, not TextFaker's licensing. Position the page as a practical alternative for users who care about local files and exact print output."
+          ],
+          "bullets": [
+            "No account requirement.",
+            "No upload requirement.",
+            "Transparent layout report."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Country-specific biometric rules include more than dimensions. The product should avoid implying that a valid sheet layout means a valid government photo."
+          ],
+          "bullets": [
+            "Add country-rule links where practical.",
+            "Separate 'sheet is valid' from 'photo is compliant'.",
+            "Avoid automated background edits in the initial scope."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-idphoto4you",
+      "primaryKeyword": "Open Source Alternatives to IDPhoto4You",
+      "proprietaryName": "IDPhoto4You",
+      "proprietaryUrl": "https://www.idphoto4you.com/",
+      "category": "Online ID photo creator and print size tool",
+      "proprietaryType": "Hosted web ID photo maker",
+      "shortDescription": "A local browser print-sheet maker for arranging passport, visa, CV, and ID photos onto exact paper sizes.",
+      "ourSummary": "TextFaker can offer a privacy-first local alternative for the print-sheet part of IDPhoto4You-style workflows. It can focus on multiple print sizes, manual sizing, and exact downloadable output rather than hosted image adjustment.",
+      "proprietarySummary": "IDPhoto4You is a web tool for creating passport, visa, and ID photos with country standards, manual crop, adjustments, and multiple print sizes.",
+      "bestForOurTool": "Users who want exact print sheets with no photo upload and no hosted processing.",
+      "bestForProprietaryTool": "Users who want an online tool with built-in country standards and basic photo adjustments.",
+      "researchNotes": [
+        "IDPhoto4You's official page lists features including multiple print sizes, country standards, manual crop, brightness, and contrast adjustment.",
+        "Public Reddit and Apple Support threads show people need a simple way to print multiple passport-size images on one sheet.",
+        "The tool category supports non-technical users: travelers, parents, students, immigration applicants, and job applicants.",
+        "Deterministic validation path: tests can verify that a selected 4 x 6 inch sheet with a 3-by-2 layout contains exactly six image rectangles and optional crop lines at expected coordinates."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local layout engine.",
+          "proprietaryValue": "Hosted web tool."
+        },
+        {
+          "label": "Print sizes",
+          "ourValue": "Can support common paper presets plus custom dimensions.",
+          "proprietaryValue": "Officially lists multiple print sizes."
+        },
+        {
+          "label": "Photo edits",
+          "ourValue": "Keep edits minimal or deterministic: rotate, fit, background fill, crop marks.",
+          "proprietaryValue": "Includes brightness and contrast adjustment."
+        },
+        {
+          "label": "Privacy statement fit",
+          "ourValue": "Can make no-upload behavior central to the tool.",
+          "proprietaryValue": "Free hosted service, privacy depends on its own implementation."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core output",
+          "ourValue": "Print sheet with exact dimensions and layout report.",
+          "competitorValue": "Passport, visa, and ID photo generated through a web tool.",
+          "takeaway": "TextFaker should own the print-sheet niche."
+        },
+        {
+          "aspect": "User audience",
+          "ourValue": "General users preparing local photo-lab prints.",
+          "competitorValue": "General users creating ID photos online.",
+          "takeaway": "Audience overlaps strongly."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Same settings produce the same sheet and metadata.",
+          "competitorValue": "Hosted tool details are not available for automated testing.",
+          "takeaway": "Tests can enforce TextFaker's quality."
+        },
+        {
+          "aspect": "Country coverage",
+          "ourValue": "Start with verified presets and custom mode.",
+          "competitorValue": "Claims standards for many countries.",
+          "takeaway": "Accuracy matters more than breadth in the first release."
+        },
+        {
+          "aspect": "Device support",
+          "ourValue": "Needs responsive browser layout for phones and tablets.",
+          "competitorValue": "Web-based, accessible from browsers.",
+          "takeaway": "Mobile-friendly controls are table stakes."
+        },
+        {
+          "aspect": "Trust",
+          "ourValue": "Local files and explicit measurements build trust.",
+          "competitorValue": "Trust comes from established service features.",
+          "takeaway": "Show dimensions, not just a preview."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "IDPhoto4You itself validates that users want free online ID photo creation with multiple print sizes. Public support discussions add that exact multi-up printing is hard in general-purpose photo software."
+          ],
+          "bullets": [
+            "A simple upload-to-sheet flow can satisfy users who already have the photo.",
+            "A custom mode covers document types not in presets.",
+            "A visible layout summary reduces print mistakes."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "The implementation should separate image decoding from layout generation. Layout should be pure data: paper size, DPI, margins, gutters, photo size, fit mode, and rectangles."
+          ],
+          "bullets": [
+            "Use pure functions for layout calculations.",
+            "Render from the same layout data to preview, PNG, and PDF.",
+            "Test all preset math with fixture dimensions."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison page should say TextFaker is browser-based and open-source-powered. It should not say TextFaker is an open source product unless verified elsewhere."
+          ],
+          "bullets": [
+            "Emphasize private local processing.",
+            "Emphasize deterministic output.",
+            "Emphasize common photo-lab sheet sizes."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Users may expect the tool to certify official acceptance. Copy should make clear that it creates correctly sized sheets and that the user remains responsible for photo-content compliance."
+          ],
+          "bullets": [
+            "Display official requirement links.",
+            "Warn about scaling in print dialogs.",
+            "Avoid legal-sounding approval language."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-123passportphoto",
+      "primaryKeyword": "Open Source Alternatives to 123PassportPhoto",
+      "proprietaryName": "123PassportPhoto",
+      "proprietaryUrl": "https://www.123passportphoto.com/",
+      "category": "Passport photo print sheet generator",
+      "proprietaryType": "Hosted web passport photo creator",
+      "shortDescription": "Turn an ID photo into exact printable sheets locally, including 4R or 4 x 6 layouts for photo centers.",
+      "ourSummary": "TextFaker can provide the same practical printable-sheet outcome as 123PassportPhoto, but with stronger local-processing and deterministic-output positioning. The tool can expose every paper and photo measurement for testability.",
+      "proprietarySummary": "123PassportPhoto lets users create a printable passport picture suitable for 4R or 4 x 6 inch photo paper and then save and print it at a photo center.",
+      "bestForOurTool": "Users who need a private and verifiable 4 x 6 or 4R sheet from an existing image.",
+      "bestForProprietaryTool": "Users who want a hosted guided passport-photo workflow with built-in steps.",
+      "researchNotes": [
+        "123PassportPhoto's official page explicitly describes generating a printable passport picture suitable for 4R or 4 x 6 inch photo paper.",
+        "Reddit discussions describe exactly this use case: create a 4 x 6 file and print it cheaply as a normal photo.",
+        "Apple Support threads show users trying to replicate multi-photo 2 x 2 sheet layouts in desktop apps.",
+        "Deterministic validation path: tests can assert the generated 4R sheet dimensions and verify that no placed photo exceeds page bounds or violates selected gutters."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "4 x 6 print sheet",
+          "ourValue": "Core supported output with exact pixels at selected DPI.",
+          "proprietaryValue": "Officially supports 4R or 4 x 6 printable passport pictures."
+        },
+        {
+          "label": "Local privacy",
+          "ourValue": "No upload required for layout generation.",
+          "proprietaryValue": "Hosted online tool."
+        },
+        {
+          "label": "Layout report",
+          "ourValue": "Can expose machine-readable layout details.",
+          "proprietaryValue": "Not a documented product focus."
+        },
+        {
+          "label": "Custom paper sizes",
+          "ourValue": "Can support 4 x 6, 4R, A4, Letter, 5 x 7, and custom entries.",
+          "proprietaryValue": "Official page highlights 4R output."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Exact sizing",
+          "ourValue": "All dimensions can be derived from physical units and DPI.",
+          "competitorValue": "Provides a printable result through hosted workflow.",
+          "takeaway": "TextFaker should make sizing transparent."
+        },
+        {
+          "aspect": "Print-lab compatibility",
+          "ourValue": "PNG/JPEG/PDF outputs can target common photo lab sizes.",
+          "competitorValue": "4R or 4 x 6 print-center workflow is central.",
+          "takeaway": "This is a direct comparison target."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Runs locally after image selection.",
+          "competitorValue": "Requires use of a website workflow.",
+          "takeaway": "Sensitive document photos make local processing valuable."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can assert page size and rectangle placement.",
+          "competitorValue": "Proprietary output cannot be tested internally.",
+          "takeaway": "Deterministic tests are a key product requirement."
+        },
+        {
+          "aspect": "Adjustments",
+          "ourValue": "Should limit to deterministic crop/fit/spacing controls.",
+          "competitorValue": "Guided passport photo creation may include more photo preparation.",
+          "takeaway": "Keep scope practical and robust."
+        },
+        {
+          "aspect": "User clarity",
+          "ourValue": "Can warn about print scaling and show final physical dimensions.",
+          "competitorValue": "Provides instructions to save and print.",
+          "takeaway": "Print guidance reduces failed outputs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "123PassportPhoto's own positioning and public user discussions both validate that 4 x 6 passport-photo sheets are a known user need. Users want to avoid waste and retail fees while preserving exact dimensions."
+          ],
+          "bullets": [
+            "Make 4 x 6 the default sheet for U.S. passport preset.",
+            "Add a copy-count indicator such as '6 photos fit'.",
+            "Support crop marks for cutting."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "A robust first release can be implemented without AI. The key is exact geometry and exports that preserve dimensions when uploaded to a photo lab."
+          ],
+          "bullets": [
+            "Render PNG at selected DPI.",
+            "Optionally embed a PDF page box matching physical size.",
+            "Calculate and display final dimensions before download."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Describe TextFaker as a browser-based, open-source-powered alternative for print sheet creation. Avoid implying that it replaces official photo compliance checks."
+          ],
+          "bullets": [
+            "Use official State Department links for U.S. requirements.",
+            "Use custom presets for other document sizes.",
+            "Keep copy practical for non-technical users."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Users can accidentally print a correctly generated sheet at the wrong scale. Include print guidance and a simple 'do not scale' warning near downloads."
+          ],
+          "bullets": [
+            "Warn against fit-to-page.",
+            "Offer a photo-lab PNG option.",
+            "Offer a PDF option for home printing."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-cutout-pro-passport-photo-maker",
+      "primaryKeyword": "Open Source Alternatives to Cutout.Pro Passport Photo Maker",
+      "proprietaryName": "Cutout.Pro Passport Photo Maker",
+      "proprietaryUrl": "https://www.cutout.pro/passport-photo-maker/4x6-passport-photo-print-template",
+      "category": "AI passport photo maker and 4x6 print template",
+      "proprietaryType": "Hosted AI image editing and passport photo service",
+      "shortDescription": "Generate 4 x 6 and custom ID photo print templates locally with exact copy placement and crop guides.",
+      "ourSummary": "TextFaker can compete against Cutout.Pro's 4 x 6 template content by offering transparent, local layout generation. The tool should focus on sheet geometry rather than AI background replacement or portrait editing.",
+      "proprietarySummary": "Cutout.Pro provides passport photo maker features and explains using a 4 x 6 template to place several 2 x 2 images on one standard print for passports, visas, ID cards, and backup copies.",
+      "bestForOurTool": "Users who want the 4 x 6 template step without uploading sensitive ID photos to an AI editing service.",
+      "bestForProprietaryTool": "Users who want AI-assisted photo editing, background handling, or a broader creative image service.",
+      "researchNotes": [
+        "Cutout.Pro's official 4 x 6 passport photo template page explains why a standard 4 x 6 sheet is useful for multiple 2 x 2 images and photo-lab printing.",
+        "Reddit users independently describe the same cost-saving 4 x 6 strategy for CVS, Walgreens, Walmart, or similar photo labs.",
+        "The U.S. State Department confirms the printed U.S. passport photo must be 2 x 2 inches, giving a clear deterministic preset.",
+        "Deterministic validation path: tests can generate a 3-by-2 U.S. layout and assert crop guide positions around every photo rectangle."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "AI editing",
+          "ourValue": "Not needed for the core deterministic sheet maker.",
+          "proprietaryValue": "Part of Cutout.Pro's broader hosted AI editing suite."
+        },
+        {
+          "label": "4 x 6 template",
+          "ourValue": "Exact local template with visible and machine-readable geometry.",
+          "proprietaryValue": "Official page explains a 4 x 6 passport photo print template."
+        },
+        {
+          "label": "Upload requirement",
+          "ourValue": "No upload required after browser app load.",
+          "proprietaryValue": "Hosted service workflow."
+        },
+        {
+          "label": "Deterministic tests",
+          "ourValue": "Page dimensions and crop guides can be tested numerically.",
+          "proprietaryValue": "AI service output is not deterministic from TextFaker's perspective."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core use case",
+          "ourValue": "Create exact printable sheets from a prepared image.",
+          "competitorValue": "AI passport photo maker and template content.",
+          "takeaway": "TextFaker should keep the output narrowly reliable."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Sensitive ID photos stay local.",
+          "competitorValue": "AI services typically require upload for processing.",
+          "takeaway": "Local processing is a direct benefit."
+        },
+        {
+          "aspect": "Photo editing",
+          "ourValue": "Avoid non-deterministic edits in the initial version.",
+          "competitorValue": "Background and image editing are part of the product family.",
+          "takeaway": "Less automation can be more trustworthy for official photos."
+        },
+        {
+          "aspect": "Print guidance",
+          "ourValue": "Can include layout report, crop marks, and anti-scaling instructions.",
+          "competitorValue": "Template page explains the concept.",
+          "takeaway": "Turn the concept into a verifiable utility."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests inspect coordinates and output dimensions.",
+          "competitorValue": "No accessible internal test surface.",
+          "takeaway": "Strong fit for TextFaker's deterministic validation requirement."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Should support phone camera uploads and downloads to print-lab apps.",
+          "competitorValue": "Hosted tool likely supports web/mobile access.",
+          "takeaway": "Mobile-friendly UI is required."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Cutout.Pro's template page and user discussions both identify 4 x 6 as a practical standard because photo labs handle it cheaply and the sheet can hold multiple ID photos."
+          ],
+          "bullets": [
+            "Use default 4 x 6 layout for U.S. users.",
+            "Support alternate metric ID sizes.",
+            "Include a printable crop guide toggle."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Build layout from fixed numeric presets and render it in-browser. The preview should be a visualization of the same data used for export, not a separate layout path."
+          ],
+          "bullets": [
+            "Single source of truth for rectangle placement.",
+            "Canvas export for PNG or JPEG.",
+            "PDF export with exact page box for home printing."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The alternative should be described as browser-based and open-source-powered, with private local rendering. Avoid claiming AI compliance or official approval."
+          ],
+          "bullets": [
+            "Use official-size language carefully.",
+            "Separate print layout from photo acceptance.",
+            "Add plain warnings for background and face-size requirements."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Users may think a 4 x 6 template automatically solves all passport rules. It only solves print geometry, so the tool should explain that clearly in concise UI text."
+          ],
+          "bullets": [
+            "Show 'layout checks passed' rather than 'passport approved'.",
+            "Link to official requirements.",
+            "Keep background replacement out of MVP."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-passport-photo-id-photo-app",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo - ID Photo App",
+      "proprietaryName": "Passport Photo - ID Photo App",
+      "proprietaryUrl": "https://apps.apple.com/us/app/passport-photo-id-photo/id917389447",
+      "category": "Mobile passport photo formatting and printing app",
+      "proprietaryType": "iOS mobile app",
+      "shortDescription": "A mobile-friendly browser tool for formatting, saving, and printing exact ID photo sheets without installing an app.",
+      "ourSummary": "TextFaker can appeal to users who want app-like passport photo sheet formatting from a mobile browser. The browser workflow can avoid app installation while still producing exact print files.",
+      "proprietarySummary": "Passport Photo - ID Photo App formats, prints, or saves passport photos in seconds, includes templates for many countries, and supports automatic background replacement.",
+      "bestForOurTool": "Users who need a quick sheet from Safari or Chrome without installing an iOS app or using background-changing features.",
+      "bestForProprietaryTool": "Users who prefer a native app with many templates and automatic background replacement.",
+      "researchNotes": [
+        "The Apple App Store listing says the app can format, print, or save passport photos and includes templates for 100 countries.",
+        "The listing also describes automatic background replacement, which TextFaker should avoid promising unless implemented locally and tested carefully.",
+        "Apple Support threads show users looking for ways to print multiple 2 x 2 photos from Apple photo workflows, indicating native-app gaps.",
+        "Deterministic validation path: Playwright tests on mobile viewport can upload a fixture, select a preset, and assert visible numeric output plus generated Blob dimensions."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Install requirement",
+          "ourValue": "No app install if built as a responsive web tool.",
+          "proprietaryValue": "Native iOS app install."
+        },
+        {
+          "label": "Background replacement",
+          "ourValue": "Not part of deterministic MVP.",
+          "proprietaryValue": "Advertised feature."
+        },
+        {
+          "label": "Print or save",
+          "ourValue": "Save PNG/PDF sheets directly from the browser.",
+          "proprietaryValue": "Formats, prints, or saves in the app."
+        },
+        {
+          "label": "Automated mobile tests",
+          "ourValue": "Can be covered with responsive viewport and fixture upload tests.",
+          "proprietaryValue": "Native app behavior is outside TextFaker tests."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Access",
+          "ourValue": "Open in browser on desktop or mobile.",
+          "competitorValue": "Install from the App Store.",
+          "takeaway": "Browser access reduces friction."
+        },
+        {
+          "aspect": "Output geometry",
+          "ourValue": "Expose exact dimensions and placements.",
+          "competitorValue": "App provides formatted output but does not necessarily expose geometry data.",
+          "takeaway": "Transparency is a differentiator."
+        },
+        {
+          "aspect": "Editing scope",
+          "ourValue": "Focus on crop, fit, spacing, and sheet layout.",
+          "competitorValue": "Includes background replacement and many templates.",
+          "takeaway": "TextFaker should be clear about scope."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Can process locally in browser.",
+          "competitorValue": "Native app privacy depends on app implementation and policies.",
+          "takeaway": "Local browser handling should be explicit."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Browser tests can validate output files.",
+          "competitorValue": "Not testable by TextFaker automated suite.",
+          "takeaway": "MVP can be made highly reliable."
+        },
+        {
+          "aspect": "Mobile usability",
+          "ourValue": "Needs touch-friendly crop/fit controls and large export buttons.",
+          "competitorValue": "Native mobile UX is a strength.",
+          "takeaway": "The web UI must be genuinely phone-friendly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The app marketplace listing and Apple Support questions show that people want quick formatting, printing, and saving of passport photos from Apple devices. A mobile web version can meet the same print-sheet need without installation."
+          ],
+          "bullets": [
+            "Make upload from camera roll straightforward.",
+            "Keep controls short and numeric.",
+            "Offer direct download and share sheet friendly filenames."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Automated tests should include mobile viewport coverage because the target user may start from a phone photo. The generated output should still be validated numerically."
+          ],
+          "bullets": [
+            "Test 390 px wide viewport for no clipped controls.",
+            "Assert generated sheet dimensions from a fixture.",
+            "Assert file type and filename suffix."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison should not attack native apps; it should explain that a browser-based, open-source-powered workflow is better when users only need deterministic sheet generation."
+          ],
+          "bullets": ["No install.", "No upload.", "Exact print sheet."]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Mobile browsers can restrict file downloads or canvas memory on large sheets. Keep presets efficient and provide clear error messages for very high DPI or huge paper sizes."
+          ],
+          "bullets": [
+            "Cap maximum output pixels.",
+            "Offer 300 DPI as a practical default.",
+            "Show memory-friendly warnings."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-passport-photo-maker-visa-id",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo Maker - VISA/ID",
+      "proprietaryName": "Passport Photo Maker - VISA/ID",
+      "proprietaryUrl": "https://play.google.com/store/apps/details?id=np.com.njs.autophotos",
+      "category": "Android passport photo editor and print sheet maker",
+      "proprietaryType": "Android mobile app",
+      "shortDescription": "Create exact passport, visa, and ID photo sheets in a mobile browser with local rendering and verifiable output dimensions.",
+      "ourSummary": "TextFaker can provide the print-sheet part of Android passport photo maker apps without requiring a native app install. The Google Play listing directly validates demand for combining photos into 3x4, 4x4, 4x6, 5x7, or A4 paper.",
+      "proprietarySummary": "Passport Photo Maker - VISA/ID is an Android app for creating passport, ID, or visa photos and combining them into single sheets such as 3x4, 4x4, 4x6, 5x7, or A4 for printing.",
+      "bestForOurTool": "Users who want a web-based sheet maker with exact export geometry and no app install.",
+      "bestForProprietaryTool": "Android users who want a native app with photo editing and print-sheet features.",
+      "researchNotes": [
+        "The official Google Play listing says the app combines standard passport, ID, or visa photos into a single sheet of 3x4, 4x4, 4x6, 5x7, or A4 paper.",
+        "This listing is strong proprietary product evidence because it names the exact print-sheet workflow TextFaker would implement.",
+        "Public Reddit discussions echo the same problem: arrange multiple passport photos onto a cheap standard print.",
+        "Deterministic validation path: tests can select each paper preset and assert expected pixel dimensions and maximum copy counts for a fixed photo size."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Paper presets",
+          "ourValue": "Can support the same common paper sizes with exact layout reports.",
+          "proprietaryValue": "Lists 3x4, 4x4, 4x6, 5x7, and A4 sheets."
+        },
+        {
+          "label": "Install model",
+          "ourValue": "Browser tool, no native install.",
+          "proprietaryValue": "Android app install."
+        },
+        {
+          "label": "Local output",
+          "ourValue": "Canvas/PDF generation can run locally.",
+          "proprietaryValue": "Native app; processing details depend on app implementation."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Automated tests can cover every preset.",
+          "proprietaryValue": "External marketplace app cannot be regression-tested by TextFaker."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Paper-size coverage",
+          "ourValue": "4 x 6, 5 x 7, A4, Letter, and custom sizes are straightforward.",
+          "competitorValue": "Advertises 3x4, 4x4, 4x6, 5x7, and A4 sheets.",
+          "takeaway": "Preset coverage is important for parity."
+        },
+        {
+          "aspect": "Web versus app",
+          "ourValue": "Works from a URL on Android, iOS, and desktop.",
+          "competitorValue": "Android-specific app.",
+          "takeaway": "TextFaker can be more cross-platform."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Fixed layout math and reported coordinates.",
+          "competitorValue": "App output may be correct but opaque.",
+          "takeaway": "Transparent math is the quality bar."
+        },
+        {
+          "aspect": "Photo editing",
+          "ourValue": "Minimal deterministic transforms in MVP.",
+          "competitorValue": "Passport photo editor app category includes more editing features.",
+          "takeaway": "Scope should stay focused."
+        },
+        {
+          "aspect": "Print handoff",
+          "ourValue": "Download a sheet suitable for upload to print providers.",
+          "competitorValue": "Suggests ordering prints or taking phone to local print service providers.",
+          "takeaway": "The handoff workflow is the same user need."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Use fixture images and assert output Blob and dimensions.",
+          "competitorValue": "Marketplace app is not testable by TextFaker.",
+          "takeaway": "Automated validation is feasible."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The Android app listing explicitly describes saving money by combining ID photos into standard sheets before printing. Public discussions confirm that users compare these app workflows against DIY 4 x 6 photo-lab printing."
+          ],
+          "bullets": [
+            "Use 'copies per sheet' as a prominent result.",
+            "Include multiple paper presets from the start.",
+            "Make export usable with local print-shop workflows."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Build a preset matrix and test it. Each paper size should have expected physical dimensions, pixel dimensions at default DPI, and layout capacity for common photo sizes."
+          ],
+          "bullets": [
+            "Unit-test paper presets.",
+            "Unit-test photo presets.",
+            "Unit-test fit and crop modes with fixed fixture images."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "TextFaker's page can target users who do not want another app and who care about privacy and exact dimensions. Use open standards and browser APIs as the technical foundation."
+          ],
+          "bullets": [
+            "Browser-based.",
+            "Open-source-powered libraries where used.",
+            "No hidden upload for layout."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Android device differences can affect image decoding and memory. Keep output limits reasonable and make errors specific."
+          ],
+          "bullets": [
+            "Reject oversized output with a clear message.",
+            "Downscale preview separately from final export.",
+            "Keep final layout coordinates independent of CSS preview size."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-passport-photo-software",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo Software",
+      "proprietaryName": "Passport Photo Software",
+      "proprietaryUrl": "https://passport-photo-software.com/",
+      "category": "Desktop ID photo print layout software",
+      "proprietaryType": "Paid Windows desktop software",
+      "shortDescription": "A browser-based alternative for exact ID photo sheet layouts, crop marks, standard paper sizes, and multi-person print sheets.",
+      "ourSummary": "TextFaker can provide a lighter web alternative to desktop passport-photo print software by focusing on exact local sheet generation. It can include crop marks, multiple standard paper sizes, and transparent layout math without Windows-only installation.",
+      "proprietarySummary": "Passport Photo Software is a Windows desktop product with ready-to-use page layouts, standard and custom paper sizes, multiple people on the same sheet, crop marks, and studio-oriented features.",
+      "bestForOurTool": "General users and light office users who need occasional printable ID photo sheets from any modern browser.",
+      "bestForProprietaryTool": "Photo studios or Windows users who need a full desktop workflow with calibration, logos, dates, and production features.",
+      "researchNotes": [
+        "The official Passport Photo Software page lists print layouts, standard paper like 4 x 6 inch, custom paper sizes, multiple people on a sheet, monitor calibration, and crop marks.",
+        "This competitor is especially useful because it names advanced layout features that can inspire a deterministic TextFaker MVP and backlog.",
+        "Canon and Apple support discussions show non-studio users also struggle with exact-size photo printing in general software.",
+        "Deterministic validation path: tests can cover crop marks, multi-person layouts, and custom paper sizes as pure layout data before rendering."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Platform",
+          "ourValue": "Browser-based and cross-platform.",
+          "proprietaryValue": "Windows desktop software."
+        },
+        {
+          "label": "Crop marks",
+          "ourValue": "Should support deterministic crop marks in MVP.",
+          "proprietaryValue": "Officially supports crop marks."
+        },
+        {
+          "label": "Multiple people per sheet",
+          "ourValue": "Good follow-up or advanced option with multiple uploaded images.",
+          "proprietaryValue": "Officially supports photos of several people on the same sheet."
+        },
+        {
+          "label": "Studio features",
+          "ourValue": "Not needed for general-user MVP.",
+          "proprietaryValue": "Includes studio-oriented options such as logo and date insertion."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Installation",
+          "ourValue": "No desktop installer; runs in browser.",
+          "competitorValue": "Windows software installation.",
+          "takeaway": "TextFaker is easier for occasional users."
+        },
+        {
+          "aspect": "Professional depth",
+          "ourValue": "Focused sheet output and validation.",
+          "competitorValue": "Fuller studio workflow.",
+          "takeaway": "Do not overbuild the first version."
+        },
+        {
+          "aspect": "Cross-platform",
+          "ourValue": "Works on macOS, Windows, Linux, iOS, and Android browsers if implemented responsively.",
+          "competitorValue": "Windows-focused.",
+          "takeaway": "Cross-device access is a strong differentiator."
+        },
+        {
+          "aspect": "Layout features",
+          "ourValue": "Can include paper presets, custom sizes, crop marks, and copy counts.",
+          "competitorValue": "Has ready-to-use and custom layouts.",
+          "takeaway": "Feature parity is possible for the layout subset."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Pure layout engine can be unit-tested.",
+          "competitorValue": "Desktop UI behavior is external.",
+          "takeaway": "TextFaker can guarantee its layout math."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "Travelers, parents, students, and office users.",
+          "competitorValue": "More suited to studios and heavier production use.",
+          "takeaway": "Keep UX simpler than studio software."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Desktop software features show that exact ID photo layout is a mature need. Public support threads show ordinary users also need these capabilities when printing at home or through local photo services."
+          ],
+          "bullets": [
+            "Crop marks are worth including.",
+            "Custom paper size is worth including.",
+            "Multi-image sheets can be a later enhancement."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Treat layout as a pure calculation module and rendering as an output adapter. This supports PNG, PDF, and preview from the same deterministic source."
+          ],
+          "bullets": [
+            "Layout module returns page size and rectangles.",
+            "Renderer draws images and crop marks from layout output.",
+            "Tests assert layout output without screenshots."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison should present TextFaker as a lightweight browser-based alternative for occasional users, not a full photo-studio replacement."
+          ],
+          "bullets": [
+            "No install.",
+            "Works on mobile.",
+            "Transparent dimensions."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Professional users may expect calibration and color management. TextFaker should avoid promising color-managed studio output unless ICC/profile handling is intentionally built."
+          ],
+          "bullets": [
+            "Mention browser output limitations where needed.",
+            "Keep print-size accuracy central.",
+            "Avoid studio workflow claims."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-idphotodiy",
+      "primaryKeyword": "Open Source Alternatives to IDPhotoDIY",
+      "proprietaryName": "IDPhotoDIY",
+      "proprietaryUrl": "https://www.idphotodiy.com/",
+      "category": "Printable passport photo web service",
+      "proprietaryType": "Hosted web passport and visa photo maker",
+      "shortDescription": "Create printable passport and visa photo sheets locally, with transparent dimensions and standard photo-lab paper presets.",
+      "ourSummary": "TextFaker can match the core IDPhotoDIY promise of printable multi-photo sheets while improving privacy and deterministic validation. The first release should emphasize 4R or 4 x 6 output, custom presets, and local processing.",
+      "proprietarySummary": "IDPhotoDIY offers printable passport photo generation, including multiple passport photos on a 4R or 4 x 6 print, with templates for passport and visa photos across many countries.",
+      "bestForOurTool": "Users who want to create a printable multi-photo sheet privately in the browser.",
+      "bestForProprietaryTool": "Users who want a hosted online passport/visa photo maker with country templates.",
+      "researchNotes": [
+        "The official IDPhotoDIY page says users can create printable passport photos with multiple passport photos on a 4R or 4 x 6 print.",
+        "Its page also highlights saving time and money compared with a photo studio, matching the problem described in Reddit discussions.",
+        "The U.S. State Department's official 2 x 2 inch requirement gives a precise baseline for automated validation.",
+        "Deterministic validation path: tests can assert that the 4R sheet has the requested number of copied images and that each image maps to the selected physical ID photo size."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "4R or 4 x 6 output",
+          "ourValue": "Core preset with exact pixel dimensions.",
+          "proprietaryValue": "Officially described as a printable 4R or 4 x 6 workflow."
+        },
+        {
+          "label": "Country templates",
+          "ourValue": "Can start with verified presets plus custom size.",
+          "proprietaryValue": "Templates for many countries."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser processing.",
+          "proprietaryValue": "Hosted web service."
+        },
+        {
+          "label": "Validation report",
+          "ourValue": "Can expose dimensions and placement data for tests and users.",
+          "proprietaryValue": "Not a visible product focus."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Cost-saving workflow",
+          "ourValue": "Download a normal photo print sheet for local printing.",
+          "competitorValue": "Promotes saving money with printable 4R output.",
+          "takeaway": "The user value proposition overlaps directly."
+        },
+        {
+          "aspect": "Local handling",
+          "ourValue": "No server upload needed for sheet generation.",
+          "competitorValue": "Online hosted flow.",
+          "takeaway": "TextFaker can win on privacy."
+        },
+        {
+          "aspect": "Preset breadth",
+          "ourValue": "Begin with high-confidence presets and custom mode.",
+          "competitorValue": "Many country templates.",
+          "takeaway": "Avoid unverified global coverage at launch."
+        },
+        {
+          "aspect": "Output checks",
+          "ourValue": "Show exact physical and pixel sizes.",
+          "competitorValue": "Final output is presented as printable.",
+          "takeaway": "Numeric checks improve trust."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Responsive web interface required.",
+          "competitorValue": "Web accessible.",
+          "takeaway": "Mobile parity matters."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Can verify 4R and 4 x 6 outputs from fixtures.",
+          "competitorValue": "Proprietary web behavior is external.",
+          "takeaway": "Deterministic layout is testable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "IDPhotoDIY's own message of saving time and money with 4R multi-photo prints matches public discussions where users want to avoid photo-studio or pharmacy passport-photo prices."
+          ],
+          "bullets": [
+            "Prominent 4 x 6 preset.",
+            "Clear copy count and cut guides.",
+            "Simple custom size for visas and IDs."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "Use a small, tested preset catalog. For each preset, tests should verify physical size, pixel dimensions, and placements at the default DPI."
+          ],
+          "bullets": [
+            "Preset tests for U.S. 2 x 2 and 35 x 45 mm.",
+            "Paper tests for 4 x 6, A4, Letter, and 4R.",
+            "Export tests for PNG/PDF MIME and dimensions."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "A browser-based, open-source-powered workflow is compelling because users are handling sensitive identity photos and often only need a sheet generator."
+          ],
+          "bullets": [
+            "No upload messaging.",
+            "No account messaging.",
+            "Official-rule links as references."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Global document-photo rules are easy to get wrong. Keep presets auditable and avoid broad claims until data is verified."
+          ],
+          "bullets": [
+            "Mark custom presets clearly.",
+            "Allow users to type official dimensions themselves.",
+            "Keep a changelog for preset updates if implemented."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "id-photo-print-sheet-maker-open-source-alternatives-to-cvs-passport-photos",
+      "primaryKeyword": "Open Source Alternatives to CVS Passport Photos",
+      "proprietaryName": "CVS Passport Photos",
+      "proprietaryUrl": "https://www.cvs.com/photo/passport-photos",
+      "category": "Retail passport photo printing service",
+      "proprietaryType": "In-store and online retail photo service",
+      "shortDescription": "Make your own exact ID photo print sheet for low-cost normal photo printing instead of buying a dedicated retail passport photo package.",
+      "ourSummary": "TextFaker can be compared against retail passport photo services by solving the DIY sheet-preparation step. Users can create a 4 x 6 sheet locally and then print it as an ordinary photo where permitted.",
+      "proprietarySummary": "CVS Passport Photos is a retail service where customers receive two 2 x 2 inch ID prints for a listed price, with an optional digital photo add-on.",
+      "bestForOurTool": "Cost-sensitive users who already have a suitable photo and want to prepare a standard print sheet themselves.",
+      "bestForProprietaryTool": "Users who want an in-store photo capture and print service with staff assistance.",
+      "researchNotes": [
+        "The official CVS page lists two 2 x 2 inch ID prints and a paid digital photo add-on, making it a clear retail comparison point.",
+        "Reddit users explicitly compare pharmacy passport-photo pricing with cheap 4 x 6 photo prints and DIY sheet layouts.",
+        "Reddit and Apple Support discussions show users trying to arrange multiple 2 x 2 photos on a 4 x 6 sheet before using local print services.",
+        "Deterministic validation path: tests can generate a 4 x 6 photo-lab sheet and verify that the output is suitable as a normal image upload, with exact 1200 x 1800 px dimensions at 300 DPI."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Service type",
+          "ourValue": "Browser-local self-service sheet maker.",
+          "proprietaryValue": "Retail photo capture and print service."
+        },
+        {
+          "label": "Price sensitivity",
+          "ourValue": "Supports the low-cost normal-photo-print workflow.",
+          "proprietaryValue": "Dedicated passport photo package pricing."
+        },
+        {
+          "label": "Staff assistance",
+          "ourValue": "None; user controls the photo and sheet.",
+          "proprietaryValue": "In-store assistance may be available."
+        },
+        {
+          "label": "Output count",
+          "ourValue": "Can fit multiple copies per sheet depending on preset.",
+          "proprietaryValue": "Two ID prints in the standard offer described by the official page."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Cost workflow",
+          "ourValue": "Prepare one standard 4 x 6 sheet for normal photo printing.",
+          "competitorValue": "Buy a passport photo package.",
+          "takeaway": "DIY users are motivated by price."
+        },
+        {
+          "aspect": "Convenience",
+          "ourValue": "Works from home if the user already has a photo.",
+          "competitorValue": "Convenient for people near a store who want capture and print help.",
+          "takeaway": "Both workflows serve different urgency levels."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Sensitive photo stays local during sheet creation.",
+          "competitorValue": "Photo is handled by the retail service workflow.",
+          "takeaway": "Local preparation can matter for identity photos."
+        },
+        {
+          "aspect": "Compliance confidence",
+          "ourValue": "Can validate size and layout only.",
+          "competitorValue": "Retail service may provide staff guidance but still depends on photo quality.",
+          "takeaway": "Do not imply guaranteed acceptance."
+        },
+        {
+          "aspect": "Output flexibility",
+          "ourValue": "User controls copy count, paper size, crop marks, and margins.",
+          "competitorValue": "Fixed retail package options.",
+          "takeaway": "Customization is a TextFaker advantage."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Generated sheet can be tested for dimensions and layout.",
+          "competitorValue": "Retail service cannot be tested locally.",
+          "takeaway": "The tool can have strong regression coverage."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Retail passport-photo prices are a repeated point of friction in public discussions. Users specifically describe printing a prepared 4 x 6 sheet at CVS, Walgreens, Walmart, or similar photo labs to save money."
+          ],
+          "bullets": [
+            "Make the default U.S. workflow obvious.",
+            "Include a note that users must follow the print provider's rules.",
+            "Avoid suggesting misuse of retail services."
+          ]
+        },
+        {
+          "title": "Implementation Guidance",
+          "paragraphs": [
+            "The most important test is that a 4 x 6 export is exactly the right image size for a standard photo print at the chosen DPI. Browser preview size should never determine final output size."
+          ],
+          "bullets": [
+            "Use 300 DPI default for 4 x 6 photo-lab output.",
+            "Validate output dimensions independent of CSS layout.",
+            "Provide a clear filename such as id-photo-sheet-4x6-300dpi.png."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The page should frame TextFaker as a DIY preparation tool, not as a retail service replacement for everyone. Some users will still prefer staff capture and printing."
+          ],
+          "bullets": [
+            "Best when the user already has a good photo.",
+            "Best for privacy and cost control.",
+            "Not a guaranteed government approval service."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Some photo labs may reject passport-photo-like sheets or apply automatic scaling/cropping. The tool can reduce layout errors but cannot control external print-service policies."
+          ],
+          "bullets": [
+            "Tell users to print at actual size or upload as a full 4 x 6 image.",
+            "Warn about kiosk auto-crop settings.",
+            "Provide PDF for home printers and PNG for photo labs."
+          ]
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/id-photo-print-sheet-maker-preview.webp",
+    "alt": "ID Photo Print Sheet Maker preview showing a browser-local 4 by 6 print sheet with repeated ID photos, crop guides, and export controls",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Create a compact square preview image for the TextFaker tool named ID Photo Print Sheet Maker. Show a clean browser tool interface with an uploaded portrait placeholder on the left and a white 4x6 inch print sheet preview on the right containing six identical 2x2 ID photo cells with thin crop marks, measurement rulers, and small deterministic labels such as 4x6 sheet, 2x2 photo, 300 DPI, PNG/PDF. The image should feel practical, privacy-preserving, mobile-friendly, and print-focused. Avoid showing real faces, official government seals, passport covers, brand names, or implying application approval. Use neutral UI colors with a few restrained accents and crisp readable controls."
+  },
+  "references": [
+    {
+      "label": "U.S. Department of State Photo Requirements",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html",
+      "description": "Official U.S. photo guidance lists printed 2 x 2 inch photo size and 300 pixels-per-inch scanning guidance for existing photos."
+    },
+    {
+      "label": "U.S. Department of State Photo Composition Template",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/photo-composition-template.html",
+      "description": "Official composition template gives 2 x 2 inch photo size plus head and eye-height ranges that can inform preset notes."
+    },
+    {
+      "label": "GOV.UK Passport Photo Rules",
+      "url": "https://www.gov.uk/photos-for-passports",
+      "description": "Official UK passport photo guidance covers digital photo requirements and links to printed-photo requirements."
+    },
+    {
+      "label": "Passport Canada Photo Specifications PDF",
+      "url": "https://publications.gc.ca/collections/collection_2008/dfait-maeci/FR5-11-2007E.pdf",
+      "description": "Official Canadian passport photo specification document states 50 mm x 70 mm printed photo dimensions and face-size requirements."
+    },
+    {
+      "label": "Apple Support Community: print multiple 2x2 pictures",
+      "url": "https://discussions.apple.com/thread/8216201",
+      "description": "Public support thread showing user frustration after a previous iPhoto workflow for multiple 2 x 2 prints per sheet stopped working."
+    },
+    {
+      "label": "Reddit r/Frugal: printing passport photos from a 4x6 print",
+      "url": "https://www.reddit.com/r/Frugal/comments/1cmb0sv/tips_for_printing_your_own_passport_photos_from_a/",
+      "description": "Public user discussion about arranging exact 2 x 2 inch photos onto a 4 x 6 print to reduce print cost."
+    }
+  ],
+  "slug": "id-photo-print-sheet-maker",
+  "title": "ID Photo Print Sheet Maker Online"
+}

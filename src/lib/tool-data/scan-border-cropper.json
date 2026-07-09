@@ -1,0 +1,2735 @@
+{
+  "cardDescription": "Auto-detect scanner borders, review exact crop dimensions, and download a clean cropped copy from your browser.",
+  "comparisons": [
+    {
+      "slug": "scan-border-cropper-vs-media-tools-auto-crop-image",
+      "competitorName": "Media Tools Auto Crop Image",
+      "competitorUrl": "https://tools.gliacloud.com/border-cropper/",
+      "category": "Image border cropping",
+      "competitorType": "Free browser-based image tool",
+      "shortDescription": "Media Tools Auto Crop Image removes white, black, or transparent borders from images such as screenshots, scanned documents, and photos.",
+      "ourSummary": "Scan Border Cropper should compete by making the crop decision auditable: show the exact crop rectangle, removed border sizes, output dimensions, threshold settings, and validation status before download. It should run locally in the browser and keep mobile upload, preview, and download flows simple.",
+      "competitorSummary": "Media Tools offers a direct auto-crop workflow with privacy messaging and batch selection. Its public page emphasizes quick border removal but does not expose detailed deterministic crop diagnostics in the search-visible copy.",
+      "conclusion": "TextFaker can differentiate by being less of a black-box cropper and more of a measurable scan-border QA tool that still produces a downloadable cropped image.",
+      "ourBestFor": [
+        "Users who need exact pixel crop boxes and border measurements",
+        "Print or scan cleanup where a testable pass/fail status matters",
+        "Privacy-conscious users who want local browser processing and copy-ready results"
+      ],
+      "competitorBestFor": [
+        "Users who want a minimal free auto-crop page",
+        "Fast removal of obvious white, black, or transparent image borders",
+        "Batch-style cleanup without needing detailed diagnostics"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload image, detect border, inspect crop box, adjust tolerance, download cropped output.",
+          "competitorValue": "Upload images and automatically remove borders from screenshots, scans, or photos.",
+          "takeaway": "TextFaker should make the detection result explainable, not just automatic."
+        },
+        {
+          "aspect": "Deterministic results",
+          "ourValue": "Reports x, y, width, height, top, right, bottom, left border sizes, and output dimensions.",
+          "competitorValue": "Public page focuses on the output image rather than numeric crop reporting.",
+          "takeaway": "Numeric outputs make TextFaker easier to validate in automated tests."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Designed for local browser processing with no upload requirement.",
+          "competitorValue": "The page says processing happens privately on the user's device.",
+          "takeaway": "Privacy parity is necessary; diagnostics are the stronger differentiator."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Should support camera-roll uploads, responsive previews, and large tap targets.",
+          "competitorValue": "Page claims support across phones, tablets, Android, iOS, Windows, Mac, and Linux.",
+          "takeaway": "TextFaker must match cross-device expectations."
+        },
+        {
+          "aspect": "Scan-specific options",
+          "ourValue": "Can include white, black, transparent, sampled-corner, and tolerance-based border modes.",
+          "competitorValue": "Lists white, black, and transparent border removal.",
+          "takeaway": "Sampled-corner and validation modes would help with off-white scanner beds."
+        },
+        {
+          "aspect": "Validation path",
+          "ourValue": "Automated tests can load fixtures and assert crop boxes, border counts, and blob dimensions.",
+          "competitorValue": "The visible product promise is outcome-oriented and less test-instrumented.",
+          "takeaway": "A testable crop report is the main product requirement."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public support threads show people asking how to avoid manually cropping large numbers of scans. The Adobe Community example mentions more than 1000 scans with white borders, while scanner and photo communities mention ADF dark margins, slide borders, and variable-width scan borders."
+          ],
+          "bullets": [
+            "The user problem is repetitive manual cleanup after scanning.",
+            "The common failure modes are white scanner-bed margins, black slide borders, gray ADF edges, and transparent padding."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Many auto-crop tools optimize for speed but do not expose enough detail for users who need predictable print or archive outputs."
+          ],
+          "bullets": [
+            "Show the computed crop rectangle.",
+            "Show removed pixels by side.",
+            "Warn when the crop would remove too much content or leave a border above tolerance."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use canvas pixel sampling, corner color estimation, alpha detection, luminance thresholds, and connected edge scanning. Keep the algorithm deterministic and settings-driven."
+          ],
+          "bullets": [
+            "Inputs: PNG, JPEG, WebP, AVIF, BMP when browser-decodable.",
+            "Outputs: PNG or original-compatible raster export with verified dimensions.",
+            "Settings: tolerance, minimum content area, preserve padding, and border color mode."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Create fixtures with known 10 px, 25 px, asymmetric, off-white, black, and transparent borders. Assert crop boxes and output dimensions exactly or within a documented tolerance."
+          ],
+          "bullets": [
+            "Test no-border images return unchanged status.",
+            "Test very small content areas trigger validation warnings.",
+            "Test mobile viewport controls do not hide result metrics."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: Media Tools Auto Crop Image.",
+        "Demand sources used: Adobe Community, PDF-XChange forum, Canon Community, Capture One Community, Reddit DataHoarder.",
+        "User problem summary: people want automated border removal for many scans because manual crop tools are slow and hard to repeat consistently."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-autocropper",
+      "competitorName": "AutoCropper",
+      "competitorUrl": "https://www.autocropper.io/",
+      "category": "Scanned photo splitting and cropping",
+      "competitorType": "Online scan-splitting web app",
+      "shortDescription": "AutoCropper detects multiple photos within scanned images, crops and straightens them, and exports the separated photos.",
+      "ourSummary": "Scan Border Cropper should not try to replace a full multi-photo extraction workflow at launch. It should focus on single image or small-batch border cleanup with exact crop metrics, local processing, and deterministic validation.",
+      "competitorSummary": "AutoCropper is purpose-built for family photo digitization and multi-photo flatbed scans. Its strengths are detecting several items in one scan, rotating them, and exporting separate files.",
+      "conclusion": "AutoCropper is a strong specialized competitor for multi-photo scans; TextFaker should win when the task is border measurement, scan cleanup QA, and browser-local deterministic cropping.",
+      "ourBestFor": [
+        "Cropping one scanned page, screenshot, artwork, or photo border with exact measurements",
+        "Users who need a predictable crop report more than automatic multi-photo separation",
+        "Print or document workflows where safe-zone and output dimensions matter"
+      ],
+      "competitorBestFor": [
+        "Family photo archiving with multiple prints per scan",
+        "Users who need automatic splitting into several separate images",
+        "People digitizing large boxes of photos with rotation correction"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Border cropper for one image at a time or modest batches, centered on measurable border removal.",
+          "competitorValue": "Scan splitter that can detect multiple photos inside one scanned image.",
+          "takeaway": "The products overlap, but AutoCropper is broader for photo extraction."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Should process locally in the browser and expose local Blob checks.",
+          "competitorValue": "Official copy says it works in the browser and emphasizes secure/private use.",
+          "takeaway": "TextFaker should document exactly which processing happens client-side."
+        },
+        {
+          "aspect": "Output diagnostics",
+          "ourValue": "Shows crop box, dimensions, removed border sizes, and validation messages.",
+          "competitorValue": "Emphasizes automatically cropped individual photos and quality preservation.",
+          "takeaway": "Diagnostics are a sharper TextFaker differentiator than photo-management features."
+        },
+        {
+          "aspect": "Rotation handling",
+          "ourValue": "Can optionally limit to rectangular border crop; deskew can be a future enhancement.",
+          "competitorValue": "Advertises automatic rotation detection and correction.",
+          "takeaway": "AutoCropper is better for crooked photo prints."
+        },
+        {
+          "aspect": "Batch behavior",
+          "ourValue": "Small batch should report per-file status and allow ZIP download if implemented.",
+          "competitorValue": "Designed around uploading and cropping multiple scans at once.",
+          "takeaway": "TextFaker needs clear limits to avoid overpromising bulk archive workflows."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Fixture-based tests can assert each detected crop box and output size.",
+          "competitorValue": "AI-style detection is useful but may be less transparent to users comparing exact pixels.",
+          "takeaway": "TextFaker should be the measurable option. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Forum and Reddit discussions repeatedly describe users scanning many old family photos at once and wanting software to crop them automatically rather than crop each print manually."
+          ],
+          "bullets": [
+            "A common scenario is two to four photos per flatbed scan.",
+            "Users value batch workflows because scanning each photo separately is slow."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "TextFaker should avoid claiming to be a full photo album digitizer unless it supports multi-region detection. The initial promise should be border cropping around one main scan area."
+          ],
+          "bullets": [
+            "Use phrases like scan border removal, margin crop, and measurable crop box.",
+            "Avoid implying automatic separation of multiple photos unless implemented."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A deterministic border cropper can scan inward from edges until rows or columns exceed a content threshold. For multiple objects, connected-component analysis would be needed and should be treated as a future feature."
+          ],
+          "bullets": [
+            "Start with single crop rectangle.",
+            "Allow preserve-padding values after detection.",
+            "Expose a rejected status for ambiguous multi-object scans."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use fixtures with one centered photo and known borders, then add a fixture with two separated photos and assert that the tool warns about multiple content islands instead of silently choosing a bad crop."
+          ],
+          "bullets": [
+            "Assert output dimensions.",
+            "Assert warning text for ambiguous scans.",
+            "Assert download MIME type and filename."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: AutoCropper home and about pages.",
+        "Community demand source used: Reddit DataHoarder and Photo StackExchange threads about automatic scan cropping.",
+        "User problem summary: people digitizing family photos want to scan faster and avoid repetitive crop operations."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-batchcrop",
+      "competitorName": "BatchCrop",
+      "competitorUrl": "https://www.batchcrop.com/auto-crop.php",
+      "category": "Batch image cropping",
+      "competitorType": "Desktop batch cropping software",
+      "shortDescription": "BatchCrop provides automatic crop detection with adjustment controls and a slide mode for dark margins on scanned slides.",
+      "ourSummary": "Scan Border Cropper should offer a lighter browser-local alternative for users who do not want desktop software, while still exposing measurable crop data and deterministic validation.",
+      "competitorSummary": "BatchCrop is specialized desktop software for batch cropping, including scanned slides and difficult margins. Its auto-detect page describes adjustable detection and slide mode for dark margins.",
+      "conclusion": "BatchCrop is stronger for heavy desktop batch jobs; TextFaker can serve quick local browser cleanup and verifiable scan-border measurements.",
+      "ourBestFor": [
+        "Quick cleanup on shared or mobile devices without installing software",
+        "Single-file and small-batch scan border measurement",
+        "Users who need copyable crop data for records or support tickets"
+      ],
+      "competitorBestFor": [
+        "Large desktop batch cropping sessions",
+        "Scanned slide workflows with dark margins",
+        "Users who want mature crop adjustment tools installed locally"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs in the browser with no desktop install.",
+          "competitorValue": "Desktop software with dedicated batch cropping interface.",
+          "takeaway": "TextFaker is easier to access; BatchCrop may be better for power users."
+        },
+        {
+          "aspect": "Slide borders",
+          "ourValue": "Can support black-border and high-contrast border modes with pixel reports.",
+          "competitorValue": "Offers a slide mode developed for dark margins.",
+          "takeaway": "Slide support is a known demand area and should be included in test fixtures."
+        },
+        {
+          "aspect": "Adjustment controls",
+          "ourValue": "Tolerance, preserve padding, and manual numeric crop overrides should be available.",
+          "competitorValue": "Auto-detect includes inward/outward adjustment after detection.",
+          "takeaway": "TextFaker should provide both automatic and numeric override paths."
+        },
+        {
+          "aspect": "Batch depth",
+          "ourValue": "Best positioned for modest browser batches with per-file validation.",
+          "competitorValue": "Designed for batch processing many files on desktop.",
+          "takeaway": "Do not compete primarily on very large batch throughput."
+        },
+        {
+          "aspect": "Output reporting",
+          "ourValue": "Must show exact crop box and output dimensions for every image.",
+          "competitorValue": "Focused on visual crop workflow and batch execution.",
+          "takeaway": "The report layer can make TextFaker distinct."
+        },
+        {
+          "aspect": "Platform reach",
+          "ourValue": "Works wherever browser decoding and canvas export are supported.",
+          "competitorValue": "Desktop app availability depends on supported operating systems and licensing.",
+          "takeaway": "Browser availability is a practical advantage for casual users."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The slide-scanning forum source describes a user expecting thousands of images with black borders and wanting automatic detection because cropping one by one is unacceptable."
+          ],
+          "bullets": [
+            "Black slide borders are a specific recurring use case.",
+            "Users need batch speed but also need to avoid cutting real image content."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Desktop batch tools can be powerful, but casual users often need one-off cleanup from a phone, Chromebook, or locked-down work computer."
+          ],
+          "bullets": [
+            "No install should be central to TextFaker positioning.",
+            "Show repeatable crop settings so users can reuse them across files."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Include border color modes for light, dark, transparent, and auto-sampled. For slide scans, use luminance-based edge detection rather than exact RGB matching only."
+          ],
+          "bullets": [
+            "Support asymmetric borders.",
+            "Report if the detected content touches an edge.",
+            "Allow manual padding restoration after auto crop."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Build fixtures with black borders of known width and noisy dark edges. Assert that tolerance changes produce predictable crop boxes."
+          ],
+          "bullets": [
+            "Test light and dark modes separately.",
+            "Test inward and outward padding adjustments.",
+            "Test batch report rows for every file."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: BatchCrop Auto Detect page.",
+        "Demand source used: PTE AV Studio slide-scan discussion.",
+        "User problem summary: slide and scan users need automated dark-border detection for large collections."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-scanspeeder",
+      "competitorName": "ScanSpeeder",
+      "competitorUrl": "https://scanspeeder.com/",
+      "category": "Photo scanning software",
+      "competitorType": "Desktop scanner workflow application",
+      "shortDescription": "ScanSpeeder helps users scan multiple photos at once and automatically crop and straighten them into separate image files.",
+      "ourSummary": "Scan Border Cropper should be narrower and web-based: it should clean already-created images by detecting unwanted borders, then report measurable crop and output details without needing scanner integration.",
+      "competitorSummary": "ScanSpeeder is a full photo-scanning workflow with scanner integration, photo detection, automatic separation, straightening, naming, and enhancement features.",
+      "conclusion": "ScanSpeeder is better for scanning physical photo collections from a flatbed; TextFaker is better for quick browser-local border cleanup of existing image files.",
+      "ourBestFor": [
+        "Users with existing scan files who only need border removal",
+        "People working on phones, tablets, or browsers without scanner drivers",
+        "Cases where exact output dimensions and crop measurements are needed"
+      ],
+      "competitorBestFor": [
+        "Flatbed scanning sessions with multiple physical photos",
+        "Users who want scanner capture plus cropping in one app",
+        "Photo archiving with automatic naming and enhancement"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input source",
+          "ourValue": "Accepts existing browser-decodable image files from disk or camera roll.",
+          "competitorValue": "Works as photo-scanning software tied to scanning and importing workflows.",
+          "takeaway": "TextFaker is simpler for already-scanned images."
+        },
+        {
+          "aspect": "Main object count",
+          "ourValue": "Optimized for one main image or document bounded by a border.",
+          "competitorValue": "Optimized for detecting multiple photos on a scanner bed.",
+          "takeaway": "ScanSpeeder is more capable for multi-print scans."
+        },
+        {
+          "aspect": "Straightening",
+          "ourValue": "Initial version can provide rectangular crop; deskew can be optional future work.",
+          "competitorValue": "Advertises automatic crop and straighten into separate image files.",
+          "takeaway": "TextFaker should be explicit about whether it crops only or also straightens."
+        },
+        {
+          "aspect": "Enhancement",
+          "ourValue": "Should avoid subjective filters and keep deterministic output validation.",
+          "competitorValue": "Includes photo enhancement features such as a magic-wand style workflow.",
+          "takeaway": "TextFaker should stay utility-focused and testable."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No installation beyond a browser.",
+          "competitorValue": "Desktop software installation is required.",
+          "takeaway": "Browser access lowers friction for occasional users."
+        },
+        {
+          "aspect": "Result report",
+          "ourValue": "Shows crop boxes, dimensions, border widths, and validation messages.",
+          "competitorValue": "Emphasizes saved separated photos and workflow speed.",
+          "takeaway": "TextFaker should be the measurable cleanup option."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Photo scanning discussions show users looking for ways to scan multiple family photos efficiently and avoid repetitive manual crops."
+          ],
+          "bullets": [
+            "Users often scan album pages or several prints at once.",
+            "They care about time saved across hundreds of photos."
+          ]
+        },
+        {
+          "title": "Scope Boundary",
+          "paragraphs": [
+            "A scan border cropper is not a scanner controller. It should work after the scan exists and avoid promising TWAIN, scanner-driver, or album workflow features."
+          ],
+          "bullets": [
+            "Good scope: uploaded image in, cropped image out.",
+            "Out of scope: controlling flatbed scanner hardware."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Offer a plain deterministic crop algorithm and optional batch queue. Use canvas and Web Workers for large files to keep the interface responsive."
+          ],
+          "bullets": [
+            "Show per-file progress.",
+            "Cap maximum megapixels or downsample preview while preserving full-resolution output when possible.",
+            "Warn on browser memory limits."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Fixture tests should verify that the same uploaded scan always returns the same crop box under the same tolerance and padding settings."
+          ],
+          "bullets": [
+            "Test download filename suffix.",
+            "Test output image dimensions.",
+            "Test validation warning for ambiguous multiple-photo layouts."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: ScanSpeeder home page and automatic detection material.",
+        "Demand source used: Reddit and Photo StackExchange discussions about scanning many family photos.",
+        "User problem summary: photo archivists want scanner workflows to save time, but many only need post-scan border cleanup."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-autosplitter",
+      "competitorName": "AutoSplitter",
+      "competitorUrl": "https://autosplitter.com/",
+      "category": "Photo scanning and auto-splitting",
+      "competitorType": "Windows desktop photo scanning software",
+      "shortDescription": "AutoSplitter automatically detects, crops, straightens, and saves separate photo files from scans, including pre-scanned image batches.",
+      "ourSummary": "Scan Border Cropper should provide a platform-neutral browser utility for trimming borders and reporting crop metrics, not a Windows-only photo scanning suite.",
+      "competitorSummary": "AutoSplitter targets photo collection digitization on Windows, including scanner workflows and automatic separation of multiple photos from one scan.",
+      "conclusion": "AutoSplitter is a better fit for dedicated Windows photo-digitization projects; TextFaker fits quick cross-platform scan-border cleanup with deterministic outputs.",
+      "ourBestFor": [
+        "Cross-platform browser users",
+        "Single scanned image, screenshot, or document border cleanup",
+        "Users needing validation messages and exact crop dimensions"
+      ],
+      "competitorBestFor": [
+        "Windows users scanning many physical photos",
+        "Automatic separation of multiple photos from one scanner-bed image",
+        "Workflows that combine scanning, cropping, straightening, and saving"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform",
+          "ourValue": "Browser-based and device-flexible.",
+          "competitorValue": "Windows desktop utility.",
+          "takeaway": "TextFaker has broader casual access."
+        },
+        {
+          "aspect": "Workflow breadth",
+          "ourValue": "Focused border crop and validation.",
+          "competitorValue": "Full photo scanning, splitting, straightening, and saving workflow.",
+          "takeaway": "AutoSplitter is broader for photo archives."
+        },
+        {
+          "aspect": "Existing scans",
+          "ourValue": "Designed around uploaded existing files.",
+          "competitorValue": "Also advertises processing pre-scanned photos in batches.",
+          "takeaway": "There is direct overlap for existing scan cleanup."
+        },
+        {
+          "aspect": "Multi-photo detection",
+          "ourValue": "Can warn on multiple content regions unless future multi-crop is added.",
+          "competitorValue": "Automatically detects individual photos in multi-photo scans.",
+          "takeaway": "AutoSplitter wins multi-object extraction."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing with no file upload should be emphasized.",
+          "competitorValue": "Desktop processing is local by nature.",
+          "takeaway": "Both can be privacy-friendly; TextFaker should make browser locality explicit."
+        },
+        {
+          "aspect": "Deterministic report",
+          "ourValue": "Crop boxes, border sizes, dimensions, and status messages are first-class outputs.",
+          "competitorValue": "Main visible promise is automatic saved separate images.",
+          "takeaway": "TextFaker's measurable report is the implementation advantage."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "The market for AutoSplitter and similar tools exists because users want to digitize many photos without scanning and cropping each one separately."
+          ],
+          "bullets": [
+            "Pre-scanned batch processing is important.",
+            "Automatic crop plus straighten is a common expectation in photo workflows."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should not compete as a scanner replacement. It should compete as a precise browser tool for scan edges, borders, and dimensions."
+          ],
+          "bullets": [
+            "Useful for screenshots, documents, and artwork as well as photos.",
+            "Useful when installing Windows software is not possible."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool can expose both auto detection and manual numeric crop fields so users can reproduce a crop exactly across files."
+          ],
+          "bullets": [
+            "Crop box fields: x, y, width, height.",
+            "Border report fields: top, right, bottom, left.",
+            "Status fields: unchanged, cropped, ambiguous, too small, decode failed."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Automated tests can use synthetic images with known border colors and content rectangles. The crop report should be serializable for snapshot tests."
+          ],
+          "bullets": [
+            "Test Windows-independent browser behavior.",
+            "Test exact output dimensions.",
+            "Test ambiguous multi-photo warning."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: AutoSplitter home page.",
+        "Demand source used: public family-photo scanning discussions.",
+        "User problem summary: users need automation after scanning because manual crop operations multiply quickly across large collections."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-scantailor-advanced",
+      "competitorName": "ScanTailor Advanced",
+      "competitorUrl": "https://scantailor.net/",
+      "category": "Book scan post-processing",
+      "competitorType": "Open-source desktop document scanning software",
+      "shortDescription": "ScanTailor Advanced is a post-processing tool for scanned book pages with content detection, page layout, margins, and output preparation features.",
+      "ourSummary": "Scan Border Cropper should provide a much simpler browser-local crop utility for individual scans, screenshots, and print images, with deterministic output metrics rather than a full book-scanning pipeline.",
+      "competitorSummary": "ScanTailor Advanced serves book scanning and e-reader preparation workflows, including page layout, content detection, margins, and deep-black output tuning.",
+      "conclusion": "ScanTailor Advanced is stronger for multi-step book post-processing; TextFaker should win for quick single-image border removal and testable crop reporting in the browser.",
+      "ourBestFor": [
+        "One-off scan border cleanup",
+        "Users who need output dimensions and crop boxes without learning a book-scan pipeline",
+        "Mobile and casual browser workflows"
+      ],
+      "competitorBestFor": [
+        "Book scanning projects",
+        "Deskew, page layout, margins, and batch page preparation",
+        "Users comfortable with desktop open-source scanning tools"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow complexity",
+          "ourValue": "Single-purpose border cropper with direct metrics and download.",
+          "competitorValue": "Multi-stage book scan post-processing workflow.",
+          "takeaway": "TextFaker should be faster for simple border removal."
+        },
+        {
+          "aspect": "Document type",
+          "ourValue": "Images, scans, screenshots, and print artwork.",
+          "competitorValue": "Primarily scanned pages and book workflows.",
+          "takeaway": "TextFaker can cover broader casual image cleanup."
+        },
+        {
+          "aspect": "Margins",
+          "ourValue": "Detects and removes unwanted borders while optionally preserving padding.",
+          "competitorValue": "Offers page layout and margin handling for reading and output preparation.",
+          "takeaway": "ScanTailor is more advanced for page layout."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "Runs in a browser.",
+          "competitorValue": "Desktop application or downloaded package.",
+          "takeaway": "TextFaker reduces setup friction."
+        },
+        {
+          "aspect": "Deterministic output",
+          "ourValue": "Shows exact crop rectangle, border widths, output pixel dimensions, and validation status.",
+          "competitorValue": "Designed around visual page-processing stages and batch output.",
+          "takeaway": "TextFaker should make numeric results central."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Can use simple image fixtures and assert JSON-like report values.",
+          "competitorValue": "Full desktop workflows are harder to exercise in site tests.",
+          "takeaway": "TextFaker fits the project requirement for deterministic browser validation."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Book scanning communities discuss margins, crop consistency, and page preparation as repeated pain points. General scan-border discussions show similar needs at a smaller scale."
+          ],
+          "bullets": [
+            "Book scans often need consistent visible content and margins.",
+            "Casual users often need only the first crop step."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A web utility can serve people who do not want a full post-processing app but still need a reliable crop result."
+          ],
+          "bullets": [
+            "Keep controls compact.",
+            "Report exact dimensions after crop.",
+            "Offer padding restoration for safe margins."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a deterministic content-bound detection approach. Avoid OCR or subjective page enhancement for the first version."
+          ],
+          "bullets": [
+            "Handle white pages on gray scanner beds.",
+            "Handle dark borders from overscan.",
+            "Keep all computation in browser canvas or Web Worker."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use synthetic book-page fixtures with off-white paper, gray border, black gutter, and known margin widths. Assert crop and warning outcomes."
+          ],
+          "bullets": [
+            "Test content touching gutter does not overcrop.",
+            "Test preserve-padding changes output dimensions predictably.",
+            "Test no human visual review is required."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: ScanTailor Advanced site.",
+        "Demand source used: DIY Book Scanner and PDF-XChange forum discussions.",
+        "User problem summary: scanned pages need border and margin cleanup, but many users need a simpler tool than a book pipeline."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-adobe-acrobat-crop-pdf",
+      "competitorName": "Adobe Acrobat Crop PDF",
+      "competitorUrl": "https://www.adobe.com/acrobat/online/crop-pdf.html",
+      "category": "PDF cropping",
+      "competitorType": "Online PDF tool from a document software suite",
+      "shortDescription": "Adobe Acrobat Crop PDF lets users upload PDFs, adjust a crop border, and apply cropping to selected pages.",
+      "ourSummary": "Scan Border Cropper should focus on image files and browser-local processing, with exact pixel-level crop and border metrics. It can be adjacent to PDF workflows but should avoid requiring sign-in or upload for image cleanup.",
+      "competitorSummary": "Adobe Acrobat Crop PDF targets PDF page cropping and document professionalism. The official page describes uploading a PDF, signing in, adjusting a rectangular border, and applying the crop.",
+      "conclusion": "Acrobat is better for PDF page boxes and document workflows; TextFaker should be better for local image border detection and deterministic raster outputs.",
+      "ourBestFor": [
+        "JPG, PNG, WebP, and similar image scan cleanup",
+        "Users who need no-upload local browser processing",
+        "Pixel-level crop reports and downloadable raster outputs"
+      ],
+      "competitorBestFor": [
+        "Cropping existing PDFs",
+        "Applying a selected page crop across PDF page ranges",
+        "Users already working in Adobe document tools"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "File type",
+          "ourValue": "Raster image files decoded in the browser.",
+          "competitorValue": "PDF documents uploaded to Acrobat online.",
+          "takeaway": "The tools serve adjacent but distinct input formats."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Should process locally without uploading the file.",
+          "competitorValue": "Official workflow says users upload the PDF and sign in to crop.",
+          "takeaway": "TextFaker can appeal to privacy-conscious image users."
+        },
+        {
+          "aspect": "Auto detection",
+          "ourValue": "Detects image borders automatically and reports exact crop boxes.",
+          "competitorValue": "Automatically outlines the first PDF page with a rectangular cropping border, then users resize it.",
+          "takeaway": "TextFaker should emphasize image-edge detection rather than PDF page-box editing."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Cropped image download with verified MIME type, dimensions, and file size.",
+          "competitorValue": "Cropped PDF output.",
+          "takeaway": "Choose based on whether the source is an image or PDF."
+        },
+        {
+          "aspect": "Deterministic metrics",
+          "ourValue": "Reports top, right, bottom, left border sizes and final dimensions.",
+          "competitorValue": "The public page emphasizes visual crop handles and PDF saving.",
+          "takeaway": "TextFaker should make numeric auditability clear."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Mobile-friendly image upload and result metrics.",
+          "competitorValue": "Online Acrobat tools work in the browser but are oriented around Adobe account workflows.",
+          "takeaway": "TextFaker can be faster for a single phone image. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PDF users complain about bad scans, dark edges, and unwanted margins. This overlaps with image users because many PDFs start as scanned images."
+          ],
+          "bullets": [
+            "ADF scanners can create dark margins.",
+            "PDF users often ask whether automatic removal is possible."
+          ]
+        },
+        {
+          "title": "Boundary",
+          "paragraphs": [
+            "A first version should not promise PDF page-box editing unless PDF rasterization and export are implemented. The image-first scope is safer and easier to test."
+          ],
+          "bullets": [
+            "Mention image inputs clearly.",
+            "Consider PDF input later via page rendering and per-page crop reports."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use browser image decoding and canvas export. Keep PDF references in comparison copy only unless the tool actually supports PDF files."
+          ],
+          "bullets": [
+            "Generate output Blob and verify MIME.",
+            "Report original and final dimensions.",
+            "Provide validation warnings for low confidence."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use raster fixtures exported from scanned PDFs to test border removal without adding PDF complexity."
+          ],
+          "bullets": [
+            "Assert exact crop boxes.",
+            "Assert output image dimensions.",
+            "Assert no upload occurs in unit-level logic."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: Adobe Acrobat Crop PDF page.",
+        "Demand source used: PDF-XChange forum dark-edge thread and Adobe Community scan-border discussions.",
+        "User problem summary: document users need to remove unwanted scan margins, but PDF tools often use upload and visual crop workflows."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-smallpdf-crop-pdf",
+      "competitorName": "Smallpdf Crop PDF",
+      "competitorUrl": "https://smallpdf.com/crop-pdf",
+      "category": "PDF margin cropping",
+      "competitorType": "Online PDF utility suite",
+      "shortDescription": "Smallpdf Crop PDF trims unwanted margins from PDFs, including bad scans, with one-page or all-page cropping controls.",
+      "ourSummary": "Scan Border Cropper should target raster image borders locally in the browser and provide a transparent crop report that Smallpdf-style PDF tools do not emphasize.",
+      "competitorSummary": "Smallpdf positions its tool around uploading PDFs, trimming margins, cleaning bad scans, and working across devices with a larger PDF tool suite.",
+      "conclusion": "Smallpdf is a better fit for PDF margin trimming; TextFaker can be the privacy-preserving image-border cropper with exact output metrics.",
+      "ourBestFor": [
+        "Users starting from image files rather than PDFs",
+        "Local browser workflows where upload is undesirable",
+        "Automated verification of crop boxes and output dimensions"
+      ],
+      "competitorBestFor": [
+        "PDF users who need to crop one or many pages",
+        "People already using a PDF toolkit for additional edits",
+        "Manual visual trimming of PDF margins"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input format",
+          "ourValue": "Browser-readable image files.",
+          "competitorValue": "PDF documents.",
+          "takeaway": "TextFaker should stay clear about image-first support."
+        },
+        {
+          "aspect": "Processing location",
+          "ourValue": "Local browser processing should be a core promise.",
+          "competitorValue": "Smallpdf's workflow starts by uploading a PDF.",
+          "takeaway": "Local processing is a key user-facing difference."
+        },
+        {
+          "aspect": "Margin problem",
+          "ourValue": "Detects borders from pixel data and reports removed pixels.",
+          "competitorValue": "Targets unwanted PDF margins and bad scans through a crop interface.",
+          "takeaway": "Both address scan cleanup, but at different document layers."
+        },
+        {
+          "aspect": "Output metrics",
+          "ourValue": "Exact crop rectangle, border sizes, output dimensions, file size, and status.",
+          "competitorValue": "Emphasizes final PDF download and ease of use.",
+          "takeaway": "TextFaker should provide more measurable feedback."
+        },
+        {
+          "aspect": "Batch use",
+          "ourValue": "Could support multiple images with per-file reports and ZIP export.",
+          "competitorValue": "Supports applying crop to one page or all pages in a PDF workflow.",
+          "takeaway": "Batch semantics differ: image list versus PDF page range."
+        },
+        {
+          "aspect": "Automated testing",
+          "ourValue": "Synthetic pixel fixtures make deterministic crop tests straightforward.",
+          "competitorValue": "PDF visual crop tools are harder to validate without document rendering assumptions.",
+          "takeaway": "TextFaker aligns well with automated QA requirements."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Smallpdf's own positioning around bad scans and unwanted margins reflects a common document cleanup need. Public forums add that users want automatic removal of dark or white scanner edges."
+          ],
+          "bullets": [
+            "Bad scans are a mainstream document problem.",
+            "Users want cross-device access and fast results."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "PDF suites are often broader than needed when the source is a single image. A focused image tool can be faster and more transparent."
+          ],
+          "bullets": [
+            "No account needed for core local processing.",
+            "No visual-only result dependency.",
+            "Downloadable raster output."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Expose the same deterministic report for both single and batch modes. Avoid page-range terminology unless PDF support is added."
+          ],
+          "bullets": [
+            "Per-file result rows.",
+            "Failure reasons for unsupported or undecodable files.",
+            "Result copy button for crop box and dimensions."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use browser tests that upload known border images and assert visible values for crop box, output size, and validation status."
+          ],
+          "bullets": [
+            "Test mobile viewport layout.",
+            "Test image download can be decoded.",
+            "Test unchanged images are reported as unchanged."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: Smallpdf Crop PDF page.",
+        "Demand sources used: PDF-XChange forum and Canon Community scanner auto-crop thread.",
+        "User problem summary: users with scanned documents want margin cleanup that is faster than manual PDF cropping."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-pdfresizer-crop-pdf",
+      "competitorName": "PDFResizer Crop PDF",
+      "competitorUrl": "https://pdfresizer.com/crop",
+      "category": "PDF crop and auto-crop",
+      "competitorType": "Online PDF utility",
+      "shortDescription": "PDFResizer Crop PDF offers visual PDF cropping, margin extension, and an auto-crop option intended to remove margins automatically.",
+      "ourSummary": "Scan Border Cropper should bring the auto-crop idea to image files with browser-local processing and exact pixel reports, while leaving PDF page manipulation to PDF-specific tools.",
+      "competitorSummary": "PDFResizer provides PDF crop functions for scans, labels, logos, and other PDFs, including selected-area cropping, auto-crop, and extending margins.",
+      "conclusion": "PDFResizer is a practical adjacent tool for PDFs; TextFaker should be the image-native equivalent with stronger privacy and deterministic validation.",
+      "ourBestFor": [
+        "Image scans, screenshots, and artwork with unwanted borders",
+        "Users who need local browser computation",
+        "Developers and QA testers who need predictable crop values"
+      ],
+      "competitorBestFor": [
+        "Cropping PDF scans or labels",
+        "Adding or removing PDF margins",
+        "Users who need PDF output rather than image output"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Auto-crop target",
+          "ourValue": "Image pixel borders around a main content area.",
+          "competitorValue": "PDF margins and visible page regions.",
+          "takeaway": "Both solve border cleanup, but at different file levels."
+        },
+        {
+          "aspect": "Output type",
+          "ourValue": "Cropped PNG, JPEG, WebP, or another browser-supported image output.",
+          "competitorValue": "Modified PDF.",
+          "takeaway": "Users should choose based on source and destination format."
+        },
+        {
+          "aspect": "Local browser processing",
+          "ourValue": "Core requirement: no server upload for image processing.",
+          "competitorValue": "Online PDF workflow implies server-side PDF handling.",
+          "takeaway": "Privacy-sensitive users may prefer TextFaker for images."
+        },
+        {
+          "aspect": "Measurement",
+          "ourValue": "Displays exact crop box and border sizes in pixels.",
+          "competitorValue": "Public copy emphasizes visual crop and auto-crop options.",
+          "takeaway": "TextFaker can be more auditable."
+        },
+        {
+          "aspect": "Margin extension",
+          "ourValue": "Can support preserve padding or add-back padding after crop.",
+          "competitorValue": "Offers extend margins for extra annotation space.",
+          "takeaway": "Padding controls are useful for print and annotation workflows."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Deterministic synthetic image fixtures are easy to automate.",
+          "competitorValue": "PDF auto-crop tests would require PDF rendering and page-box checks.",
+          "takeaway": "Image-first implementation is lower-risk for TextFaker tests."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PDFResizer's auto-crop option confirms that automatic margin removal is a recognized user need. Public scanner forums show the same need from the source-image side."
+          ],
+          "bullets": [
+            "PDFs made from scans inherit image border problems.",
+            "Labels and logos also suffer from unwanted canvas margins."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A local image cropper can produce transparent pixel-level data before a user converts images to PDF or sends them to print."
+          ],
+          "bullets": [
+            "Report output dimensions before download.",
+            "Warn if crop would affect expected print size.",
+            "Offer optional padding."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Detect the bounding rectangle of non-border pixels, then apply optional padding and clamp to image bounds. Keep the original image unchanged unless the user downloads the output."
+          ],
+          "bullets": [
+            "Use off-white tolerance for scanner beds.",
+            "Use alpha threshold for transparent PNG padding.",
+            "Use dark-border mode for overscan and slide frames."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Create image fixtures that mimic labels, scans, and logos with margins. Assert crop boxes and final dimensions."
+          ],
+          "bullets": [
+            "Test padding extension.",
+            "Test transparent border removal.",
+            "Test dark edge removal."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: PDFResizer Crop PDF page.",
+        "Demand source used: PDF-XChange forum and Canon Community scanner border discussion.",
+        "User problem summary: automatic margin removal is useful before or after content becomes a PDF, but image-level cleanup can be simpler and more private."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-online-png-tools-remove-png-border",
+      "competitorName": "Online PNG Tools Remove PNG Border",
+      "competitorUrl": "https://onlinepngtools.com/remove-png-border",
+      "category": "PNG border removal",
+      "competitorType": "Single-purpose online image utility",
+      "shortDescription": "Online PNG Tools Remove PNG Border imports a PNG and returns a PNG with the border removed.",
+      "ourSummary": "Scan Border Cropper should support more than PNG and should expose crop diagnostics, threshold controls, mobile layout, and downloadable verified outputs for scan and print use cases.",
+      "competitorSummary": "Online PNG Tools offers a very simple PNG-specific border remover with an input and output editor pattern. It is useful for quick PNG tasks but narrower than a scan-focused cropper.",
+      "conclusion": "Online PNG Tools is simpler for PNG-only border removal; TextFaker should be broader, more scan-aware, and more measurable.",
+      "ourBestFor": [
+        "JPG, PNG, WebP, and other browser-decodable scan images",
+        "Users who need crop metrics and validation messages",
+        "Print/photo workflows with white, black, gray, or transparent border handling"
+      ],
+      "competitorBestFor": [
+        "Quick PNG-only border removal",
+        "Users already using Browserling-style online PNG utilities",
+        "Simple import-output workflows without scan diagnostics"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Format support",
+          "ourValue": "Should support common browser-decodable image formats, not just PNG.",
+          "competitorValue": "Focused on PNG border removal.",
+          "takeaway": "TextFaker can cover scanner JPGs and phone photos."
+        },
+        {
+          "aspect": "Scan awareness",
+          "ourValue": "Designed for scans, photos, screenshots, and print borders.",
+          "competitorValue": "Generic PNG border removal utility.",
+          "takeaway": "TextFaker can use scan-specific terminology and validations."
+        },
+        {
+          "aspect": "Diagnostics",
+          "ourValue": "Reports crop rectangle, border sizes, and output dimensions.",
+          "competitorValue": "Emphasizes getting a border-removed PNG output.",
+          "takeaway": "Metrics are a clear differentiator."
+        },
+        {
+          "aspect": "Tolerance controls",
+          "ourValue": "Can expose light/dark/transparent/auto-sampled modes and tolerance values.",
+          "competitorValue": "Public page does not foreground scan-specific tolerance reporting.",
+          "takeaway": "Tolerance is important for off-white scans and JPEG noise."
+        },
+        {
+          "aspect": "Mobile flow",
+          "ourValue": "Should handle phone uploads and previews with responsive controls.",
+          "competitorValue": "Online editor-style tool may work in browser but is not specifically scan-mobile positioned.",
+          "takeaway": "Mobile-friendly scan cleanup is part of TextFaker's requirement."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Shows validation messages such as no border found, ambiguous content, or output too small.",
+          "competitorValue": "Simple transformation result.",
+          "takeaway": "Validation messages make TextFaker safer for print and archive use."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Public discussion sources describe JPEG scans, scanned documents, slides, and PDFs, not only PNG files. A broader image cropper better matches real scan sources."
+          ],
+          "bullets": [
+            "Scanners often output JPEG or TIFF-like workflows.",
+            "Screenshots and design exports often use PNG with transparent or solid padding."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "Single-format utilities are fast, but scan users need support for noisy colors, asymmetric margins, and output measurements."
+          ],
+          "bullets": [
+            "Support sampled border color.",
+            "Support transparent borders.",
+            "Support dark edges and off-white paper backgrounds."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Decode images into canvas and normalize the analysis to RGBA pixels. Export to PNG by default when preserving exact pixels or to JPEG/WebP when user chooses lossy output."
+          ],
+          "bullets": [
+            "Warn when source format cannot be decoded by the browser.",
+            "Verify output MIME and dimensions.",
+            "Provide a JSON-copy result summary."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use PNG, JPEG, and WebP fixtures with the same known border geometry. Assert equivalent crop boxes across formats where compression noise permits."
+          ],
+          "bullets": [
+            "Test transparent PNG crop.",
+            "Test JPEG tolerance behavior.",
+            "Test output filename extension."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: Online PNG Tools Remove PNG Border page.",
+        "Demand sources used: Adobe Community and Capture One Community scanned-image border threads.",
+        "User problem summary: users need border removal across real scan formats, not only ideal PNG files."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-camscanner",
+      "competitorName": "CamScanner",
+      "competitorUrl": "https://www.camscanner.com/",
+      "category": "Mobile document scanner",
+      "competitorType": "Mobile scanner and document management app",
+      "shortDescription": "CamScanner scans, crops, enhances, manages, and shares documents, including automatically cropping scans to generate PDFs.",
+      "ourSummary": "Scan Border Cropper should be a lightweight browser utility for existing image files, not a full mobile scanner app. Its edge is local deterministic image analysis and measurable outputs.",
+      "competitorSummary": "CamScanner is a full mobile scanning and document management product with automatic crop, enhancement, PDF generation, sharing, and cross-device management.",
+      "conclusion": "CamScanner is better for capturing and managing documents from the camera; TextFaker is better for quickly checking and cropping an existing image border with exact pixel results.",
+      "ourBestFor": [
+        "Existing image files that already came from a scanner or camera",
+        "Users who do not want a scanner app account or document-management workflow",
+        "Measurable crop, border, and output dimension reporting"
+      ],
+      "competitorBestFor": [
+        "Capturing documents with a phone camera",
+        "Generating and managing PDFs from scans",
+        "Users who need OCR, sharing, and scan enhancement workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Capture",
+          "ourValue": "Works after the image exists; no camera capture workflow required beyond file upload.",
+          "competitorValue": "Built around scanning with phone, tablet, and document workflows.",
+          "takeaway": "CamScanner owns capture; TextFaker owns post-capture measurement."
+        },
+        {
+          "aspect": "Auto crop",
+          "ourValue": "Detects borders from uploaded raster images and reports exact crop data.",
+          "competitorValue": "Advertises automatic crop and enhancement for high-quality PDFs.",
+          "takeaway": "Both crop, but TextFaker should expose the numbers."
+        },
+        {
+          "aspect": "Enhancement",
+          "ourValue": "Avoids subjective filters unless deterministic and testable.",
+          "competitorValue": "Includes filters and document appearance enhancement.",
+          "takeaway": "TextFaker should remain utility-first."
+        },
+        {
+          "aspect": "Privacy and locality",
+          "ourValue": "Designed for local browser processing.",
+          "competitorValue": "Cloud and cross-device management are part of the product positioning.",
+          "takeaway": "Local-only processing is a meaningful distinction."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Downloadable cropped image with verified dimensions and validation status.",
+          "competitorValue": "High-quality PDFs and document sharing.",
+          "takeaway": "Output format differs by workflow."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Responsive web controls for upload, tolerance, preview, and result metrics.",
+          "competitorValue": "Native mobile app experience.",
+          "takeaway": "Native apps can be smoother for capture; web is easier for one-off use."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Canon and Adobe Scan community discussions show that scanner-app auto-crop behavior itself can create questions: users want it enabled, disabled, or made consistent across devices."
+          ],
+          "bullets": [
+            "Users notice when auto crop behaves differently by platform.",
+            "Users may need to clean up files after capture."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A browser-local post-processing tool can serve users who already have images from CamScanner, a printer app, or a flatbed scanner and just need border cleanup."
+          ],
+          "bullets": [
+            "No document library required.",
+            "No cloud sync required.",
+            "No subjective enhancement required."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Keep the UI simple: upload, choose border mode, inspect crop report, download. A mobile camera-roll upload should work without installing an app."
+          ],
+          "bullets": [
+            "Use responsive preview scaling.",
+            "Keep numeric controls accessible on small screens.",
+            "Do not hide crop metrics behind hover-only UI."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use phone-photo fixtures with visible document borders and flatbed-scan fixtures with solid borders. Assert detection outputs and validation warnings."
+          ],
+          "bullets": [
+            "Test portrait mobile viewport.",
+            "Test large image decode handling.",
+            "Test exact crop box display."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: CamScanner home page.",
+        "Demand sources used: Canon Community and Adobe Scan Community discussions.",
+        "User problem summary: mobile scan users rely on auto-crop but still need control, consistency, and cleanup for existing files."
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-vs-genius-scan",
+      "competitorName": "Genius Scan",
+      "competitorUrl": "https://help.geniusscan.com/document-management/viewing-and-editing-documents/edit-crop-and-rotate-a-scan",
+      "category": "Mobile document scanner",
+      "competitorType": "Mobile scanner app",
+      "shortDescription": "Genius Scan detects document borders so users do not have to crop and straighten scans themselves, while allowing manual frame adjustment.",
+      "ourSummary": "Scan Border Cropper should provide an app-free browser workflow for already-captured scans, with exact crop boxes, border sizes, output dimensions, and validation messages that can be tested automatically.",
+      "competitorSummary": "Genius Scan is a mature mobile scanner app. Its documentation describes automatic document border detection and manual crop-frame adjustment during or after scanning.",
+      "conclusion": "Genius Scan is stronger for live document scanning; TextFaker should serve existing image files and measurable border cleanup without requiring a scanner app workflow.",
+      "ourBestFor": [
+        "Users with existing scan images from any source",
+        "Browser-local cleanup where exact measurements matter",
+        "Testing and support workflows that need copyable crop details"
+      ],
+      "competitorBestFor": [
+        "Scanning documents directly from a phone",
+        "Automatic border detection during capture",
+        "Multi-page scan management and scanner-app workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Timing",
+          "ourValue": "Post-capture uploaded image cleanup.",
+          "competitorValue": "During-capture and after-capture scan adjustment inside a mobile app.",
+          "takeaway": "TextFaker is source-agnostic after the scan exists."
+        },
+        {
+          "aspect": "Border detection",
+          "ourValue": "Detects rectangular border crop and exposes exact metrics.",
+          "competitorValue": "Detects document borders to avoid manual crop and straighten work.",
+          "takeaway": "Genius Scan optimizes capture; TextFaker optimizes measurable output."
+        },
+        {
+          "aspect": "Manual adjustment",
+          "ourValue": "Numeric crop fields and tolerance controls should support deterministic overrides.",
+          "competitorValue": "Manual frame adjustment is available in app UI.",
+          "takeaway": "TextFaker should favor numbers plus preview."
+        },
+        {
+          "aspect": "File management",
+          "ourValue": "No library; download the resulting image file.",
+          "competitorValue": "Scanner app manages documents and multi-page exports.",
+          "takeaway": "TextFaker is simpler for one-off cleanup."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Local browser processing should be explicit.",
+          "competitorValue": "Genius Scan materials emphasize app-side scanning and related processing features.",
+          "takeaway": "Both can appeal to privacy, but TextFaker should keep files out of accounts and uploads."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Pass/fail messages for no border, low confidence, too much removed, or safe-zone risk.",
+          "competitorValue": "App documentation focuses on crop editing rather than machine-readable validation.",
+          "takeaway": "Validation makes TextFaker more suitable for deterministic tests and print QA."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Users ask scanner-app communities about auto-crop controls and limitations, including how to avoid manual adjustment or apply quality steps after scans already exist."
+          ],
+          "bullets": [
+            "Auto-crop is expected in scanner apps.",
+            "Post-scan correction remains a need when auto-crop is wrong or unavailable."
+          ]
+        },
+        {
+          "title": "Product Gap",
+          "paragraphs": [
+            "A standalone web tool can accept images from any scanner app, printer app, or flatbed scanner and show a transparent crop decision."
+          ],
+          "bullets": [
+            "No vendor lock-in.",
+            "No document-library migration.",
+            "No camera permissions required unless the browser upload uses camera capture."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Implement deterministic border detection first, with optional perspective correction only if it can return testable corner coordinates and output dimensions."
+          ],
+          "bullets": [
+            "Core output: crop rectangle.",
+            "Optional output: detected corner points for future perspective mode.",
+            "Validation: confidence and crop percentage thresholds."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use fixtures with known rectangular document borders and expected crop coordinates. Add a rotated fixture only if perspective or deskew is implemented."
+          ],
+          "bullets": [
+            "Assert metrics in the DOM.",
+            "Assert downloadable output dimensions.",
+            "Assert warnings when the document touches image edges."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Official competitor source used: Genius Scan help documentation.",
+        "Demand sources used: Adobe Scan Community and Reddit Genius Scan discussion about post-scan processing limitations.",
+        "User problem summary: scanner-app users value automatic crop but still need transparent correction and post-capture control."
+      ]
+    }
+  ],
+  "description": "Scan Border Cropper detects white, black, gray, or scanner-bed borders around scanned photos and documents locally in your browser, reports the exact crop box and border sizes, and exports a clean cropped image without uploading the file.",
+  "helperSections": [
+    {
+      "title": "What It Detects",
+      "paragraphs": [
+        "The tool should analyze edge pixels to locate uniform scan borders caused by flatbed lids, scanner beds, photo print margins, slide mounts, or document shadows. Users should be able to choose white, black, light gray, dark gray, or automatic border detection, then tune tolerance and minimum content contrast."
+      ],
+      "bullets": [
+        "Reports crop box as x, y, width, and height in pixels.",
+        "Reports detected border sizes for top, right, bottom, and left edges.",
+        "Supports a keep-margin control so users can preserve a fixed number of pixels around the detected content.",
+        "Flags low-confidence cases when the detected border color is too close to the page or photo content."
+      ]
+    },
+    {
+      "title": "Useful Outputs",
+      "paragraphs": [
+        "The page should make the result measurable before download so users do not need to judge the crop by eye. The preview can help, but the primary output should be numbers and validation states."
+      ],
+      "bullets": [
+        "Original dimensions, cropped dimensions, removed pixel counts, and percent area removed.",
+        "Crop status such as ready, no border detected, crop would remove too much, or manual review needed.",
+        "Downloadable cropped PNG or JPEG with verified MIME type, filename, dimensions, and Blob size.",
+        "Optional JSON or CSV summary for people processing many scans."
+      ]
+    },
+    {
+      "title": "Good Fit Cases",
+      "paragraphs": [
+        "This is most useful when someone already has scans and needs to remove the repeated border afterward, especially when scanner software did not crop correctly or when every image has a slightly different margin."
+      ],
+      "bullets": [
+        "Scanned family photos with uneven white print borders.",
+        "Slides or negatives with black scanner edges.",
+        "Documents that look unprofessional because of dark bars along page edges.",
+        "Receipts, worksheets, and forms photographed or scanned with extra background around the page."
+      ]
+    },
+    {
+      "title": "Limits To Explain",
+      "paragraphs": [
+        "Automatic cropping should be conservative because scan edges can contain real content, handwritten marks, page numbers, or thin photo details. The UI should show warnings instead of silently cutting too deep."
+      ],
+      "bullets": [
+        "Do not crop when the detected content rectangle is below a minimum width or height.",
+        "Warn when any side would remove more than a user-set maximum percentage.",
+        "Let users add back a safety margin after detection.",
+        "Preserve the original file untouched and export a new cropped copy."
+      ]
+    }
+  ],
+  "helperTitle": "Crop Scan Borders Without Guessing",
+  "intro": [
+    "Scan Border Cropper finds the unwanted edge area around scanned photos, slides, receipts, and documents, then returns a precise crop box you can apply or adjust.",
+    "It runs locally in the browser and shows deterministic measurements such as top, right, bottom, and left border size, output dimensions, threshold settings, and export file details."
+  ],
+  "keywords": [
+    "scan border cropper",
+    "crop scanned image border online",
+    "remove white border from scan",
+    "remove black border from scanned image",
+    "auto crop scanned photos",
+    "crop scanner bed edges",
+    "trim margins from scanned document",
+    "scan photo border remover",
+    "batch scan crop tool",
+    "local image cropper"
+  ],
+  "name": "Scan Border Cropper",
+  "openSourceAlternatives": [
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-autocropper",
+      "primaryKeyword": "Open Source Alternatives to AutoCropper",
+      "proprietaryName": "AutoCropper",
+      "proprietaryUrl": "https://www.autocropper.io/",
+      "category": "Scan cleanup and batch photo cropping",
+      "proprietaryType": "AI-powered online scan-cropping service",
+      "shortDescription": "A browser-local cropper for removing scan borders and exporting deterministic crop metadata from scanned photos, slides, and documents.",
+      "ourSummary": "TextFaker can position itself as an open-source-powered, browser-based alternative for users who want border detection, visible crop boxes, numeric border measurements, and downloadable outputs without sending scans to a remote processing workflow.",
+      "proprietarySummary": "AutoCropper focuses on batch-cropping multiple photos from scanned sheets, with automatic detection and rotation correction for digitizing collections.",
+      "bestForOurTool": "Best when privacy, deterministic crop coordinates, mobile-friendly browser use, and testable image outputs matter more than cloud AI convenience.",
+      "bestForProprietaryTool": "Best when a user wants a purpose-built hosted workflow for splitting many photos from flatbed scans with minimal manual setup.",
+      "researchNotes": [
+        "Official AutoCropper messaging emphasizes detecting multiple photos on a scan, batch cropping, and automatic rotation correction.",
+        "The PTE AV Studio and Photo StackExchange discussions show non-developer demand from people with thousands of slides or family photos who do not want one-by-one cropping.",
+        "Implementation should output per-detected item crop boxes, rotation angle, original dimensions, cropped dimensions, and downloadable files so automated tests can verify exact results."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local canvas and image decoding with no upload required for supported formats.",
+          "proprietaryValue": "Hosted online workflow positioned around AI-powered scan detection."
+        },
+        {
+          "label": "Deterministic outputs",
+          "ourValue": "Can expose crop x, y, width, height, border sizes, threshold settings, and output MIME checks.",
+          "proprietaryValue": "Primarily user-facing cropped photo downloads and visual review."
+        },
+        {
+          "label": "Privacy fit",
+          "ourValue": "Strong fit for personal archives, identity documents, and receipts when files should stay on device.",
+          "proprietaryValue": "Convenient for users comfortable with an online service."
+        },
+        {
+          "label": "Mobile friendliness",
+          "ourValue": "Can use responsive upload, camera input, touch crop handles, and small-screen validation tables.",
+          "proprietaryValue": "Web workflow is convenient, but the official positioning is batch scan collection processing."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core workflow",
+          "ourValue": "Detect scan borders or multiple content islands, show editable crop boxes, then export cropped files plus metadata.",
+          "competitorValue": "Detect multiple photos on scanned pages and crop them into separate images.",
+          "takeaway": "TextFaker should emphasize measurable crop data and local processing as the practical differentiator."
+        },
+        {
+          "aspect": "Verification",
+          "ourValue": "Reports original and final dimensions, border pixels removed per side, and warnings when a crop would cut into content.",
+          "competitorValue": "Optimized for visual confirmation of detected photos.",
+          "takeaway": "Automated tests can assert numeric crop results instead of relying on visual taste."
+        },
+        {
+          "aspect": "Supported use cases",
+          "ourValue": "Single documents, old photos, slides, white margins, black scan bars, and batch files if browser memory allows.",
+          "competitorValue": "Strongest for multiple photo extraction from flatbed scans.",
+          "takeaway": "Broader border-removal language can capture document and print users beyond photo archives."
+        },
+        {
+          "aspect": "Open-source-powered angle",
+          "ourValue": "Can use standard Canvas/ImageBitmap APIs and documented threshold or contour algorithms.",
+          "competitorValue": "Uses proprietary detection technology as a hosted product.",
+          "takeaway": "Do not claim TextFaker is open source; describe the workflow as browser-based and open-source-powered."
+        },
+        {
+          "aspect": "Download outputs",
+          "ourValue": "Cropped PNG/JPEG plus JSON or CSV crop report.",
+          "competitorValue": "Separate cropped image files.",
+          "takeaway": "Metadata export helps power users repeat, audit, or test crops."
+        },
+        {
+          "aspect": "Failure handling",
+          "ourValue": "Can show deterministic messages such as no border found, low contrast edge, crop below minimum size, or unsafe bleed.",
+          "competitorValue": "Likely presents manual correction when automatic detection is imperfect.",
+          "takeaway": "Validation messages make the tool more robust for automated QA."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "The strongest comparison angle is not generic photo cropping; it is private, measurable scan cleanup. Users searching for AutoCropper alternatives likely have many scanned photos and want automatic borders removed without repetitive manual work."
+          ],
+          "bullets": [
+            "Lead with local browser processing.",
+            "Expose every crop as editable numeric data.",
+            "Include batch mode with per-file status and exportable crop reports."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use threshold-based edge detection for light or dark borders, optional content island detection for multiple photos, and a tolerance slider. Keep the default deterministic and make all parameters visible."
+          ],
+          "bullets": [
+            "Return originalWidth, originalHeight, cropX, cropY, cropWidth, cropHeight, topBorder, rightBorder, bottomBorder, leftBorder.",
+            "Flag crops below a configurable minimum area.",
+            "Export PNG or JPEG and a JSON report."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public discussions show users trying to digitize old photos and slides at scale, where manual cropping is the time sink. This creates a clear search intent for automatic scan border cropping."
+          ],
+          "bullets": [
+            "Family archive users want to avoid four crop operations per scan.",
+            "Slide scanner users want black border removal across thousands of images.",
+            "PDF scan users want dark ADF margins removed automatically."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "The page should target people comparing hosted crop automation with a private browser tool, using terms like scan border cropper, auto crop scanned photos, remove scanner borders, and crop black scan edges."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-scanspeeder",
+      "primaryKeyword": "Open Source Alternatives to ScanSpeeder",
+      "proprietaryName": "ScanSpeeder",
+      "proprietaryUrl": "https://scanspeeder.com/",
+      "category": "Photo scanning and automatic crop software",
+      "proprietaryType": "Paid desktop photo scanning software",
+      "shortDescription": "A local browser tool for detecting scan borders, measuring margins, and exporting cropped files without installing desktop scanning software.",
+      "ourSummary": "TextFaker can serve users who already have scanned files and need quick browser-based cleanup with deterministic crop boxes, border sizes, and downloadable outputs.",
+      "proprietarySummary": "ScanSpeeder is a desktop product for scanning multiple photos on a flatbed scanner and automatically cropping and straightening them into separate image files.",
+      "bestForOurTool": "Best for users with existing JPG, PNG, WebP, or similar scans who want quick local cleanup from any modern browser, including mobile.",
+      "bestForProprietaryTool": "Best for users who want scanner-integrated desktop software for scanning albums and extracting many photos at once.",
+      "researchNotes": [
+        "ScanSpeeder's official page highlights automatic crop, straighten, separate image files, scanner workflows, and batch photo digitization.",
+        "Community discussions about family photo scanning show the central pain: scanning multiple photos per pass saves time, but manual cropping afterward becomes tedious.",
+        "A TextFaker version should not try to control scanner hardware; it should focus on uploaded files and deterministic post-scan cleanup."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Hardware integration",
+          "ourValue": "Works after scanning from image files in the browser.",
+          "proprietaryValue": "Integrates with flatbed scanner workflows on desktop."
+        },
+        {
+          "label": "Install requirement",
+          "ourValue": "No install for supported browser image formats.",
+          "proprietaryValue": "Desktop software installation required."
+        },
+        {
+          "label": "Testable outputs",
+          "ourValue": "Crop boxes, dimensions, margins, warning messages, and file MIME can be verified automatically.",
+          "proprietaryValue": "The main value is visual extraction and editing of scanned photos."
+        },
+        {
+          "label": "Audience",
+          "ourValue": "General users with scans, receipts, documents, photos, or printed artwork.",
+          "proprietaryValue": "Photo archive users digitizing albums with a scanner."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input source",
+          "ourValue": "Upload existing scan images or capture from mobile camera input.",
+          "competitorValue": "Scan from a flatbed or import pre-scanned images.",
+          "takeaway": "TextFaker should clearly state that it cleans already-created image files."
+        },
+        {
+          "aspect": "Automatic cropping",
+          "ourValue": "Detect border/background areas and produce numeric crop rectangles.",
+          "competitorValue": "Automatically crops and straightens scanned photos into separate image files.",
+          "takeaway": "ScanSpeeder is stronger for scanner sessions; TextFaker is stronger for quick private file cleanup."
+        },
+        {
+          "aspect": "Batch reporting",
+          "ourValue": "Can show a table of per-file crop status, removed pixels, final dimensions, and download links.",
+          "competitorValue": "Batch workflow is centered on extracting and saving photos.",
+          "takeaway": "A deterministic report is a strong TextFaker differentiator."
+        },
+        {
+          "aspect": "Mobile access",
+          "ourValue": "Responsive browser UI can work on phones and tablets.",
+          "competitorValue": "Desktop scanning workflow.",
+          "takeaway": "Mobile-friendly cleanup broadens use beyond scanner workstations."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Files stay in the browser for supported workflows.",
+          "competitorValue": "Desktop-local software, also private but requires installation.",
+          "takeaway": "Both can be privacy-friendly; TextFaker wins on zero-install convenience."
+        },
+        {
+          "aspect": "Advanced photo features",
+          "ourValue": "Should stay focused on crop, border, bleed, safe-zone, and export validation.",
+          "competitorValue": "Offers photo enhancement and album-scanning features.",
+          "takeaway": "Avoid competing on restoration; compete on measurable crop cleanup."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "ScanSpeeder comparisons should acknowledge that scanner-integrated software is better for full archival scanning sessions. TextFaker should own the simpler post-processing job: drop in scanned files, find borders, crop, verify, download."
+          ],
+          "bullets": [
+            "Use clear language for already-scanned images.",
+            "Avoid scanner driver claims.",
+            "Offer batch drag-and-drop with a compact results table."
+          ]
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "Automated tests can load synthetic images with known black, white, or gray borders and assert the crop box and output dimensions exactly."
+          ],
+          "bullets": [
+            "Test a 1000 by 800 image with a 50 pixel black border.",
+            "Test uneven borders on all four sides.",
+            "Test a no-border image and expect a no-crop-needed status."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The Photo StackExchange family album question and Reddit DataHoarder thread both point to the same user problem: large photo collections make repetitive crop operations unacceptable."
+          ],
+          "bullets": [
+            "Batch workflows are a demand signal.",
+            "Manual crop fatigue is a demand signal.",
+            "Existing desktop tools prove willingness to use specialized crop software."
+          ]
+        },
+        {
+          "title": "Content Notes",
+          "paragraphs": [
+            "The alternative page should explain the difference between scan acquisition and scan cleanup so users understand where a browser tool fits."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-autosplitter",
+      "primaryKeyword": "Open Source Alternatives to AutoSplitter",
+      "proprietaryName": "AutoSplitter",
+      "proprietaryUrl": "https://autosplitter.com/",
+      "category": "Batch scanned photo splitting and cropping",
+      "proprietaryType": "Paid Windows photo scanning utility",
+      "shortDescription": "A browser-based cropper that detects borders or photo regions in scanned images and exports cropped results with exact crop metadata.",
+      "ourSummary": "TextFaker can be an open-source-powered alternative for users who want to process existing scans locally in the browser and inspect exact crop coordinates before downloading.",
+      "proprietarySummary": "AutoSplitter is Windows software for scanning multiple photos at once, automatically detecting, cropping, straightening, and saving them as separate image files.",
+      "bestForOurTool": "Best for quick post-scan cleanup, privacy-sensitive files, and deterministic validation without Windows-only software.",
+      "bestForProprietaryTool": "Best for Windows users who want a dedicated scanning utility that combines scanner workflow, photo detection, straightening, and saving.",
+      "researchNotes": [
+        "AutoSplitter's official page explicitly supports pre-scanned photos and automatic batch cropping, making it directly comparable.",
+        "Public forum demand around auto-cropping multiple scanned images shows the problem is old, recurring, and practical rather than developer-only.",
+        "TextFaker should include a single-region border crop mode and a multi-region photo split mode if scope allows."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Platform",
+          "ourValue": "Modern browser across desktop and mobile where image decoding is supported.",
+          "proprietaryValue": "Windows utility."
+        },
+        {
+          "label": "Scope",
+          "ourValue": "Scan border crop, margin measurement, optional multi-photo region detection, and export validation.",
+          "proprietaryValue": "Full photo scanning workflow with automatic detection and straightening."
+        },
+        {
+          "label": "Transparency",
+          "ourValue": "User can see and copy exact crop boxes and border thresholds.",
+          "proprietaryValue": "Detection is product-managed, with user correction through the app."
+        },
+        {
+          "label": "Install friction",
+          "ourValue": "No desktop install.",
+          "proprietaryValue": "Requires installing a Windows application."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Multi-photo detection",
+          "ourValue": "Could detect connected content regions and list each output crop with dimensions.",
+          "competitorValue": "Automatically detects individual photos on a scan and saves them separately.",
+          "takeaway": "If TextFaker includes multi-region mode, it becomes much more relevant to AutoSplitter searchers."
+        },
+        {
+          "aspect": "Border cleanup",
+          "ourValue": "Strong fit for black bars, white margins, scanner bed backgrounds, and uneven scan edges.",
+          "competitorValue": "Focused on extracting and straightening photos from scanner layouts.",
+          "takeaway": "TextFaker can cover document border cleanup more explicitly."
+        },
+        {
+          "aspect": "Data export",
+          "ourValue": "JSON and CSV crop reports can document every generated crop.",
+          "competitorValue": "Primary output is cropped image files.",
+          "takeaway": "Crop metadata is a high-value addition for repeatable workflows."
+        },
+        {
+          "aspect": "Offline or local behavior",
+          "ourValue": "Local browser processing after the page loads.",
+          "competitorValue": "Local desktop processing.",
+          "takeaway": "Both address privacy; TextFaker reduces OS and installation constraints."
+        },
+        {
+          "aspect": "Mobile support",
+          "ourValue": "Camera input and touch crop handles can support phones.",
+          "competitorValue": "Desktop Windows scanning workflow.",
+          "takeaway": "Mobile capture cleanup is a useful secondary differentiator."
+        },
+        {
+          "aspect": "Automated testing",
+          "ourValue": "Synthetic scans can verify detected crop regions and final file dimensions.",
+          "competitorValue": "External desktop app behavior is harder to test from a web suite.",
+          "takeaway": "Build TextFaker around deterministic state and accessible output labels."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "AutoSplitter is a close competitor for batch scanned photo extraction. TextFaker should compete on zero-install access, local browser operation, visible crop math, and usefulness for both documents and photos."
+          ],
+          "bullets": [
+            "Name the modes clearly: border crop and split scanned photos.",
+            "Show per-output status rows.",
+            "Let users download all cropped outputs together when feasible."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a threshold and flood-fill or contour pass to find rectangular content islands against a scanner-bed background. For single-document mode, find the largest non-border region and crop to it."
+          ],
+          "bullets": [
+            "Expose tolerance in pixels and color distance.",
+            "Require minimum region size to suppress dust specks.",
+            "Show rejected regions count for testability."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The recurring family-photo scanning questions indicate that users are actively comparing tools that split and crop multiple scans because manual cropping does not scale."
+          ],
+          "bullets": [
+            "Existing paid Windows utilities validate commercial demand.",
+            "Forum questions validate unmet demand and edge cases.",
+            "Browser-local processing can lower the barrier for occasional users."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Complex photo splitting can become less deterministic when backgrounds and photo borders have similar colors. Default to conservative detection and allow numeric correction."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-vuescan",
+      "primaryKeyword": "Open Source Alternatives to VueScan",
+      "proprietaryName": "VueScan",
+      "proprietaryUrl": "https://www.hamrick.com/",
+      "category": "Scanner software with auto-crop",
+      "proprietaryType": "Commercial scanner software",
+      "shortDescription": "A browser-local scan cleanup tool for cropping borders from already-scanned files and reporting exact crop dimensions.",
+      "ourSummary": "TextFaker can complement or replace a small slice of VueScan for users who only need post-scan border cropping and do not need scanner drivers, raw scan controls, or device integration.",
+      "proprietarySummary": "VueScan is a scanner application for macOS, Windows, and Linux with automatic crop features for photos, slides, documents, receipts, and other scan targets.",
+      "bestForOurTool": "Best for cleaning existing scans in a browser with numeric crop validation and no scanner setup.",
+      "bestForProprietaryTool": "Best for controlling scanners, creating scans, and using scanner-specific auto-crop and media detection features.",
+      "researchNotes": [
+        "VueScan's official site and crop manual describe automatic and manual cropping controls, including crop options in the scanning workflow.",
+        "A Reddit VueScan discussion reports inconsistent auto-cropping behavior, which suggests users need transparent correction and validation when automatic detection fails.",
+        "TextFaker should avoid claiming scanner replacement; it should focus on deterministic cleanup after files exist."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Scanner control",
+          "ourValue": "Does not control scanner hardware; processes uploaded files.",
+          "proprietaryValue": "Controls scanners and manages acquisition settings."
+        },
+        {
+          "label": "Crop transparency",
+          "ourValue": "Shows crop boxes and exact border sizes before export.",
+          "proprietaryValue": "Provides crop controls inside the scanning interface."
+        },
+        {
+          "label": "Operating system reach",
+          "ourValue": "Browser reach including phones and tablets.",
+          "proprietaryValue": "Desktop apps for major operating systems."
+        },
+        {
+          "label": "Best evidence source",
+          "ourValue": "Synthetic file tests and user-visible numeric validation.",
+          "proprietaryValue": "Scanner preview and automatic crop behavior."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Use case boundary",
+          "ourValue": "Post-process scans, photos, and document images already saved as files.",
+          "competitorValue": "Acquire scans directly from scanner hardware and auto-crop during scanning.",
+          "takeaway": "TextFaker should describe itself as scan cleanup, not scanner software."
+        },
+        {
+          "aspect": "Auto-crop behavior",
+          "ourValue": "Deterministic threshold settings and visible crop rectangles.",
+          "competitorValue": "Automatic crop settings within a scanner preview workflow.",
+          "takeaway": "Transparent parameters help when auto-crop is inconsistent."
+        },
+        {
+          "aspect": "Output checks",
+          "ourValue": "Reports final dimensions, crop box, file type, size, and safe-zone warnings.",
+          "competitorValue": "Saves scan output according to scanner and app settings.",
+          "takeaway": "TextFaker can be easier to test and audit."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No app install after loading the web page.",
+          "competitorValue": "Requires desktop software installation.",
+          "takeaway": "Browser access is simpler for occasional cleanup tasks."
+        },
+        {
+          "aspect": "Batch files",
+          "ourValue": "Can batch-process files with browser memory limits and per-file statuses.",
+          "competitorValue": "Supports scanning workflows with scanner-device constraints.",
+          "takeaway": "Batch upload is useful for users who already scanned a folder."
+        },
+        {
+          "aspect": "Advanced scan features",
+          "ourValue": "Should not attempt color calibration, scanner profiles, or film scanning controls.",
+          "competitorValue": "Includes scanner-specific and media-specific scanning capabilities.",
+          "takeaway": "A focused cropper will be easier to ship and verify."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "VueScan comparison traffic may include users who need scanner support, so the page should be honest: TextFaker is for saved scan images, not device acquisition. That honesty can still win users whose actual task is removing borders after scanning."
+          ],
+          "bullets": [
+            "Use plain distinctions between scanning and cleanup.",
+            "Offer drag-and-drop batch mode.",
+            "Let users copy crop settings from one file to another."
+          ]
+        },
+        {
+          "title": "Validation Path",
+          "paragraphs": [
+            "A test suite can create known bordered images, run the browser algorithm, and assert crop boxes and warnings. No human review is needed for core functionality."
+          ],
+          "bullets": [
+            "Assert cropX and cropY values.",
+            "Assert final width and height.",
+            "Assert status codes such as cropped, noBorderDetected, and cropTooAggressive."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "VueScan discussions around auto-crop inconsistency and broader forum questions about black scan margins show users need both automation and a way to inspect or correct the result."
+          ],
+          "bullets": [
+            "Auto-crop failure is an opportunity for transparent parameters.",
+            "Users scanning slides, photos, and receipts need slightly different presets.",
+            "A local browser tool can serve one-off cleanup without entering a scanner app."
+          ]
+        },
+        {
+          "title": "Feature Scope",
+          "paragraphs": [
+            "Keep version one focused on rectangular border removal. Perspective correction can be a later tool if document corners and camera scans become the main use case."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-camscanner",
+      "primaryKeyword": "Open Source Alternatives to CamScanner",
+      "proprietaryName": "CamScanner",
+      "proprietaryUrl": "https://www.camscanner.com/",
+      "category": "Mobile document scanning and edge detection",
+      "proprietaryType": "Mobile scanner app and document platform",
+      "shortDescription": "A mobile-friendly browser tool that crops scan borders from uploaded images and reports exact crop dimensions without requiring a scanner app account.",
+      "ourSummary": "TextFaker can appeal to users who already have a photo or scan and need privacy-conscious edge cleanup with deterministic crop validation in the browser.",
+      "proprietarySummary": "CamScanner is a mobile scanning app that detects document edges, crops backgrounds, enhances scans, performs OCR, and manages scanned documents across devices.",
+      "bestForOurTool": "Best for quick cleanup of one or several existing image files with no app install, no account workflow, and visible crop math.",
+      "bestForProprietaryTool": "Best for end-to-end phone scanning, document management, OCR, sharing, and multi-device workflows.",
+      "researchNotes": [
+        "CamScanner's official page describes automatic cropping, scan enhancement, and document edge detection.",
+        "Public questions about scanner apps often focus on automatic corner detection and crop behavior, showing user demand around clean borders rather than only OCR.",
+        "TextFaker should support mobile camera uploads but should not claim to replace full document management or OCR features."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Account and app model",
+          "ourValue": "Browser page with local file processing for supported images.",
+          "proprietaryValue": "Mobile app and document platform."
+        },
+        {
+          "label": "Output determinism",
+          "ourValue": "Exact crop coordinates, dimensions, and validation messages.",
+          "proprietaryValue": "Visual scan result with app-managed crop and enhancement."
+        },
+        {
+          "label": "Document management",
+          "ourValue": "Download cropped image and metadata; no document library.",
+          "proprietaryValue": "Multi-device document storage, sharing, OCR, and PDF workflows."
+        },
+        {
+          "label": "Privacy positioning",
+          "ourValue": "Strong because files can stay on device in the browser.",
+          "proprietaryValue": "Cloud-connected product experience."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Capture workflow",
+          "ourValue": "Upload or capture an image through browser input, then crop locally.",
+          "competitorValue": "Capture, edge-detect, enhance, OCR, and manage documents in-app.",
+          "takeaway": "TextFaker should focus on fast cleanup, not a full scanner app."
+        },
+        {
+          "aspect": "Border detection",
+          "ourValue": "Detects rectangular borders and reports removed pixels per side.",
+          "competitorValue": "Detects document edges and crops off background.",
+          "takeaway": "Numeric border reporting differentiates TextFaker from scanner app magic."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Safe-zone and bleed warnings can tell users when content is too close to the crop.",
+          "competitorValue": "User visually reviews the scan in the app.",
+          "takeaway": "Deterministic warnings are useful for print and document handoff."
+        },
+        {
+          "aspect": "File control",
+          "ourValue": "Download image output and crop metadata immediately.",
+          "competitorValue": "Document workflow may involve app library, sharing, PDF export, or cloud sync.",
+          "takeaway": "Direct downloads are simpler for occasional users."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Images first; PDF support can be added through existing PDF tooling if available.",
+          "competitorValue": "Broad PDF, OCR, and file management features.",
+          "takeaway": "Avoid overpromising OCR or cloud document features."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Touch handles, responsive tables, and camera input are required.",
+          "competitorValue": "Native mobile UI optimized for capture.",
+          "takeaway": "Mobile polish matters for this comparison."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "CamScanner comparisons are about convenience. TextFaker should not imitate the whole app; it should solve the narrow moment when a user has a scanned image with ugly borders and wants a clean downloadable file."
+          ],
+          "bullets": [
+            "Use a single-screen mobile workflow.",
+            "Make crop boxes easy to adjust by touch.",
+            "Keep result labels compact and copy-ready."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For phone-captured documents, rectangular border cropping may not be enough if the image is perspective-skewed. Version one can still help with scanner borders; document perspective correction should be described only if implemented."
+          ],
+          "bullets": [
+            "Detect high-contrast page boundaries.",
+            "Warn when the content edge is not rectangular enough for border-only crop.",
+            "Avoid AI edge repair claims unless such a model exists."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Scanner app product pages and public support discussions show that automatic cropping is a core feature users notice, rely on, and troubleshoot."
+          ],
+          "bullets": [
+            "Users value edge detection because it removes background clutter.",
+            "Users also need manual correction when automatic crop is wrong.",
+            "Privacy-sensitive documents make browser-local processing compelling."
+          ]
+        },
+        {
+          "title": "Test Strategy",
+          "paragraphs": [
+            "Use fixture images of documents on contrasting backgrounds, scanner-bed black bars, and white page margins. Assert crop boxes and warning states."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-adobe-scan",
+      "primaryKeyword": "Open Source Alternatives to Adobe Scan",
+      "proprietaryName": "Adobe Scan",
+      "proprietaryUrl": "https://www.adobe.com/acrobat/mobile/scanner-app.html",
+      "category": "Mobile scanning and PDF cleanup",
+      "proprietaryType": "Mobile scanner app connected to Adobe document services",
+      "shortDescription": "A browser-based scan border cropper for cleaning uploaded scan images with explicit crop boxes, dimensions, and privacy-conscious local processing.",
+      "ourSummary": "TextFaker can be a lightweight alternative for users who do not need a full scanner app but do need to remove borders, validate dimensions, and download a clean image locally.",
+      "proprietarySummary": "Adobe Scan captures documents on mobile devices, detects borders, lets users adjust crops, and integrates scanned files into Adobe PDF workflows.",
+      "bestForOurTool": "Best for users cleaning existing images, avoiding app workflows, and needing deterministic border measurements.",
+      "bestForProprietaryTool": "Best for mobile document capture, PDF generation, OCR, Adobe account workflows, and cross-device document handling.",
+      "researchNotes": [
+        "Adobe community threads discuss auto-crop settings, border adjustment, and cases where automatic border detection behaves differently across platforms.",
+        "A Reddit Adobe Scan discussion raises concern that cropped-out areas may still be recoverable in the app workflow, which supports demand for truly exported cropped copies.",
+        "TextFaker should create a fresh raster output where removed border pixels are not present in the generated image."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Cropped content handling",
+          "ourValue": "Exported raster output can discard removed border pixels completely.",
+          "proprietaryValue": "Scanner app workflows may preserve editable crop state for later adjustment."
+        },
+        {
+          "label": "File lifecycle",
+          "ourValue": "Local input to local output, with no document cloud required.",
+          "proprietaryValue": "Adobe mobile scanning and PDF ecosystem."
+        },
+        {
+          "label": "Deterministic fields",
+          "ourValue": "Crop box, margins, dimensions, output MIME, and validation warnings.",
+          "proprietaryValue": "App-driven crop preview and PDF output."
+        },
+        {
+          "label": "Mobile support",
+          "ourValue": "Mobile-friendly web UI required.",
+          "proprietaryValue": "Native mobile app."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Main job",
+          "ourValue": "Remove scan borders from existing image files and export clean outputs.",
+          "competitorValue": "Capture, crop, enhance, OCR, and manage scans as PDFs.",
+          "takeaway": "TextFaker should market as a fast cleanup utility, not a scanning suite."
+        },
+        {
+          "aspect": "Privacy and reversibility",
+          "ourValue": "Generated output should contain only cropped pixels and report the exact removed borders.",
+          "competitorValue": "Editable crop workflows may let users adjust or undo crop inside the app.",
+          "takeaway": "Permanent raster crop is valuable before sharing sensitive scans."
+        },
+        {
+          "aspect": "Crop adjustment",
+          "ourValue": "Numeric fields and touch handles can edit crop bounds exactly.",
+          "competitorValue": "App offers border adjustment controls in scan review.",
+          "takeaway": "Exact coordinates make TextFaker easier to audit."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Can warn if a crop is likely cutting text or leaving uneven borders based on edge thresholds.",
+          "competitorValue": "Relies more on user review and app enhancement.",
+          "takeaway": "Automated validation is the feature to emphasize."
+        },
+        {
+          "aspect": "PDF workflow",
+          "ourValue": "Image-first; optional PDF export only if implemented with measurable dimensions.",
+          "competitorValue": "Strong PDF and OCR workflow.",
+          "takeaway": "Do not overreach into OCR unless the tool supports it."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Synthetic fixtures can verify crop results with no visual judgment.",
+          "competitorValue": "Native app behavior is not directly testable in the web project.",
+          "takeaway": "Build state labels and downloadable metadata from day one."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "Adobe Scan comparisons should focus on users who already have files and want a clean, shareable crop without entering a broader document cloud workflow."
+          ],
+          "bullets": [
+            "Emphasize final output pixels are cropped.",
+            "Show before and after dimensions.",
+            "Offer copyable crop metadata."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Adobe community posts show users notice and troubleshoot auto-crop behavior, including platform differences and border adjustment settings. This is direct public support evidence for the scan-crop problem."
+          ],
+          "bullets": [
+            "Auto-crop controls are a real support topic.",
+            "Users care when detection fails or behaves inconsistently.",
+            "Sensitive scan sharing creates demand for irreversible output crops."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Create a raster crop with Canvas drawImage using integer coordinates. Validate by decoding the generated Blob and checking its natural width and height."
+          ],
+          "bullets": [
+            "Reject crops smaller than a safe minimum.",
+            "Show whether removed pixels are actually absent from the output dimensions.",
+            "Let users reset to original bounds."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "Use comparison copy around Adobe Scan alternative, crop scanned document, remove scan borders, and crop out scanner background."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-iscanner",
+      "primaryKeyword": "Open Source Alternatives to iScanner",
+      "proprietaryName": "iScanner",
+      "proprietaryUrl": "https://iscanner.com/",
+      "category": "Mobile scan cleanup and edge repair",
+      "proprietaryType": "Mobile scanner app with AI document cleanup",
+      "shortDescription": "A local browser cropper for scan edges that gives users deterministic crop boxes, border measurements, and downloadable cropped images.",
+      "ourSummary": "TextFaker can be a privacy-first, open-source-powered alternative for the measurable part of scan cleanup: detecting and removing borders, not AI-restoring missing document edges.",
+      "proprietarySummary": "iScanner is a mobile scanner and PDF app that promotes AI features such as edge repair, scan straightening, cropping, and document cleanup.",
+      "bestForOurTool": "Best for users with complete scan images who need border removal, crop validation, and clean exports from the browser.",
+      "bestForProprietaryTool": "Best for users who want AI edge repair, scan capture, PDF workflows, and mobile document management in one app.",
+      "researchNotes": [
+        "iScanner's official articles frame cropped edges, desk corners, white margins, and unprofessional scan borders as common user problems.",
+        "Its Edge Repair feature is not the same as deterministic cropping; TextFaker should avoid claiming AI restoration and instead report when content appears cut off.",
+        "A strong validation path is to flag possible missing edges or unsafe crop zones rather than inventing repaired pixels."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "AI restoration",
+          "ourValue": "Should not synthesize missing edges; should crop and warn deterministically.",
+          "proprietaryValue": "Promotes AI Edge Repair for damaged or cropped document edges."
+        },
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local image crop and validation.",
+          "proprietaryValue": "Mobile app with AI document tools."
+        },
+        {
+          "label": "Output auditability",
+          "ourValue": "Exact dimensions, crop boxes, border sizes, and status messages.",
+          "proprietaryValue": "Professional-looking document output after app processing."
+        },
+        {
+          "label": "Best workflow",
+          "ourValue": "Existing scan cleanup and export.",
+          "proprietaryValue": "Capture, enhance, repair, and manage documents."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Problem framing",
+          "ourValue": "Remove visible borders and warn about unsafe or missing edges.",
+          "competitorValue": "Fix cropped or damaged document edges with AI tools.",
+          "takeaway": "TextFaker should be honest about deterministic cropping instead of generative repair."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Cropped PNG/JPEG plus crop metadata.",
+          "competitorValue": "Cleaned document or PDF within scanner app workflow.",
+          "takeaway": "Metadata makes TextFaker suitable for repeatable validation."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser operation for supported files.",
+          "competitorValue": "Mobile app product with AI features and document workflow.",
+          "takeaway": "Privacy-conscious users may prefer local crop-only processing."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Needs touch-friendly crop handles and camera upload.",
+          "competitorValue": "Native mobile scanning experience.",
+          "takeaway": "The browser UI must be genuinely mobile-friendly to compete."
+        },
+        {
+          "aspect": "Failure mode",
+          "ourValue": "Show warnings such as no border found, low contrast edge, or likely content clipped.",
+          "competitorValue": "Offers app-specific correction and AI enhancement options.",
+          "takeaway": "Clear warnings are better than pretending all scans are repairable."
+        },
+        {
+          "aspect": "Scope control",
+          "ourValue": "Focus on crop, bleed, safe zone, dimensions, and download.",
+          "competitorValue": "Broader scanner, PDF, OCR, and AI cleanup suite.",
+          "takeaway": "Keep TextFaker narrow and testable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "iScanner is useful evidence that ordinary users care about cropped scan edges. TextFaker should target the non-generative cleanup path: determine what border can be safely removed and produce a clean output file."
+          ],
+          "bullets": [
+            "Add safe-zone detection around detected content.",
+            "Report likely clipped edges instead of repairing them.",
+            "Use labels that distinguish crop from restore."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Compute edge statistics for each side and compare against interior content contrast. If the scan appears cut off at the edge, flag it instead of cropping aggressively."
+          ],
+          "bullets": [
+            "Status values should include safeCrop, possibleContentAtEdge, and noBorderDetected.",
+            "Expose a tolerance slider and preview-independent numeric output.",
+            "Validate generated Blob dimensions after export."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "iScanner's own educational content identifies desk corners, white margins, staple damage, and cropped edges as common scan quality issues. Public scanner discussions echo those pain points."
+          ],
+          "bullets": [
+            "The demand is general-user document cleanup.",
+            "AI repair is adjacent but not required for a useful cropper.",
+            "A deterministic alternative can be safer for forms, IDs, and receipts."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "Comparison copy should use scan edge cropper and iScanner alternative while avoiding claims that TextFaker performs AI repair."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-adobe-acrobat",
+      "primaryKeyword": "Open Source Alternatives to Adobe Acrobat",
+      "proprietaryName": "Adobe Acrobat",
+      "proprietaryUrl": "https://www.adobe.com/acrobat/online/crop-pdf.html",
+      "category": "PDF cropping and margin cleanup",
+      "proprietaryType": "PDF editor and online PDF service",
+      "shortDescription": "A browser-based scan cropper for image files that reports exact crop boxes and can complement PDF workflows by creating clean raster pages.",
+      "ourSummary": "TextFaker can compete on privacy, simplicity, and deterministic raster cropping for scanned images before they become PDFs or after pages are exported as images.",
+      "proprietarySummary": "Adobe Acrobat provides PDF page cropping online and on desktop, with page box controls and workflows for trimming margins or applying crops across pages.",
+      "bestForOurTool": "Best for image-based scan border cleanup, exact pixel dimensions, and irreversible raster output before sharing or PDF assembly.",
+      "bestForProprietaryTool": "Best for PDF-native page boxes, multi-page PDF editing, Acrobat Pro workflows, and document review features.",
+      "researchNotes": [
+        "Adobe Acrobat documentation notes PDF crop features and advanced page box settings; classic documentation notes that some cropping hides content rather than reducing file content.",
+        "Adobe Community demand includes an 800-page scanned PDF with varying black edge areas where a simple uniform crop was not enough.",
+        "TextFaker should be clear if it processes images only; if PDF input is later added, each rendered page should expose crop coordinates and final page dimensions."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "File model",
+          "ourValue": "Raster image crop with output dimensions that prove removed pixels are gone.",
+          "proprietaryValue": "PDF page crop and page box workflow."
+        },
+        {
+          "label": "Content removal",
+          "ourValue": "Cropped image output discards pixels outside the crop rectangle.",
+          "proprietaryValue": "PDF cropping may adjust visible page area depending on workflow."
+        },
+        {
+          "label": "Best input",
+          "ourValue": "JPG, PNG, WebP, AVIF, and other browser-decodable scans.",
+          "proprietaryValue": "PDF documents."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Pixel dimensions and border measurements are first-class results.",
+          "proprietaryValue": "PDF page boxes and visual crop previews."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary format",
+          "ourValue": "Image scans and raster outputs.",
+          "competitorValue": "PDF pages and PDF documents.",
+          "takeaway": "TextFaker should not pretend to be a full PDF editor."
+        },
+        {
+          "aspect": "Varying borders",
+          "ourValue": "Can calculate a unique crop box per image or page render.",
+          "competitorValue": "Can apply crop settings across selected pages in PDF workflows.",
+          "takeaway": "Per-page detection matters for hand-scanned books and bound documents."
+        },
+        {
+          "aspect": "Removed content",
+          "ourValue": "Output dimensions verify that border pixels are excluded from the generated image.",
+          "competitorValue": "PDF crop may hide rather than delete content unless additional PDF cleanup is performed.",
+          "takeaway": "Irreversible raster crop is simpler for privacy and sharing."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Threshold-based crop detection and status messages can run locally.",
+          "competitorValue": "PDF crop tools provide manual and page-range workflows.",
+          "takeaway": "TextFaker can own automatic border detection for raster scans."
+        },
+        {
+          "aspect": "Advanced print boxes",
+          "ourValue": "Can report bleed and safe-zone status in pixels or converted print units.",
+          "competitorValue": "Acrobat Pro supports advanced page box settings such as TrimBox and BleedBox.",
+          "takeaway": "Print-safe status is useful, but PDF box editing belongs to Acrobat."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can assert exact image output width and height.",
+          "competitorValue": "PDF page-box behavior requires PDF-specific validation.",
+          "takeaway": "Keep image crop tests simple and deterministic."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "Adobe Acrobat is the comparison for users thinking in PDFs. TextFaker should address scanned page images and explain that clean raster crops can be useful before creating or sharing a PDF."
+          ],
+          "bullets": [
+            "Use phrases like crop scanned page image and remove black PDF scan edges from exported pages.",
+            "Avoid implying full Acrobat replacement.",
+            "Consider a future PDF-page rendering mode only if it can stay local and testable."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The Adobe Community thread about 800 scanned pages with variable black edges is strong demand evidence for automatic per-page crop detection, especially when uniform PDF cropping is insufficient."
+          ],
+          "bullets": [
+            "Bound-document scans produce varying edge shadows.",
+            "Uniform cropping can cut content or leave bars.",
+            "Per-page crop metadata is valuable for auditability."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For image inputs, use local decode, edge analysis, and Canvas export. For future PDF support, render each page to canvas and reuse the same crop engine."
+          ],
+          "bullets": [
+            "Expose pageIndex when processing multipage inputs.",
+            "Report whether crop is uniform or per-page.",
+            "Keep output file dimensions verifiable."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "The comparison page can target users searching for Acrobat alternatives for scan border cleanup while making the narrower TextFaker scope explicit."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-abbyy-finereader-pdf",
+      "primaryKeyword": "Open Source Alternatives to ABBYY FineReader PDF",
+      "proprietaryName": "ABBYY FineReader PDF",
+      "proprietaryUrl": "https://pdf.abbyy.com/",
+      "category": "OCR and scanned document editing",
+      "proprietaryType": "Commercial OCR and PDF desktop software",
+      "shortDescription": "A browser-local utility for cropping scan borders and reporting exact dimensions, built for users who need cleanup rather than full OCR editing.",
+      "ourSummary": "TextFaker can serve the narrow, practical crop-cleanup task for users who have scan images and need deterministic margins, safe zones, and downloads without desktop OCR software.",
+      "proprietarySummary": "ABBYY FineReader PDF is a commercial OCR and PDF product with image editor tools that include cropping document pages and applying crop frames to selected pages.",
+      "bestForOurTool": "Best for quick local border cropping, pre-OCR cleanup, and verifiable image outputs.",
+      "bestForProprietaryTool": "Best for OCR, PDF editing, conversion, and document comparison workflows beyond cropping.",
+      "researchNotes": [
+        "ABBYY support documents show users can crop one or multiple pages in the OCR Editor or PDF Editor.",
+        "ABBYY community posts about page size after cropping show that users care about consistent page dimensions after scan cleanup.",
+        "TextFaker should expose final dimensions and allow applying one crop box to multiple files when consistency matters."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "OCR scope",
+          "ourValue": "No OCR required for border crop; image cleanup only.",
+          "proprietaryValue": "Full OCR and PDF editing suite."
+        },
+        {
+          "label": "Crop consistency",
+          "ourValue": "Can show whether all outputs share the same dimensions and flag mismatches.",
+          "proprietaryValue": "Can apply the same crop frame across pages in desktop workflows."
+        },
+        {
+          "label": "Processing model",
+          "ourValue": "Browser-local for images.",
+          "proprietaryValue": "Installed commercial software."
+        },
+        {
+          "label": "Output audit",
+          "ourValue": "Downloadable crop report with dimensions and border values.",
+          "proprietaryValue": "Document edited inside OCR/PDF workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core capability",
+          "ourValue": "Detect and crop scan borders from images, then validate the resulting file.",
+          "competitorValue": "OCR, PDF editing, conversion, and page image cropping.",
+          "takeaway": "TextFaker is a simpler pre-OCR cleanup tool."
+        },
+        {
+          "aspect": "Consistent page size",
+          "ourValue": "Can provide same-crop mode and dimension mismatch warnings across files.",
+          "competitorValue": "Supports cropping selected pages and applying crop frames.",
+          "takeaway": "Consistency checks are important for scanned documents."
+        },
+        {
+          "aspect": "Installation",
+          "ourValue": "No install for browser-supported image files.",
+          "competitorValue": "Desktop product installation and licensing.",
+          "takeaway": "TextFaker is better for occasional cleanup."
+        },
+        {
+          "aspect": "Advanced document work",
+          "ourValue": "Should not claim OCR, layout recognition, or PDF conversion unless separate tools handle it.",
+          "competitorValue": "Strong advanced document processing features.",
+          "takeaway": "Honest scope prevents poor-fit traffic."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Deterministic fixtures can check crop boxes and output dimensions.",
+          "competitorValue": "Desktop OCR workflows are broader and less relevant to web tests.",
+          "takeaway": "The TextFaker tool can be reliable with a small test surface."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing after page load.",
+          "competitorValue": "Local desktop software for many workflows.",
+          "takeaway": "Both can satisfy privacy needs; TextFaker wins on accessibility."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "ABBYY comparison users may be preparing scans for OCR. A Scan Border Cropper can help by removing noisy borders that hurt OCR quality, while leaving text recognition to dedicated tools."
+          ],
+          "bullets": [
+            "Mention pre-OCR cleanup carefully.",
+            "Report margin and dimension consistency.",
+            "Support batch outputs for scanned page sets."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "ABBYY support and community content confirms that page cropping and post-crop page size are user-visible concerns in scanned document workflows."
+          ],
+          "bullets": [
+            "Users want crop frames applied across pages.",
+            "Users care about consistent dimensions after cropping.",
+            "OCR-adjacent cleanup is a practical use case."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Add an apply-to-all crop option and a per-file auto-detect option. Show when final dimensions differ from the selected target."
+          ],
+          "bullets": [
+            "Status values: matchesTarget, dimensionMismatch, cropAdjusted, noCropNeeded.",
+            "Allow numeric crop entry for exact repeatability.",
+            "Export a crop settings JSON for reuse."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "Use alternative copy around ABBYY FineReader PDF alternative for cropping scan borders, with clear disclaimers that TextFaker is not an OCR suite."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-pdf-xchange-editor",
+      "primaryKeyword": "Open Source Alternatives to PDF-XChange Editor",
+      "proprietaryName": "PDF-XChange Editor",
+      "proprietaryUrl": "https://www.pdf-xchange.com/product/pdf-xchange-editor",
+      "category": "PDF page cropping and document editing",
+      "proprietaryType": "Commercial PDF editor",
+      "shortDescription": "A browser-local scan border cropper that creates clean raster outputs with exact dimensions and crop metadata for scanned image files.",
+      "ourSummary": "TextFaker can be positioned as a focused alternative for users who want automatic border removal from scanned images rather than a full PDF editor.",
+      "proprietarySummary": "PDF-XChange Editor is a commercial PDF editor with crop page features and options for cropping visible page areas in PDF documents.",
+      "bestForOurTool": "Best for image scan cleanup, black or dark edge removal, and deterministic local exports.",
+      "bestForProprietaryTool": "Best for PDF-native editing, annotation, page organization, and Windows desktop PDF workflows.",
+      "researchNotes": [
+        "The PDF-XChange knowledge base explains crop pages and notes that cropping redefines visibility rather than necessarily removing content.",
+        "A PDF-XChange forum user asks how to remove dark margins from ADF-scanned documents automatically and wonders if manual cropping is the only option.",
+        "This is direct demand evidence for a specialized automatic scan-border cropper with dark-edge detection."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Format focus",
+          "ourValue": "Image files and raster crop outputs.",
+          "proprietaryValue": "PDF files and PDF page cropping."
+        },
+        {
+          "label": "Automatic dark-edge cleanup",
+          "ourValue": "Can explicitly detect black or dark scanner margins.",
+          "proprietaryValue": "Forum discussion suggests white-border crop tools may not solve dark margins."
+        },
+        {
+          "label": "Content removal proof",
+          "ourValue": "Output image dimensions and crop report verify removed border pixels.",
+          "proprietaryValue": "PDF crop may adjust visible page area."
+        },
+        {
+          "label": "Installation",
+          "ourValue": "Browser-based and mobile-friendly.",
+          "proprietaryValue": "Desktop PDF editor."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Dark margins",
+          "ourValue": "Dedicated dark-border threshold mode with per-side border measurement.",
+          "competitorValue": "PDF crop workflows may not automatically solve dark scan edges in all cases.",
+          "takeaway": "Dark-edge mode is essential for this tool."
+        },
+        {
+          "aspect": "PDF editing",
+          "ourValue": "No full PDF editing unless paired with existing PDF tools.",
+          "competitorValue": "Broad PDF editing and annotation suite.",
+          "takeaway": "TextFaker should stay focused on scan cleanup."
+        },
+        {
+          "aspect": "Crop semantics",
+          "ourValue": "Raster export discards pixels outside crop.",
+          "competitorValue": "Crop may redefine visible PDF area depending on tool and settings.",
+          "takeaway": "Users sharing sensitive scans may prefer a generated cropped image."
+        },
+        {
+          "aspect": "Workflow speed",
+          "ourValue": "Upload, auto-detect, adjust, download.",
+          "competitorValue": "Open PDF editor, choose crop workflow, configure pages.",
+          "takeaway": "A one-purpose tool can be faster for image scans."
+        },
+        {
+          "aspect": "Validation messages",
+          "ourValue": "No dark edge found, uneven border detected, crop may cut content, output dimensions changed.",
+          "competitorValue": "PDF editor UI options and previews.",
+          "takeaway": "Machine-readable status is a TextFaker advantage."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Designed for touch and camera uploads.",
+          "competitorValue": "Desktop-first PDF editing.",
+          "takeaway": "Mobile cleanup expands the audience."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "PDF-XChange comparison users may have scanned PDFs with ugly dark borders. TextFaker can solve the image-level version first and later integrate with PDF page rendering if the project supports it."
+          ],
+          "bullets": [
+            "Lead with remove dark scan margins.",
+            "Include black, white, and custom background modes.",
+            "Show exact border pixels removed."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The PDF-XChange forum thread is especially relevant because the user explicitly asks whether dark margins from an ADF scanner can be removed automatically."
+          ],
+          "bullets": [
+            "ADF scanners create repeated edge artifacts.",
+            "White-border crop is not enough for dark margins.",
+            "Manual cropping is viewed as a last resort."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Offer a border color mode: auto, dark, light, and sampled corner. The sampled-corner option can make scanner-bed backgrounds deterministic without AI."
+          ],
+          "bullets": [
+            "Use corner sampling to estimate border color.",
+            "Compute per-edge content transition thresholds.",
+            "Expose threshold and minimum content area."
+          ]
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "Fixtures should include black side bars, gray bottom bars, white margins, and mixed uneven borders. Each test should assert crop coordinates and status."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "scan-border-cropper-open-source-alternatives-to-sejda",
+      "primaryKeyword": "Open Source Alternatives to Sejda",
+      "proprietaryName": "Sejda",
+      "proprietaryUrl": "https://www.sejda.com/crop-pdf",
+      "category": "Online PDF margin cropping",
+      "proprietaryType": "Online and desktop PDF service",
+      "shortDescription": "A browser-based scan border cropper for image files with local processing, measurable crop boxes, and output validation.",
+      "ourSummary": "TextFaker can offer a privacy-centered, image-first alternative to hosted PDF crop workflows by keeping scan cleanup in the browser and reporting exact crop data.",
+      "proprietarySummary": "Sejda offers online PDF cropping with automatic white-margin trimming, same-size crop across pages, and preview-based crop selection; it also promotes a desktop version for offline work.",
+      "bestForOurTool": "Best for image scans, photos, slides, receipts, and documents where exact pixel crop data and local browser processing matter.",
+      "bestForProprietaryTool": "Best for PDF users who need online PDF margin trimming or desktop PDF tools.",
+      "researchNotes": [
+        "Sejda's official crop page describes automatic white-margin cropping and previewing pages to choose crop areas.",
+        "Public scan-border discussions show that many users need dark-border and photo-border removal, not only white PDF margin trimming.",
+        "TextFaker should provide light and dark border detection, plus a custom sampled-border mode."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Input type",
+          "ourValue": "Browser-decodable image files first.",
+          "proprietaryValue": "PDF files."
+        },
+        {
+          "label": "Processing location",
+          "ourValue": "Local browser processing for supported workflows.",
+          "proprietaryValue": "Online upload by default, with a desktop option promoted for offline work."
+        },
+        {
+          "label": "Border colors",
+          "ourValue": "Light, dark, and sampled border modes.",
+          "proprietaryValue": "Official page emphasizes white-margin cropping."
+        },
+        {
+          "label": "Output data",
+          "ourValue": "Dimensions, crop boxes, border sizes, and validation statuses.",
+          "proprietaryValue": "Cropped PDF download after preview or automatic selection."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "White margins",
+          "ourValue": "Can remove white borders around scanned images and report exact pixels removed.",
+          "competitorValue": "Automatically trims white PDF margins.",
+          "takeaway": "Both address white margins, but TextFaker should be image-local and numeric."
+        },
+        {
+          "aspect": "Dark borders",
+          "ourValue": "Dark-border preset can target black scanner bars and ADF shadows.",
+          "competitorValue": "Crop page primarily positions around PDF margin trimming.",
+          "takeaway": "Dark scan edges are a strong differentiator."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload for image crop processing.",
+          "competitorValue": "Online service uploads files, with desktop option for offline work.",
+          "takeaway": "Local browser processing should be prominent."
+        },
+        {
+          "aspect": "Page preview",
+          "ourValue": "Image preview with crop handles and numeric fields.",
+          "competitorValue": "PDF page preview and crop-area selection.",
+          "takeaway": "A simpler image preview can be faster for non-PDF users."
+        },
+        {
+          "aspect": "Batch outputs",
+          "ourValue": "Batch image exports and JSON/CSV report.",
+          "competitorValue": "Cropped PDF document output.",
+          "takeaway": "TextFaker should serve image batch cleanup rather than PDF assembly."
+        },
+        {
+          "aspect": "Automated verification",
+          "ourValue": "Exact crop state can be asserted in tests.",
+          "competitorValue": "PDF output requires PDF-specific checks.",
+          "takeaway": "Deterministic browser state is important for TextFaker tooling."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Product Angle",
+          "paragraphs": [
+            "Sejda is a useful comparison for users who know the phrase crop PDF margins. TextFaker can target the adjacent need: crop scan borders before or outside a PDF workflow."
+          ],
+          "bullets": [
+            "Mention image-first workflow.",
+            "Offer dark and light border presets.",
+            "Report every crop numerically."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Sejda's product proves established demand for margin cropping, while forums around scanned dark edges prove a gap for non-white scanner artifacts."
+          ],
+          "bullets": [
+            "White-margin trimming is common in PDF tools.",
+            "Dark scanner margins need separate handling.",
+            "Users want automatic crops but still need preview and correction."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "For custom border mode, sample the corners and outer strips, then find where pixels diverge from the estimated background by a configurable color distance."
+          ],
+          "bullets": [
+            "Expose sampled border color as HEX/RGB.",
+            "Allow users to lock one side if the crop is too aggressive.",
+            "Report confidence score and rejected crop reason."
+          ]
+        },
+        {
+          "title": "SEO Fit",
+          "paragraphs": [
+            "Target terms include Sejda alternative, crop PDF scan margins, remove white margins from scan image, and remove black scan border."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/scan-border-cropper-preview.webp",
+    "alt": "Scan Border Cropper preview showing a scanned photo with detected border crop guides",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact square product preview for Scan Border Cropper. Show a flatbed-style scanned family photo or document on a light workspace with uneven white/black scan borders. Overlay precise crop handles, measured border labels, a crop box, and small status chips for detected border, safe zone, and output dimensions. Clean utility UI, mobile-friendly proportions, realistic image-processing context, no brand names, no readable proprietary UI text, no dark gradient background."
+  },
+  "references": [
+    {
+      "label": "MDN CanvasRenderingContext2D getImageData",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData",
+      "description": "Browser API reference for reading pixel data from a canvas, which enables local border detection and deterministic pixel measurements."
+    },
+    {
+      "label": "MDN HTMLCanvasElement toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting a processed canvas as a downloadable image Blob."
+    },
+    {
+      "label": "ScanSnap Help - Modifying the Crop Area of a Document",
+      "url": "https://www.pfu.ricoh.com/imaging/downloads/manual/ss_webhelp/en/help/webhelp/topic/ope_corrects_doc_crop.html",
+      "description": "Scanner software documentation showing that crop-area correction is a recognized scan workflow."
+    },
+    {
+      "label": "Adobe Help Center - Crop Pages in PDFs",
+      "url": "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/crop-pages.html",
+      "description": "Official documentation showing common document-cropping concepts such as removing unwanted margins and focusing on page content."
+    },
+    {
+      "label": "PFU fi Series Operator Guide - AutoCrop Boundary",
+      "url": "https://origin.pfultd.com/downloads/IMAGE/manual/fi-7800-7900/OG/en/J_OG/J_OG/topic/sop_scan_autocrop.html",
+      "description": "Scanner documentation describing auto-crop boundary behavior and the tradeoff between removing unnecessary data and avoiding lost edge pixels."
+    }
+  ],
+  "slug": "scan-border-cropper",
+  "title": "Scan Border Cropper Online - Remove White or Black Scan Borders Locally"
+}

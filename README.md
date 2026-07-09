@@ -1,0 +1,168 @@
+# TextFaker
+
+TextFaker is a web app for creating realistic iPhone-style fake text message screenshots. Use it for fictional stories, app demos, classroom safety examples, scam-awareness lessons, landing pages, social posts, UX presentations, and UI mockups without exposing real private conversations.
+
+The project also includes browser-based tools for common content-prep tasks: image conversion, metadata checks, QR codes, subtitle conversion, file validation, color extraction, and print or platform readiness checks.
+
+Live site: [https://textfaker.com](https://textfaker.com)
+
+## What You Can Do
+
+- Create iPhone-style text message conversations.
+- Customize the recipient name, avatar, carrier, time, device style, and message layout.
+- Add sent and received messages with timestamps.
+- Export conversations as high-quality PNG images.
+- Use related browser tools for images, metadata, QR codes, subtitles, format conversion, and file checks.
+- Run the project locally with SQLite, Prisma, Next.js, and React.
+
+## Why This Exists
+
+TextFaker is intended for mockups and fictional examples, not deception. It helps creators, educators, marketers, and product teams make safe message-style visuals without exposing real private conversations.
+
+Common use cases:
+
+- App store screenshots and product walkthroughs.
+- Classroom examples about scams, safety, or communication.
+- Fictional conversations for scripts, stories, and social posts.
+- UI prototypes and marketing mockups.
+- Quick browser-based file utilities for everyday image and metadata tasks.
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Prisma
+- SQLite
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Initialize the local SQLite schema:
+
+```bash
+npx prisma db push
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+## Environment
+
+The app can run locally with the defaults in `.env.example`, but production features need real service credentials.
+
+Common production variables:
+
+```bash
+DATABASE_URL="file:./prisma/dev.db"
+AUTH_SECRET="change-me-to-a-long-random-secret"
+RESEND_API_KEY="re_xxxxxxxxxxxxxxxxxxxxxxxxx"
+RESEND_FROM_EMAIL="TextFaker <hello@updates.textfaker.com>"
+RESEND_REPLY_TO_EMAIL="support@textfaker.com"
+RESEND_WEBHOOK_SECRET="whsec_xxxxxxxxxxxxxxxxxxxxxxxxx"
+EMAIL_SCHEDULER_SECRET="change-me-email-scheduler-secret"
+STRIPE_SECRET_KEY="sk_live_or_test_key"
+STRIPE_PRICE_ID="price_4_99_lifetime_access"
+INDEXNOW_ENDPOINT_PASSWORD=""
+```
+
+Generate strong local secrets with:
+
+```bash
+openssl rand -hex 32
+```
+
+## Useful Scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run types:check
+npm test
+npm run tools:verify
+```
+
+For a focused test:
+
+```bash
+npm exec tsx -- tests/run-all-tests.ts --only <test-id>
+```
+
+## Email Workflow
+
+TextFaker supports optional Resend-powered lifecycle emails:
+
+- A welcome email can be sent when a user registers.
+- A 24-hour follow-up email can be queued in the database.
+- Inbound replies can be received at `POST /api/resend/webhook`.
+- Due planned emails can be processed through `POST /api/emails/process`.
+
+For production, configure Resend webhooks with `email.received` and set `RESEND_WEBHOOK_SECRET`. The planned-email processor should be protected with `EMAIL_SCHEDULER_SECRET`.
+
+## Tool Pages
+
+Tool data lives under `src/lib/tool-data`, and tool behavior should follow [docs/TOOLS.md](docs/TOOLS.md).
+
+After changing `/tools` content or behavior, run:
+
+```bash
+npm run tools:verify
+```
+
+If a local server is running, also verify rendered pages:
+
+```bash
+npm run tools:verify -- --base-url http://localhost:3002
+```
+
+## IndexNow
+
+The protected endpoint is:
+
+```text
+POST /api/indexnow
+```
+
+Submit all sitemap URLs:
+
+```bash
+npm run indexnow:submit:all
+```
+
+Submit selected pages:
+
+```bash
+npm run indexnow:submit -- /tools/gps-coordinates-from-photo /tools
+```
+
+## Responsible Use
+
+Use TextFaker for fictional, educational, parody, testing, and design purposes. Do not use generated screenshots to impersonate real people, fabricate evidence, harass others, or misrepresent private conversations as authentic.

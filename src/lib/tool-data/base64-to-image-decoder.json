@@ -1,0 +1,110 @@
+{
+  "slug": "base64-to-image-decoder",
+  "name": "Base64 to Image Decoder",
+  "title": "Base64 to Image Decoder Online - Convert Base64 and Data URIs to Images",
+  "description": "Base64 to Image Decoder converts raw Base64 strings and full data:image/...;base64 Data URIs into previewable, downloadable image files locally in your browser.",
+  "keywords": [
+    "Base64 to Image Decoder",
+    "Base64 to image",
+    "Data URI to image",
+    "decode Base64 image online",
+    "Base64 image converter",
+    "convert data URI to image",
+    "Base64 PNG decoder",
+    "Base64 JPEG decoder",
+    "data:image base64 decoder",
+    "download Base64 image"
+  ],
+  "cardDescription": "Paste raw Base64 or a full data:image Data URI, preview the decoded image, copy a normalized Data URI, and download the image without uploading it.",
+  "intro": [
+    "Base64 to Image Decoder turns pasted Base64 image data or a full data:image/...;base64 URI into a browser-local image preview and downloadable file.",
+    "Use this Base64 to image and Data URI to image converter to validate embedded PNG, JPEG, WebP, GIF, SVG, BMP, or AVIF data, copy a normalized Data URI, and save the decoded image."
+  ],
+  "previewImage": {
+    "src": "/tools/base64-to-image-decoder-preview.webp",
+    "alt": "Base64 to Image Decoder preview showing pasted Data URI text converted into an image download",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing Base64 to Image Decoder turning pasted Data URI text into a previewable and downloadable image. Scene/backdrop: a practical developer QA desk with a browser-local utility panel, a short unreadable data:image snippet, MIME and decoded-size chips, a small image preview card, and copy/download action symbols. Subject: hands reviewing a decoded image result from pasted Base64 text, with local-browser privacy cues and no upload or server imagery. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, developer-focused. Composition/framing: square crop, compact hero preview, decoded image and result chips visible, enough calm negative space, no oversized hero treatment. Lighting/mood: soft natural light with restrained green and blue utility accents. Constraints: no logos, no watermark, no readable brand names, no real URLs, no competitor UI, no long readable Base64 strings, no sensitive private photos, no fake exact product interface. Avoid: cloud upload motifs, dark mood, distorted hands, gradients, decorative blobs, and decorative orbs."
+  },
+  "helperTitle": "Decode Base64 Images Locally",
+  "helperSections": [
+    {
+      "title": "What you can paste",
+      "paragraphs": [
+        "The decoder accepts a complete Data URI such as data:image/png;base64,... or a raw Base64 payload with the image MIME type selected from the menu. A Data URI prefix takes precedence because it already declares the intended image type.",
+        "Whitespace and line breaks are removed before validation, so Base64 copied from JSON, CSS, HTML, email templates, logs, or documentation can still decode when the payload itself is valid."
+      ],
+      "bullets": [
+        "Supported MIME types are image/png, image/jpeg, image/webp, image/gif, image/svg+xml, image/bmp, and image/avif.",
+        "Raw Base64 can be detected from common image byte signatures, then falls back to the selected MIME type.",
+        "Successful results show MIME type, raw Base64 length, decoded byte size, preview status, Data URI copy, and image download."
+      ]
+    },
+    {
+      "title": "How validation works",
+      "paragraphs": [
+        "Validation separates input problems from browser preview problems. Empty input, malformed Data URIs, unsupported MIME types, invalid Base64 characters, broken padding, and empty decoded bytes are reported before any successful use is recorded.",
+        "Once valid bytes decode and a Blob download can be created, the result is considered successful. If the browser cannot render a preview for that MIME type or payload, the tool explains the preview failure while keeping the downloadable file available."
+      ],
+      "bullets": [
+        "The tool does not display decoded binary as text.",
+        "The normalized Data URI is built from the validated MIME type and cleaned Base64 payload.",
+        "The download filename uses a safe extension such as decoded-image.png, decoded-image.jpg, decoded-image.webp, decoded-image.gif, decoded-image.svg, decoded-image.bmp, or decoded-image.avif."
+      ]
+    },
+    {
+      "title": "When Base64 to image conversion helps",
+      "paragraphs": [
+        "A Base64 image decoder is useful when an image is embedded inside an HTML img tag, CSS url(...), API response, JSON fixture, database value, support ticket, or email template and you need to see what the encoded string represents.",
+        "This tool is the reverse of Image to Base64 Encoder. The encoder turns a selected image file into Base64 text; this decoder turns pasted Base64 text back into an image preview and downloadable file."
+      ],
+      "bullets": [
+        "Use raw Base64 when another system stores only the encoded payload.",
+        "Use a full Data URI when the media type and Base64 flag are already included.",
+        "Use the copied normalized Data URI when you need a predictable data:image/...;base64 value for HTML, CSS, or testing."
+      ]
+    },
+    {
+      "title": "Privacy and safety notes",
+      "paragraphs": [
+        "Decoding happens in your browser. The tool does not add an upload endpoint, remote URL fetch, server-side image parser, or storage step for the pasted image data.",
+        "Base64 text is often larger than the original binary image and can make HTML, CSS, or JSON harder to cache and maintain. Treat it as a useful transport or embedding format, not as a way to compress images."
+      ],
+      "bullets": [
+        "Paste SVG and Data URI content only when you trust its source.",
+        "The tool previews SVG through a Blob URL image context instead of injecting decoded SVG markup into the page.",
+        "Avoid pasting private or sensitive image data into any page you do not trust, even when processing is browser-local."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN data URLs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data",
+      "description": "Reference for the data: URL syntax, including media type, ;base64 marker, comma separator, and security considerations."
+    },
+    {
+      "label": "RFC 4648 Base-N Encodings",
+      "url": "https://www.rfc-editor.org/rfc/rfc4648",
+      "description": "Specification for Base64 alphabets, padding, and Base-N encoding behavior."
+    },
+    {
+      "label": "MDN Window.atob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/atob",
+      "description": "Browser API documentation for decoding Base64 strings and invalid-character behavior."
+    },
+    {
+      "label": "MDN URL.createObjectURL",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static",
+      "description": "Browser API documentation for creating Blob-backed object URLs for local preview and download."
+    },
+    {
+      "label": "MDN Image file type guide",
+      "url": "https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types",
+      "description": "Browser reference for common image formats and compatibility context."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

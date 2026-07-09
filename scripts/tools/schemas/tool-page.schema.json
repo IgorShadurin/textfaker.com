@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "toolName",
+    "slug",
+    "title",
+    "description",
+    "sourcePolicy",
+    "requirementSources",
+    "allowedCountries",
+    "requiresCaution",
+    "cautionText",
+    "demandProofs",
+    "keywords",
+    "cardDescription",
+    "intro",
+    "helperTitle",
+    "helperSections",
+    "references",
+    "implementationNotes",
+    "researchNotes",
+    "sources"
+  ],
+  "properties": {
+    "toolName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourcePolicy": {
+      "type": "string",
+      "enum": ["general", "official-preferred", "official-required"]
+    },
+    "requirementSources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "allowedCountries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "US",
+          "UK",
+          "Canada",
+          "Australia",
+          "New Zealand",
+          "India",
+          "Japan",
+          "China",
+          "Singapore",
+          "UAE",
+          "Saudi Arabia",
+          "Mexico",
+          "Brazil",
+          "France",
+          "Germany",
+          "Italy",
+          "Spain",
+          "Netherlands",
+          "Belgium",
+          "Austria",
+          "Portugal",
+          "Greece",
+          "Ireland",
+          "Sweden",
+          "Norway",
+          "Denmark",
+          "Finland",
+          "Switzerland",
+          "Poland",
+          "Czechia",
+          "Hungary",
+          "Schengen area"
+        ]
+      }
+    },
+    "requiresCaution": {
+      "type": "boolean"
+    },
+    "cautionText": {
+      "type": "string"
+    },
+    "demandProofs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "pattern": "^https?://.+"
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cardDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intro": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "helperTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "helperSections": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/contentSection"
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "implementationNotes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "researchNotes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "contentSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "paragraphs", "bullets"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url", "notes"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url", "description"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

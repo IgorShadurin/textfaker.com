@@ -1,0 +1,113 @@
+{
+  "slug": "svg-color-extractor-replacer",
+  "name": "SVG Color Extractor Replacer",
+  "title": "SVG Color Extractor Replacer Online",
+  "description": "SVG Color Extractor Replacer extracts colors from pasted SVG code or an uploaded .svg file and lets you replace SVG colors locally in your browser.",
+  "keywords": [
+    "SVG Color Extractor",
+    "SVG Color Replacer",
+    "extract colors from SVG",
+    "replace SVG colors",
+    "SVG color editor",
+    "SVG color palette extractor",
+    "change SVG colors online",
+    "SVG fill stroke color editor",
+    "browser local SVG color tool"
+  ],
+  "cardDescription": "Extract SVG fill, stroke, gradient, filter, color, style, and practical inline CSS colors, then replace selected colors and download the modified SVG without uploading it.",
+  "intro": [
+    "SVG Color Extractor Replacer finds color values in pasted SVG text or an uploaded .svg file directly in your browser.",
+    "Use it to extract colors from SVG, review an SVG color palette, replace SVG colors, and copy or download modified SVG text without using an SVG optimizer or metadata cleaner."
+  ],
+  "previewImage": {
+    "src": "/tools/svg-color-extractor-replacer-preview.webp",
+    "alt": "SVG Color Extractor Replacer preview showing an SVG code panel, extracted color palette, and replacement controls",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: product-utility-preview. Asset type: compact square website tool preview image. Primary request: a clean 1:1 interface-style preview for SVG Color Extractor Replacer showing SVG code text, extracted fill and stroke color swatches, usage counts, and a replacement rule that changes one color to another. Scene/backdrop: a practical frontend developer color review workspace with an SVG code panel, palette table, copy/download controls, and a generic vector icon preview shown as a safe illustration. Subject: SVG-like text with highlighted color tokens beside palette swatches, property chips for fill, stroke, stop-color, style, and a rule row from original blue to replacement magenta. Style/medium: crisp professional web utility composition with neutral UI-friendly colors and restrained multi-color accents. Composition/framing: square crop, compact hero preview, no oversized hero treatment, clear editor and palette regions. Lighting/mood: bright, practical, trustworthy. Constraints: no logos, no watermark, no readable brand names, no competitor UI, no optimization or metadata cleanup cues, English labels only when visible. Avoid: dark mood, decorative blobs, generic laptop typing scene, minification/compression imagery, cybersecurity lock imagery, and rendering raw untrusted SVG markup as live page content."
+  },
+  "helperTitle": "How To Extract And Replace SVG Colors",
+  "helperSections": [
+    {
+      "title": "What this SVG color extractor reads",
+      "paragraphs": [
+        "The tool validates pasted text or a selected .svg file as SVG/XML and requires an <svg> root before showing a palette. It inspects common SVG paint properties and practical inline CSS locations instead of treating the file as only a plain text search.",
+        "The extraction pass looks for presentation attributes, style attributes, and inline <style> declarations where color properties are visible in the SVG source. The SVG is kept as text output and is not injected into the page as trusted markup."
+      ],
+      "bullets": [
+        "Presentation attributes include fill, stroke, stop-color, flood-color, lighting-color, and color.",
+        "Style attributes and practical inline CSS declarations are scanned for the same color properties.",
+        "Special values such as none, transparent, currentColor, url(...), and var(...) are reported when found.",
+        "Common color syntax such as hex, rgb, rgba, hsl, hsla, and practical named colors is normalized when possible."
+      ]
+    },
+    {
+      "title": "Palette results and copy-all output",
+      "paragraphs": [
+        "After a successful extraction, the green result card confirms that the SVG color result is ready and includes one copy icon for all visible result text. The palette below shows original tokens, normalized values when reliable, counts, properties, sources, and source context.",
+        "Grouping uses normalized colors when possible while preserving the original token for exact replacement. That helps when the same visual color appears as #f80 in one place and #ff8800 in another."
+      ],
+      "bullets": [
+        "Copy-all includes labeled lines for file name, color count, each palette entry, replacement rules, and modified SVG when present.",
+        "Counts reflect discovered color-bearing declarations, not rendered pixels.",
+        "Usage context helps distinguish attribute colors from style attributes and inline style rules.",
+        "A valid SVG with no supported color values shows a normal empty state and does not consume a use."
+      ]
+    },
+    {
+      "title": "Replacing SVG colors",
+      "paragraphs": [
+        "The replacer uses explicit rules. Select an extracted original color token, enter a replacement with the color picker or text field, and add the rule. Multiple rules can be stacked before copying or downloading the modified SVG.",
+        "Replacement output is shown as SVG text so it can be reviewed before it is copied into code or saved as a .svg file. The tool preserves unrelated markup unless a selected token is matched by a replacement rule."
+      ],
+      "bullets": [
+        "Use the color picker for ordinary hex replacements.",
+        "Use the text field for rgb(), hsl(), currentColor, CSS variables, or named color replacements.",
+        "Reset rules returns the preview to the extracted source.",
+        "Download .svg creates a local browser Blob file from the modified SVG text."
+      ]
+    },
+    {
+      "title": "Privacy, success counting, and limits",
+      "paragraphs": [
+        "SVG files can include private icon names, design-system classes, comments, visible text, links, and internal asset references. This tool reads the selected file locally in the browser and does not add a server route for SVG parsing or replacement.",
+        "The tool is not a full SVG sanitizer and does not compute the complete CSS cascade. External stylesheets, complex selectors, inherited values, and CSS variables may be reported as unresolved source tokens instead of final rendered colors."
+      ],
+      "bullets": [
+        "Unsupported uploads, empty input, invalid XML, and XML without an <svg> root do not consume a use.",
+        "A successful use is recorded only after a valid SVG produces extracted color results.",
+        "No-color SVGs are treated as a normal empty result.",
+        "Use a dedicated sanitizer when the goal is to make unknown SVG safe for trusted embedding."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "W3C SVG 2 Painting",
+      "url": "https://www.w3.org/TR/SVG2/painting.html",
+      "description": "Specification reference for SVG painting concepts, fill, stroke, paint values, and color-related SVG behavior."
+    },
+    {
+      "label": "MDN SVG fill attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/fill",
+      "description": "Browser documentation for the SVG fill presentation attribute and related paint usage."
+    },
+    {
+      "label": "MDN SVG color attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/color",
+      "description": "Browser documentation for SVG color and currentColor relationships with fill, stroke, stop-color, flood-color, and lighting-color."
+    },
+    {
+      "label": "MDN CSS color values",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value",
+      "description": "Developer reference for CSS color syntaxes including hex, rgb, hsl, named colors, transparent, and currentColor."
+    },
+    {
+      "label": "MDN DOMParser parseFromString",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString",
+      "description": "Browser API reference for parsing SVG/XML text before processing it locally."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

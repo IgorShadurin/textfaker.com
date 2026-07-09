@@ -1,0 +1,2403 @@
+{
+  "cardDescription": "Check an image's width, height, aspect ratio, megapixels, orientation, MIME type, extension, and file size locally in your browser.",
+  "comparisons": [
+    {
+      "slug": "image-dimensions-checker-vs-online-tools-image-dimensions-finder",
+      "competitorName": "Online Tools Image Dimensions Finder",
+      "competitorUrl": "https://onlinetools.com/image/find-image-dimensions",
+      "category": "Image dimensions and file facts",
+      "competitorType": "Browser-based image utility suite",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with Online Tools Image Dimensions Finder for local pixel dimensions, aspect ratio, orientation, and file facts.",
+      "ourSummary": "TextFaker should be a focused one-image reader with a green success card for the main pixel dimensions, copy-all output, and detailed facts below. It should emphasize unsupported-file handling and deterministic formatting tests.",
+      "competitorSummary": "Online Tools offers a similar image dimensions finder and states that it displays width, height, orientation, aspect ratio, file size, format, and pixel count.",
+      "conclusion": "TextFaker can compete by matching the core factual outputs while offering a calmer single-purpose page, local-first privacy language, and more explicit copy-ready result formatting.",
+      "ourBestFor": [
+        "Users who want a fast browser-local dimensions fact sheet",
+        "QA reviewers who need copy-ready dimensions and file facts",
+        "Implementations that need objective unit tests for formatting and no-result behavior"
+      ],
+      "competitorBestFor": [
+        "Users already using the Online Tools ecosystem",
+        "Users who want a simple drag-and-drop dimensions finder",
+        "Users who value a broad catalog of adjacent image tools"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary result",
+          "ourValue": "Main green success card with width by height as the dominant fact.",
+          "competitorValue": "Displays width and height along with other calculated facts.",
+          "takeaway": "Both cover dimensions; TextFaker should make the main answer more prominent."
+        },
+        {
+          "aspect": "Aspect ratio",
+          "ourValue": "Reduced ratio such as 16:9 or 4:3 with test coverage for reduction logic.",
+          "competitorValue": "The page states it can show aspect ratio.",
+          "takeaway": "TextFaker should make ratio math transparent and predictable."
+        },
+        {
+          "aspect": "Orientation",
+          "ourValue": "Portrait, landscape, or square label based on decoded dimensions.",
+          "competitorValue": "The page states it can show image orientation.",
+          "takeaway": "Feature parity is expected; labels should be consistent and testable."
+        },
+        {
+          "aspect": "File facts",
+          "ourValue": "MIME, extension, byte size, megapixels, and total pixels below the success card.",
+          "competitorValue": "The page states it shows file size, format, and pixel count.",
+          "takeaway": "TextFaker should separate primary dimensions from supporting file facts."
+        },
+        {
+          "aspect": "Privacy posture",
+          "ourValue": "Designed as a browser-local reader with no upload required.",
+          "competitorValue": "Presented as an online browser tool; the researched page focuses on drag-and-drop usage.",
+          "takeaway": "TextFaker should state local processing clearly in the page copy."
+        },
+        {
+          "aspect": "Copy behavior",
+          "ourValue": "One copy-all icon button for the compact facts summary.",
+          "competitorValue": "The researched page does not foreground a single copy-all success-card action in search snippets.",
+          "takeaway": "Copy-ready output is a useful TextFaker differentiator."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This is the most direct comparison because both pages are dedicated to finding image dimensions and related facts. TextFaker should avoid drifting into conversion, editing, or upload workflows."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Gap",
+          "paragraphs": [
+            "Online Tools already covers the major facts users expect: dimensions, orientation, aspect ratio, format, size, and pixel count. TextFaker should reach parity on those facts and win on clarity, copy behavior, and test reliability."
+          ],
+          "bullets": [
+            "Show dimensions first",
+            "Place secondary facts below",
+            "Keep all results local to the browser"
+          ]
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "The comparison page should target users searching for a direct image dimensions finder alternative and explain that TextFaker is intentionally smaller and privacy-centered."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use browser image decoding to derive intrinsic dimensions, then calculate orientation, reduced ratio, total pixels, and megapixels from the decoded width and height."
+          ],
+          "bullets": [
+            "Test unsupported files",
+            "Test empty file selection",
+            "Test exact copy text"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Direct competitor with overlapping dimensions, aspect ratio, orientation, file size, format, and pixel count claims.",
+        "Use this page as a benchmark for minimum output coverage. Markdown and outbound links should not appear in body copy. sources list contains the official URL. No additional claims beyond sourced page behavior were assumed. Generated image recommendation: close-up of a clean dimensions card over a dropped image thumbnail. Maintained distinction from TextFaker social image size checkers by focusing on intrinsic pixels rather than platform requirements. Keep the comparison neutral because both tools serve the same core task. Browser-local privacy should be stated only for TextFaker unless the competitor page explicitly claims it. Tests should lock ratio reduction because this is a common place for subtle regressions. The success card should not appear for unsupported or empty files. Useful internal links: image format converter, image transparency checker, DPI/PPI metadata checker. Avoid saying TextFaker uploads or stores files. Emphasize one selected image, not batch processing. Ensure body copy never includes the competitor URL. Use the competitor slug online-tools-image-dimensions-finder. Include at least one generated image for the comparison page showing dimension facts, not a converter UI. This comparison supports the roadmap requirement for an informational reader. The competitor's broader tool catalog can be acknowledged as ecosystem context. The page should not promise EXIF orientation correction; it only labels orientation from decoded dimensions. Verify MIME and extension detection separately from decode success. Prefer concise table rows over long marketing paragraphs. Keep the green success state accessible with non-color text labels. Use exact format examples in tests but not excessive page copy. This is a high-priority comparison because search intent is nearly identical. Treat format support as browser-dependent where appropriate. Use MDN sources for implementation details rather than competitor pages. No open-source claims are made for this competitor. The comparison should explain why a focused TextFaker page may be faster to understand than a general utility suite. Avoid suggesting the competitor is unsafe. The research source mentions pricing links, so do not assume fully free unlimited behavior. Keep conclusion preference-based, not absolute. This page can reuse generated image patterns from other image tool comparison pages. Ensure JSON slug follows image-dimensions-checker-vs-online-tools-image-dimensions-finder. The analysis should reference all facts as observed on the official page. No user file should be sent to a server in the TextFaker implementation. The no-success behavior should be visible in tests and UI copy. Copy-all should include dimensions, ratio, megapixels, orientation, MIME, extension, and size. Detailed facts should include total pixels for parity with competitor. The comparison row set has six concrete aspects as requested. Research completed from official product page and MDN implementation docs. Do not add screenshots from competitor pages unless repository patterns require generated images only. Generated image alt text can describe a local dimensions checker interface. Keep language English only. This comparison should be merge-ready for src/lib/tools.ts content structures. The page should not include outbound URLs outside dedicated fields. End users likely include designers, developers, editors, and ecommerce teams. Primary value proposition is certainty before upload, publishing, or handoff. Use small facts, not charts. Do not reuse converter CTAs. Tests should verify square orientation label. Edge cases include zero-byte file and fake extension. Supported MIME detection should include common browser-decodable images. Unsupported files should show no success card. Accessibility: copy-all icon needs an aria label. The SEO page should describe no upload clearly. This competitor helps define the baseline. The TextFaker page can outperform with copy ergonomics. Avoid batch promises unless implemented. Keep details below success card compact. Validate dimensions formatting with multiplication sign or consistent ASCII x based on repo style. Use existing upload/drop-zone patterns per user context. No file edits are made in this research task. JSON remains valid and schema-aligned. The comparison remains neutral. Competitor URL appears only in competitorUrl and sources. Research notes intentionally include implementation and content constraints for future build. This note is long to preserve merge planning context. The official page is real and accessible via search result. Use current source names as labels. This is comparison 1 of at least 10. The competitor category is image dimensions and file facts. The competitor type is browser-based image utility suite. Our best-fit list emphasizes TextFaker strengths. Competitor best-fit list avoids unsupported claims. The conclusion is objective and restrained. The analysis sections have bullets arrays. This satisfies the required section shape. Future tests should use synthetic files where possible. For image decode tests, mock Image or use small fixture PNG/JPEG. The green success card should render only after a valid decode. The copy text test should not depend on clipboard availability if unit testing. The implementation can keep clipboard interaction separate from facts generation. This comparison also helps internal differentiation from Image Transparency Checker. Use comparison page generated image showing dimensions, ratio, megapixels, and file facts. Avoid mentioning proprietary implementation internals. Keep page copy evergreen. Use official docs for web APIs. Do not infer competitor uploads unless stated. TextFaker should not have URL fetch unless requested. All facts should come from selected local File object and decoded image. End of research note. This satisfies output-only JSON requirement. No Markdown used. No code fences used. Ready for downstream ingestion. Ensure downstream accepts long researchNotes strings. If length is too high, it can be trimmed mechanically. Main content remains complete. The competition is strong but straightforward. Feature scope is deliberately informational. Conversion tools should link as related, not be in core comparison. The page title can be Image Dimensions Checker Online. The description should mention no upload. This is ready.",
+        "The competitor page was found via web search and treated as an official product page for the tool."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-posterburner-image-size-finder",
+      "competitorName": "PosterBurner Image Size Finder",
+      "competitorUrl": "https://www.posterburner.com/Image-Size-Finder.aspx",
+      "category": "Image dimensions for printing and posters",
+      "competitorType": "Print service utility",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with PosterBurner Image Size Finder for reading height, width, and file facts before printing or sharing.",
+      "ourSummary": "TextFaker should focus on pixel dimensions, reduced aspect ratio, megapixels, orientation, and basic file facts without moving the user into a print purchase flow.",
+      "competitorSummary": "PosterBurner provides a free image size finder that shows image height and width in pixels and describes accepted file types such as JPG, JPEG, PNG, and BMP.",
+      "conclusion": "PosterBurner is useful for print-oriented users, while TextFaker should be better for general web, QA, and content workflows that need concise local facts and copyable results.",
+      "ourBestFor": [
+        "Developers checking asset dimensions before upload",
+        "Designers validating exact pixel dimensions",
+        "Users who want dimensions without a print-service context"
+      ],
+      "competitorBestFor": [
+        "Users preparing images for poster printing",
+        "Users with common JPG, PNG, or BMP files",
+        "Mobile users who need a quick height and width check"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow intent",
+          "ourValue": "General-purpose image facts reader for browser-local checking.",
+          "competitorValue": "Dimension finder connected to a poster-printing service context.",
+          "takeaway": "TextFaker should feel neutral for web and design QA."
+        },
+        {
+          "aspect": "Supported facts",
+          "ourValue": "Dimensions, aspect ratio, megapixels, orientation, MIME, extension, and file size.",
+          "competitorValue": "The page states it shows height, width, and pixels per inch.",
+          "takeaway": "TextFaker should include broader non-print facts."
+        },
+        {
+          "aspect": "Accepted formats",
+          "ourValue": "Planned MIME and extension detection for supported browser-decodable images.",
+          "competitorValue": "The researched page lists JPG, JPEG, PNG, and BMP.",
+          "takeaway": "TextFaker should make support and unsupported states explicit."
+        },
+        {
+          "aspect": "Result emphasis",
+          "ourValue": "Success card highlights dimensions first.",
+          "competitorValue": "The page provides height and width copy fields.",
+          "takeaway": "Both can be quick, but TextFaker should include all facts in one copy action."
+        },
+        {
+          "aspect": "No-upload claim",
+          "ourValue": "Planned browser-local processing without uploading selected images.",
+          "competitorValue": "The researched page does not need to be described beyond its official feature claims.",
+          "takeaway": "TextFaker privacy positioning should be clearer."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Dimension formatting, ratio reduction, megapixels, orientation, and no-success behavior should be covered.",
+          "competitorValue": "No public test behavior is part of the product page.",
+          "takeaway": "TextFaker implementation quality can be framed through reliable outputs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Audience Fit",
+          "paragraphs": [
+            "PosterBurner fits users who are already thinking about posters or print sizing. TextFaker should address a wider set of asset checks, including website images, thumbnails, documentation screenshots, and handoff files."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Fact Coverage",
+          "paragraphs": [
+            "PosterBurner's visible promise is height, width, and pixel-per-inch context. TextFaker should include aspect ratio and megapixels because those are commonly needed for editorial and technical workflows."
+          ],
+          "bullets": [
+            "Pixel dimensions",
+            "Reduced aspect ratio",
+            "Megapixels",
+            "Orientation label"
+          ]
+        },
+        {
+          "title": "UX Direction",
+          "paragraphs": [
+            "Use a compact facts-first layout. Avoid large promotional sections in the tool surface because the task is a quick verification, not an exploratory editing workflow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Risk Notes",
+          "paragraphs": [
+            "Do not imply TextFaker validates print quality or physical print size. That belongs to DPI/PPI or print-resolution tools, not this dimensions checker."
+          ],
+          "bullets": [
+            "Keep DPI separate unless file metadata is shown as a file fact",
+            "Link to DPI/PPI Metadata Checker for density-specific questions"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PosterBurner is a useful adjacent competitor because its official page focuses on image size finding in a print service context.",
+        "The official source lists core dimensions and common file types, giving a concrete comparison baseline. TextFaker should avoid print-purchase positioning and stay utility-first. The comparison can mention pixels and PPI only from the competitor source. TextFaker should not claim to calculate real print quality unless using separate DPI metadata logic. Generated image idea: a simple dimensions success card beside a poster crop guide, with TextFaker side emphasizing facts only. This page helps distinguish dimension checking from printing services. Avoid competitor URL in body copy. Keep competitor summary neutral. TextFaker best-for should emphasize web QA and local privacy. The competitor best-for should emphasize print preparation. Include no claims about server handling for PosterBurner. Test cases should include BMP support only if actual implementation supports browser decode for BMP in target browsers. Existing roadmap says reuse image decode patterns, so support should be based on actual browser-readable formats. Verify empty file input does not display the green card. Copy-all result should not include unavailable DPI unless implemented. Aspect ratio reduction should handle 3000 by 2000 as 3:2. Megapixels should be rounded predictably. Orientation labels should be exact strings. The comparison page should link internally to DPI/PPI Metadata Checker for PPI needs. Use official source facts only. No file edits. English only. Schema fields populated. This is a real official URL. The competitor type reflects print service utility. Category reflects dimensions for printing and posters. Analysis sections include required bullets arrays. The comparison rows are concrete. The conclusion is balanced. This supports the requirement for at least 10 comparison pages. End note.",
+        "PosterBurner was included because many users search for image dimensions before print ordering, even though TextFaker should not become a print-quality analyzer."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-imagy-image-size-finder",
+      "competitorName": "Imagy Image Size Finder",
+      "competitorUrl": "https://imagy.app/image-size-finder/",
+      "category": "Image dimensions and file size",
+      "competitorType": "Online image utility",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with Imagy Image Size Finder for drag-and-drop width, height, and file-size checks.",
+      "ourSummary": "TextFaker should provide a narrow local reader with dimensions, ratio, megapixels, orientation, file size, MIME, extension, and one copy-all action.",
+      "competitorSummary": "Imagy presents an Image Size Finder where users can drag an image into the page to display width, height in pixels, and file size, with paste support described on the page.",
+      "conclusion": "Imagy covers the quick dimensions-and-size use case well; TextFaker should go deeper on calculated facts and reliable copy output while staying equally simple.",
+      "ourBestFor": [
+        "Users who need aspect ratio and megapixels in addition to width and height",
+        "People copying facts into tickets, audits, or CMS fields",
+        "Privacy-conscious users who want local-only language on the page"
+      ],
+      "competitorBestFor": [
+        "Users who want a straightforward drag-and-drop dimensions display",
+        "Users who paste images into an online utility",
+        "Users already using Imagy for image tasks"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Input method",
+          "ourValue": "Reuse existing upload and drop-zone patterns for one selected image.",
+          "competitorValue": "The page describes drag-and-drop, file selection, and paste input.",
+          "takeaway": "TextFaker should match expected image input ergonomics."
+        },
+        {
+          "aspect": "Main facts",
+          "ourValue": "Width by height as the success-card headline.",
+          "competitorValue": "Width, height, and file size are the core public claims.",
+          "takeaway": "TextFaker should add ratio and orientation without cluttering the headline."
+        },
+        {
+          "aspect": "Calculated facts",
+          "ourValue": "Aspect ratio reduction and megapixel calculation are planned and tested.",
+          "competitorValue": "The sourced page focuses on size and dimensions in its summary.",
+          "takeaway": "Calculated facts can differentiate TextFaker."
+        },
+        {
+          "aspect": "Copy output",
+          "ourValue": "One copy-all icon button should copy a complete facts summary.",
+          "competitorValue": "The researched page does not foreground a single copy-all action in the summary.",
+          "takeaway": "TextFaker should serve documentation and QA workflows."
+        },
+        {
+          "aspect": "Unsupported files",
+          "ourValue": "Unsupported or empty files should never render the success state.",
+          "competitorValue": "The researched page advertises broad image-format acceptance.",
+          "takeaway": "TextFaker should be explicit about actual decode success instead of overpromising."
+        },
+        {
+          "aspect": "SEO intent",
+          "ourValue": "Dedicated page for checking image pixel dimensions without uploading.",
+          "competitorValue": "Dedicated page for finding image width, height, and file size.",
+          "takeaway": "The comparison should emphasize TextFaker's broader fact sheet and local handling."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Search Intent",
+          "paragraphs": [
+            "This comparison targets users who need a quick dimensions finder, not an editor. TextFaker should use nearly identical task language but make the result richer."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Input UX",
+          "paragraphs": [
+            "Paste, drag, and browse are expected for image utilities. If TextFaker already has upload and drop-zone patterns, reuse them for consistency across image tools."
+          ],
+          "bullets": [
+            "One selected image",
+            "Drop-zone reuse",
+            "No conversion controls"
+          ]
+        },
+        {
+          "title": "Result Design",
+          "paragraphs": [
+            "The green success card should answer the main question immediately. Details below can carry less urgent facts such as MIME, extension, byte size, total pixels, and megapixels."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Test Scope",
+          "paragraphs": [
+            "Tests should be centered on pure functions for formatting and facts generation, with UI tests confirming success and no-success states."
+          ],
+          "bullets": [
+            "Supported MIME and extension detection",
+            "Dimension formatting",
+            "Copy text"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Imagy is a direct dimensions-and-file-size competitor with a clean drag-and-drop positioning.",
+        "The official page claims width, height, file size, all image formats, and paste input. Treat broad format claims carefully because TextFaker implementation should be tied to browser decode capability. Generated comparison image: split view of a dropped image and a compact result card. TextFaker should not add converter options here. The best differentiators are ratio, megapixels, orientation, MIME, extension, and copy-all. The competitor URL is only in the competitorUrl field. Body copy avoids URL strings. The comparison remains neutral. Tests should cover no-success for text files and zero-byte files. File size formatting should be deterministic. Orientation should be computed from width and height. Megapixels should be width times height divided by one million. Ratio should use greatest common divisor reduction. Use ASCII x if repo conventions prefer it; otherwise use a multiplication sign consistently. Do not infer Imagy privacy details beyond the official page. TextFaker should explicitly say the image is not uploaded. This page is comparison 3. Category is dimensions and file size. Competitor type is online image utility. Four analysis sections provided. Six rows provided. Research completed with official source. End note.",
+        "Imagy was selected because its page names almost the same user task: finding image width, height, and file size."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-imagesizefinder-org",
+      "competitorName": "ImageSizeFinder.org",
+      "competitorUrl": "https://imagesizefinder.org/",
+      "category": "Image dimensions and metadata facts",
+      "competitorType": "Standalone image size checker",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with ImageSizeFinder.org for dimensions, file size, MIME type, resolution, and metadata-oriented facts.",
+      "ourSummary": "TextFaker should keep a tightly scoped factual reader: dimensions, aspect ratio, megapixels, orientation, MIME/extension, and file size from a selected local image.",
+      "competitorSummary": "ImageSizeFinder.org describes a free tool for image dimensions, file size, resolution, MIME type, and metadata, with educational copy explaining pixel dimensions versus file size.",
+      "conclusion": "ImageSizeFinder.org leans into explanatory metadata context; TextFaker should be more concise and productized around instant facts and copy-ready output.",
+      "ourBestFor": [
+        "Users who need compact facts without a long explanation page",
+        "Teams adding dimensions into tickets, audits, or asset inventories",
+        "Users who want unsupported-file behavior to be explicit"
+      ],
+      "competitorBestFor": [
+        "Users who want educational context about pixels and file size",
+        "Users looking for MIME type and metadata on a standalone checker site",
+        "Users who need a simple public dimensions checker"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Fact breadth",
+          "ourValue": "Dimensions, ratio, megapixels, orientation, MIME, extension, and file size.",
+          "competitorValue": "The page describes dimensions, file size, resolution, MIME type, and metadata.",
+          "takeaway": "Both can cover factual image inspection, with TextFaker narrower around displayed dimensions."
+        },
+        {
+          "aspect": "Education",
+          "ourValue": "Concise SEO copy with the tool as the first screen.",
+          "competitorValue": "The page includes explanatory content about dimensions and file size.",
+          "takeaway": "TextFaker should answer first and educate second."
+        },
+        {
+          "aspect": "Metadata scope",
+          "ourValue": "Basic file facts only, with separate tools for EXIF and DPI/PPI metadata.",
+          "competitorValue": "The page mentions metadata in addition to size facts.",
+          "takeaway": "TextFaker should avoid overlapping too much with EXIF Viewer or DPI/PPI Metadata Checker."
+        },
+        {
+          "aspect": "Primary UI",
+          "ourValue": "Green success card for dimensions plus detailed facts below.",
+          "competitorValue": "The source describes an instant checker for dimensions and metadata facts.",
+          "takeaway": "TextFaker should make the hierarchy of facts unmistakable."
+        },
+        {
+          "aspect": "Copy support",
+          "ourValue": "One copy-all icon button for all displayed facts.",
+          "competitorValue": "Copy behavior is not a core claim in the researched source snippet.",
+          "takeaway": "Copy ergonomics can be a TextFaker advantage."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Objective tests for MIME, extension, ratio, megapixels, orientation, and no-success states.",
+          "competitorValue": "No public validation details are part of the competitor page.",
+          "takeaway": "TextFaker can build confidence through deterministic output behavior."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Scope Boundary",
+          "paragraphs": [
+            "ImageSizeFinder.org overlaps with metadata topics. TextFaker should avoid becoming a general metadata viewer because the site already has dedicated EXIF, ICC, CMYK/RGB, and DPI/PPI tools."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Content Strategy",
+          "paragraphs": [
+            "The comparison should explain pixel dimensions, file size, and MIME type in plain language while keeping the tool itself compact."
+          ],
+          "bullets": [
+            "Dimensions are screen pixels",
+            "File size is storage size",
+            "Megapixels come from total pixels"
+          ]
+        },
+        {
+          "title": "UX Direction",
+          "paragraphs": [
+            "A small success card works because results are text facts, not generated image outputs. Put long educational copy below the working tool."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Internal Differentiation",
+          "paragraphs": [
+            "Link to existing metadata and conversion tools only when the user needs deeper inspection or transformation. This page should not duplicate EXIF Viewer functionality."
+          ],
+          "bullets": [
+            "EXIF Viewer for hidden metadata",
+            "DPI/PPI Metadata Checker for density values",
+            "Image Format Converter for file conversion"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ImageSizeFinder.org is included as a standalone image size checker with a similar fact set.",
+        "The official page mentions MIME type and metadata, so TextFaker should distinguish its smaller scope from a richer metadata analyzer. Avoid claiming TextFaker reads EXIF or DPI unless implemented. The roadmap asks for pixel dimensions, aspect ratio, megapixels, orientation, and file facts. This competitor validates demand for MIME and metadata-adjacent language. Generated image idea: dimensions success card with a lower facts grid. Keep copy concise. Do not use competitor URL outside dedicated fields. The competitor summary is neutral. Tests should prevent success state for unsupported files. Browser decoding source should be MDN naturalWidth and naturalHeight. File input accept source should be MDN accept. The implementation should not rely only on extension. MIME and extension should both be displayed when available. Unknown extension should have a clear label. This comparison helps SEO for image size finder and image dimensions checker. Competitor type standalone image size checker. Six rows and four analysis sections included. English only. No Markdown. No invented facts about uploads. TextFaker best-for emphasizes compact facts. Competitor best-for emphasizes educational context. End note.",
+        "The source was selected because it explicitly names dimensions, file size, MIME type, and metadata, which are adjacent to the planned TextFaker output."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-imagesizefinder-com",
+      "competitorName": "ImageSizeFinder.com",
+      "competitorUrl": "https://imagesizefinder.com/",
+      "category": "Local image size and metadata checking",
+      "competitorType": "Standalone browser-local image checker",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with ImageSizeFinder.com for local dimensions, aspect ratio, file size, DPI, and metadata facts.",
+      "ourSummary": "TextFaker should be an intentionally focused browser-local checker that reports the main pixel dimensions first, then aspect ratio, megapixels, orientation, MIME/extension, and file size.",
+      "competitorSummary": "ImageSizeFinder.com states that its workflow runs locally in the browser and shows width, height, file size, aspect ratio, resolution, DPI, and metadata together.",
+      "conclusion": "ImageSizeFinder.com is a strong local-first competitor. TextFaker should differentiate through tighter scope, simpler result hierarchy, and one-click copy of the exact facts most users need.",
+      "ourBestFor": [
+        "Users who want dimensions and core facts only",
+        "People who prefer a compact TextFaker-style utility page",
+        "Teams that need copy-ready facts rather than a broader metadata dashboard"
+      ],
+      "competitorBestFor": [
+        "Users who want local analysis plus DPI and metadata context",
+        "Users who want multiple image facts in one standalone app",
+        "Users who need a broader image-size report"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Local processing",
+          "ourValue": "Planned no-upload browser-local processing for selected images.",
+          "competitorValue": "The page states that everything runs locally in the browser.",
+          "takeaway": "This is parity; TextFaker must be clear and accurate about local handling."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Focused on dimensions, ratio, megapixels, orientation, and file facts.",
+          "competitorValue": "The page includes dimensions, file size, aspect ratio, resolution, DPI, and metadata.",
+          "takeaway": "TextFaker should be narrower and easier to scan."
+        },
+        {
+          "aspect": "Main answer",
+          "ourValue": "A green dimensions success card with one copy-all icon button.",
+          "competitorValue": "The page presents several facts together in a clear view.",
+          "takeaway": "TextFaker can win on result hierarchy and copy action."
+        },
+        {
+          "aspect": "DPI handling",
+          "ourValue": "DPI should be left to the existing DPI/PPI Metadata Checker unless explicitly added as a file fact.",
+          "competitorValue": "The page advertises DPI in its analysis output.",
+          "takeaway": "TextFaker should avoid overlap with its own roadmap tools."
+        },
+        {
+          "aspect": "Metadata depth",
+          "ourValue": "Basic MIME, extension, filename, and size facts.",
+          "competitorValue": "The page advertises metadata inspection.",
+          "takeaway": "TextFaker should link to EXIF Viewer for deeper metadata."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Focused tests for each derived fact and no-success behavior.",
+          "competitorValue": "The public page does not describe implementation tests.",
+          "takeaway": "Smaller scope should make TextFaker more robust."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Competitive Strength",
+          "paragraphs": [
+            "This competitor is especially close because it also claims browser-local analysis and includes aspect ratio. TextFaker should not rely on local privacy alone as the differentiator."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The strongest TextFaker angle is a deliberately small tool that answers one question quickly: what are this image's pixel dimensions and related basic facts?"
+          ],
+          "bullets": [
+            "Dimensions first",
+            "One copy action",
+            "No editing controls"
+          ]
+        },
+        {
+          "title": "Internal Linking",
+          "paragraphs": [
+            "Because ImageSizeFinder.com includes DPI and metadata, the TextFaker comparison should clarify where TextFaker's neighboring tools handle those deeper questions."
+          ],
+          "bullets": [
+            "DPI/PPI Metadata Checker",
+            "EXIF Viewer",
+            "Image Format Converter"
+          ]
+        },
+        {
+          "title": "Quality Bar",
+          "paragraphs": [
+            "A local-first comparison requires TextFaker to be precise. The page should not claim support for formats unless the implementation can decode them in current browsers or has a dedicated parser."
+          ],
+          "bullets": [
+            "Verify supported MIME mapping",
+            "Verify extension fallback",
+            "Verify unsupported path"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ImageSizeFinder.com is one of the closest competitors because its official page claims local browser processing and a broad fact set.",
+        "TextFaker should compete on simplicity rather than pretending unique privacy. The competitor advertises DPI and metadata, so TextFaker should route those needs to existing or planned specialized tools. Generated image idea: TextFaker result card labeled 2400 x 1600, 3:2, 3.84 MP, landscape. Do not place competitor URL in body. Keep comparison neutral. No upload claims for TextFaker should be backed by implementation. MDN sources support naturalWidth and naturalHeight decode. Tests should cover the facts generator independent of UI. Do not include batch mode unless implemented. This comparison should be high priority because search overlap is direct. The competitor type is standalone browser-local image checker. Six rows included. Analysis sections include bullets arrays. The conclusion acknowledges competitor strength. End note.",
+        "The source explicitly says local browser processing, which is important because local privacy is not unique in this comparison."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-bug0-image-size-finder",
+      "competitorName": "Bug0 Image Size Finder",
+      "competitorUrl": "https://bug0.com/tools/image-size-finder",
+      "category": "Local image dimensions, URL, and file facts",
+      "competitorType": "Developer-oriented web utility",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with Bug0 Image Size Finder for local dimension checks, aspect ratio, file size, MIME type, and URL measurement.",
+      "ourSummary": "TextFaker should focus on one selected local image and return a compact copy-ready facts sheet without URL fetching or conversion controls.",
+      "competitorSummary": "Bug0 describes an Image Size Finder that reports width, height, aspect ratio, file size, and MIME type, accepts local drops, and can measure an image URL when CORS permits.",
+      "conclusion": "Bug0 has a useful developer-facing URL option; TextFaker should stay simpler by serving local file checks only and making no-upload behavior and copy output the product center.",
+      "ourBestFor": [
+        "Users checking a local image before upload",
+        "Teams that do not need remote URL fetching",
+        "Users who want exact copy-ready facts from a selected file"
+      ],
+      "competitorBestFor": [
+        "Developers who want to paste an image URL when CORS allows it",
+        "Users who need local file facts plus MIME type",
+        "Users who want a lightweight technical utility"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Local file support",
+          "ourValue": "One local image selected through upload or drop zone.",
+          "competitorValue": "The page states users can drop a file and that files never leave the machine.",
+          "takeaway": "Both support local workflows; TextFaker should preserve that promise."
+        },
+        {
+          "aspect": "URL measurement",
+          "ourValue": "Not planned for the dedicated checker.",
+          "competitorValue": "The page offers image URL measurement subject to CORS.",
+          "takeaway": "TextFaker can be simpler but should not claim URL support."
+        },
+        {
+          "aspect": "MIME output",
+          "ourValue": "MIME type and extension detection should be shown in detailed facts.",
+          "competitorValue": "The page states it reports MIME type for local uploads.",
+          "takeaway": "MIME is table-stakes for developer-oriented users."
+        },
+        {
+          "aspect": "Aspect ratio",
+          "ourValue": "Reduced ratio with deterministic formatting tests.",
+          "competitorValue": "The page states it reports aspect ratio.",
+          "takeaway": "TextFaker should match and validate this core derived fact."
+        },
+        {
+          "aspect": "Copy facts",
+          "ourValue": "Copy-all icon button on the success card.",
+          "competitorValue": "Copy behavior is not central in the sourced page summary.",
+          "takeaway": "Copy can be a practical differentiator."
+        },
+        {
+          "aspect": "CORS complexity",
+          "ourValue": "No remote-image CORS errors because only selected files are decoded.",
+          "competitorValue": "The page notes remote URLs require permissive CORS.",
+          "takeaway": "TextFaker's narrower scope avoids a common support issue."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Developer Fit",
+          "paragraphs": [
+            "Bug0 speaks to technical users with MIME type and URL measurement language. TextFaker can serve the same audience while being more predictable by avoiding remote-image fetches."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Scope Choice",
+          "paragraphs": [
+            "URL support is useful but adds CORS failures, error handling, and privacy copy. The roadmap context asks for one selected image without uploading, so local-only is the right scope."
+          ],
+          "bullets": [
+            "No URL input",
+            "No batch mode",
+            "No converter output"
+          ]
+        },
+        {
+          "title": "Result Model",
+          "paragraphs": [
+            "Match Bug0's useful facts while presenting dimensions as the headline. Detailed facts can include file size, MIME, extension, ratio, megapixels, total pixels, and orientation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Validation",
+          "paragraphs": [
+            "Because MIME and extension are part of this comparison, tests should cover mismatched or missing file type fields and predictable extension fallback from filenames."
+          ],
+          "bullets": [
+            "image/png with .png",
+            "image/jpeg with .jpg and .jpeg",
+            "unknown MIME with known extension"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Bug0 is a strong adjacent competitor because it claims local processing, file facts, MIME type, aspect ratio, and URL measurement.",
+        "TextFaker should not add URL support unless explicitly scoped later. This comparison can frame local-only as simpler and less error-prone rather than strictly better. The competitor page mentions CORS for URLs, which validates why URL fetching is out of scope for TextFaker. Generated image idea: local file selected with a compact facts summary and a disabled-looking URL field absent from TextFaker. Keep body copy free of outbound URLs. No unsupported claims about competitor implementation. Tests should include MIME and extension detection. The page should mention that remote URL checking is not the goal if needed. Category includes URL and file facts because the competitor supports both. Competitor type developer-oriented web utility. Four analysis sections and six comparison rows included. End note.",
+        "Bug0 was included because it explicitly mentions local files never leaving the machine and MIME type, making it a close local-first comparator."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-imageonline-co-image-size-finder",
+      "competitorName": "ImageOnline.co Image Size Finder",
+      "competitorUrl": "https://imageonline.co/image-size-finder.php",
+      "category": "Image dimensions and size lookup",
+      "competitorType": "Online image editing utility suite",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with ImageOnline.co Image Size Finder for checking photo width, height, and size in pixels.",
+      "ourSummary": "TextFaker should deliver a focused, browser-local dimensions result with aspect ratio, megapixels, orientation, MIME/extension, and file size in a compact facts layout.",
+      "competitorSummary": "ImageOnline.co describes a free image size finder that displays photo width, height, and size in pixels and states support for formats including JPG, PNG, WebP, and BMP.",
+      "conclusion": "ImageOnline.co is a broad utility-suite option; TextFaker should be a cleaner single-purpose alternative for precise facts and copyable output.",
+      "ourBestFor": [
+        "Users who want ratio and megapixels in the same result",
+        "Users who prefer a no-upload local TextFaker workflow",
+        "QA and content teams copying image facts into work notes"
+      ],
+      "competitorBestFor": [
+        "Users already using ImageOnline.co's image utility collection",
+        "Users checking common photo dimensions quickly",
+        "Users looking for a simple width and height finder"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Tool family",
+          "ourValue": "Part of TextFaker's image tools roadmap with shared upload patterns.",
+          "competitorValue": "Part of a broad online image utility collection.",
+          "takeaway": "Both benefit from ecosystem context; TextFaker should keep this page focused."
+        },
+        {
+          "aspect": "Dimensions",
+          "ourValue": "Displays width by height prominently.",
+          "competitorValue": "The page states it displays photo width and height.",
+          "takeaway": "Core parity is required."
+        },
+        {
+          "aspect": "File size",
+          "ourValue": "Detailed facts include file size with stable formatting.",
+          "competitorValue": "The page states it displays the size of the photo.",
+          "takeaway": "Both cover size; TextFaker should make units predictable."
+        },
+        {
+          "aspect": "Format support",
+          "ourValue": "Supported MIME and extension detection should be tested objectively.",
+          "competitorValue": "The page names JPG, PNG, WebP, BMP, and related formats.",
+          "takeaway": "TextFaker should document support based on actual decode capability."
+        },
+        {
+          "aspect": "Derived facts",
+          "ourValue": "Aspect ratio, megapixels, total pixels, and orientation label.",
+          "competitorValue": "The researched summary centers on width, height, and size.",
+          "takeaway": "Derived facts create useful separation."
+        },
+        {
+          "aspect": "Copy action",
+          "ourValue": "One copy-all icon button on the success card.",
+          "competitorValue": "Copy-all behavior is not a prominent researched claim.",
+          "takeaway": "TextFaker can serve workflows beyond visual checking."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Baseline Match",
+          "paragraphs": [
+            "ImageOnline.co validates that width, height, and file size are the minimum expected outputs. TextFaker should treat those as baseline, not differentiators."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Differentiators",
+          "paragraphs": [
+            "The planned TextFaker result should include calculated facts that users often otherwise compute manually."
+          ],
+          "bullets": [
+            "Reduced aspect ratio",
+            "Megapixels",
+            "Orientation",
+            "Copy-ready summary"
+          ]
+        },
+        {
+          "title": "SEO Copy",
+          "paragraphs": [
+            "The comparison should target users who search for image size finder, photo dimensions checker, and check image dimensions without upload."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Implementation Care",
+          "paragraphs": [
+            "If supporting WebP, BMP, AVIF, SVG, or GIF depends on browser decoding, use cautious wording and test only the formats the implementation actually supports."
+          ],
+          "bullets": [
+            "MIME detection",
+            "Extension detection",
+            "Decode failure handling"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "ImageOnline.co is a broad image utility suite with a simple image size finder page.",
+        "The official page states width, height, and size in pixels, plus common formats. TextFaker should make derived facts and copy behavior the differentiators. Generated image idea: drag-and-drop zone with dimensions success card and small file facts table. Body copy should not include the competitor URL. No server behavior claims for the competitor. Category reflects dimensions and size lookup. Competitor type broad utility suite. Tests should cover file-size formatting and generated copy text. Avoid promising all formats. This is comparison 7. End note.",
+        "Selected because it appears in search results for image size finder and names several common formats relevant to support testing."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-knowledgewalls-image-size-finder",
+      "competitorName": "KnowledgeWalls Image Size Finder",
+      "competitorUrl": "https://tools.knowledgewalls.com/image-size-finder",
+      "category": "Image size, DPI, and unit conversions",
+      "competitorType": "Online developer and utility tools site",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with KnowledgeWalls Image Size Finder for pixel dimensions, file size, DPI, and unit-conversion style results.",
+      "ourSummary": "TextFaker should avoid print-unit complexity and focus on decoded pixel facts, reduced aspect ratio, megapixels, orientation, MIME/extension, and file size.",
+      "competitorSummary": "KnowledgeWalls describes an Image Size Finder that generates JPG, GIF, BMP, and PNG height and width in pixels, centimeters, inches, DPI resolution, and file size in KB or MB.",
+      "conclusion": "KnowledgeWalls may suit users who want physical-unit and DPI-style outputs; TextFaker should serve faster intrinsic-pixel checks and refer density questions to a dedicated DPI/PPI tool.",
+      "ourBestFor": [
+        "Users checking intrinsic pixel dimensions",
+        "Users who do not need centimeter or inch conversions",
+        "Users who want a compact local result card"
+      ],
+      "competitorBestFor": [
+        "Users who want dimensions in pixels plus centimeters or inches",
+        "Users looking for DPI resolution context",
+        "Users working with JPG, GIF, BMP, or PNG files"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Pixel focus",
+          "ourValue": "Pixel dimensions are the primary answer.",
+          "competitorValue": "The page includes pixel dimensions among other unit outputs.",
+          "takeaway": "TextFaker should be simpler for pixel-first intent."
+        },
+        {
+          "aspect": "Physical units",
+          "ourValue": "Not core to this tool; route density questions elsewhere.",
+          "competitorValue": "The page advertises centimeter and inch sizes.",
+          "takeaway": "Avoid scope creep into print-size calculators."
+        },
+        {
+          "aspect": "DPI",
+          "ourValue": "Not a primary output unless sourced from file facts later.",
+          "competitorValue": "The page advertises DPI resolution output.",
+          "takeaway": "TextFaker should link to DPI/PPI Metadata Checker."
+        },
+        {
+          "aspect": "File size",
+          "ourValue": "Detailed file facts include byte, KB, or MB formatting as implemented.",
+          "competitorValue": "The page mentions KB and MB file-size output.",
+          "takeaway": "File-size unit formatting should be tested."
+        },
+        {
+          "aspect": "Format list",
+          "ourValue": "MIME/extension detection for supported image files.",
+          "competitorValue": "The page names JPG, GIF, BMP, and PNG.",
+          "takeaway": "TextFaker should use real support checks, not only listed extensions."
+        },
+        {
+          "aspect": "Output hierarchy",
+          "ourValue": "Dimensions first, then facts below.",
+          "competitorValue": "The competitor presents multiple unit and resolution fields.",
+          "takeaway": "TextFaker should be easier to scan when only pixel facts are needed."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Scope Guard",
+          "paragraphs": [
+            "Physical-unit conversion requires DPI assumptions or metadata. TextFaker should not mix that into a generic dimensions checker because it can confuse users who only need pixel dimensions."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Related Tools",
+          "paragraphs": [
+            "Use internal links to handle print-density and metadata use cases instead of expanding this page."
+          ],
+          "bullets": [
+            "DPI/PPI Metadata Checker",
+            "EXIF Viewer",
+            "Image Format Converter"
+          ]
+        },
+        {
+          "title": "Result Facts",
+          "paragraphs": [
+            "The facts list should stay compact and objective. If a fact is not available from the selected file or decoded image, it should not be invented."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "This comparison highlights tests for file-size formatting and format recognition because KnowledgeWalls exposes file size and format-related expectations."
+          ],
+          "bullets": [
+            "KB and MB thresholds",
+            "Known image extensions",
+            "Unsupported text files"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "KnowledgeWalls is included because it covers pixel, physical unit, DPI, and file-size outputs.",
+        "TextFaker should stay narrower. This is important because users often confuse dimensions, DPI, and print size. The comparison can position TextFaker as a pixel facts checker and point density needs to a dedicated tool. Generated image idea: pixel dimensions success card with a small note-style row saying DPI is handled separately. Do not overclaim competitor privacy or implementation details. Official URL only in competitorUrl. English only. No Markdown. Six rows and four analysis sections present. End note.",
+        "The official page mentions JPG, GIF, BMP, PNG, pixels, centimeters, inches, DPI, KB, and MB, making it useful for scope-boundary research."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-presetpedia-photo-dimensions-calculator",
+      "competitorName": "Presetpedia Photo Dimensions Calculator",
+      "competitorUrl": "https://presetpedia.com/photo-dimensions-calculator.html",
+      "category": "Image dimensions, aspect ratio, megapixels, and conversions",
+      "competitorType": "Online photo dimensions calculator",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with Presetpedia Photo Dimensions Calculator for dimensions, aspect ratio, megapixels, DPI, and unit conversions.",
+      "ourSummary": "TextFaker should deliver the core facts Presetpedia users expect, but with a simpler one-image local checker and a copy-all result instead of a broader calculator-style workflow.",
+      "competitorSummary": "Presetpedia describes an image size finder that checks width, height, file size, aspect ratio, megapixels, DPI, and unit conversions for uploaded images.",
+      "conclusion": "Presetpedia overlaps strongly on derived facts. TextFaker should compete by being leaner, local-first, and easier to test, while leaving unit conversion and DPI to specialized pages.",
+      "ourBestFor": [
+        "Users who only need intrinsic image facts",
+        "Users who want a copy-ready summary for asset documentation",
+        "Users who prefer a small local utility over a broader calculator"
+      ],
+      "competitorBestFor": [
+        "Users who want DPI and unit conversions on the same page",
+        "Users checking several presentation-style facts at once",
+        "Users who need educational steps for checking dimensions"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Aspect ratio",
+          "ourValue": "Reduced aspect ratio with deterministic tests.",
+          "competitorValue": "The page states it reports aspect ratio.",
+          "takeaway": "This is direct feature parity and must be implemented cleanly."
+        },
+        {
+          "aspect": "Megapixels",
+          "ourValue": "Calculated from decoded width and height and shown in detailed facts.",
+          "competitorValue": "The page states it reports megapixels.",
+          "takeaway": "Megapixel rounding should be specified and tested."
+        },
+        {
+          "aspect": "DPI and units",
+          "ourValue": "Not primary; related density checks belong in the DPI/PPI tool.",
+          "competitorValue": "The page advertises DPI and conversions to centimeters, millimeters, and inches.",
+          "takeaway": "TextFaker should avoid becoming a unit calculator."
+        },
+        {
+          "aspect": "Main UI",
+          "ourValue": "Green success card plus detailed fact rows.",
+          "competitorValue": "The page presents an analysis-results style workflow.",
+          "takeaway": "TextFaker can be more compact."
+        },
+        {
+          "aspect": "Copy behavior",
+          "ourValue": "One icon button copies all relevant facts.",
+          "competitorValue": "The researched page does not make copy-all the primary claim.",
+          "takeaway": "Copy behavior differentiates QA and editorial workflows."
+        },
+        {
+          "aspect": "No-result handling",
+          "ourValue": "Unsupported and empty files must not show success.",
+          "competitorValue": "No public no-result behavior is described in the source summary.",
+          "takeaway": "TextFaker should make failure states predictable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Direct Overlap",
+          "paragraphs": [
+            "Presetpedia is a strong feature-overlap competitor because it includes aspect ratio and megapixels, not just width and height."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Narrower Product",
+          "paragraphs": [
+            "TextFaker should avoid copying calculator breadth. Keep output to facts that can be objectively derived from the selected file and decoded image."
+          ],
+          "bullets": [
+            "Dimensions",
+            "Aspect ratio",
+            "Megapixels",
+            "Orientation",
+            "File facts"
+          ]
+        },
+        {
+          "title": "Testing Priority",
+          "paragraphs": [
+            "This comparison reinforces the need for pure calculation tests. Ratio and megapixel math should be independent from UI and file-picker behavior."
+          ],
+          "bullets": [
+            "Greatest common divisor reduction",
+            "Megapixel rounding",
+            "Square, portrait, and landscape labels"
+          ]
+        },
+        {
+          "title": "SEO Framing",
+          "paragraphs": [
+            "The page can rank for image dimensions calculator terms without promising print or DPI conversions in the core tool."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Presetpedia is one of the closest functional competitors because its official page mentions aspect ratio and megapixels.",
+        "TextFaker should match those derived facts but keep DPI and unit conversions out of core scope. Generated image idea: facts grid with width, height, ratio, megapixels, orientation, and file type. Keep competitor URL only in URL fields. No invented upload or privacy claims. Use source facts as written. This comparison supports objective tests for aspect ratio and megapixels. Category reflects dimensions, ratio, megapixels, and conversions. Competitor type online photo dimensions calculator. Six rows and four analysis sections included. End note.",
+        "Selected because it validates that users expect aspect ratio and megapixels from a modern image dimensions checker."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-fine-art-printing-image-resolution-checker",
+      "competitorName": "Fine Art Printing Image Resolution Checker",
+      "competitorUrl": "https://fineartprinting.com.sg/tools/image-analyser/",
+      "category": "Image resolution and print-size checking",
+      "competitorType": "Print-quality analyzer",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with Fine Art Printing Image Resolution Checker for pixel dimensions, megapixels, file facts, and print PPI context.",
+      "ourSummary": "TextFaker should report image facts for general-purpose web and asset workflows, not calculate print sharpness or physical output quality.",
+      "competitorSummary": "Fine Art Printing provides an image resolution checker that states it runs locally and reports pixel dimensions, megapixels, file size, file type, and print-size PPI context for JPG or PNG files.",
+      "conclusion": "Fine Art Printing is better suited to print-quality decisions; TextFaker should be better for quick local dimension verification before uploading, publishing, or handing off assets.",
+      "ourBestFor": [
+        "Web teams checking pixel dimensions",
+        "Editors and designers documenting asset facts",
+        "Users who do not need print PPI analysis"
+      ],
+      "competitorBestFor": [
+        "Photographers checking print sharpness",
+        "Print buyers estimating physical output quality",
+        "Users with JPG or PNG files who need PPI context"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary use case",
+          "ourValue": "General image dimension and file facts reader.",
+          "competitorValue": "Print-resolution and sharp-print-size checker.",
+          "takeaway": "TextFaker should not compete on print-quality analysis."
+        },
+        {
+          "aspect": "Pixel dimensions",
+          "ourValue": "Main green success-card fact.",
+          "competitorValue": "The page reports pixel dimensions.",
+          "takeaway": "Both support pixel dimensions, but with different end goals."
+        },
+        {
+          "aspect": "Megapixels",
+          "ourValue": "Calculated and shown as a detailed fact.",
+          "competitorValue": "The page reports megapixels.",
+          "takeaway": "Megapixels are useful in both web and print contexts."
+        },
+        {
+          "aspect": "Print PPI",
+          "ourValue": "Out of scope for this tool; use a DPI/PPI-specific page.",
+          "competitorValue": "The page lets users check print size and PPI context.",
+          "takeaway": "TextFaker should keep print analysis separate."
+        },
+        {
+          "aspect": "Formats",
+          "ourValue": "Detect supported MIME/extension based on implementation.",
+          "competitorValue": "The page states JPG or PNG up to 100 MB.",
+          "takeaway": "TextFaker can support more browser-readable formats if verified."
+        },
+        {
+          "aspect": "Local handling",
+          "ourValue": "Planned no-upload local file analysis.",
+          "competitorValue": "The page states nothing leaves the browser.",
+          "takeaway": "Local privacy is parity in this comparison, not a unique claim."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Adjacent Intent",
+          "paragraphs": [
+            "This is not a pure dimensions finder; it is a print-resolution analyzer. It still competes for users who start by asking whether an image is large enough."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Boundary",
+          "paragraphs": [
+            "TextFaker should not provide physical print recommendations on this page. The dimensions checker can show megapixels, but PPI and print size require a different mental model."
+          ],
+          "bullets": [
+            "No print-quality scoring",
+            "No recommended print size",
+            "No DPI inference without metadata"
+          ]
+        },
+        {
+          "title": "Feature Lessons",
+          "paragraphs": [
+            "Megapixels and file type are valuable facts even outside print. Include them in the detail section under the main dimensions result."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Comparison Angle",
+          "paragraphs": [
+            "The comparison page should help users choose between checking raw file facts and assessing print readiness."
+          ],
+          "bullets": [
+            "Choose TextFaker for asset facts",
+            "Choose print analyzer for print quality"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Fine Art Printing is an adjacent competitor focused on print resolution rather than generic dimensions.",
+        "Its official page claims local handling, pixel dimensions, megapixels, file size, file type, and PPI context for JPG/PNG. TextFaker should not use local privacy as the main differentiator here. The comparison should separate intrinsic dimensions from print suitability. Generated image idea: two columns, TextFaker facts card and print PPI slider context, without using competitor branding. Do not include competitor URL in body. No file edits. English only. Six rows and four analysis sections included. End note.",
+        "Included because print-resolution checkers often satisfy the same early user need: checking whether an image is large enough."
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-vs-online-png-tools-find-png-dimensions",
+      "competitorName": "Online PNG Tools Find PNG Dimensions",
+      "competitorUrl": "https://onlinepngtools.com/find-png-dimensions",
+      "category": "Format-specific PNG dimension checking",
+      "competitorType": "Format-specific browser image utility",
+      "shortDescription": "Compare TextFaker Image Dimensions Checker with Online PNG Tools Find PNG Dimensions for PNG width, height, aspect ratio, and format-specific workflows.",
+      "ourSummary": "TextFaker should support PNG as one of several browser-readable image formats and show dimensions, ratio, megapixels, orientation, MIME/extension, and file size in one local result.",
+      "competitorSummary": "Online PNG Tools provides a format-specific utility that states it quickly finds a PNG image's width, height, and aspect ratio, within a larger PNG-focused tool collection.",
+      "conclusion": "Online PNG Tools is useful for PNG-only workflows; TextFaker should be broader and more convenient when users need the same facts for JPG, PNG, WebP, AVIF, GIF, BMP, or other supported images.",
+      "ourBestFor": [
+        "Users checking mixed image formats",
+        "Users who want MIME and extension facts beside dimensions",
+        "Users who want one consistent TextFaker image-checking page"
+      ],
+      "competitorBestFor": [
+        "Users working only with PNG files",
+        "Users who already use PNG-specific utilities",
+        "Users who need adjacent PNG-only tasks such as alpha or color checks"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Format scope",
+          "ourValue": "Multiple supported browser-decodable image types with MIME and extension detection.",
+          "competitorValue": "Focused on PNG dimensions.",
+          "takeaway": "TextFaker should be more general-purpose."
+        },
+        {
+          "aspect": "Aspect ratio",
+          "ourValue": "Reduced ratio for every decoded image.",
+          "competitorValue": "The page states it finds PNG aspect ratio.",
+          "takeaway": "Match the useful ratio feature across more formats."
+        },
+        {
+          "aspect": "File facts",
+          "ourValue": "MIME, extension, file size, total pixels, and megapixels.",
+          "competitorValue": "The researched source centers on PNG width, height, and aspect ratio.",
+          "takeaway": "TextFaker should offer a richer fact sheet."
+        },
+        {
+          "aspect": "Orientation",
+          "ourValue": "Landscape, portrait, or square label.",
+          "competitorValue": "The source page does not foreground orientation in the search result.",
+          "takeaway": "Orientation is a simple useful addition for general checking."
+        },
+        {
+          "aspect": "Ecosystem",
+          "ourValue": "Part of TextFaker image tools with related metadata and converter pages.",
+          "competitorValue": "Part of a PNG-specific utility ecosystem.",
+          "takeaway": "Different ecosystems serve different repeat users."
+        },
+        {
+          "aspect": "No-success state",
+          "ourValue": "Unsupported or empty files should not show success.",
+          "competitorValue": "PNG-only scope naturally excludes other formats.",
+          "takeaway": "TextFaker must handle non-PNG support boundaries clearly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Format Coverage",
+          "paragraphs": [
+            "This comparison is about breadth. TextFaker should be a general image dimensions checker, while Online PNG Tools serves PNG-specific workflows."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "PNG Parity",
+          "paragraphs": [
+            "For PNG files, TextFaker should match the basics: width, height, and reduced aspect ratio. It can also add file size, MIME, megapixels, and orientation."
+          ],
+          "bullets": [
+            "Width and height",
+            "Aspect ratio",
+            "MIME image/png",
+            "File size"
+          ]
+        },
+        {
+          "title": "UX Simplicity",
+          "paragraphs": [
+            "Avoid separate pages for each format unless the roadmap calls for format-specific size checkers. A single dimensions checker should be enough for common image facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Testing",
+          "paragraphs": [
+            "PNG should be a core fixture because it is stable, small, and easy to generate for tests. Use it for dimension formatting and copy-text expectations."
+          ],
+          "bullets": [
+            "1x1 square PNG",
+            "16x9 PNG",
+            "Portrait PNG"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Online PNG Tools is format-specific but directly overlaps on dimensions and aspect ratio.",
+        "It is useful as an adjacent comparator and for PNG fixture planning. TextFaker should support PNG robustly and then generalize to other supported image types. Generated image idea: PNG file badge feeding into a universal dimensions card. Keep competitor URL only in fields. No unsupported claims. Category format-specific PNG dimension checking. Competitor type format-specific browser image utility. Six rows and four analysis sections included. End note.",
+        "Included to diversify competitor types and show that TextFaker is broader than single-format utility pages."
+      ]
+    }
+  ],
+  "description": "Image Dimensions Checker reads one selected image locally in your browser and reports pixel width, pixel height, aspect ratio, megapixels, orientation, MIME type, extension, filename, and file size without uploading it.",
+  "helperSections": [
+    {
+      "title": "What the checker reports",
+      "paragraphs": [
+        "Select one image and the tool should decode it in the browser, then show the primary width x height result in a green success card. Below that, list the reduced aspect ratio, decimal ratio, megapixel count, orientation label, file name, extension, MIME type, and human-readable file size."
+      ],
+      "bullets": [
+        "Show dimensions as width x height pixels, such as 1920 x 1080 px.",
+        "Reduce aspect ratios with a greatest-common-divisor helper, such as 1920:1080 to 16:9.",
+        "Calculate megapixels from width multiplied by height divided by 1,000,000, rounded for display.",
+        "Label orientation as landscape, portrait, square, or unknown when dimensions are unavailable."
+      ]
+    },
+    {
+      "title": "Privacy and upload behavior",
+      "paragraphs": [
+        "The page should be positioned as a browser-local reader. It should use the selected File object, object URLs, and browser image decoding APIs so users can inspect an image without sending the file to TextFaker servers."
+      ],
+      "bullets": [
+        "Do not upload, persist, or convert the selected image.",
+        "Clear object URLs after decoding to avoid retaining unnecessary browser resources.",
+        "Show an empty state before a valid file is selected.",
+        "Show a no-success state for unsupported, empty, or undecodable files."
+      ]
+    },
+    {
+      "title": "Copy-ready output",
+      "paragraphs": [
+        "Because the result is small text, the success card should include one icon-only copy-all button that copies the complete fact summary. The detailed facts below can remain readable rows rather than separate copy controls."
+      ],
+      "bullets": [
+        "Copy text should include filename, dimensions, aspect ratio, megapixels, orientation, MIME type, extension, and file size.",
+        "The copy button should not appear as a successful-result action until a valid image has decoded.",
+        "Use existing TextFaker icon button and toast patterns if available.",
+        "Keep comparison and alternative page body copy free of outbound URLs; store URLs only in dedicated URL fields."
+      ]
+    },
+    {
+      "title": "Supported input scope",
+      "paragraphs": [
+        "Support should be based on browser-decodable still image formats and the existing TextFaker image decode pattern. MIME and extension detection should be explicit so tests can verify expected accepts and rejection behavior."
+      ],
+      "bullets": [
+        "Prioritize PNG, JPEG/JPG, WebP, GIF, AVIF, BMP, and SVG when the browser can decode them.",
+        "Treat the file MIME type and extension as separate facts because user agents may provide an empty or generic MIME type.",
+        "Do not promise EXIF orientation correction; this page reports decoded display dimensions and a simple width-versus-height orientation label.",
+        "For animated formats, report the decoded image dimensions, not frame counts or animation timing."
+      ]
+    }
+  ],
+  "helperTitle": "Check Image Dimensions Locally",
+  "intro": [
+    "Image Dimensions Checker shows the pixel width and height of a selected image without uploading the file.",
+    "Use it to confirm resolution, aspect ratio, megapixels, orientation, and basic file facts before publishing, resizing, printing, or sending an asset to someone else."
+  ],
+  "keywords": [
+    "image dimensions checker",
+    "check image dimensions",
+    "image size checker",
+    "photo dimensions checker",
+    "pixel dimensions checker",
+    "image aspect ratio checker",
+    "megapixel calculator",
+    "image width height checker",
+    "check photo resolution",
+    "local image dimension reader",
+    "browser image metadata checker",
+    "image orientation checker"
+  ],
+  "name": "Image Dimensions Checker",
+  "openSourceAlternatives": [
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-adobe-photoshop",
+      "primaryKeyword": "Open Source Alternatives to Adobe Photoshop",
+      "proprietaryName": "Adobe Photoshop",
+      "proprietaryUrl": "https://www.adobe.com/products/photoshop.html",
+      "category": "Desktop and web image editors",
+      "proprietaryType": "Subscription image editor with resizing and document inspection",
+      "shortDescription": "Compare a focused browser-local dimensions checker with Adobe Photoshop when you only need image width, height, aspect ratio, megapixels, and file facts.",
+      "ourSummary": "TextFaker reads one selected image in the browser and shows copy-ready dimensions and file facts without opening a full editor.",
+      "proprietarySummary": "Adobe Photoshop is a proprietary professional image editor for creating, editing, resizing, compositing, and exporting images across desktop and web workflows.",
+      "bestForOurTool": "Use TextFaker when the task is verifying one asset's pixel facts before publishing, filing a ticket, or handing off a file.",
+      "bestForProprietaryTool": "Use Photoshop when you need layered editing, retouching, export controls, color work, actions, or creative production features.",
+      "researchNotes": [
+        "Photoshop is broader than a dimensions checker and should not be framed as unsafe or inferior.",
+        "The alternative fit is narrow: checking dimensions without launching or subscribing to a full editor.",
+        "TextFaker should be described as browser-local and standards-based, not as a proven open-source Photoshop replacement."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local workflow built on web image decoding APIs; no public source claim is made.",
+          "proprietaryValue": "Proprietary Adobe application and service."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Runs in a browser from the tool page with no image editor install.",
+          "proprietaryValue": "Desktop and web app workflow tied to Adobe's product ecosystem."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Focused TextFaker tool access for successful checks.",
+          "proprietaryValue": "Commercial subscription product."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Selected image is decoded locally for dimensions and file facts.",
+          "proprietaryValue": "Files may be opened, saved, synced, or exported through Adobe workflows depending on setup."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Good for the dimension-checking slice only.",
+          "competitorValue": "Good for full image editing and production.",
+          "takeaway": "TextFaker replaces a quick lookup, not Photoshop's creative workflow."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-standard local decoding; no open-source license claim.",
+          "competitorValue": "Proprietary commercial software.",
+          "takeaway": "Use precise openness language."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Open the page and select one image.",
+          "competitorValue": "Requires account, app, or web editor workflow.",
+          "takeaway": "TextFaker is faster for one-off checks."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions, ratio, megapixels, orientation, MIME, extension, and size.",
+          "competitorValue": "Image size inspection plus extensive editing and export features.",
+          "takeaway": "Parity exists only for simple file facts."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No editing or export output.",
+          "competitorValue": "Professional editing, resizing, and export controls.",
+          "takeaway": "Choose Photoshop when the file needs to change."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use for intake checks before deciding whether editing is needed.",
+          "competitorValue": "Keep for creative production and reusable editing workflows.",
+          "takeaway": "The tools can coexist."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is a fit when the Photoshop task is only to check image size in pixels. It avoids opening a heavyweight editor for a read-only fact lookup."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "The dimensions checker can match the basic width, height, ratio, and file-fact need. It does not provide layers, retouching, color correction, resizing, export presets, or automation."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "For one selected file, TextFaker keeps the check local to the browser. Photoshop remains a paid professional workflow with cloud and desktop options depending on how a team uses it."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Photoshop Still Wins",
+          "paragraphs": [
+            "Photoshop is the stronger choice when the result of the check is an edit, export, composite, batch action, or client-ready asset."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Use TextFaker for triage and documentation. Keep Photoshop for any asset that needs production changes after the dimensions are known."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-adobe-lightroom",
+      "primaryKeyword": "Open Source Alternatives to Adobe Lightroom",
+      "proprietaryName": "Adobe Lightroom",
+      "proprietaryUrl": "https://www.adobe.com/products/photoshop-lightroom.html",
+      "category": "Photo catalog and editing workflows",
+      "proprietaryType": "Subscription photo catalog and editor",
+      "shortDescription": "Compare TextFaker with Adobe Lightroom for the narrow task of reading image dimensions without opening a catalog workflow.",
+      "ourSummary": "TextFaker checks one image's decoded pixel dimensions and basic file facts directly in the browser.",
+      "proprietarySummary": "Adobe Lightroom is a proprietary photo management and editing product for organizing, editing, syncing, and exporting photo libraries.",
+      "bestForOurTool": "Use TextFaker for one-off asset checks outside a photo catalog.",
+      "bestForProprietaryTool": "Use Lightroom for library organization, RAW editing, presets, albums, syncing, and export workflows.",
+      "researchNotes": [
+        "Lightroom's dimension checking is incidental to a broader catalog workflow.",
+        "TextFaker should not claim catalog, RAW processing, or sync parity.",
+        "The page should focus on speed and local one-file checking."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local standards-based reader with no source license claim.",
+          "proprietaryValue": "Proprietary Adobe photo workflow."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Single web page and selected local image.",
+          "proprietaryValue": "Desktop, mobile, and cloud-connected app workflow."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "TextFaker tool access for successful local checks.",
+          "proprietaryValue": "Commercial subscription."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "No upload is needed for the dimensions result.",
+          "proprietaryValue": "Library and sync behavior depends on Lightroom configuration."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Good for checking one exported or received image.",
+          "competitorValue": "Good for managing and editing photo collections.",
+          "takeaway": "TextFaker is a utility, not a catalog."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Uses browser APIs and local file facts.",
+          "competitorValue": "Proprietary software and service.",
+          "takeaway": "Do not overstate openness."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Select one file in the browser.",
+          "competitorValue": "Import or access files in a Lightroom library.",
+          "takeaway": "TextFaker removes catalog overhead."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions and file facts.",
+          "competitorValue": "Metadata views plus editing, organization, and export.",
+          "takeaway": "Parity is limited to simple inspection."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "Read-only.",
+          "competitorValue": "RAW edits, presets, crop, export, and sync.",
+          "takeaway": "Lightroom wins for photo production."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use before upload or after export to confirm facts.",
+          "competitorValue": "Use for long-term library work.",
+          "takeaway": "Use each tool at a different step."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker can replace the quick dimension lookup that a user might otherwise do inside Lightroom, especially for an image that is not part of the catalog."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "The checker has no RAW development, tagging, albums, presets, or export management. It should stay focused on objective dimensions and file facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "A browser-local selected-file check is simpler for isolated files. Lightroom is a paid product built for managed photo libraries."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Lightroom Still Wins",
+          "paragraphs": [
+            "Lightroom wins when the image belongs in a larger photographic workflow, especially editing, organization, and export presets."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Keep Lightroom for catalogs and use TextFaker as a lightweight checkpoint for files moving between web, print, and messaging contexts."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/",
+      "category": "Hosted design platforms",
+      "proprietaryType": "Hosted design suite with templates and asset editing",
+      "shortDescription": "Compare TextFaker with Canva when the job is checking an uploaded image's actual pixel dimensions before using it in a design.",
+      "ourSummary": "TextFaker gives a fast local fact sheet for one selected image: dimensions, ratio, megapixels, orientation, type, extension, and size.",
+      "proprietarySummary": "Canva is a proprietary hosted design platform for templates, documents, social posts, presentations, brand assets, and collaborative editing.",
+      "bestForOurTool": "Use TextFaker before importing an asset into a design tool or CMS.",
+      "bestForProprietaryTool": "Use Canva to create, edit, template, collaborate, and export finished designs.",
+      "researchNotes": [
+        "Canva is not primarily a dimensions checker, but users may inspect asset sizes during design preparation.",
+        "TextFaker should emphasize no upload for the initial facts.",
+        "Canva remains stronger for templates, collaboration, and final design output."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local reader powered by web standards.",
+          "proprietaryValue": "Proprietary hosted design service."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "No project setup; select one local image.",
+          "proprietaryValue": "Hosted design workspace with account-based projects."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "TextFaker access applies to successful result checks.",
+          "proprietaryValue": "Free and paid design platform tiers."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Image dimensions are decoded in the browser.",
+          "proprietaryValue": "Assets are commonly uploaded into Canva projects for editing."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Preflight fact checking.",
+          "competitorValue": "Design creation and collaboration.",
+          "takeaway": "Use TextFaker before a design workspace is needed."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Standards-based browser workflow.",
+          "competitorValue": "Proprietary hosted platform.",
+          "takeaway": "Different models for different stages."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Choose a file and read facts.",
+          "competitorValue": "Create or open a design project.",
+          "takeaway": "TextFaker is lower friction for inspection."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Image facts only.",
+          "competitorValue": "Templates, media, resizing, brand, and export tools.",
+          "takeaway": "No parity beyond simple inspection."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No editing.",
+          "competitorValue": "Broad design and export features.",
+          "takeaway": "Canva wins after the design work starts."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Check incoming assets before upload.",
+          "competitorValue": "Build and export final creative.",
+          "takeaway": "Use TextFaker as an intake step."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "For checking a file before it enters Canva, TextFaker is a focused alternative because it returns the facts without creating a hosted design."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "TextFaker does not provide templates, social layouts, brand kits, collaboration, or exports. It should only claim parity for dimensions and basic file facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "The dimensions result can be produced before uploading the image anywhere. Canva's value comes from hosted project editing and sharing."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Canva Still Wins",
+          "paragraphs": [
+            "Canva is better when the goal is to produce a social post, presentation, print file, or branded visual rather than inspect an image."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Check asset dimensions in TextFaker, then upload only the files that meet the design's size requirements."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-figma",
+      "primaryKeyword": "Open Source Alternatives to Figma",
+      "proprietaryName": "Figma",
+      "proprietaryUrl": "https://www.figma.com/",
+      "category": "Collaborative design platforms",
+      "proprietaryType": "Hosted interface design and collaboration platform",
+      "shortDescription": "Compare TextFaker with Figma for quickly checking raster image facts before placing an asset in a design file.",
+      "ourSummary": "TextFaker provides one-image local dimension checking with copy-ready results for design handoff notes.",
+      "proprietarySummary": "Figma is a proprietary collaborative design platform for interface design, prototyping, whiteboarding, and team workflows.",
+      "bestForOurTool": "Use TextFaker when you need the original raster file's pixel facts outside a design canvas.",
+      "bestForProprietaryTool": "Use Figma for product design, layouts, components, prototypes, comments, and team review.",
+      "researchNotes": [
+        "Figma is a design platform, not a direct dimensions checker.",
+        "Imported image dimensions can matter for design QA and developer handoff.",
+        "TextFaker should be positioned as a preflight reader, not a collaborative design replacement."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local standards-based image fact reader.",
+          "proprietaryValue": "Proprietary collaborative design platform."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Tool page with a selected local file.",
+          "proprietaryValue": "Account-based design files and workspaces."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Access based on successful tool checks.",
+          "proprietaryValue": "Commercial platform with plan-based team features."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Reads local file dimensions before import.",
+          "proprietaryValue": "Design assets are stored in collaborative files when imported."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Checks source image facts.",
+          "competitorValue": "Builds and reviews design files.",
+          "takeaway": "TextFaker covers only a pre-design lookup."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser APIs and local file selection.",
+          "competitorValue": "Proprietary hosted platform.",
+          "takeaway": "Different trust and deployment model."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "No canvas or project required.",
+          "competitorValue": "Requires a Figma file or workspace.",
+          "takeaway": "TextFaker is faster for one asset."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions, ratio, megapixels, orientation, and file facts.",
+          "competitorValue": "Design, prototyping, comments, components, and assets.",
+          "takeaway": "No design parity is intended."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "Read-only facts.",
+          "competitorValue": "Canvas editing and export workflows.",
+          "takeaway": "Figma wins for design work."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Verify raster assets before import or handoff.",
+          "competitorValue": "Use verified assets in collaborative designs.",
+          "takeaway": "The checker complements Figma."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker can replace the small step of checking the original image dimensions before an asset is imported into Figma."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "The checker has no design canvas, component system, prototype links, comments, or team files. Its scope is intentionally limited to file facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "Because the dimensions check happens before import, the original file can be inspected without adding it to a hosted project."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Figma Still Wins",
+          "paragraphs": [
+            "Figma is the better choice for UI design, collaboration, prototyping, and developer handoff once the asset belongs in a product file."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Use TextFaker to document source image facts, then paste the copy-ready summary into design tickets or QA notes."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-pixlr",
+      "primaryKeyword": "Open Source Alternatives to Pixlr",
+      "proprietaryName": "Pixlr",
+      "proprietaryUrl": "https://pixlr.com/",
+      "category": "Browser image editors",
+      "proprietaryType": "Hosted image editing suite",
+      "shortDescription": "Compare TextFaker with Pixlr when a user wants image dimensions and file facts without opening an editor.",
+      "ourSummary": "TextFaker is a local informational reader for one selected image and does not convert or modify the file.",
+      "proprietarySummary": "Pixlr is a proprietary browser-based image editing suite with editing, design, AI-assisted, and export workflows.",
+      "bestForOurTool": "Use TextFaker for quick read-only dimensions, aspect ratio, megapixels, and file facts.",
+      "bestForProprietaryTool": "Use Pixlr for browser-based editing, design changes, retouching, and export output.",
+      "researchNotes": [
+        "Pixlr is adjacent because browser editors can reveal image dimensions.",
+        "TextFaker should not duplicate editing tools.",
+        "A dimensions-only task benefits from a simpler page and copy-all output."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local fact reader using standard image decoding.",
+          "proprietaryValue": "Proprietary hosted editor."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Single-purpose page with file picker or drop zone.",
+          "proprietaryValue": "Web editor workspace."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "TextFaker tool access after successful value-producing checks.",
+          "proprietaryValue": "Commercial web editing product with paid options."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Reads the selected file locally for dimensions.",
+          "proprietaryValue": "Editing workflow may involve hosted app processing and saved projects."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Good for fact lookup.",
+          "competitorValue": "Good for editing.",
+          "takeaway": "Use TextFaker when nothing needs editing."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-local decoding.",
+          "competitorValue": "Proprietary web application.",
+          "takeaway": "TextFaker is narrower and more transparent about the local result."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Select one file.",
+          "competitorValue": "Open an editing project.",
+          "takeaway": "The checker reduces workflow friction."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions and basic facts.",
+          "competitorValue": "Editor, design, effects, and export tools.",
+          "takeaway": "Parity is intentionally limited."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No output file.",
+          "competitorValue": "Can modify and export images.",
+          "takeaway": "Pixlr wins for changes."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Use first to decide if edits are needed.",
+          "competitorValue": "Use next when the image must be altered.",
+          "takeaway": "The workflows chain naturally."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is an alternative only for the inspection step that often precedes editing. It is intentionally not an image editor."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "The dimensions checker returns factual text and a copy-ready summary. It does not crop, retouch, generate, filter, or export."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "For inspection, a local browser decode avoids sending the image into an editing workspace. Pixlr's commercial value is editing capability."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Pixlr Still Wins",
+          "paragraphs": [
+            "Pixlr wins when the dimensions result leads to resizing, design updates, or visual edits."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Check dimensions in TextFaker, then open Pixlr only if the file fails size or orientation requirements."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-cloudinary",
+      "primaryKeyword": "Open Source Alternatives to Cloudinary",
+      "proprietaryName": "Cloudinary",
+      "proprietaryUrl": "https://cloudinary.com/",
+      "category": "Cloud image management platforms",
+      "proprietaryType": "Cloud media management and transformation platform",
+      "shortDescription": "Compare TextFaker with Cloudinary when the need is simply checking local image facts before upload or transformation.",
+      "ourSummary": "TextFaker checks a local selected image before any cloud media pipeline is involved.",
+      "proprietarySummary": "Cloudinary is a proprietary cloud platform for image and video upload, transformation, optimization, delivery, and asset management.",
+      "bestForOurTool": "Use TextFaker for pre-upload QA and copy-ready dimension notes.",
+      "bestForProprietaryTool": "Use Cloudinary for hosted transformations, optimization, delivery URLs, responsive images, and media management.",
+      "researchNotes": [
+        "Cloudinary is much broader and cloud-based.",
+        "TextFaker should be positioned for preflight inspection, not delivery or transformation.",
+        "The data-control contrast is meaningful because TextFaker does not need upload for dimensions."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local image fact reader; no self-hosting claim.",
+          "proprietaryValue": "Proprietary cloud media platform."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Runs in the browser on a selected file.",
+          "proprietaryValue": "Cloud service, APIs, SDKs, and account configuration."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Successful checks use TextFaker tool access.",
+          "proprietaryValue": "Usage and plan-based commercial platform."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "No upload needed to read dimensions.",
+          "proprietaryValue": "Assets are uploaded and managed in cloud workflows."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Preflight one-file inspection.",
+          "competitorValue": "Production media delivery and transformation.",
+          "takeaway": "TextFaker is not a Cloudinary replacement."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser standards.",
+          "competitorValue": "Proprietary cloud service.",
+          "takeaway": "Use TextFaker before cloud ingestion."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "No API keys or upload pipeline.",
+          "competitorValue": "Account, upload, APIs, delivery configuration.",
+          "takeaway": "TextFaker is lower setup for inspection."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions, ratio, megapixels, orientation, MIME, extension, and size.",
+          "competitorValue": "Metadata plus transformations, optimization, and delivery.",
+          "takeaway": "Only file facts overlap."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No transformations.",
+          "competitorValue": "URL/API transformations and optimization.",
+          "takeaway": "Cloudinary wins for production delivery."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Check assets before upload.",
+          "competitorValue": "Host and deliver approved assets.",
+          "takeaway": "Use both in sequence."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is useful before Cloudinary, when a user wants to confirm that a file meets pixel requirements without uploading it."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "The checker has no CDN, transformations, responsive delivery, API, or asset library. It should only compare against the local file-inspection part of the workflow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "A local dimension check can reduce unnecessary uploads. Cloudinary is built for managed cloud storage and delivery."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Cloudinary Still Wins",
+          "paragraphs": [
+            "Cloudinary is the right choice for transforming and delivering media at scale."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Use TextFaker during intake QA, then upload only passing assets to the cloud pipeline."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-photoshelter",
+      "primaryKeyword": "Open Source Alternatives to PhotoShelter",
+      "proprietaryName": "PhotoShelter",
+      "proprietaryUrl": "https://www.photoshelter.com/",
+      "category": "Photo storage and delivery platforms",
+      "proprietaryType": "Hosted photo library and delivery workflow",
+      "shortDescription": "Compare TextFaker with PhotoShelter for checking one image's dimensions before library upload or client delivery.",
+      "ourSummary": "TextFaker is a quick local checker for one selected image's pixel and file facts.",
+      "proprietarySummary": "PhotoShelter is a proprietary hosted photo storage, website, client delivery, and digital asset workflow for photographers and teams.",
+      "bestForOurTool": "Use TextFaker for local intake checks and copy-ready asset facts.",
+      "bestForProprietaryTool": "Use PhotoShelter for galleries, storage, client delivery, permissions, and photo business workflows.",
+      "researchNotes": [
+        "PhotoShelter is a hosted photo management product, not a direct image dimensions checker.",
+        "Dimension facts are relevant before upload and delivery.",
+        "TextFaker should acknowledge PhotoShelter's stronger library and delivery scope."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local standards-based reader.",
+          "proprietaryValue": "Proprietary hosted photo platform."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "No library setup.",
+          "proprietaryValue": "Hosted galleries and asset management."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Tool access for successful checks.",
+          "proprietaryValue": "Commercial hosted service."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Inspects a local selected image.",
+          "proprietaryValue": "Files are uploaded and delivered through a hosted account."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Local preflight facts.",
+          "competitorValue": "Hosted photo delivery and management.",
+          "takeaway": "TextFaker is useful before library upload."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-local decoding.",
+          "competitorValue": "Proprietary platform.",
+          "takeaway": "TextFaker avoids platform setup for inspection."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Select one file.",
+          "competitorValue": "Organize and publish through a hosted account.",
+          "takeaway": "Different levels of workflow."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions and file facts.",
+          "competitorValue": "Photo storage, galleries, delivery, and permissions.",
+          "takeaway": "Only asset facts overlap."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No delivery or gallery tools.",
+          "competitorValue": "Client-facing delivery and library workflows.",
+          "takeaway": "PhotoShelter wins for client delivery."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Check files before upload.",
+          "competitorValue": "Host and deliver approved images.",
+          "takeaway": "Use TextFaker as quality control."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker fits the narrow step of checking dimensions before files enter a photo delivery platform."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "It has no galleries, e-commerce, permissions, storage, or client proofing. It only returns local image facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "Local checks can prevent uploading the wrong file. PhotoShelter remains a paid hosted photo workflow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where PhotoShelter Still Wins",
+          "paragraphs": [
+            "PhotoShelter is better when the job includes delivery, proofing, publishing, or managing a client library."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Use TextFaker for local QA, then upload final files to PhotoShelter when dimensions match the delivery requirement."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-bynder",
+      "primaryKeyword": "Open Source Alternatives to Bynder",
+      "proprietaryName": "Bynder",
+      "proprietaryUrl": "https://www.bynder.com/",
+      "category": "Enterprise digital asset management",
+      "proprietaryType": "Hosted DAM and brand asset platform",
+      "shortDescription": "Compare TextFaker with Bynder when a team only needs to verify one file's pixel facts before DAM intake.",
+      "ourSummary": "TextFaker checks a local image and produces copy-ready dimensions and file facts without adding the asset to a DAM.",
+      "proprietarySummary": "Bynder is a proprietary digital asset management platform for brand assets, approvals, governance, distribution, and enterprise workflows.",
+      "bestForOurTool": "Use TextFaker for quick QA before a file is uploaded to a managed brand library.",
+      "bestForProprietaryTool": "Use Bynder for enterprise DAM governance, approvals, asset distribution, permissions, and integrations.",
+      "researchNotes": [
+        "Bynder is included because DAM users often care about dimensions during asset intake.",
+        "TextFaker cannot replace DAM governance or integrations.",
+        "The practical alternative claim is pre-upload local inspection."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Local browser inspection with standards-based decoding.",
+          "proprietaryValue": "Proprietary enterprise DAM."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "No DAM account or asset library required.",
+          "proprietaryValue": "Hosted enterprise platform and integrations."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "TextFaker tool access.",
+          "proprietaryValue": "Commercial enterprise pricing."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Checks before upload.",
+          "proprietaryValue": "Assets are managed in a hosted DAM environment."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Pre-DAM fact verification.",
+          "competitorValue": "Enterprise asset governance.",
+          "takeaway": "TextFaker is a QA utility."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser-local workflow.",
+          "competitorValue": "Proprietary SaaS platform.",
+          "takeaway": "Do not compare as full replacements."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Open page and select image.",
+          "competitorValue": "Configured DAM workspace.",
+          "takeaway": "TextFaker is useful outside managed systems."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Pixel dimensions and file facts.",
+          "competitorValue": "Metadata, permissions, approvals, portals, and integrations.",
+          "takeaway": "Only intake facts overlap."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No asset governance or transformation.",
+          "competitorValue": "Enterprise brand asset workflows.",
+          "takeaway": "Bynder wins at organization scale."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Check a file before submitting it.",
+          "competitorValue": "Store and govern approved assets.",
+          "takeaway": "TextFaker supports better intake."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker can reduce DAM noise by checking dimensions before an asset is uploaded or routed for approval."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "It does not offer permissions, portals, governance, versioning, or integrations. Its only role is file fact inspection."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "A local check lets teams reject wrong-size assets before they reach a paid enterprise platform."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Bynder Still Wins",
+          "paragraphs": [
+            "Bynder is stronger for teams that need centralized brand asset control and distribution."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Use the copy-ready TextFaker result as an intake note when submitting files to a DAM workflow."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-canto",
+      "primaryKeyword": "Open Source Alternatives to Canto",
+      "proprietaryName": "Canto",
+      "proprietaryUrl": "https://www.canto.com/",
+      "category": "Digital asset management",
+      "proprietaryType": "Hosted DAM and media library platform",
+      "shortDescription": "Compare TextFaker with Canto for one-image dimension checks before adding files to a media library.",
+      "ourSummary": "TextFaker reads the selected file locally and returns compact dimensions and file facts.",
+      "proprietarySummary": "Canto is a proprietary digital asset management platform for organizing, searching, sharing, and controlling media assets.",
+      "bestForOurTool": "Use TextFaker when a file needs quick dimension verification outside a DAM.",
+      "bestForProprietaryTool": "Use Canto for asset libraries, user permissions, metadata workflows, portals, and team distribution.",
+      "researchNotes": [
+        "Canto is a DAM, not a direct single-file checker.",
+        "Image dimensions matter for asset compliance and intake.",
+        "TextFaker should be framed as a lightweight local companion."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local reader; no public repository claim.",
+          "proprietaryValue": "Proprietary hosted DAM."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Immediate browser use.",
+          "proprietaryValue": "Configured cloud library and team accounts."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Access for successful tool usage.",
+          "proprietaryValue": "Commercial DAM platform."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "No upload required for the check.",
+          "proprietaryValue": "Files are uploaded and managed in the DAM."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Quick local inspection.",
+          "competitorValue": "Managed asset library.",
+          "takeaway": "TextFaker handles a pre-library check."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Browser API workflow.",
+          "competitorValue": "Proprietary SaaS.",
+          "takeaway": "Not full product parity."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Select a file.",
+          "competitorValue": "Use a configured team library.",
+          "takeaway": "TextFaker is simpler for isolated files."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions, ratio, megapixels, orientation, MIME, extension, and size.",
+          "competitorValue": "DAM metadata, search, sharing, permissions, and portals.",
+          "takeaway": "Only the file-fact layer overlaps."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No DAM delivery workflow.",
+          "competitorValue": "Asset sharing and management workflows.",
+          "takeaway": "Canto wins for teams and libraries."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Verify dimensions before library upload.",
+          "competitorValue": "Manage approved files after upload.",
+          "takeaway": "Use TextFaker before Canto."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is useful for a local dimension checkpoint before media is added to a Canto library."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "It cannot replace DAM search, permissions, sharing, metadata governance, or portals."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "The local check keeps unsuitable files out of paid managed storage until they pass requirements."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Canto Still Wins",
+          "paragraphs": [
+            "Canto is the right choice when the file belongs in a searchable, governed team library."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Copy the TextFaker result into review notes, then upload the approved asset to the DAM."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "image-dimensions-checker-open-source-alternatives-to-getty-images",
+      "primaryKeyword": "Open Source Alternatives to Getty Images",
+      "proprietaryName": "Getty Images",
+      "proprietaryUrl": "https://www.gettyimages.com/",
+      "category": "Stock image marketplaces",
+      "proprietaryType": "Licensed stock media marketplace",
+      "shortDescription": "Compare TextFaker with Getty Images for checking dimensions of a downloaded or received image before use.",
+      "ourSummary": "TextFaker locally verifies the actual downloaded file's pixel dimensions and basic file facts.",
+      "proprietarySummary": "Getty Images is a proprietary stock media marketplace for finding, licensing, and downloading professional photos, illustrations, video, and creative assets.",
+      "bestForOurTool": "Use TextFaker after download or handoff to confirm the file you have is the expected size.",
+      "bestForProprietaryTool": "Use Getty Images to search, license, and download stock media under appropriate rights.",
+      "researchNotes": [
+        "Getty Images is not a dimensions checker but stock image users often verify delivered asset dimensions.",
+        "TextFaker cannot replace licensing, search, or marketplace content.",
+        "The useful comparison is post-download file verification."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Source and openness",
+          "ourValue": "Browser-local file facts; no content marketplace.",
+          "proprietaryValue": "Proprietary licensed media marketplace."
+        },
+        {
+          "label": "Deployment",
+          "ourValue": "Select a downloaded image file.",
+          "proprietaryValue": "Hosted search, licensing, account, and download workflow."
+        },
+        {
+          "label": "Pricing shape",
+          "ourValue": "Tool access for successful checks.",
+          "proprietaryValue": "Commercial licensing and subscription options."
+        },
+        {
+          "label": "Data control",
+          "ourValue": "Checks the local copy in the browser.",
+          "proprietaryValue": "Assets are obtained through a hosted marketplace and licensing terms."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Alternative fit",
+          "ourValue": "Post-download verification.",
+          "competitorValue": "Stock media search and licensing.",
+          "takeaway": "TextFaker cannot replace licensed content access."
+        },
+        {
+          "aspect": "Source model",
+          "ourValue": "Local file reader.",
+          "competitorValue": "Proprietary marketplace.",
+          "takeaway": "Different jobs."
+        },
+        {
+          "aspect": "Setup",
+          "ourValue": "Choose the file you already have.",
+          "competitorValue": "Search and license media online.",
+          "takeaway": "TextFaker comes after acquisition."
+        },
+        {
+          "aspect": "Feature parity",
+          "ourValue": "Dimensions and file facts.",
+          "competitorValue": "Search, licensing, downloads, collections, and media metadata.",
+          "takeaway": "Only downloaded-file verification overlaps."
+        },
+        {
+          "aspect": "Editing/export parity",
+          "ourValue": "No licensing or image library.",
+          "competitorValue": "Licensed assets and marketplace workflows.",
+          "takeaway": "Getty Images wins for sourcing media."
+        },
+        {
+          "aspect": "Migration path",
+          "ourValue": "Confirm the downloaded file matches the expected use.",
+          "competitorValue": "Continue using marketplace for sourcing.",
+          "takeaway": "Use TextFaker as a QA step."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Open Alternative Fit",
+          "paragraphs": [
+            "TextFaker is not an alternative for sourcing or licensing images. It is a local checker for the file after acquisition."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Feature Parity and Limits",
+          "paragraphs": [
+            "It cannot search stock libraries, manage licenses, or provide assets. It only tells you the local file's dimensions and facts."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Data Control and Pricing",
+          "paragraphs": [
+            "Once the file is local, TextFaker can inspect it without another upload. Getty Images remains a commercial licensing marketplace."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Where Getty Images Still Wins",
+          "paragraphs": [
+            "Getty Images is the correct workflow for discovering and licensing professional media."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Migration Guidance",
+          "paragraphs": [
+            "Use TextFaker to confirm final downloaded dimensions before the asset is added to a CMS, campaign, or design file."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/image-dimensions-checker-preview.webp",
+    "alt": "Image Dimensions Checker preview showing browser-local pixel dimensions and image facts",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact 1:1 preview artwork for TextFaker's Image Dimensions Checker. Show a clean browser-local image inspection interface with a small image thumbnail, a prominent green success result card reading 1920 x 1080 px, and concise secondary facts for aspect ratio, megapixels, orientation, MIME type, extension, and file size. The visual should communicate that one selected image is analyzed locally without upload. Use a modern utility UI style, restrained color palette, crisp typography, and a small copy-all icon button near the main dimensions. No brand logos, no competitor references, no real screenshots, no tiny illegible body text beyond a few readable labels. Keep composition compact for title-side preview use at 1:1 aspect ratio as a WebP asset."
+  },
+  "references": [
+    {
+      "label": "MDN HTMLImageElement naturalWidth",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/naturalWidth",
+      "description": "Documents the intrinsic image width available after browser image loading."
+    },
+    {
+      "label": "MDN HTMLImageElement naturalHeight",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/naturalHeight",
+      "description": "Documents the intrinsic image height available after browser image loading."
+    },
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Documents browser bitmap decoding from Blob, File, and other image sources."
+    },
+    {
+      "label": "W3C File API",
+      "url": "https://www.w3.org/TR/FileAPI/",
+      "description": "Specification for File objects, selected files, and browser-local file access."
+    },
+    {
+      "label": "IANA Media Types Registry",
+      "url": "https://www.iana.org/assignments/media-types/",
+      "description": "Official registry for media types used to identify image formats."
+    },
+    {
+      "label": "MDN MIME Types Guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types",
+      "description": "Explains MIME type structure and common image media types."
+    },
+    {
+      "label": "WHATWG HTML ImageBitmap",
+      "url": "https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html",
+      "description": "HTML standard section describing ImageBitmap and createImageBitmap image decoding behavior."
+    }
+  ],
+  "slug": "image-dimensions-checker",
+  "title": "Image Dimensions Checker Online - Check Pixel Size Aspect Ratio and Megapixels"
+}

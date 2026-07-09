@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["toolName", "slug", "researchSummary", "sources", "comparisons"],
+  "properties": {
+    "toolName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "researchSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "$ref": "#/$defs/comparison"
+      }
+    }
+  },
+  "$defs": {
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "competitorName",
+        "competitorUrl",
+        "category",
+        "competitorType",
+        "shortDescription",
+        "ourSummary",
+        "competitorSummary",
+        "conclusion",
+        "ourBestFor",
+        "competitorBestFor",
+        "comparisonRows",
+        "analysisSections",
+        "researchNotes"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "competitorName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competitorUrl": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competitorType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ourSummary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competitorSummary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conclusion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ourBestFor": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "competitorBestFor": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "comparisonRows": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "$ref": "#/$defs/comparisonRow"
+          }
+        },
+        "analysisSections": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/contentSection"
+          }
+        },
+        "researchNotes": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "comparisonRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aspect", "ourValue", "competitorValue", "takeaway"],
+      "properties": {
+        "aspect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ourValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competitorValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "contentSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "paragraphs", "bullets"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url", "notes"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://.+"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

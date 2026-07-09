@@ -1,0 +1,110 @@
+{
+  "slug": "ahash-dhash-phash-compare",
+  "name": "aHash/dHash/pHash Compare",
+  "title": "aHash/dHash/pHash Compare Online",
+  "description": "aHash/dHash/pHash Compare calculates Hamming distance between two image hash values and explains whether average hash, difference hash, or perceptual hash results look close enough for duplicate-image review.",
+  "keywords": [
+    "aHash dHash pHash compare",
+    "image hash compare",
+    "perceptual hash compare",
+    "pHash Hamming distance",
+    "dHash Hamming distance",
+    "aHash Hamming distance",
+    "compare image fingerprints",
+    "duplicate image hash checker",
+    "visual similarity hash compare",
+    "near duplicate image detection"
+  ],
+  "cardDescription": "Compare two aHash, dHash, or pHash values and get Hamming distance, similarity percentage, and practical review guidance.",
+  "intro": [
+    "aHash/dHash/pHash Compare checks two image hash strings with Hamming distance and tells you whether the fingerprints are exact, close, weak, or likely different.",
+    "Use it for perceptual hash comparison, duplicate-image review, QA screenshots, moderation queues, and stored image fingerprints when you already have the hash values."
+  ],
+  "previewImage": {
+    "src": "/tools/ahash-dhash-phash-compare-preview.webp",
+    "alt": "aHash/dHash/pHash Compare preview showing image hash strings compared for duplicate photo review",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing aHash/dHash/pHash Compare used to compare two image fingerprints for duplicate photo review. Scene/backdrop: a visual QA desk with two printed photo thumbnails, translucent binary hash strips, a small Hamming distance card, colored match labels, and a clean review checklist. Subject: human hands comparing two nearly identical photo cards and a concise browser-style result panel with similarity cues, without focusing on someone typing at a laptop. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, practical. Composition/framing: square crop, result and image-pair workflow visible, enough calm negative space, compact hero preview. Lighting/mood: soft natural light with restrained green and amber decision accents. Constraints: no logos, no watermark, no readable brand names, no exact competitor UI, no fake exact text beyond generic short labels. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs, every image looking like a person typing at a computer."
+  },
+  "helperTitle": "Image Hash Comparison Guide",
+  "helperSections": [
+    {
+      "title": "What this hash comparison measures",
+      "paragraphs": [
+        "The tool compares two normalized binary representations of image hashes and counts how many bits differ. That count is the Hamming distance, so a distance of 0 means the hash strings match exactly, while larger values mean the image fingerprints are farther apart.",
+        "This is useful when you generated hashes elsewhere, stored them in a database, or copied output from an image hash generator and now need a quick interpretation step."
+      ],
+      "bullets": [
+        "Use the same algorithm for both values before comparing.",
+        "Use the same hash length, such as 64-bit against 64-bit.",
+        "Use hex values, binary values, or spaced hash strings; the tool normalizes them before counting bits."
+      ]
+    },
+    {
+      "title": "How aHash, dHash, and pHash differ",
+      "paragraphs": [
+        "aHash, dHash, and pHash are perceptual or visual fingerprints, not cryptographic signatures. They are designed so visually similar images can produce similar hashes, which is different from MD5 or SHA-style hashes where a tiny image edit should produce a completely different digest.",
+        "aHash is usually the simplest brightness-average method, dHash focuses on neighboring brightness differences, and pHash usually uses a frequency-domain transform such as DCT. Because each algorithm reacts differently to crops, compression, color changes, resizing, and overlays, thresholds must be treated as review guidance rather than proof."
+      ],
+      "bullets": [
+        "aHash is fast but can be easier to fool with broad brightness changes.",
+        "dHash often works well for resized or lightly compressed images with similar structure.",
+        "pHash is commonly used for near-duplicate checks because it tends to preserve more visual structure."
+      ]
+    },
+    {
+      "title": "Reading the result safely",
+      "paragraphs": [
+        "A low Hamming distance is a signal for visual review. It does not guarantee that two images are the same file, the same original, or the same subject, and a high distance does not always prove two images are unrelated if one image was heavily cropped, rotated, retouched, or overlaid with text.",
+        "For 64-bit pHash-style values, a distance near zero is usually a strong match signal. A wider review band can catch edited copies, but it also increases false positives, so production systems should tune thresholds on real examples from the workflow."
+      ],
+      "bullets": [
+        "Use exact match when you only trust identical hash values.",
+        "Use close-match ranges for dedupe queues that still include human review.",
+        "Use pixel-by-pixel diff or visual inspection when legal, moderation, or billing decisions depend on the result."
+      ]
+    },
+    {
+      "title": "Common mistakes",
+      "paragraphs": [
+        "The most common mistake is mixing algorithms or hash sizes, such as comparing a pHash generated by one library with a dHash generated by another. The second mistake is treating similarity percentage as a universal confidence score when it is only a normalized bit-distance view.",
+        "Library implementations can also differ in resize method, grayscale conversion, DCT details, hash length, orientation handling, and output format. If two systems disagree, generate both hashes with the same tool or run a small benchmark on known matching and non-matching images."
+      ],
+      "bullets": [
+        "Do not compare hashes from different algorithms as if they are interchangeable.",
+        "Do not compare different bit lengths.",
+        "Do not use perceptual hash distance as a replacement for content review in high-risk workflows."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "ImageHash Python library",
+      "url": "https://pypi.org/pypi/ImageHash",
+      "description": "Documents average hash, perceptual hash, difference hash, and Hamming-distance subtraction behavior in a widely used image hashing library."
+    },
+    {
+      "label": "pHash design notes",
+      "url": "https://phash.org/docs/design.html",
+      "description": "Explains perceptual hashing, binary quantization, Hamming distance, and threshold discussion for pHash-style image hashes."
+    },
+    {
+      "label": "Jimp compareHashes",
+      "url": "https://jimp-dev.github.io/jimp/api/jimp/functions/comparehashes/",
+      "description": "Documents a JavaScript image-hash comparison helper based on perceptual-hash distance."
+    },
+    {
+      "label": "OpenCV image hash module",
+      "url": "https://docs.opencv.org/4.x/de/d85/namespacecv_1_1img__hash.html",
+      "description": "Lists OpenCV image hashing functions including average hash, pHash, block mean hash, and related image fingerprint methods."
+    },
+    {
+      "label": "Daft image_hash function",
+      "url": "https://docs.daft.ai/en/stable/api/functions/image_hash/",
+      "description": "Shows modern data-workflow support for image hash methods including pHash, dHash, aHash, and Hamming-distance interpretation."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "exif-viewer",
+  "name": "EXIF Viewer",
+  "title": "EXIF Viewer for Photo Video and File Metadata",
+  "description": "EXIF Viewer reads photo, video, PDF, SVG, XMP, XML, JSON, TXT, and CSV metadata locally in your browser so you can inspect hidden file details before sharing.",
+  "keywords": [
+    "exif viewer",
+    "metadata viewer",
+    "photo metadata viewer",
+    "video metadata viewer",
+    "xmp viewer",
+    "iptc viewer",
+    "gps metadata viewer",
+    "pdf metadata viewer"
+  ],
+  "cardDescription": "View EXIF, GPS, XMP, IPTC, ICC, video location, PDF document info, SVG metadata, and file details locally in the browser.",
+  "intro": [
+    "EXIF Viewer helps you inspect hidden metadata in photos, videos, PDFs, SVGs, XMP sidecars, XML, JSON, TXT, and CSV files without uploading the file.",
+    "Photo metadata viewer and video metadata checker results show camera tags, GPS fields, document info, dimensions, color profiles, sidecar fields, and safe file details when those fields exist."
+  ],
+  "helperTitle": "EXIF and File Metadata Guide",
+  "helperSections": [
+    {
+      "title": "What an EXIF viewer can show",
+      "paragraphs": [
+        "EXIF is the camera metadata commonly embedded in JPEG, TIFF, HEIC, AVIF, WebP, and some PNG files. A useful EXIF viewer should surface capture time, camera make and model, lens data, exposure settings, orientation, dimensions, GPS fields, and related metadata without forcing the user to understand raw tag groups first.",
+        "Modern files often contain more than EXIF. XMP can store editing history, creator fields, labels, rights data, and sidecar metadata. IPTC is common in publishing workflows. ICC profiles describe color handling. Video containers can store location strings in QuickTime or ISO media metadata. PDF and SVG files can expose document-level metadata even though they are not camera EXIF files."
+      ],
+      "bullets": [
+        "Photos and images: JPEG, JPEG XL, DNG, TIFF, PNG, HEIC, HEIF, AVIF, WebP, and GIF.",
+        "Videos: MOV, MP4, M4V, 3GP, 3G2, QuickTime, AVI, MKV, WebM, MPEG, MPG, TS, MTS, M2TS, WMV, FLV, and OGV files when readable location strings are present.",
+        "Documents and sidecars: PDF, SVG, XMP, XML, JSON, TXT, and CSV metadata exports."
+      ]
+    },
+    {
+      "title": "How to read the result",
+      "paragraphs": [
+        "The result is grouped by metadata family. File details are basic local properties such as name, type, and size. Image metadata groups come from embedded image structures such as EXIF, GPS, XMP, IPTC, ICC, PNG, GIF, or TIFF fields. Video results focus on readable QuickTime or ISO location metadata because browser-local video metadata support is more limited than image metadata support.",
+        "If the result only shows file details, that usually means the file type is supported but no readable embedded metadata was found by the browser parser. That is normal for files exported through messaging apps, social platforms, image optimizers, screenshot tools, transcoding tools, or privacy-cleanup workflows."
+      ],
+      "bullets": [
+        "Use the important fields first: camera make, model, date, dimensions, GPS latitude, GPS longitude, creator, title, and rights fields.",
+        "Use raw groups when you need technical verification across EXIF, XMP, IPTC, ICC, PDF, SVG, or sidecar metadata.",
+        "Treat missing metadata as a real answer, not automatically as a tool failure."
+      ]
+    },
+    {
+      "title": "Privacy and sharing checks",
+      "paragraphs": [
+        "Metadata can reveal more than the visible file content. GPS coordinates can point to a home, workplace, school, hotel, or travel route. Camera serial numbers, creator names, editing tools, timestamps, document titles, PDF producers, and sidecar fields can also identify a person, workflow, or organization.",
+        "A browser-local metadata viewer is useful before sharing because it lets you inspect what is embedded in the selected file. If metadata should not travel with the file, use a dedicated removal or export workflow after viewing it, then recheck the exported copy."
+      ],
+      "bullets": [
+        "Check original phone photos and videos before publishing or sending them to strangers.",
+        "Check PDFs and SVGs for author, title, creator, producer, and hidden metadata fields.",
+        "Check XMP sidecars and metadata exports before attaching them to client, legal, or publishing workflows."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "ExifReader support table",
+      "url": "https://github.com/mattiasw/ExifReader",
+      "description": "Library reference for browser-readable image metadata formats and supported metadata groups."
+    },
+    {
+      "label": "CIPA Exif standards",
+      "url": "https://www.cipa.jp/e/std/std-sec.html",
+      "description": "Official standards page for Exif specifications used by camera and image metadata workflows."
+    },
+    {
+      "label": "IPTC Photo Metadata",
+      "url": "https://iptc.org/standards/photo-metadata/",
+      "description": "Official IPTC reference for publishing-oriented photo metadata fields."
+    },
+    {
+      "label": "Adobe XMP documentation",
+      "url": "https://developer.adobe.com/xmp/docs/",
+      "description": "Official documentation for XMP metadata used in images, sidecars, and document workflows."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for local user-selected files used by browser-only metadata tools."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

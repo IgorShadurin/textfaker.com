@@ -1,0 +1,94 @@
+{
+  "slug": "compress-image-to-100kb",
+  "name": "Compress Image to 100KB",
+  "title": "Compress Image to 100KB Online",
+  "description": "Compress Image to 100KB reduces JPG, PNG, WebP, and AVIF images in your browser by adjusting quality and dimensions until the output fits a 100 KB target when possible.",
+  "keywords": [
+    "compress image to 100kb",
+    "compress photo to 100kb",
+    "image compressor to 100kb",
+    "reduce image size to 100kb",
+    "jpg to 100kb",
+    "photo size reducer 100kb",
+    "compress jpg png webp to 100kb",
+    "resize image to 100kb"
+  ],
+  "cardDescription": "Compress images to a 100 KB target locally in the browser with JPEG or WebP output.",
+  "intro": [
+    "Compress Image to 100KB helps create a smaller JPG or WebP copy for upload forms, email, social previews, web pages, and document portals.",
+    "Reduce image size to 100KB online by letting the browser adjust quality and dimensions, then download the clearest output that fits the target when possible."
+  ],
+  "previewImage": {
+    "src": "/tools/compress-image-to-100kb-preview.webp",
+    "alt": "Compress Image to 100KB preview showing a person reducing an image file size on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using Compress Image to 100KB to reduce a photo for upload and web use. Scene/backdrop: clean modern desk with a laptop, a product or profile photo preview, and small before/after file size labels on screen. Subject: human hands using a laptop where a simple result panel shows target 100 KB, output under target, quality, dimensions, and download. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained green, blue, and black accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "100KB Image Compression Guide",
+  "helperSections": [
+    {
+      "title": "What a 100 KB image target means",
+      "paragraphs": [
+        "A 100 KB image target is a practical middle ground for upload portals, email-friendly photos, lightweight web pages, profile images, and document systems that reject large files. Compared with 50 KB, it usually gives more room for facial detail, product texture, and readable document edges.",
+        "This tool works locally in the browser. It decodes the selected image, tries JPEG or WebP output, searches quality settings, and scales dimensions down when quality alone cannot hit 100 KB. The output is a new compressed copy; the original file is not uploaded or modified."
+      ],
+      "bullets": [
+        "Use JPEG when a form or portal expects JPG/JPEG files.",
+        "Use WebP when the destination accepts modern images and smaller output matters.",
+        "100 KB often preserves more usable detail than stricter 20 KB or 50 KB targets.",
+        "Transparent PNGs exported as JPEG get a white background; choose WebP when transparency matters."
+      ]
+    },
+    {
+      "title": "How to get the clearest 100 KB result",
+      "paragraphs": [
+        "The tool balances output quality and dimensions. It first searches compression quality, then tries smaller dimensions when the image is too detailed for the target. A large phone image can often stay visually clear at 100 KB if the final pixel dimensions are reasonable for the upload destination.",
+        "If the closest output is still above 100 KB, crop away unneeded background, choose WebP, or start from a smaller image. If the result looks too soft, try a less strict target if your destination allows it."
+      ],
+      "bullets": [
+        "Use WebP for web pages, previews, and modern CMS uploads when accepted.",
+        "Use JPEG for official portals that reject WebP files.",
+        "Crop or resize very large camera photos before aiming for 100 KB.",
+        "Keep the original file if you may need a higher-quality export later."
+      ]
+    },
+    {
+      "title": "Privacy and browser limits",
+      "paragraphs": [
+        "Browser-local compression avoids uploading sensitive images to a server. The file is decoded, drawn to a canvas, encoded as JPEG or WebP, and offered as a local download. Canvas export normally strips original camera metadata because the browser creates a fresh image file.",
+        "Browser support and memory limits still matter. Very large images may fail on older devices, and some browsers may not decode AVIF or encode WebP in every environment. If a format is not supported by your browser, use JPEG output or convert the file first."
+      ],
+      "bullets": [
+        "The compression result depends on browser image decoding and canvas encoding.",
+        "Canvas export is lossy for JPEG and WebP because it changes quality and sometimes dimensions.",
+        "Animated images are decoded as a still image, not preserved as animation.",
+        "The tool counts only successful under-target outputs as paid/free tool uses."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting canvas pixels as PNG, JPEG, WebP, and quality-controlled image blobs."
+    },
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Browser API reference for decoding image files into ImageBitmap objects before drawing to canvas."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for user-selected local files."
+    },
+    {
+      "label": "Google WebP compression",
+      "url": "https://developers.google.com/speed/webp/docs/compression",
+      "description": "WebP documentation explaining lossy and lossless compression concepts for web images."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

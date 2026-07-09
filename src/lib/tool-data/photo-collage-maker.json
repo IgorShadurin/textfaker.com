@@ -1,0 +1,2636 @@
+{
+  "cardDescription": "Create a precise photo collage in your browser with grid layouts, crop controls, spacing, background color, and verified downloadable image output.",
+  "comparisons": [
+    {
+      "slug": "photo-collage-maker-vs-canva",
+      "competitorName": "Canva",
+      "competitorUrl": "https://www.canva.com/create/photo-collages/",
+      "category": "Photo collage maker",
+      "competitorType": "Template-based online design suite",
+      "shortDescription": "Canva is a broad design platform with collage templates, grids, uploads, design elements, and device downloads.",
+      "ourSummary": "TextFaker Photo Collage Maker focuses on fast browser-local collage construction with exact canvas dimensions, grid counts, crop boxes, spacing values, output MIME type, and downloadable files that can be verified automatically.",
+      "competitorSummary": "Canva is best known for polished templates and an all-purpose editor. It is strong for social graphics and design assets, but it is heavier than a deterministic local utility and is not positioned around verifiable crop geometry or privacy-first local processing.",
+      "conclusion": "Choose TextFaker when the job is to make a precise, private, testable collage quickly. Choose Canva when the user wants a broader design workspace with templates, graphics, and brand-style editing.",
+      "ourBestFor": [
+        "Private browser-local collage creation",
+        "Exact rows, columns, gutters, crop boxes, and canvas dimensions",
+        "Automated validation of output size, file type, and layout metadata",
+        "Quick utility workflows without account-oriented design overhead"
+      ],
+      "competitorBestFor": [
+        "Template-driven social graphics",
+        "Users already working inside Canva",
+        "Brand kits, stock elements, and team design workflows",
+        "Decorative layouts that benefit from a general design suite"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Choose a deterministic grid or preset, upload images, set dimensions and fit behavior, export locally.",
+          "competitorValue": "Start from a designer-made template or grid inside a larger visual editor.",
+          "takeaway": "TextFaker can be more direct for utility collage creation."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Designed to run locally in the browser without uploading source photos.",
+          "competitorValue": "Cloud-oriented design platform with account and asset workflows.",
+          "takeaway": "TextFaker has a clearer privacy promise for personal photos."
+        },
+        {
+          "aspect": "Deterministic output",
+          "ourValue": "Reports output dimensions, cell count, crop rectangles, MIME type, filename, and file size.",
+          "competitorValue": "Focuses on visual editing and downloads rather than machine-checkable layout metadata.",
+          "takeaway": "TextFaker is easier to test and document as a reliable utility."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Should expose compact controls for templates, gutters, fit mode, and export on phone screens.",
+          "competitorValue": "Canva supports mobile use but carries a large multipurpose editing surface.",
+          "takeaway": "TextFaker can optimize for a narrower mobile task."
+        },
+        {
+          "aspect": "Template depth",
+          "ourValue": "Likely fewer decorative templates, with emphasis on reliable grids and social/print presets.",
+          "competitorValue": "Large library of customizable collage templates and design elements.",
+          "takeaway": "Canva wins on decorative template variety."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Automated tests can assert row count, column count, final canvas size, crop box list, and Blob MIME type.",
+          "competitorValue": "Visual quality and template selection are harder to validate without human judgment.",
+          "takeaway": "TextFaker can fit the existing deterministic tool pattern better."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Canva's dedicated collage pages show mainstream demand for turning multiple images into shareable designs. Public user discussions also show that people use Canva for collage-like layouts but can hit workflow friction when trying to place collages into other frames or create larger multi-photo layouts."
+          ],
+          "bullets": [
+            "User problem: combine many personal images into one social, print, or memory asset.",
+            "Opportunity: serve the simple collage case without requiring a full design workspace."
+          ]
+        },
+        {
+          "title": "Feature Gap",
+          "paragraphs": [
+            "Canva is broad and template-rich, while TextFaker can be narrow and measurable. The most useful differentiation is exact layout reporting: every cell, crop, gutter, and final dimension should be visible as data."
+          ],
+          "bullets": [
+            "Expose numeric canvas presets such as 1080 x 1080, 1080 x 1920, 1200 x 630, and print sizes.",
+            "Show per-image fit mode and crop rectangle."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use canvas rendering with object-fit style calculations for cover, contain, and stretch. Keep all state serializable so the same images and options produce the same layout metadata."
+          ],
+          "bullets": [
+            "Test with generated fixture images of known dimensions.",
+            "Assert output width, height, row count, column count, gutter pixels, and download MIME type."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison should avoid claiming better design quality. The honest position is private, precise, and fast versus Canva's broader creative platform."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Official Canva research confirms template-based collage creation and downloads.",
+        "Canva-related community threads show users needing larger collages and editable frame workflows.",
+        "TextFaker should not compete on template volume; it should compete on local processing and deterministic geometry."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-adobe-express",
+      "competitorName": "Adobe Express",
+      "competitorUrl": "https://www.adobe.com/express/create/photo-collage",
+      "category": "Photo collage maker",
+      "competitorType": "Online creative editor and quick-action tool",
+      "shortDescription": "Adobe Express offers a free collage generator with uploads, layout exploration, templates, editing tools, and social output options.",
+      "ourSummary": "TextFaker provides a simpler local collage tool with exact numeric controls and downloadable outputs, designed for repeatable utility tasks rather than broad creative editing.",
+      "competitorSummary": "Adobe Express is a polished editor backed by Adobe's broader content platform. It supports upload, collage creation, layout shuffling, text, frames, and social design workflows.",
+      "conclusion": "Choose TextFaker for private local processing and deterministic layout validation. Choose Adobe Express for a creative editor with Adobe templates, stock assets, and design polish.",
+      "ourBestFor": [
+        "Local photo handling",
+        "Precise grid and crop reporting",
+        "Simple exports with testable MIME and dimensions",
+        "Users who do not need a full creative suite"
+      ],
+      "competitorBestFor": [
+        "Adobe ecosystem users",
+        "Template-led social and marketing designs",
+        "Collages that need text, effects, frames, or stock photos",
+        "Users who prefer guided creative tools"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Collage setup",
+          "ourValue": "Manual, predictable layout presets and exact numeric controls.",
+          "competitorValue": "Upload images and explore shuffled or template-based layouts.",
+          "takeaway": "TextFaker is better for repeatability; Adobe Express is better for creative exploration."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Should render and export entirely in the browser.",
+          "competitorValue": "Runs as an online Adobe service with cloud-account-oriented features.",
+          "takeaway": "TextFaker can make privacy a first-class feature."
+        },
+        {
+          "aspect": "Editing scope",
+          "ourValue": "Focuses on collage assembly, fit, spacing, background, dimensions, and export.",
+          "competitorValue": "Includes image enhancement, filters, text, frames, and broader design tools.",
+          "takeaway": "Adobe Express has more creative editing breadth."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Can expose a validation panel for required image count, canvas size, empty cells, and output type.",
+          "competitorValue": "Official documentation focuses on creation steps, not verifiable output metadata.",
+          "takeaway": "TextFaker can align with automated tool tests."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Can use compact steppers, segmented fit controls, and touch-friendly image order changes.",
+          "competitorValue": "Offers web and app workflows with a larger editor surface.",
+          "takeaway": "TextFaker can be lighter for quick phone use."
+        },
+        {
+          "aspect": "Best use case",
+          "ourValue": "Private grids for family photos, product comparisons, image contact sheets, and social presets.",
+          "competitorValue": "Designed social graphics, marketing collateral, and stylized photo compositions.",
+          "takeaway": "The tools can coexist for different levels of design intent."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Adobe maintains both marketing and help pages for collage creation, which indicates a mainstream quick-action use case. The help page documents a simple upload and collage flow, including layout exploration."
+          ],
+          "bullets": [
+            "Users want a quick route from selected photos to one combined image.",
+            "Layout shuffling implies demand for low-effort arrangement, but not necessarily deterministic repeatability."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker can avoid Adobe Express's broad editor complexity by making every setting explicit and testable: image order, cell assignment, fit mode, gutters, output dimensions, and final file metadata."
+          ],
+          "bullets": [
+            "Add a copyable JSON-style layout summary in the UI.",
+            "Show validation warnings before export."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A deterministic renderer should calculate source rectangles from intrinsic image dimensions and destination rectangles from the selected grid. This creates stable crop-box data for tests and for users who care whether faces or products were cut off."
+          ],
+          "bullets": [
+            "Support cover, contain with matte background, and no-crop modes.",
+            "Store crop boxes as x, y, width, height in source pixels."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "Adobe Express is much stronger for templates and visual polish. TextFaker should not overreach into decorative design features unless they remain deterministic."
+          ],
+          "bullets": [
+            "Keep the first version focused on grids, contact sheets, and social presets.",
+            "Avoid AI or aesthetic layout claims that automated tests cannot verify."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Adobe official sources confirm collage maker and collage editor workflows.",
+        "Adobe's layout shuffle suggests a useful contrast with deterministic layout output.",
+        "TextFaker should emphasize local rendering and measurable results rather than creative-suite breadth."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-fotor",
+      "competitorName": "Fotor",
+      "competitorUrl": "https://www.fotor.com/features/collage",
+      "category": "Photo collage maker",
+      "competitorType": "Online photo editor with collage templates",
+      "shortDescription": "Fotor provides online collage creation with photo grids, custom shapes, heart layouts, templates, and cross-platform photo-editing features.",
+      "ourSummary": "TextFaker is a utility-first collage maker for people who need clear dimensions, consistent grids, local photo handling, and deterministic export checks.",
+      "competitorSummary": "Fotor offers a broad editing environment with many templates and creative collage styles. It is suited to users who want both collage assembly and decorative editing options.",
+      "conclusion": "Choose TextFaker for exact output control and local validation. Choose Fotor for richer creative template styles and broader online photo editing.",
+      "ourBestFor": [
+        "Exact grid and canvas creation",
+        "Privacy-sensitive personal photos",
+        "Print or social image dimensions that must match requirements",
+        "Automated verification of generated files"
+      ],
+      "competitorBestFor": [
+        "Creative template browsing",
+        "Shape collages and decorative designs",
+        "Users who want editing tools around the collage workflow",
+        "Cross-platform photo editing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Layout types",
+          "ourValue": "Structured grids, rows, columns, contact sheets, social presets, and optional simple mosaics.",
+          "competitorValue": "Classic grids, custom shapes, heart layouts, and many templates.",
+          "takeaway": "Fotor has broader decorative layouts; TextFaker can be stronger for predictable geometry."
+        },
+        {
+          "aspect": "Output reporting",
+          "ourValue": "Shows final pixel size, source image count, cells used, crop boxes, gutters, and export format.",
+          "competitorValue": "Highlights template choices and visual creation rather than detailed numeric reports.",
+          "takeaway": "TextFaker is better for users who need measurable results."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser rendering avoids uploading source files.",
+          "competitorValue": "Online editor model with cloud platform features.",
+          "takeaway": "TextFaker can be simpler for sensitive family, school, or product photos."
+        },
+        {
+          "aspect": "Learning curve",
+          "ourValue": "Small set of controls and validation messages.",
+          "competitorValue": "More creative choices and editing modes.",
+          "takeaway": "TextFaker can feel faster for one-off utility tasks."
+        },
+        {
+          "aspect": "Mobile output",
+          "ourValue": "Can include fixed social presets and downloadable PNG or JPEG generated in-browser.",
+          "competitorValue": "Supports online creation across devices with richer creative tooling.",
+          "takeaway": "Both can support mobile, but TextFaker should optimize for small-screen clarity."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Fixture images can verify that cells and crop rectangles are deterministic.",
+          "competitorValue": "Template aesthetic outcomes are less suited to automated validation.",
+          "takeaway": "TextFaker matches the site's deterministic test expectations."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Fotor's official page targets many collage intents, including structured grids and creative shapes. Public app and forum discussions around collage makers show users also care about cost, watermarks, full-resolution export, and avoiding unwanted restrictions."
+          ],
+          "bullets": [
+            "Users need both everyday grids and polished social layouts.",
+            "A utility tool can serve the measurable side of that demand."
+          ]
+        },
+        {
+          "title": "Feature Gap",
+          "paragraphs": [
+            "Fotor's template variety is not the best battle for TextFaker. The better gap is transparent, deterministic rendering: users can see exactly how each uploaded image maps into each cell before download."
+          ],
+          "bullets": [
+            "Show cell index and assigned filename.",
+            "Show source crop and destination rectangle."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Support common presets plus custom dimensions. For each render, compute a stable layout array and display it as a table so tests can read values from the DOM."
+          ],
+          "bullets": [
+            "Validate at least two images before enabling export.",
+            "Warn when the selected layout has more cells than images."
+          ]
+        },
+        {
+          "title": "Content Angle",
+          "paragraphs": [
+            "The comparison should frame TextFaker as practical and private, not as a replacement for Fotor's creative catalog. Good examples include product grids, school handouts, printable contact sheets, and uncropped cataloging collages."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Fotor's official page confirms classic grids, custom shapes, and many templates.",
+        "Public user discussions show demand for free or low-friction collage tools with full-resolution outputs.",
+        "TextFaker should prioritize dimensions, file checks, and crop transparency over template count."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-befunky",
+      "competitorName": "BeFunky",
+      "competitorUrl": "https://www.befunky.com/features/collage-maker/",
+      "category": "Photo collage maker",
+      "competitorType": "Online creative platform with collage editor",
+      "shortDescription": "BeFunky offers customizable collage layouts inside an all-in-one photo editing and graphic design platform.",
+      "ourSummary": "TextFaker should offer a narrower, local-first collage utility with exact layout data, simple controls, and deterministic export validation.",
+      "competitorSummary": "BeFunky is a general creative platform with collage, photo editing, and design tools. It fits users who want customizable visual layouts and a more complete editing experience.",
+      "conclusion": "Choose TextFaker for privacy, speed, and verifiable layout data. Choose BeFunky for creative collage design inside a broader editor.",
+      "ourBestFor": [
+        "Browser-local personal-photo collages",
+        "Exact grid and spacing control",
+        "Download validation without account workflow",
+        "Repeatable social and print presets"
+      ],
+      "competitorBestFor": [
+        "Custom creative collages",
+        "Users who want photo editing and design tools together",
+        "Template-driven memory collages",
+        "Decorative backgrounds and visual effects"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Scope",
+          "ourValue": "Single-purpose collage generation with measurement-focused output.",
+          "competitorValue": "All-in-one creative platform for editing, design, and collage.",
+          "takeaway": "TextFaker can be leaner for simple collage tasks."
+        },
+        {
+          "aspect": "Layout control",
+          "ourValue": "Rows, columns, gutters, margins, fit mode, and background color as explicit values.",
+          "competitorValue": "Customizable layouts in a visual editor.",
+          "takeaway": "TextFaker should make control values easier to verify and repeat."
+        },
+        {
+          "aspect": "Private processing",
+          "ourValue": "Source images stay in the browser by design.",
+          "competitorValue": "Online platform experience centered around web editing.",
+          "takeaway": "TextFaker has stronger privacy positioning."
+        },
+        {
+          "aspect": "Visual assets",
+          "ourValue": "Minimal assets, focused on the uploaded photos and layout math.",
+          "competitorValue": "Part of a platform with more creative assets and design options.",
+          "takeaway": "BeFunky is stronger for embellished collages."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Displays deterministic messages such as valid image count, output canvas size, and export readiness.",
+          "competitorValue": "Prioritizes visual creation rather than explicit validation messages.",
+          "takeaway": "TextFaker better supports automated QA."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "People making contact sheets, product grids, comparison panels, and exact social canvases.",
+          "competitorValue": "People making decorative photo stories and designed collages.",
+          "takeaway": "The products address different levels of creative depth."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "BeFunky's dedicated collage feature confirms ongoing consumer demand for photo-combining tools. The page emphasizes standing out with layouts, while public discussions reveal a parallel demand for simpler, cheaper, ad-light, or private tools."
+          ],
+          "bullets": [
+            "Consumer demand is not limited to designers.",
+            "A precise utility can serve users who just need a clean combined image."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should avoid trying to mirror a full creative suite. Its stronger path is exact control and local processing, especially for users who need to know whether the final output meets a size or format requirement."
+          ],
+          "bullets": [
+            "Include downloadable PNG and JPEG.",
+            "Show byte size and dimensions after export."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The UI can make numeric controls first-class: canvas width, canvas height, gutter, border radius, background, rows, columns, and fit. These settings map cleanly to tests."
+          ],
+          "bullets": [
+            "Use generated test images with colored quadrants to check crop math if needed.",
+            "Avoid relying on visual taste for pass/fail conditions."
+          ]
+        },
+        {
+          "title": "SEO Angle",
+          "paragraphs": [
+            "A comparison page can credibly target users looking for a BeFunky alternative that is private, local, no-upload, and focused on exact outputs rather than a full creative platform."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "BeFunky's official page confirms collage-maker positioning inside a larger creative platform.",
+        "Community sources show users want lightweight collage apps without ads, subscriptions, or upload concerns.",
+        "TextFaker can differentiate with numeric controls and verifiable output metadata."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-picsart",
+      "competitorName": "Picsart",
+      "competitorUrl": "https://picsart.com/collage-maker/",
+      "category": "Photo collage maker",
+      "competitorType": "AI creative platform and photo editor",
+      "shortDescription": "Picsart offers an online collage maker with pre-designed layouts and templates inside a larger AI photo and video editing platform.",
+      "ourSummary": "TextFaker is the local, practical alternative for arranging multiple images into a measured, downloadable collage without creative-suite overhead.",
+      "competitorSummary": "Picsart is a creative platform with templates, editing tools, AI features, and mobile-friendly content creation. It is suited to stylized social edits and expressive collages.",
+      "conclusion": "Choose TextFaker when privacy, exact geometry, and deterministic export checks matter. Choose Picsart when the collage is part of a broader creative or AI-assisted edit.",
+      "ourBestFor": [
+        "No-upload collage generation",
+        "Grid and print-style layouts",
+        "Clear output dimensions and crop data",
+        "Users who want a simple utility instead of an AI editor"
+      ],
+      "competitorBestFor": [
+        "Stylized photo and video edits",
+        "Templates, stickers, fonts, and effects",
+        "Mobile creator workflows",
+        "AI-assisted design features"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Creative depth",
+          "ourValue": "Focused controls for layout, fit, spacing, background, and export.",
+          "competitorValue": "Broader creative editor with templates and AI-adjacent features.",
+          "takeaway": "Picsart wins for expressive editing; TextFaker wins for measurable simplicity."
+        },
+        {
+          "aspect": "Data transparency",
+          "ourValue": "Lists image order, cell assignments, crop boxes, and final dimensions.",
+          "competitorValue": "Emphasizes designing and editing rather than numeric layout disclosure.",
+          "takeaway": "TextFaker is better for repeatable production."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local rendering avoids uploading source files.",
+          "competitorValue": "Online and app-based creative platform.",
+          "takeaway": "TextFaker can serve privacy-sensitive users."
+        },
+        {
+          "aspect": "Output formats",
+          "ourValue": "Should offer PNG and JPEG with generated Blob checks and filename validation.",
+          "competitorValue": "Supports creator-oriented exports through its platform experience.",
+          "takeaway": "TextFaker can make export verification more explicit."
+        },
+        {
+          "aspect": "Mobile UX",
+          "ourValue": "Compact utility controls with touch reorder and preset dimensions.",
+          "competitorValue": "Mobile-first creator app experience with many editing options.",
+          "takeaway": "Picsart is more feature-rich; TextFaker can be faster."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can verify geometry and output metadata.",
+          "competitorValue": "Creative effects and templates are harder to test objectively.",
+          "takeaway": "TextFaker fits deterministic site standards."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Picsart's collage-maker page and template catalog show demand for creative collage generation. App marketplace descriptions also position collage as part of everyday mobile photo creation."
+          ],
+          "bullets": [
+            "Users combine photos for social posts, cards, stories, and memory layouts.",
+            "Many users do not need the full editor for a simple grid."
+          ]
+        },
+        {
+          "title": "User Pain",
+          "paragraphs": [
+            "Public discussions around collage apps repeatedly mention subscriptions, ads, watermarks, and the desire for simple layout selection plus full-resolution export. That supports a TextFaker page focused on no account friction and predictable downloads."
+          ],
+          "bullets": [
+            "Avoid watermark-led positioning unless the product can truly export clean files.",
+            "Expose the final file properties after download generation."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "The tool should accept multiple images and let users reorder them through buttons as well as drag-and-drop. Reordering must update the cell assignment table immediately."
+          ],
+          "bullets": [
+            "Track filename, source dimensions, destination cell, fit mode, and source crop.",
+            "Warn when an image cannot be decoded by the browser."
+          ]
+        },
+        {
+          "title": "Comparison Tone",
+          "paragraphs": [
+            "The page should be neutral: Picsart is stronger for creative editing, while TextFaker is better for local, measurable output. Avoid implying that a utility collage maker replaces a creative platform."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Picsart official pages confirm collage layouts and templates.",
+        "Marketplace and community sources show collage is a mobile creator use case.",
+        "TextFaker's opportunity is utility, privacy, and deterministic output rather than effects."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-pixlr",
+      "competitorName": "Pixlr",
+      "competitorUrl": "https://pixlr.com/photo-collage/",
+      "category": "Photo collage maker",
+      "competitorType": "Online photo editor with AI-assisted collage layouts",
+      "shortDescription": "Pixlr offers an online collage maker with drag-and-drop uploads, professional layouts, border and spacing customization, AI layout suggestions, and downloads.",
+      "ourSummary": "TextFaker provides a local-first collage maker with explicit crop controls and layout metadata, addressing user pain around automatic positioning and unwanted cropping.",
+      "competitorSummary": "Pixlr has a dedicated collage tool and broader online photo editor. It is useful for quick visual layouts and AI-suggested arrangements, but public feedback shows users care about being able to edit and reposition images after layout selection.",
+      "conclusion": "Choose TextFaker for transparent crop control, local rendering, and verifiable outputs. Choose Pixlr for a richer online editor with AI-suggested collage layouts.",
+      "ourBestFor": [
+        "Users worried about unwanted cropping",
+        "Exact crop-box and fit-mode reporting",
+        "Private browser-local photo handling",
+        "Repeatable contact sheets and social grids"
+      ],
+      "competitorBestFor": [
+        "AI-suggested layouts",
+        "Users who want an online photo editor around collage creation",
+        "Fast decorative collages",
+        "Pixlr users already in its editing workflow"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Image positioning",
+          "ourValue": "Shows and controls fit mode, anchor, and crop rectangle per image.",
+          "competitorValue": "Offers drag-and-drop and AI-suggested layouts; public user feedback has criticized inability to reposition in some states.",
+          "takeaway": "TextFaker should make crop transparency a core feature."
+        },
+        {
+          "aspect": "Layout generation",
+          "ourValue": "Deterministic rows, columns, presets, and optional simple auto-grid based on image count.",
+          "competitorValue": "Uses smart or AI-suggested layouts along with customizable borders and spacing.",
+          "takeaway": "Pixlr is more exploratory; TextFaker is more predictable."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Designed to process files locally in the browser.",
+          "competitorValue": "Online editor platform.",
+          "takeaway": "TextFaker can better address no-upload concerns."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Reports exact canvas, cell rectangles, crop boxes, output type, and file size.",
+          "competitorValue": "Emphasizes visual download rather than explicit validation metadata.",
+          "takeaway": "TextFaker can produce testable proof of the result."
+        },
+        {
+          "aspect": "Editor breadth",
+          "ourValue": "Purpose-built for collages.",
+          "competitorValue": "Part of a broad AI photo editor and image generator ecosystem.",
+          "takeaway": "Pixlr wins when users need more editing features."
+        },
+        {
+          "aspect": "User friction",
+          "ourValue": "Can avoid account, AI, or template-decision overhead for basic grid creation.",
+          "competitorValue": "More feature-rich interface and creative flow.",
+          "takeaway": "TextFaker can be faster for simple image combining."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Pixlr's dedicated collage page validates the category. A public Pixlr community thread is especially useful research because it identifies a concrete user need: automatic positioning can cut off important photo areas, so users want editing and repositioning controls."
+          ],
+          "bullets": [
+            "User problem: avoid unintended crops.",
+            "User problem: edit the collage after selecting a style."
+          ]
+        },
+        {
+          "title": "Product Requirement",
+          "paragraphs": [
+            "TextFaker should include visible crop-box data and easy fit controls for every image. A user should be able to choose cover, contain, fill, and center anchor without guessing what the final output will do."
+          ],
+          "bullets": [
+            "Display each image's source dimensions.",
+            "Display each destination cell and source crop rectangle."
+          ]
+        },
+        {
+          "title": "Testing Path",
+          "paragraphs": [
+            "Use fixture images with known dimensions and assert exact crop rectangles for cover and contain modes. The generated PNG or JPEG should be inspected for MIME type and expected dimensions."
+          ],
+          "bullets": [
+            "Assert crop x, y, width, and height values.",
+            "Assert canvas width and height after export."
+          ]
+        },
+        {
+          "title": "Comparison Angle",
+          "paragraphs": [
+            "The Pixlr comparison can be one of the strongest pages because it connects public user frustration directly to a TextFaker feature: deterministic crop control."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Pixlr official page confirms collage layouts, border and spacing controls, AI suggestions, and download workflow.",
+        "The Reddit Pixlr thread says users need repositioning because automatic cropping can cut off important areas.",
+        "TextFaker should explicitly solve this with crop-box display and fit controls."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-kapwing",
+      "competitorName": "Kapwing",
+      "competitorUrl": "https://www.kapwing.com/tools/make/photo-collage",
+      "category": "Photo collage maker",
+      "competitorType": "Online media editor for images, video, and social content",
+      "shortDescription": "Kapwing's photo collage maker offers templates, image rearranging, resizing, text, music, and mixed media editing.",
+      "ourSummary": "TextFaker focuses on static image collages generated locally, with reliable dimensions, crop boxes, slice counts, and downloadable PNG or JPEG outputs.",
+      "competitorSummary": "Kapwing is a flexible media editor for photo and video collages, with templates and rich social-content editing. It is stronger when the collage includes video, music, or broader timeline-style media.",
+      "conclusion": "Choose TextFaker for local static photo grids and deterministic exports. Choose Kapwing for richer online media collages involving video, text, audio, and templates.",
+      "ourBestFor": [
+        "Static image grids",
+        "Local browser output",
+        "Exact social and print dimensions",
+        "Deterministic layout validation"
+      ],
+      "competitorBestFor": [
+        "Video or mixed-media collages",
+        "Template-led social clips",
+        "Text, music, and broader media editing",
+        "Collaborative or online editing workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Media scope",
+          "ourValue": "Static photo collage output as PNG or JPEG.",
+          "competitorValue": "Combines pictures, videos, music, text, and templates.",
+          "takeaway": "Kapwing wins for multimedia; TextFaker wins for simpler static outputs."
+        },
+        {
+          "aspect": "Processing model",
+          "ourValue": "Browser-local canvas rendering.",
+          "competitorValue": "Online media editor workflow.",
+          "takeaway": "TextFaker offers clearer privacy and local-file handling."
+        },
+        {
+          "aspect": "Template count",
+          "ourValue": "Practical presets and grid structures.",
+          "competitorValue": "Official page describes more than 60 collage templates.",
+          "takeaway": "Kapwing has broader template options."
+        },
+        {
+          "aspect": "Precision",
+          "ourValue": "Displays canvas size, cell geometry, and crop data.",
+          "competitorValue": "Template and editor workflow with visual repositioning and resizing.",
+          "takeaway": "TextFaker can be more transparent for exact layouts."
+        },
+        {
+          "aspect": "Use cases",
+          "ourValue": "Product panels, family photo grids, printable sheets, before/after layouts, and social images.",
+          "competitorValue": "Social media posts, video collages, mixed media stories, and content templates.",
+          "takeaway": "Kapwing is more content-studio oriented."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Tests can assert image count, layout dimensions, and output Blob metadata.",
+          "competitorValue": "Mixed-media exports are more complex to verify in a simple browser tool test.",
+          "takeaway": "TextFaker can ship with reliable deterministic tests."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Kapwing's official page shows demand for photo collage in a social media context, including templates and the ability to rearrange or resize pictures. Adjacent Kapwing templates expose fixed width, height, and layer counts, which reinforces that deterministic dimensions are useful to users."
+          ],
+          "bullets": [
+            "Users want easy social-ready layouts.",
+            "Users also benefit from explicit pixel dimensions."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker should not try to match Kapwing's video and audio workflow. It should own the static image case by being faster, private, and numerically clear."
+          ],
+          "bullets": [
+            "Include fixed social presets.",
+            "Report output width, height, and number of filled cells."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "A local canvas renderer is sufficient for the first version. The UI can include image ordering controls and a downloadable output with a status panel that confirms successful render."
+          ],
+          "bullets": [
+            "Use PNG as the default for crisp grids.",
+            "Offer JPEG with quality control for smaller social files."
+          ]
+        },
+        {
+          "title": "Future Scope",
+          "paragraphs": [
+            "Video collage should stay out of scope because TextFaker already has an Image to Video Maker. Keep this tool dedicated to still-image collage and cross-link only where useful."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Kapwing official source confirms template count, rearranging, resizing, and mixed-media collage features.",
+        "Kapwing adjacent templates expose dimensions and layer counts, supporting a deterministic positioning angle.",
+        "TextFaker should avoid scope creep into video and music."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-photojoiner",
+      "competitorName": "PhotoJoiner",
+      "competitorUrl": "https://www.photojoiner.com/features/collage-maker",
+      "category": "Photo collage maker",
+      "competitorType": "Online collage and photo-joining tool",
+      "shortDescription": "PhotoJoiner provides an online collage editor with templates, grids, stickers, text tools, and photo joining.",
+      "ourSummary": "TextFaker provides local, deterministic collage assembly with measurable grid settings, crop rectangles, and downloadable outputs.",
+      "competitorSummary": "PhotoJoiner is close to the utility category because it focuses on joining multiple photos and making collages. Its older interface also exposes practical controls such as rows, columns, margins, fill color, and resize behavior.",
+      "conclusion": "Choose TextFaker for a modern local-first version with explicit validation and testable outputs. Choose PhotoJoiner for an established web collage editor with creative assets and joining workflows.",
+      "ourBestFor": [
+        "No-upload local collage creation",
+        "Modern mobile-friendly deterministic UI",
+        "Rows, columns, gutters, background, and crop-box reporting",
+        "Download checks and validation messages"
+      ],
+      "competitorBestFor": [
+        "Quick web collages",
+        "Users who want stickers, text, and doodles",
+        "Simple horizontal, vertical, and grid photo joining",
+        "People familiar with PhotoJoiner's editor"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Core task",
+          "ourValue": "Make a photo collage with exact grid or preset geometry.",
+          "competitorValue": "Create collages and join photos with templates and assets.",
+          "takeaway": "Both address the same broad utility need."
+        },
+        {
+          "aspect": "Local privacy",
+          "ourValue": "Designed to keep photos in the browser.",
+          "competitorValue": "Online editor; official pages emphasize editor features more than no-upload processing.",
+          "takeaway": "TextFaker can lead with privacy."
+        },
+        {
+          "aspect": "Practical controls",
+          "ourValue": "Rows, columns, canvas size, gutters, fit, matte, and crop metadata.",
+          "competitorValue": "Older PhotoJoiner page exposes rows, columns, margin, fill color, and resize choices.",
+          "takeaway": "PhotoJoiner validates that users understand and need practical layout controls."
+        },
+        {
+          "aspect": "Creative assets",
+          "ourValue": "Minimal decoration to keep results predictable.",
+          "competitorValue": "Stickers, emojis, backgrounds, text tools, and doodles.",
+          "takeaway": "PhotoJoiner has more decoration options."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Shows warnings for missing images, unsupported files, empty cells, and output mismatch.",
+          "competitorValue": "Older workflow warns that at least two photos are needed to join.",
+          "takeaway": "TextFaker can expand validation into a first-class result panel."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can inspect result metadata without judging visuals.",
+          "competitorValue": "Visual editor outcome is less transparent as data.",
+          "takeaway": "TextFaker fits deterministic implementation standards."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoJoiner is an important adjacent competitor because it is not only a design platform; it is directly about joining photos and making collages. Its old interface demonstrates demand for simple numeric controls such as rows, columns, margins, fill color, and resize behavior."
+          ],
+          "bullets": [
+            "Users need simple photo combining, not always decorative design.",
+            "Rows, columns, margins, and fill colors are useful deterministic controls."
+          ]
+        },
+        {
+          "title": "Feature Gap",
+          "paragraphs": [
+            "TextFaker can modernize this utility idea with local processing, mobile-first controls, and a clear output report that explains the final generated file."
+          ],
+          "bullets": [
+            "Include a table of image-to-cell assignments.",
+            "Add source and destination rectangle reporting."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Implement horizontal, vertical, and grid modes. These are easy to validate: horizontal mode has one row, vertical mode has one column, and grid mode has fixed row and column counts."
+          ],
+          "bullets": [
+            "Validate at least two images.",
+            "Show exact empty-cell count when grid cells exceed uploaded images."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "This comparison should emphasize that TextFaker is not trying to be the most decorative collage editor. It is the private, exact, no-upload alternative for people who want a clean combined image."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "PhotoJoiner official pages confirm collage templates, stickers, text, and photo joining.",
+        "The old PhotoJoiner interface shows practical layout controls that map well to TextFaker's deterministic design.",
+        "TextFaker can use PhotoJoiner as proof that simple row, column, margin, and fill-color controls have real user value."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-photogrid",
+      "competitorName": "PhotoGrid",
+      "competitorUrl": "https://www.photogrid.app/en/",
+      "category": "Photo collage maker",
+      "competitorType": "Mobile and web collage app for social content",
+      "shortDescription": "PhotoGrid offers online and app-based collage creation with many templates, social formats, photo and video collage features, and AI filters.",
+      "ourSummary": "TextFaker should offer a calmer, deterministic browser-local collage tool for users who need a clean grid, exact dimensions, and verifiable output rather than a large template and AI-effects environment.",
+      "competitorSummary": "PhotoGrid is a strong general-user competitor focused on social posts, stories, templates, holidays, weddings, AI filters, and app-based creation.",
+      "conclusion": "Choose TextFaker for precise local static collages and output validation. Choose PhotoGrid for social template variety, mobile app workflows, and creative effects.",
+      "ourBestFor": [
+        "Static collages with exact dimensions",
+        "No-upload privacy",
+        "Simple social or print presets",
+        "Tests that verify image count, dimensions, and crop boxes"
+      ],
+      "competitorBestFor": [
+        "Instagram, TikTok, Facebook, YouTube, and Pinterest visual content",
+        "Large template libraries",
+        "Photo and video collage app workflows",
+        "Creative AI filters and seasonal designs"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Template scale",
+          "ourValue": "Focused preset set for common social and print sizes.",
+          "competitorValue": "Official page describes very large template availability for many occasions.",
+          "takeaway": "PhotoGrid wins on template volume."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Designed for local browser processing.",
+          "competitorValue": "Online and app-based editing environment.",
+          "takeaway": "TextFaker has a stronger no-upload story."
+        },
+        {
+          "aspect": "Media types",
+          "ourValue": "Still image collage output.",
+          "competitorValue": "Photo and video collage capabilities.",
+          "takeaway": "PhotoGrid has broader media features."
+        },
+        {
+          "aspect": "Output determinism",
+          "ourValue": "Every layout setting maps to observable output metadata.",
+          "competitorValue": "Creative template and AI-filter outcomes are less deterministic.",
+          "takeaway": "TextFaker is easier to verify automatically."
+        },
+        {
+          "aspect": "User interface",
+          "ourValue": "A utility interface with rows, columns, gutters, background, and fit controls.",
+          "competitorValue": "Creator app interface with templates, graphics, backgrounds, text, and effects.",
+          "takeaway": "TextFaker can be simpler for users who already know what grid they need."
+        },
+        {
+          "aspect": "Best workflow",
+          "ourValue": "Make a quick clean collage for sharing, cataloging, comparison, or print.",
+          "competitorValue": "Create polished social media content with template and effect choices.",
+          "takeaway": "The best choice depends on precision versus creative variety."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoGrid's official web and app descriptions directly tie collage making to social platforms, stories, thumbnails, and everyday memory collages. Public discussions about collage apps without ads also point to a market for simpler alternatives."
+          ],
+          "bullets": [
+            "Users want social-ready collage outputs.",
+            "Users also complain about ads and app friction in the broader collage category."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "PhotoGrid competes with volume and creative features. TextFaker can compete by being less noisy: no account-oriented experience, no template maze, and a visible report of exactly what was generated."
+          ],
+          "bullets": [
+            "Add a compact preset menu for social sizes.",
+            "Keep controls readable on phones."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Support social presets such as square, story, portrait post, landscape post, and open graph. Each preset should set dimensions and show validation after export."
+          ],
+          "bullets": [
+            "Show selected preset name and pixel dimensions.",
+            "Assert generated Blob dimensions with a decode check."
+          ]
+        },
+        {
+          "title": "Content Angle",
+          "paragraphs": [
+            "The comparison can be framed around static utility versus creator app. It should acknowledge that PhotoGrid is better when users want a large template catalog or video collage features."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "PhotoGrid official pages confirm social-media collage positioning and large template coverage.",
+        "Reddit Android Questions discussion shows users looking for collage apps without intrusive ads.",
+        "TextFaker should focus on clean local output rather than template scale."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-google-photos",
+      "competitorName": "Google Photos Collage",
+      "competitorUrl": "https://www.google.com/photos/about/",
+      "category": "Photo collage maker",
+      "competitorType": "Built-in photo library collage feature",
+      "shortDescription": "Google Photos includes a collage creation feature for selected photos, with documented desktop selection limits and additional app-based editing.",
+      "ourSummary": "TextFaker should serve users who want more control than a built-in gallery collage: custom dimensions, more predictable layouts, no-crop modes, spacing controls, local uploaded files, and downloadable output metadata.",
+      "competitorSummary": "Google Photos is convenient for users whose images are already in their library. It is not a dedicated collage utility and public support threads show limits around photo counts, layout changes, and preserving full uncropped images.",
+      "conclusion": "Choose TextFaker for custom layout control, local file handling, and exact output validation. Choose Google Photos when the desired photos are already in Google Photos and a basic built-in collage is enough.",
+      "ourBestFor": [
+        "Custom row and column layouts",
+        "More than basic built-in collage needs",
+        "No-crop or crop-transparent collages",
+        "Exact downloadable PNG or JPEG with metadata"
+      ],
+      "competitorBestFor": [
+        "Google Photos library users",
+        "Fast basic collages from already-synced photos",
+        "Casual mobile photo memories",
+        "Users who do not need custom geometry"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Photo source",
+          "ourValue": "Upload local files directly into the browser.",
+          "competitorValue": "Works from photos selected in Google Photos.",
+          "takeaway": "TextFaker is better for arbitrary local files; Google Photos is convenient for library images."
+        },
+        {
+          "aspect": "Image count",
+          "ourValue": "Can support configurable limits based on browser performance and canvas size.",
+          "competitorValue": "Official desktop help documents selecting up to 9 photos.",
+          "takeaway": "TextFaker can support larger contact-sheet use cases."
+        },
+        {
+          "aspect": "Layout control",
+          "ourValue": "Rows, columns, gutters, canvas size, and fit mode are explicit.",
+          "competitorValue": "Built-in collage feature with more limited layout control, based on public support questions.",
+          "takeaway": "TextFaker can solve layout customization gaps."
+        },
+        {
+          "aspect": "Cropping",
+          "ourValue": "Can include contain mode to preserve full images and show any crop rectangles for cover mode.",
+          "competitorValue": "Public support threads ask how to create same-size uncropped collage photos.",
+          "takeaway": "No-crop mode is a high-value TextFaker requirement."
+        },
+        {
+          "aspect": "Output validation",
+          "ourValue": "Reports exact dimensions, cell count, empty cells, format, and file size.",
+          "competitorValue": "Built-in photo feature does not center on machine-readable output reports.",
+          "takeaway": "TextFaker is stronger for deterministic verification."
+        },
+        {
+          "aspect": "Privacy model",
+          "ourValue": "Processes selected files locally in the browser.",
+          "competitorValue": "Tied to a cloud photo library service.",
+          "takeaway": "TextFaker appeals to users who do not want to upload or sync photos first."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "Google Photos support and community pages provide strong public demand evidence. Users ask about making collages with more photos, changing layouts, and preserving full uncropped images for cataloging."
+          ],
+          "bullets": [
+            "User problem: more than a small number of photos.",
+            "User problem: same-size cells without cropping.",
+            "User problem: layout control on desktop."
+          ]
+        },
+        {
+          "title": "Feature Gap",
+          "paragraphs": [
+            "Google Photos is convenient but not a dedicated precision collage maker. TextFaker can offer exact dimensions and a no-crop fit mode that preserves the full image with a chosen background."
+          ],
+          "bullets": [
+            "Add contain mode as a named option.",
+            "Show letterbox or pillarbox background color when no-crop is used."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "No-crop mode is deterministic: scale each source image to fit inside its destination cell, center it, and fill the remaining area with a matte color. Tests can assert the destination rectangle and matte area."
+          ],
+          "bullets": [
+            "Use source aspect ratio to calculate fitted width and height.",
+            "Report unused area per cell if helpful."
+          ]
+        },
+        {
+          "title": "Comparison Angle",
+          "paragraphs": [
+            "This page can be highly practical: TextFaker is not a photo library replacement, but it is a better tool when the user needs custom geometry and local files."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "Google Photos official help documents desktop collage creation and a selection limit of up to 9 photos.",
+        "Google Photos community threads show users asking for more photos, layout changes, and uncropped same-size images.",
+        "TextFaker should include no-crop mode and custom grid count to address these public problems."
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-vs-photocollage-com",
+      "competitorName": "PhotoCollage.com",
+      "competitorUrl": "https://www.photocollage.com/",
+      "category": "Photo collage maker",
+      "competitorType": "Browser-based privacy-oriented collage editor",
+      "shortDescription": "PhotoCollage.com is a free online collage editor that emphasizes browser-based editing, no uploads, no registration, and high-definition downloads.",
+      "ourSummary": "TextFaker should compete most directly here by offering a local browser collage maker with stronger deterministic reporting, validation messages, and integration with the site's existing image utility pattern.",
+      "competitorSummary": "PhotoCollage.com already claims a privacy-first browser-local approach, making it one of the closest alternatives. It is useful for free no-registration collage creation and high-definition downloads.",
+      "conclusion": "Choose TextFaker when deterministic output reporting, crop-box transparency, and testable validation matter. Choose PhotoCollage.com when a free browser-local collage editor is sufficient and the user likes its interface.",
+      "ourBestFor": [
+        "Exact layout metadata",
+        "Crop-box and fit-mode transparency",
+        "Automated validation of generated outputs",
+        "Users already using TextFaker image tools"
+      ],
+      "competitorBestFor": [
+        "Free no-registration browser collage creation",
+        "Privacy-oriented users who want no uploads",
+        "High-definition collage downloads",
+        "Simple general collage editing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing should be a core product promise.",
+          "competitorValue": "Official page explicitly says photos never leave the device and no uploads or storage are used.",
+          "takeaway": "Both can serve privacy-sensitive users."
+        },
+        {
+          "aspect": "Deterministic reporting",
+          "ourValue": "Should list output dimensions, grid geometry, crop boxes, file type, and file size.",
+          "competitorValue": "Official page emphasizes privacy and free HD downloads, not detailed layout metadata.",
+          "takeaway": "TextFaker can differentiate through visible data."
+        },
+        {
+          "aspect": "Registration",
+          "ourValue": "Should require no account for local generation.",
+          "competitorValue": "Official page says no registration is required.",
+          "takeaway": "Both should remain low-friction."
+        },
+        {
+          "aspect": "Validation messages",
+          "ourValue": "Can show deterministic messages for missing files, unsupported formats, too-large canvas, empty cells, and successful export.",
+          "competitorValue": "Public page does not focus on validation reporting.",
+          "takeaway": "TextFaker can be more QA-friendly."
+        },
+        {
+          "aspect": "Integration",
+          "ourValue": "Can cross-link to existing TextFaker image resizing, format conversion, transparency, and size checker tools.",
+          "competitorValue": "Standalone collage site.",
+          "takeaway": "TextFaker can create a coherent image-utility workflow."
+        },
+        {
+          "aspect": "Best fit",
+          "ourValue": "Users who need precise repeatable collages for social, print, QA, cataloging, or contact sheets.",
+          "competitorValue": "Users who want a free private collage editor for general use.",
+          "takeaway": "TextFaker should not rely only on privacy; it needs precision features too."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Signal",
+          "paragraphs": [
+            "PhotoCollage.com is direct evidence that there is demand for a browser-local, no-registration collage editor. Its privacy positioning closely matches TextFaker's local-tool strategy."
+          ],
+          "bullets": [
+            "Users care that personal photos are not uploaded.",
+            "Users also want free and simple collage creation."
+          ]
+        },
+        {
+          "title": "Competitive Gap",
+          "paragraphs": [
+            "Because PhotoCollage.com already claims no uploads, TextFaker needs an additional reason to exist. The strongest reason is deterministic utility output: exact geometry, crop boxes, validation, and downloadable file checks."
+          ],
+          "bullets": [
+            "Show a layout report after every render.",
+            "Make the report copyable for support or QA use."
+          ]
+        },
+        {
+          "title": "Implementation Notes",
+          "paragraphs": [
+            "Use a local canvas pipeline and avoid any remote asset dependency for core rendering. Decorative templates can wait; the first version should prove local privacy and deterministic exports."
+          ],
+          "bullets": [
+            "Automated tests should run with generated images.",
+            "Do not require network or account state for the tool."
+          ]
+        },
+        {
+          "title": "Content Angle",
+          "paragraphs": [
+            "The comparison should be respectful because PhotoCollage.com has similar privacy positioning. TextFaker's differentiator is the measurable, tool-like experience."
+          ],
+          "bullets": []
+        }
+      ],
+      "researchNotes": [
+        "PhotoCollage.com official page explicitly states browser-based editing, no uploads, no storage, no registration, and HD downloads.",
+        "This is the closest privacy-positioned competitor found.",
+        "TextFaker should add deterministic layout and validation features to avoid being a duplicate."
+      ]
+    }
+  ],
+  "description": "Photo Collage Maker combines selected photos into a downloadable browser-local collage with exact output dimensions, grid layouts, crop boxes, spacing, background color, and export checks.",
+  "helperSections": [
+    {
+      "title": "Choose the Right Layout",
+      "paragraphs": [
+        "Start with a predictable grid so the collage is easy to share, print, or reuse in a social post. Common presets should include 2-up side by side, 3-across, 2 by 2, 3 by 3, story format, square post, and custom rows and columns."
+      ],
+      "bullets": [
+        "Show the required photo count for each preset before rendering.",
+        "Allow fill, fit, and center-crop behavior per image so portrait and landscape photos do not stretch.",
+        "Expose the calculated cell rectangles, gutter size, and final canvas width and height after every setting change."
+      ]
+    },
+    {
+      "title": "Control Size and Spacing",
+      "paragraphs": [
+        "A useful collage tool should make dimensions explicit instead of relying only on a visual preview. Users often need a square image, a story-sized image, or a custom pixel canvas that fits a platform, document, or print workflow."
+      ],
+      "bullets": [
+        "Support fixed presets such as 1080 x 1080, 1080 x 1350, 1080 x 1920, 1200 x 630, and custom pixel dimensions.",
+        "Let users set outer padding, inner gap, background color, corner radius, and export format.",
+        "Display validation messages when the image count does not match the selected template or when the requested canvas is too large for the browser."
+      ]
+    },
+    {
+      "title": "Download and Verify Output",
+      "paragraphs": [
+        "The page should produce a real file in the browser without uploading private photos. The result can be verified by MIME type, extension, image dimensions, file size, and a machine-readable layout summary."
+      ],
+      "bullets": [
+        "Generate the collage with Canvas APIs and export through Blob downloads.",
+        "Provide a copyable JSON summary containing canvas size, rows, columns, cells, crop boxes, source filenames, export MIME type, and output byte size.",
+        "Include reset, replace image, reorder image, and download controls that remain usable on mobile screens."
+      ]
+    }
+  ],
+  "helperTitle": "Photo Collage Maker Guide",
+  "intro": [
+    "Photo Collage Maker turns multiple selected images into a clean photo grid or social collage locally in your browser.",
+    "Choose a collage maker online layout, set exact canvas dimensions, adjust spacing and crop fit, then download a PNG, JPEG, or WebP file with testable output details."
+  ],
+  "keywords": [
+    "photo collage maker",
+    "collage maker online",
+    "make photo grid",
+    "combine photos into one image",
+    "picture collage maker",
+    "side by side photo maker",
+    "photo grid maker",
+    "social media collage maker",
+    "local photo collage tool",
+    "download collage PNG"
+  ],
+  "name": "Photo Collage Maker",
+  "openSourceAlternatives": [
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-canva",
+      "primaryKeyword": "Open Source Alternatives to Canva",
+      "proprietaryName": "Canva",
+      "proprietaryUrl": "https://www.canva.com/create/photo-collages/",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium cloud design suite",
+      "shortDescription": "A browser-local collage maker can cover Canva-style photo grids for users who need exact dimensions, spacing, crop boxes, and downloadable files without opening a full cloud design suite.",
+      "ourSummary": "TextFaker focuses on deterministic collage production: fixed canvas presets, grid layouts, local uploads, crop and fit controls, spacing values, output size checks, and PNG/JPEG/WebP downloads generated in the browser.",
+      "proprietarySummary": "Canva offers a broad template-driven design environment for photo collages, with designer-made templates, uploaded images, and download-oriented sharing workflows.",
+      "bestForOurTool": "Fast private collages, side-by-side comparisons, exact social sizes, transparent validation messages, and automated tests based on dimensions and layout math.",
+      "bestForProprietaryTool": "Template-heavy social graphics, branded assets, stock media, collaboration, and broader design work beyond collage assembly.",
+      "researchNotes": [
+        "Official page describes creating photo collages by placing uploaded images into designer-made templates and downloading the result.",
+        "Public Reddit demand includes users who want simple side-by-side collage output without extra editing complexity.",
+        "A browser-based alternative should not claim to replace Canva's full design suite; it should compete on local processing, predictable grid math, and exact exported dimensions."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Local browser canvas workflow",
+          "proprietaryValue": "Cloud design workspace"
+        },
+        {
+          "label": "Output verification",
+          "ourValue": "Reports canvas width, height, cell count, crop boxes, MIME type, filename, and file size",
+          "proprietaryValue": "Primarily visual template editing and download"
+        },
+        {
+          "label": "Scope",
+          "ourValue": "Purpose-built photo collage layout and export",
+          "proprietaryValue": "Full design suite with templates and assets"
+        },
+        {
+          "label": "Mobile fit",
+          "ourValue": "Touch-friendly upload, reorder, crop, and export controls",
+          "proprietaryValue": "Mobile-friendly Canva product experience"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Privacy",
+          "ourValue": "Images can be decoded and composed locally without upload.",
+          "competitorValue": "Canva is a cloud design product with account and workspace features.",
+          "takeaway": "Local processing is the clearest differentiation for personal photos."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Every layout can expose exact rows, columns, gaps, crop rectangles, and output dimensions.",
+          "competitorValue": "Template editing is optimized for visual design rather than machine-verifiable layout reporting.",
+          "takeaway": "TextFaker can be easier to test and trust for exact outputs."
+        },
+        {
+          "aspect": "Creative range",
+          "ourValue": "Focused presets for grids, side-by-side layouts, stories, posts, and print sizes.",
+          "competitorValue": "Large template and asset ecosystem.",
+          "takeaway": "Canva remains stronger for elaborate branded designs."
+        },
+        {
+          "aspect": "Implementation risk",
+          "ourValue": "Canvas-based composition with standard browser image decoding is realistic.",
+          "competitorValue": "Canva includes many proprietary design, media, and collaboration systems.",
+          "takeaway": "A smaller local tool can ship a useful subset without matching the entire platform."
+        },
+        {
+          "aspect": "Automated testing",
+          "ourValue": "Tests can upload fixtures and assert generated Blob type, pixel dimensions, image count, and crop metadata.",
+          "competitorValue": "Visual template quality often requires human review.",
+          "takeaway": "Deterministic validation should be a core product promise."
+        },
+        {
+          "aspect": "User workflow",
+          "ourValue": "Choose preset, add photos, reorder, set fit or fill, export.",
+          "competitorValue": "Start from templates inside a broader editor.",
+          "takeaway": "The alternative should be faster for simple collage jobs."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Position the page around practical collage jobs: combine photos for social posts, before-and-after comparisons, family grids, marketplace proofs, and print sheets. Avoid claiming TextFaker is open source unless the project license is public; use browser-based and open-source-powered language instead."
+          ],
+          "bullets": [
+            "Emphasize local image handling.",
+            "Highlight exact dimensions and downloadable output.",
+            "Mention that Canva is broader and template-led."
+          ]
+        },
+        {
+          "title": "Deterministic implementation",
+          "paragraphs": [
+            "The tool can be tested without aesthetic judgment by treating a collage as layout data rendered to a canvas. Each image slot should expose a stable crop box and destination rectangle."
+          ],
+          "bullets": [
+            "Inputs: image count, preset, output width, output height, rows, columns, gap, padding, background color, fit mode.",
+            "Outputs: downloadable file, MIME type, dimensions, file size, slot rectangles, crop rectangles, validation warnings.",
+            "Tests: fixture images verify pixel dimensions, slot count, filename extension, and invalid layout messages."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Public discussion sources show users asking for simpler collage tools, not only full design editors. The recurring problems are side-by-side images, resizing before saving, Instagram-safe aspect ratios, and automatic arrangement of many photos."
+          ],
+          "bullets": [
+            "Reddit users ask for Layout-like simplicity.",
+            "Adobe Community users complain when collage features change or disappear.",
+            "Large collage requests show demand beyond decorative templates."
+          ]
+        },
+        {
+          "title": "Feature scope",
+          "paragraphs": [
+            "A useful first version should avoid a template marketplace and instead ship exact, inspectable layouts. This matches TextFaker's existing browser-local image utilities."
+          ],
+          "bullets": [
+            "Grid, side-by-side, vertical stack, masonry-like auto grid, and social presets.",
+            "PNG, JPEG, and WebP export when browser support allows.",
+            "Per-image reorder, rotate, fit, fill, and crop reset."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-adobe-express",
+      "primaryKeyword": "Open Source Alternatives to Adobe Express",
+      "proprietaryName": "Adobe Express",
+      "proprietaryUrl": "https://www.adobe.com/express/create/photo-collage",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium cloud creative suite",
+      "shortDescription": "A local collage tool can serve users who want Adobe Express-like upload, layout, and download basics with measurable layout output and without a broader account-based editor.",
+      "ourSummary": "TextFaker can provide local photo collage composition with fixed presets, deterministic layout metadata, explicit Instagram and print dimensions, and validation for unsupported files or impossible layouts.",
+      "proprietarySummary": "Adobe Express offers a collage generator and documented quick action for uploading images, selecting layouts, and creating collages inside Adobe's broader design product.",
+      "bestForOurTool": "Private browser-local photo layouts, exact sizing, no-login quick tasks, and repeatable automated validation.",
+      "bestForProprietaryTool": "Adobe ecosystem users, branded templates, stock assets, marketing content, and integrated creative workflows.",
+      "researchNotes": [
+        "Adobe's official page presents a free collage generator with upload and template-driven creation.",
+        "Adobe's help page documents Collage maker as a Photo quick action where users upload images and select a layout.",
+        "Adobe Community feedback shows users asking what happened to collage creation and complaining about sizing and reshuffling limitations.",
+        "The TextFaker opportunity is a simpler deterministic tool with visible layout numbers and local export checks."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Processing model",
+          "ourValue": "Local browser layout and export",
+          "proprietaryValue": "Adobe Express cloud editor"
+        },
+        {
+          "label": "Validation style",
+          "ourValue": "Dimension, crop, layout, and Blob validation surfaced as text",
+          "proprietaryValue": "Template preview and editor interactions"
+        },
+        {
+          "label": "Account dependency",
+          "ourValue": "Can be designed as a no-account utility",
+          "proprietaryValue": "Part of Adobe Express service ecosystem"
+        },
+        {
+          "label": "Primary value",
+          "ourValue": "Predictable collage files",
+          "proprietaryValue": "Creative templates and branded content"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Local privacy",
+          "ourValue": "Selected photos remain in the browser during composition.",
+          "competitorValue": "Adobe Express workflows are service-based and integrated with Adobe accounts and assets.",
+          "takeaway": "Privacy is a strong reason to choose TextFaker for personal photos."
+        },
+        {
+          "aspect": "Layout control",
+          "ourValue": "Rows, columns, padding, gaps, and fit mode can be explicit numeric controls.",
+          "competitorValue": "Adobe Express emphasizes layouts and templates inside a visual editor.",
+          "takeaway": "TextFaker should make the math visible."
+        },
+        {
+          "aspect": "Community pain points",
+          "ourValue": "Can preserve reshuffle after size changes by recalculating layout deterministically.",
+          "competitorValue": "Community users reported frustration around shuffle and sizing behavior in Express.",
+          "takeaway": "Reshuffle-after-resize should be a highlighted feature."
+        },
+        {
+          "aspect": "Export testing",
+          "ourValue": "Automated tests can assert exact dimensions and generated MIME type.",
+          "competitorValue": "Express output quality is usually reviewed visually.",
+          "takeaway": "TextFaker can be built for deterministic QA."
+        },
+        {
+          "aspect": "Creative assets",
+          "ourValue": "Limited or no stock/template marketplace.",
+          "competitorValue": "Adobe Express includes templates and stock-oriented creation.",
+          "takeaway": "Adobe remains stronger for rich designs."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Upload, reorder, crop, and export should fit a single-column mobile UI.",
+          "competitorValue": "Adobe Express supports mobile and web creative workflows.",
+          "takeaway": "The alternative must be intentionally touch-friendly."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Frame the comparison around users who only need collage assembly, not a full Adobe editor. The open-source-powered angle is about local image APIs, deterministic layout algorithms, and transparent output facts."
+          ],
+          "bullets": [
+            "No upload for ordinary browser-decodable images.",
+            "Clear messages when a file cannot decode.",
+            "Exact social presets such as square, story, portrait, and landscape."
+          ]
+        },
+        {
+          "title": "Implementation details",
+          "paragraphs": [
+            "The tool should expose both the visual canvas and a machine-readable summary panel. That summary gives tests a stable target and helps users understand why their exported collage fits or fails a platform size."
+          ],
+          "bullets": [
+            "Report uploaded image count and accepted image count.",
+            "Report selected preset name and final pixel dimensions.",
+            "Report slot destination rectangles and source crop rectangles.",
+            "Report download filename, MIME type, and byte size."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Adobe Community posts are especially relevant because users discuss the collage feature directly and ask for workflows to be restored or improved. This is public support demand from non-developer users."
+          ],
+          "bullets": [
+            "Users ask where collage creation went.",
+            "Users complain that old collage behavior was easier.",
+            "Users want sizing and layout changes to work together."
+          ]
+        },
+        {
+          "title": "Recommended first version",
+          "paragraphs": [
+            "Prioritize stable photo-grid behavior over decorative templates. Users coming from Express may expect simple upload, layout selection, and download, which is feasible locally."
+          ],
+          "bullets": [
+            "Two-photo, three-photo, 2x2, 3x3, vertical story, and custom grid modes.",
+            "Fit, fill, and no-crop options.",
+            "Reshuffle and reorder controls available after preset changes."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-fotor",
+      "primaryKeyword": "Open Source Alternatives to Fotor",
+      "proprietaryName": "Fotor",
+      "proprietaryUrl": "https://www.fotor.com/features/collage",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium online photo editor and design suite",
+      "shortDescription": "A Fotor alternative can focus on local grid collages with exact spacing, border, background, and canvas dimensions rather than AI editing and a large template catalog.",
+      "ourSummary": "TextFaker can use browser image decoding and canvas rendering to create structured photo grids, classic frames, social outputs, and downloadable images with deterministic layout summaries.",
+      "proprietarySummary": "Fotor promotes online collage creation with structured grids, creative freeform designs, many templates, and classic layouts such as 3x3, 4x4, and custom frames.",
+      "bestForOurTool": "Users who want quick local grids, exact pixel output, predictable borders, and no cloud upload for personal image batches.",
+      "bestForProprietaryTool": "Users who want a larger template library, creative effects, AI editing, and a broader photo-editing suite.",
+      "researchNotes": [
+        "Fotor's official page describes classic grids, structured layouts, freeform designs, many templates, adjustable spacing, and social platform use cases.",
+        "Public Reddit users ask for tools that can combine photos quickly and avoid manual placement work.",
+        "A TextFaker page should avoid positioning as a full Fotor clone and instead claim a narrower local collage workflow."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Grid precision",
+          "ourValue": "Explicit rows, columns, gap, padding, and output dimensions",
+          "proprietaryValue": "Template and grid editing across a broader editor"
+        },
+        {
+          "label": "Processing",
+          "ourValue": "Browser-local composition",
+          "proprietaryValue": "Online web app workflow"
+        },
+        {
+          "label": "Template depth",
+          "ourValue": "Small deterministic preset set",
+          "proprietaryValue": "Large template library"
+        },
+        {
+          "label": "Testability",
+          "ourValue": "Layout metadata and file validation can be asserted",
+          "proprietaryValue": "Primarily user-reviewed visual output"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Classic grids",
+          "ourValue": "Can ship fixed 1x2, 2x1, 2x2, 3x3, 4x4, and custom grid controls.",
+          "competitorValue": "Fotor advertises classic grids including 3x3, 4x4, and 4x6 examples.",
+          "takeaway": "Classic grid parity is a realistic first milestone."
+        },
+        {
+          "aspect": "Freeform design",
+          "ourValue": "Optional manual crop and positioning can stay constrained to testable boxes.",
+          "competitorValue": "Fotor includes freeform and creative collage designs.",
+          "takeaway": "TextFaker should not lead with freeform aesthetics."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Image files can remain local.",
+          "competitorValue": "Fotor is an online editor.",
+          "takeaway": "Private local processing is a clear alternative angle."
+        },
+        {
+          "aspect": "Spacing and borders",
+          "ourValue": "Numeric gap, padding, radius, and background controls are deterministic.",
+          "competitorValue": "Fotor supports spacing and layout customization through its editor.",
+          "takeaway": "Numeric controls help automated verification."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "PNG/JPEG/WebP download with dimensions and byte size.",
+          "competitorValue": "Download-oriented collage output from a full editing product.",
+          "takeaway": "TextFaker should make file facts visible."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Preset buttons and sliders can be optimized for touch.",
+          "competitorValue": "Fotor has web and app experiences.",
+          "takeaway": "Mobile support is required to be credible for social collage users."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The comparison should target users who want Fotor-like grids but do not need a complete design suite. TextFaker's strength is exact local output and transparent validation."
+          ],
+          "bullets": [
+            "Mention browser-local image composition.",
+            "Use open-source-powered language for libraries and open web APIs.",
+            "Avoid promises about large creative template libraries."
+          ]
+        },
+        {
+          "title": "Validation model",
+          "paragraphs": [
+            "Each collage render should produce a deterministic JSON-like summary in the page UI. Tests can use that summary instead of judging image appearance."
+          ],
+          "bullets": [
+            "Accepted files and rejected files.",
+            "Final canvas dimensions and aspect ratio.",
+            "Cell count and per-cell rectangles.",
+            "Source image crop rectangles and scale mode."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "User discussions show practical demand for quick grids and automatic placement. People often want to avoid manually copying, pasting, resizing, and arranging images in generic editors."
+          ],
+          "bullets": [
+            "Large multi-image collage requests support an auto-grid feature.",
+            "Simple side-by-side requests support a lightweight mode.",
+            "Instagram cutoff complaints support platform presets."
+          ]
+        },
+        {
+          "title": "Feature recommendation",
+          "paragraphs": [
+            "Start with classic grids and social presets, then add auto-fit and batch arrangement. Keep every control numeric or enumerable so it is testable."
+          ],
+          "bullets": [
+            "Rows and columns steppers.",
+            "Gap and padding sliders with numeric values.",
+            "Fit, fill, stretch, and center-crop modes.",
+            "Download validation summary."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-picmonkey",
+      "primaryKeyword": "Open Source Alternatives to PicMonkey",
+      "proprietaryName": "PicMonkey",
+      "proprietaryUrl": "https://www.picmonkey.com/collage",
+      "category": "Photo collage maker",
+      "proprietaryType": "Subscription photo editor and design platform",
+      "shortDescription": "A PicMonkey alternative can provide grid resizing and photo placement in a local browser canvas, with exact output facts instead of a broader branded design editor.",
+      "ourSummary": "TextFaker should offer user-controlled layout grids, cell sizes, photo fit modes, background and gap controls, deterministic crop boxes, and downloadable collage files.",
+      "proprietarySummary": "PicMonkey describes an easy collage maker with designer-crafted templates, resizable and re-flowable grids, cell sizing, colors, text, personal photos, and stock photos.",
+      "bestForOurTool": "Private personal-photo collages, exact before-and-after layouts, simple social grids, and testing-friendly generated files.",
+      "bestForProprietaryTool": "Brand-heavy graphics, stock-photo use, template browsing, text-rich designs, and general design workflows.",
+      "researchNotes": [
+        "PicMonkey's official page highlights customizable templates, grid reflow, cell resizing, colors, text, personal photos, and stock photos.",
+        "Community threads show users want simple collage tools and often do not need a heavy editor around the task.",
+        "A TextFaker alternative should not mimic PicMonkey's stock and design ecosystem; it should specialize in deterministic local layout."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Grid editing",
+          "ourValue": "Numeric cell rectangles and deterministic resizing",
+          "proprietaryValue": "Visual grid reflow and template editing"
+        },
+        {
+          "label": "Media sources",
+          "ourValue": "User-uploaded local files",
+          "proprietaryValue": "Personal photos plus stock media options"
+        },
+        {
+          "label": "Download checks",
+          "ourValue": "MIME type, extension, dimensions, and byte size shown",
+          "proprietaryValue": "Designer output downloaded from editor"
+        },
+        {
+          "label": "Workflow breadth",
+          "ourValue": "Collage-only utility",
+          "proprietaryValue": "Photo editor and design platform"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Grid reflow",
+          "ourValue": "Can reflow from rows and columns while preserving image order and reporting new slot rectangles.",
+          "competitorValue": "PicMonkey advertises resize and re-flow behavior for grids and cells.",
+          "takeaway": "Reflow is important but should be implemented as explicit layout math."
+        },
+        {
+          "aspect": "Cell resizing",
+          "ourValue": "Could support equal cells first, then weighted columns or rows with exact percentages.",
+          "competitorValue": "PicMonkey offers visual cell-size adjustments.",
+          "takeaway": "Start deterministic before adding freeform cell dragging."
+        },
+        {
+          "aspect": "Text and graphics",
+          "ourValue": "Optional caption support can be limited and measured.",
+          "competitorValue": "PicMonkey includes broader text, color, stock, and design assets.",
+          "takeaway": "TextFaker should not compete on design embellishment initially."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local image handling can be a core promise.",
+          "competitorValue": "PicMonkey is an online design service.",
+          "takeaway": "Local composition is a practical differentiator."
+        },
+        {
+          "aspect": "Automated QA",
+          "ourValue": "Fixture tests assert output dimensions and layout metadata.",
+          "competitorValue": "Template quality is evaluated visually.",
+          "takeaway": "TextFaker can ship safer deterministic behavior."
+        },
+        {
+          "aspect": "Mobile ergonomics",
+          "ourValue": "Cell editing should use steppers, menus, and crop handles that work on touch.",
+          "competitorValue": "PicMonkey offers app and web experiences.",
+          "takeaway": "Mobile support needs explicit design attention."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Pitch the tool as a focused browser-local collage builder for exact grids. This fits users who want to combine images quickly, especially for social posts or comparisons."
+          ],
+          "bullets": [
+            "Emphasize no broad editor learning curve.",
+            "Expose dimensions and slot data.",
+            "Keep stock assets out of the first version."
+          ]
+        },
+        {
+          "title": "Implementation guidance",
+          "paragraphs": [
+            "Represent the collage as a layout object with canvas size, background, gap, padding, and slots. Rendering becomes a pure function of image dimensions and layout settings."
+          ],
+          "bullets": [
+            "Equal grid mode.",
+            "Side-by-side mode.",
+            "Weighted-row or weighted-column mode after the basics.",
+            "Crop reset and per-cell fit mode."
+          ]
+        },
+        {
+          "title": "Testing path",
+          "paragraphs": [
+            "Automated tests should use small fixture images with known colors and dimensions. The page can expose text summaries that avoid screenshot-based judgment."
+          ],
+          "bullets": [
+            "Assert accepted count equals uploaded valid images.",
+            "Assert destination rectangles match the selected preset.",
+            "Assert exported file extension and MIME type.",
+            "Assert validation message for too few images or zero-size canvas."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Public questions about simple Layout-like apps, vertical Instagram collages, and large smart collages support a narrower product than PicMonkey. Users frequently need completion, not a full design environment."
+          ],
+          "bullets": [
+            "Side-by-side layouts are a repeated need.",
+            "Social aspect-ratio fit is a repeated need.",
+            "Auto-arranging many images is a higher-end need."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-befunky",
+      "primaryKeyword": "Open Source Alternatives to BeFunky",
+      "proprietaryName": "BeFunky",
+      "proprietaryUrl": "https://www.befunky.com/features/collage-maker/",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium online creative platform",
+      "shortDescription": "A BeFunky alternative can deliver one-click local photo grids and no-crop layouts with exact layout reporting and browser-generated downloads.",
+      "ourSummary": "TextFaker can build deterministic collage presets that place images into equal grids, no-crop cells, side-by-side comparisons, and social canvas sizes using local browser rendering.",
+      "proprietarySummary": "BeFunky promotes customizable layouts, a Collage Wizard that arranges uploaded images, no-crop or no-clipping behavior, image swapping, size adjustment, and color scheme customization.",
+      "bestForOurTool": "Private no-crop collages, exact auto-grid output, transparent cell geometry, and simple repeatable downloads.",
+      "bestForProprietaryTool": "Users who want automatic creative suggestions, a larger editor, templates, design assets, and integrated photo effects.",
+      "researchNotes": [
+        "BeFunky's official page describes customizable layouts, one-click collage generation, no-crop and no-clipping behavior, image swapping, size adjustment, and color schemes.",
+        "Reddit demand for arranging 50 or more pictures maps directly to an auto-grid or wizard-like feature.",
+        "TextFaker can implement a simpler deterministic auto-layout algorithm and report every placement."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Auto layout",
+          "ourValue": "Deterministic row and column selection with reported slot rectangles",
+          "proprietaryValue": "Collage Wizard automatically arranges images"
+        },
+        {
+          "label": "No-crop mode",
+          "ourValue": "Fit mode with background fill and exact displayed image rectangle",
+          "proprietaryValue": "No cropping or clipping emphasized by BeFunky"
+        },
+        {
+          "label": "Creative controls",
+          "ourValue": "Gap, padding, background, fit, output format",
+          "proprietaryValue": "Layouts, color schemes, editor tools, and effects"
+        },
+        {
+          "label": "Verification",
+          "ourValue": "Machine-readable summary in UI",
+          "proprietaryValue": "Visual editor output"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "One-click collage",
+          "ourValue": "Auto grid can choose rows and columns from image count and target aspect ratio.",
+          "competitorValue": "BeFunky advertises a one-click Collage Wizard.",
+          "takeaway": "Auto layout is valuable, but TextFaker should make the chosen math visible."
+        },
+        {
+          "aspect": "No clipping",
+          "ourValue": "Fit mode can guarantee full image visibility and report letterbox rectangles.",
+          "competitorValue": "BeFunky emphasizes no cropping or clipping.",
+          "takeaway": "No-crop should be a named mode."
+        },
+        {
+          "aspect": "Customization",
+          "ourValue": "Numerical layout controls are enough for v1.",
+          "competitorValue": "BeFunky includes broader design customization and color schemes.",
+          "takeaway": "TextFaker can win on clarity, not breadth."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local composition avoids uploading personal photo sets.",
+          "competitorValue": "BeFunky is an online creative platform.",
+          "takeaway": "This is important for family, school, and event photos."
+        },
+        {
+          "aspect": "Testability",
+          "ourValue": "Exact slot positions and canvas dimensions can be asserted.",
+          "competitorValue": "Wizard results are judged visually by users.",
+          "takeaway": "Expose layout decisions in text."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Auto layout reduces drag-heavy interactions on phones.",
+          "competitorValue": "BeFunky has mobile app and web experiences.",
+          "takeaway": "A local mobile UI should minimize precision dragging."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Compare against BeFunky by stressing the same practical goal, fast collage assembly, while narrowing the TextFaker promise to browser-local output with exact validation."
+          ],
+          "bullets": [
+            "Good for no-crop grids.",
+            "Good for multi-photo batches.",
+            "Good for users who want a file, not a design project."
+          ]
+        },
+        {
+          "title": "Auto-grid algorithm",
+          "paragraphs": [
+            "For deterministic auto layout, calculate candidate row and column pairs for the image count, score each by closeness to the target aspect ratio, and select the lowest score. Fill remaining slots with explicit empty-slot warnings if needed."
+          ],
+          "bullets": [
+            "Report selected rows and columns.",
+            "Report empty slots, if any.",
+            "Report each image's scale factor and destination rectangle.",
+            "Allow stable sort by upload order or manual order."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "A public Reddit post asking for a smart collage maker for more than 50 photos shows demand for automation. Adobe support threads also show that users notice when collage workflows are missing or harder to use."
+          ],
+          "bullets": [
+            "Auto-arrangement reduces manual resizing work.",
+            "No-crop fit avoids hidden image areas.",
+            "Social presets avoid platform cutoffs."
+          ]
+        },
+        {
+          "title": "First version",
+          "paragraphs": [
+            "The first release should include wizard-like auto grid plus manual grid controls. Avoid advanced design effects until output validation and mobile crop behavior are stable."
+          ],
+          "bullets": [
+            "Auto, 1x2, 2x1, 2x2, 3x3, 4x5, custom grid.",
+            "Fit and fill modes.",
+            "PNG and JPEG export with quality slider for JPEG."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-kapwing",
+      "primaryKeyword": "Open Source Alternatives to Kapwing",
+      "proprietaryName": "Kapwing",
+      "proprietaryUrl": "https://www.kapwing.com/tools/make/photo-collage",
+      "category": "Photo collage maker",
+      "proprietaryType": "Cloud media editor",
+      "shortDescription": "A Kapwing alternative can serve static photo collage needs locally with exact canvas sizing, layer counts, and downloads, while leaving video, audio, and collaborative editing to Kapwing.",
+      "ourSummary": "TextFaker can provide static image collage rendering from local files with reorder controls, layout presets, cell crop boxes, output dimensions, and downloadable files.",
+      "proprietarySummary": "Kapwing describes a picture collage maker with more than 60 templates and the ability to rearrange or resize pictures, plus broader support for text, video, music, and mixed media.",
+      "bestForOurTool": "Static private photo grids, before-and-after panels, exact social dimensions, and deterministic output checks.",
+      "bestForProprietaryTool": "Video collages, mixed media projects, audio, subtitles, timeline editing, and collaborative cloud media workflows.",
+      "researchNotes": [
+        "Kapwing's official page states that its photo collage maker has more than 60 templates and supports rearranging or resizing pictures.",
+        "Kapwing also positions collage work inside a broader media editor that can include video and music.",
+        "TextFaker should focus on static browser-generated image output because that is easier to keep local and testable."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Media scope",
+          "ourValue": "Static image collage output",
+          "proprietaryValue": "Photo, video, music, and mixed media editing"
+        },
+        {
+          "label": "Templates",
+          "ourValue": "Deterministic preset layouts",
+          "proprietaryValue": "More than 60 collage templates"
+        },
+        {
+          "label": "Layer reporting",
+          "ourValue": "Visible image count, slot count, and crop boxes",
+          "proprietaryValue": "Visual canvas and media editor layers"
+        },
+        {
+          "label": "Export",
+          "ourValue": "Browser-generated PNG/JPEG/WebP file",
+          "proprietaryValue": "Cloud media export workflow"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Static collages",
+          "ourValue": "Local canvas rendering is sufficient for photo-only collages.",
+          "competitorValue": "Kapwing supports photo collage inside a larger media editor.",
+          "takeaway": "TextFaker should not try to match video features."
+        },
+        {
+          "aspect": "Layer count",
+          "ourValue": "Report image count and slot count as deterministic output.",
+          "competitorValue": "Kapwing pages mention templates and media layers in examples.",
+          "takeaway": "Layer facts make automated tests simple."
+        },
+        {
+          "aspect": "Resizing",
+          "ourValue": "Image resizing can be controlled through fit, fill, and per-slot crop values.",
+          "competitorValue": "Kapwing supports rearranging and resizing pictures visually.",
+          "takeaway": "TextFaker should expose resize values numerically."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local processing can avoid upload for still images.",
+          "competitorValue": "Kapwing is a cloud media editor.",
+          "takeaway": "A local static tool is preferable for private photo sets."
+        },
+        {
+          "aspect": "Creative scope",
+          "ourValue": "Limited to collage geometry, background, and export.",
+          "competitorValue": "Kapwing includes text, video, music, and broader edits.",
+          "takeaway": "Kapwing remains stronger for multimedia output."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Assert output canvas dimensions, MIME, byte size, image count, and crop boxes.",
+          "competitorValue": "Cloud editor output is mostly visual and project-based.",
+          "takeaway": "TextFaker can provide a more deterministic utility. "
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Kapwing is a strong comparison for social creators, but TextFaker should position as the faster local tool for static collages. This prevents overreach into timeline or audio features."
+          ],
+          "bullets": [
+            "Static photo-only composition.",
+            "No project workspace required.",
+            "Exact social and custom dimensions."
+          ]
+        },
+        {
+          "title": "Implementation guidance",
+          "paragraphs": [
+            "Use layout presets and a slot model rather than arbitrary design layers. That gives users enough control for collages while keeping validation simple."
+          ],
+          "bullets": [
+            "Slot order matches upload order unless reordered.",
+            "Each slot stores source index, destination rectangle, source crop rectangle, and fit mode.",
+            "Canvas export reports MIME and dimensions."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Public user threads often ask for two-photo, vertical, or many-photo composition, not full video editing. A lightweight local utility fits those jobs."
+          ],
+          "bullets": [
+            "Side-by-side comparison collages.",
+            "Instagram-safe vertical collages.",
+            "Large photo grids for collections."
+          ]
+        },
+        {
+          "title": "Scope boundary",
+          "paragraphs": [
+            "Do not include video collage in this tool's first version because TextFaker already has an Image to Video Maker and because static output is easier to verify deterministically."
+          ],
+          "bullets": [
+            "Keep animation out of v1.",
+            "Link conceptually to future video collage only if product strategy needs it.",
+            "Prioritize image export quality and layout facts."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-picsart",
+      "primaryKeyword": "Open Source Alternatives to Picsart",
+      "proprietaryName": "Picsart",
+      "proprietaryUrl": "https://picsart.com/collage-maker/",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium creative editor and mobile app ecosystem",
+      "shortDescription": "A Picsart alternative can cover simple browser-local collage grids and downloads for users who do not need AI effects, stickers, or a large creative community platform.",
+      "ourSummary": "TextFaker can offer upload, preset selection, local canvas rendering, crop and fit controls, deterministic validation, and export to common image formats.",
+      "proprietarySummary": "Picsart presents an online collage maker with pre-designed layouts and templates for quickly crafting collages.",
+      "bestForOurTool": "Private, exact, repeatable collage assembly with visible dimensions and downloadable files.",
+      "bestForProprietaryTool": "Creative editing, social-style effects, stickers, templates, AI features, and mobile-first creator workflows.",
+      "researchNotes": [
+        "Picsart's official collage maker page describes online collage creation using pre-designed layouts and templates.",
+        "Public discussions show that many users need simple photo combining and size-safe output rather than full creative effects.",
+        "TextFaker should present a practical alternative for exact layout generation, not a replacement for Picsart's full creative platform."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Creative assets",
+          "ourValue": "Minimal decorative assets in favor of layout precision",
+          "proprietaryValue": "Templates and broad creative editor features"
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Browser-local image composition",
+          "proprietaryValue": "Online editor and app ecosystem"
+        },
+        {
+          "label": "Output facts",
+          "ourValue": "Exact dimensions, crop boxes, format, and size",
+          "proprietaryValue": "Template-based visual output"
+        },
+        {
+          "label": "User goal",
+          "ourValue": "Make a clean collage file quickly",
+          "proprietaryValue": "Create stylized social visuals"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Template dependency",
+          "ourValue": "Preset layouts can be simple and transparent.",
+          "competitorValue": "Picsart emphasizes pre-designed layouts and templates.",
+          "takeaway": "TextFaker should be useful without template browsing."
+        },
+        {
+          "aspect": "Effects",
+          "ourValue": "Basic fit, fill, background, border, and export controls.",
+          "competitorValue": "Picsart's broader product includes creative effects and editing tools.",
+          "takeaway": "Picsart is stronger for stylized outputs."
+        },
+        {
+          "aspect": "Local workflow",
+          "ourValue": "Images can stay in the browser.",
+          "competitorValue": "Picsart is an online and app-based creative platform.",
+          "takeaway": "Local privacy is the core comparison angle."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Show errors for too few images, unsupported files, invalid dimensions, and oversize output.",
+          "competitorValue": "Visual editor workflows rarely expose such deterministic summaries.",
+          "takeaway": "Validation makes TextFaker better for utility use."
+        },
+        {
+          "aspect": "Social presets",
+          "ourValue": "Fixed presets can target square, portrait, story, and landscape outputs.",
+          "competitorValue": "Picsart serves social creator workflows broadly.",
+          "takeaway": "TextFaker needs the common sizes, not a whole social editor."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can assert canvas and Blob facts.",
+          "competitorValue": "Aesthetic template output is difficult to test without human review.",
+          "takeaway": "Keep the implementation objective and measurable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "For users comparing against Picsart, the page should lead with simplicity, privacy, and exact output. Avoid implying TextFaker provides the same creative ecosystem."
+          ],
+          "bullets": [
+            "Fast local grids.",
+            "No account-centered workflow.",
+            "Downloadable results with explicit file facts."
+          ]
+        },
+        {
+          "title": "Implementation path",
+          "paragraphs": [
+            "A canvas-based renderer can generate common collage layouts from browser-decoded images. The UI should make every layout setting visible as text or form state."
+          ],
+          "bullets": [
+            "Preset selector.",
+            "Custom rows and columns.",
+            "Gap, padding, border radius, and background.",
+            "Per-image crop and fit mode."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "General-user public threads repeatedly ask for collage apps for practical composition, including two-image comparisons and Instagram-safe layouts. That supports a no-frills product."
+          ],
+          "bullets": [
+            "Simple two-photo joining.",
+            "Vertical layouts that avoid social cropping.",
+            "Automatic grids for many images."
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "Picsart competes on creativity. TextFaker should compete on exactness and local operation."
+          ],
+          "bullets": [
+            "Export summary copied to clipboard.",
+            "Deterministic validation messages.",
+            "Open web standards and open-source-powered image processing where applicable."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-pixlr",
+      "primaryKeyword": "Open Source Alternatives to Pixlr",
+      "proprietaryName": "Pixlr",
+      "proprietaryUrl": "https://pixlr.com/photo-collage/",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium online photo editor",
+      "shortDescription": "A Pixlr alternative can provide drag-and-drop style collage assembly with local browser rendering, exact spacing and border controls, and verifiable downloads.",
+      "ourSummary": "TextFaker can implement photo grids from local uploads with customizable spacing, borders, background color, output dimensions, and deterministic slot data.",
+      "proprietarySummary": "Pixlr describes a free online photo collage maker with drag-and-drop photos, layouts, customizable spacing and borders, downloads, and AI layout suggestions.",
+      "bestForOurTool": "Users who want precise, local, non-AI collage generation with repeatable results and clear validation.",
+      "bestForProprietaryTool": "Users who want an online editor with AI suggestions, richer photo-editing tools, and a broader Pixlr editing workflow.",
+      "researchNotes": [
+        "Pixlr's official page describes drag-and-drop collage creation, layouts, spacing, borders, downloads, and AI layout suggestions.",
+        "User forum demand around Instagram cutoffs and side-by-side layouts supports exact preset dimensions and predictable fit modes.",
+        "TextFaker should emphasize transparent layout controls rather than AI-suggested aesthetics."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Layout generation",
+          "ourValue": "Deterministic preset and custom grid math",
+          "proprietaryValue": "Layouts plus AI layout suggestions"
+        },
+        {
+          "label": "Spacing and borders",
+          "ourValue": "Numeric controls with validation",
+          "proprietaryValue": "Visual customization of spacing and borders"
+        },
+        {
+          "label": "Processing location",
+          "ourValue": "Local browser composition",
+          "proprietaryValue": "Online editor workflow"
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Assert values and generated file facts",
+          "proprietaryValue": "Visual editor output"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "AI suggestions",
+          "ourValue": "Can omit AI and produce repeatable layouts.",
+          "competitorValue": "Pixlr advertises AI-suggested collage layouts.",
+          "takeaway": "Determinism is better for a utility page."
+        },
+        {
+          "aspect": "Spacing",
+          "ourValue": "Gap and padding controls can be numeric and testable.",
+          "competitorValue": "Pixlr describes customizable spacing and borders.",
+          "takeaway": "Match the practical control, not the entire editor."
+        },
+        {
+          "aspect": "Drag and drop",
+          "ourValue": "Reorder can be touch-friendly with buttons plus optional drag.",
+          "competitorValue": "Pixlr describes drag-and-drop picture placement.",
+          "takeaway": "Mobile users need non-drag alternatives."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local processing keeps images on device when possible.",
+          "competitorValue": "Pixlr is a web editor service.",
+          "takeaway": "Privacy differentiates the TextFaker workflow."
+        },
+        {
+          "aspect": "Output",
+          "ourValue": "Downloads include reported MIME, dimensions, and byte size.",
+          "competitorValue": "Pixlr supports downloading collages.",
+          "takeaway": "TextFaker should make export checks visible."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Collage-specific tool.",
+          "competitorValue": "Photo editor with broader editing features.",
+          "takeaway": "Pixlr is stronger for editing; TextFaker is faster for exact collages."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Pixlr is one of the closest feature comparisons because it mentions spacing, borders, layouts, and downloads. TextFaker can compete by making those controls numeric and local."
+          ],
+          "bullets": [
+            "Exact gap and padding values.",
+            "Output size presets.",
+            "Clear no-upload message for local processing."
+          ]
+        },
+        {
+          "title": "Implementation guidance",
+          "paragraphs": [
+            "Use standard browser file input and canvas export. Reordering should be deterministic and accessible on mobile, with visible image indexes and slot indexes."
+          ],
+          "bullets": [
+            "Move image up and down buttons.",
+            "Tap slot to edit crop mode.",
+            "Expose crop rectangle text.",
+            "Validate unsupported image formats."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Public user problems include simple merging, social crop avoidance, and automatic arrangement. Those map cleanly to presets and validation rather than a full online editor."
+          ],
+          "bullets": [
+            "Side-by-side preset.",
+            "Story and portrait presets.",
+            "Auto-grid preset for many photos."
+          ]
+        },
+        {
+          "title": "Testing strategy",
+          "paragraphs": [
+            "The page should provide enough textual state for tests to verify correctness after uploads and setting changes."
+          ],
+          "bullets": [
+            "Assert slot count equals expected grid size.",
+            "Assert output dimensions match preset.",
+            "Assert file type matches selected export format.",
+            "Assert warning appears for empty slots."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-fotojet",
+      "primaryKeyword": "Open Source Alternatives to FotoJet",
+      "proprietaryName": "FotoJet",
+      "proprietaryUrl": "https://www.fotojet.com/",
+      "category": "Photo collage maker",
+      "proprietaryType": "Online graphic design, collage, and photo editing app",
+      "shortDescription": "A FotoJet alternative can focus on no-registration browser-local collage creation with transparent output dimensions and deterministic grid validation.",
+      "ourSummary": "TextFaker can let users combine local images into structured grids and social layouts, then download validated PNG/JPEG/WebP files without a cloud design project.",
+      "proprietarySummary": "FotoJet describes itself as an online app for graphic design, photo collage, and photo editing with free use and no download or registration required.",
+      "bestForOurTool": "Exact grid creation, private local files, measurable social outputs, and simple one-page utility workflows.",
+      "bestForProprietaryTool": "Users who want FotoJet's broader design, collage, and photo editing environment with templates and creative assets.",
+      "researchNotes": [
+        "FotoJet's official page positions the product as an online graphic designer, collage maker, and photo editor with no download or registration required.",
+        "A Reddit discussion about easy photo collages mentions FotoJet as a tool that can generate grids, showing user awareness of this category.",
+        "TextFaker can match the low-friction utility angle while adding local processing and deterministic output reporting."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Friction",
+          "ourValue": "No-account local browser utility is feasible",
+          "proprietaryValue": "Online app with no download or registration messaging"
+        },
+        {
+          "label": "Scope",
+          "ourValue": "Collage-specific",
+          "proprietaryValue": "Design, collage, and photo editor"
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Explicit dimensions, file facts, and layout facts",
+          "proprietaryValue": "Editor-driven visual result"
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local file handling",
+          "proprietaryValue": "Online editor"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Ease of use",
+          "ourValue": "Single-page upload, layout, export flow.",
+          "competitorValue": "FotoJet markets easy online creation across design, collage, and editing.",
+          "takeaway": "Keep the TextFaker workflow short and direct."
+        },
+        {
+          "aspect": "Registration",
+          "ourValue": "Can work without accounts for local generation.",
+          "competitorValue": "FotoJet emphasizes no registration for trying the app.",
+          "takeaway": "Low friction is table stakes in this comparison."
+        },
+        {
+          "aspect": "Templates",
+          "ourValue": "Limited deterministic presets.",
+          "competitorValue": "FotoJet includes broader creative templates and assets.",
+          "takeaway": "Do not compete on template volume."
+        },
+        {
+          "aspect": "Output precision",
+          "ourValue": "Show final dimensions, crop boxes, and format validation.",
+          "competitorValue": "FotoJet focuses on visual collage creation.",
+          "takeaway": "Precision is TextFaker's better angle."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Photos do not need to leave the browser.",
+          "competitorValue": "FotoJet is an online app.",
+          "takeaway": "Local processing matters for personal images."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Automated tests can use fixtures and assert layout metadata.",
+          "competitorValue": "Template workflows are less deterministic.",
+          "takeaway": "Make every output measurable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "The FotoJet comparison should stress the same low-friction spirit while giving users more transparent file and layout facts. The page can say browser-based and open-source-powered, not open source unless proven."
+          ],
+          "bullets": [
+            "No cloud project needed.",
+            "Fast preset collages.",
+            "Deterministic download checks."
+          ]
+        },
+        {
+          "title": "Implementation guidance",
+          "paragraphs": [
+            "Build around a compact layout engine with fixed presets and custom dimensions. The UI should be simple enough for casual users but expose enough data for verification."
+          ],
+          "bullets": [
+            "Upload list with image dimensions.",
+            "Preset gallery with exact output sizes.",
+            "Background, gap, padding, and fit controls.",
+            "Download summary after export."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "User discussions about wanting easy collage tools and perfect grids support a utility positioned between manual editors and template-heavy apps."
+          ],
+          "bullets": [
+            "People want to avoid manual paste-and-resize workflows.",
+            "People need social-ready output sizes.",
+            "People ask for simple tools when old apps disappear or change."
+          ]
+        },
+        {
+          "title": "Risks",
+          "paragraphs": [
+            "The biggest product risk is becoming a generic design editor. Keep scope narrow and measurable."
+          ],
+          "bullets": [
+            "Avoid stickers and stock libraries in v1.",
+            "Avoid subjective template recommendations.",
+            "Avoid human-in-the-loop visual quality tests."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-piccollage",
+      "primaryKeyword": "Open Source Alternatives to PicCollage",
+      "proprietaryName": "PicCollage",
+      "proprietaryUrl": "https://piccollage.com/",
+      "category": "Photo collage maker",
+      "proprietaryType": "Freemium mobile collage and photo editing app",
+      "shortDescription": "A PicCollage alternative can serve users who want mobile-friendly browser collages with local files, exact dimensions, and downloadable outputs instead of an app-centered sticker and template experience.",
+      "ourSummary": "TextFaker can provide touch-friendly image upload, reorder, grid selection, crop fit, and export controls in the browser, with deterministic reports for every generated collage.",
+      "proprietarySummary": "PicCollage's App Store page describes creating collages, cards, layouts, grids, animated templates, fonts, stickers, doodles, and VIP creative features.",
+      "bestForOurTool": "Users who want a quick browser-based collage file with no app install, local processing, and exact output facts.",
+      "bestForProprietaryTool": "Mobile users who want stickers, cards, animated templates, fonts, doodles, and a richer app-native creative experience.",
+      "researchNotes": [
+        "PicCollage's App Store page lists collage creation, cards, photo and video editing, ready-to-use layouts, grids, animated templates, fonts, stickers, and doodles.",
+        "A public Facebook group post asks for an alternative to PicCollage when the app was bugging, indicating direct user demand for replacements.",
+        "Reddit threads also show demand for mobile-friendly collage apps and simple Layout-like behavior."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Install model",
+          "ourValue": "Browser-based, no app install required",
+          "proprietaryValue": "Mobile app distributed through app stores"
+        },
+        {
+          "label": "Creative assets",
+          "ourValue": "Layout and export focused",
+          "proprietaryValue": "Stickers, doodles, fonts, cards, and animated templates"
+        },
+        {
+          "label": "Output facts",
+          "ourValue": "Dimensions, crop boxes, slot counts, MIME type, and byte size",
+          "proprietaryValue": "App-generated visual collages"
+        },
+        {
+          "label": "Mobile design",
+          "ourValue": "Responsive touch controls in browser",
+          "proprietaryValue": "Native mobile app experience"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Mobile access",
+          "ourValue": "Works in mobile browser if file and canvas APIs are supported.",
+          "competitorValue": "PicCollage is an app-store mobile product.",
+          "takeaway": "No-install browser access is the main alternative angle."
+        },
+        {
+          "aspect": "Decorations",
+          "ourValue": "May include simple background and border controls only.",
+          "competitorValue": "PicCollage includes stickers, fonts, doodles, cards, and animated templates.",
+          "takeaway": "PicCollage remains stronger for playful edits."
+        },
+        {
+          "aspect": "Determinism",
+          "ourValue": "Every exported collage can include measured layout data.",
+          "competitorValue": "Creative app output is primarily visual.",
+          "takeaway": "TextFaker is better for exact utility needs."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Images can be processed locally in the browser.",
+          "competitorValue": "App workflows depend on app storage and service behavior.",
+          "takeaway": "Local browser processing is easier to explain."
+        },
+        {
+          "aspect": "Bug fallback",
+          "ourValue": "A web tool can act as a quick fallback when an app is unavailable or unstable.",
+          "competitorValue": "Users depend on the installed app experience.",
+          "takeaway": "Public alternative requests support this positioning."
+        },
+        {
+          "aspect": "Testing",
+          "ourValue": "Mobile tests can assert responsive controls and output metadata.",
+          "competitorValue": "Native app behavior is outside TextFaker's test environment.",
+          "takeaway": "Browser implementation fits the existing TextFaker test model."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "For PicCollage comparisons, emphasize no-install browser access and exact collage output. Do not compete on stickers, cards, or animated templates in the initial version."
+          ],
+          "bullets": [
+            "Good for quick grids on phones.",
+            "Good for side-by-side and before-after images.",
+            "Good for exact Instagram and story dimensions."
+          ]
+        },
+        {
+          "title": "Mobile implementation",
+          "paragraphs": [
+            "The interface should avoid tiny drag handles as the only control path. Use buttons, segmented controls, sliders, and numeric inputs so mobile users can finish a collage reliably."
+          ],
+          "bullets": [
+            "Tap to select a slot.",
+            "Buttons to move images left or right.",
+            "Fit and fill segmented control.",
+            "Download button with validation summary."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Public posts asking for PicCollage alternatives and simple collage apps show that people need replacement workflows when app experiences fail or become too complex."
+          ],
+          "bullets": [
+            "Direct PicCollage alternative request.",
+            "Simple Layout-like app request.",
+            "Mobile social collage cutoff problem."
+          ]
+        },
+        {
+          "title": "Validation path",
+          "paragraphs": [
+            "Testing should verify output without comparing artistic quality. The generated image should be treated as a file with measurable properties."
+          ],
+          "bullets": [
+            "Assert output pixel size.",
+            "Assert accepted image count.",
+            "Assert slot count and crop boxes.",
+            "Assert generated filename and MIME type."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "photo-collage-maker-open-source-alternatives-to-photojoiner",
+      "primaryKeyword": "Open Source Alternatives to PhotoJoiner",
+      "proprietaryName": "PhotoJoiner",
+      "proprietaryUrl": "https://www.photojoiner.com/features/collage-maker",
+      "category": "Photo collage maker",
+      "proprietaryType": "Online collage maker and photo combiner",
+      "shortDescription": "A PhotoJoiner alternative can focus on local photo joining, grids, and simple collage exports with exact dimensions, borders, gap values, and downloadable browser-generated files.",
+      "ourSummary": "TextFaker can implement local photo joining and collage grids with horizontal, vertical, and matrix layouts, plus deterministic validation for image counts, output dimensions, and file generation.",
+      "proprietarySummary": "PhotoJoiner describes an online collage maker with templates, grids, stickers, text, doodles, fonts, and controls for colors and shadows.",
+      "bestForOurTool": "Simple photo joining, side-by-side comparison, vertical stacks, grid contact sheets, and private local exports.",
+      "bestForProprietaryTool": "Users who want templates, stickers, text styling, doodles, and a broader online collage editor.",
+      "researchNotes": [
+        "PhotoJoiner's official page describes templates, grids, stickers, text tools, doodles, fonts, and detail controls for collage creation.",
+        "PhotoJoiner's app listing also describes joining multiple photos horizontally, vertically, or in a grid, which maps closely to deterministic TextFaker layouts.",
+        "Public Reddit demand repeatedly asks for putting photos side by side, vertically, or into large combined images."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Core task",
+          "ourValue": "Join and grid photos locally with exact geometry",
+          "proprietaryValue": "Online collage editor with creative assets"
+        },
+        {
+          "label": "Layout modes",
+          "ourValue": "Horizontal, vertical, grid, and custom rows or columns",
+          "proprietaryValue": "Templates and grids"
+        },
+        {
+          "label": "Output verification",
+          "ourValue": "Dimensions, slot count, crop boxes, and file checks",
+          "proprietaryValue": "Visual collage download"
+        },
+        {
+          "label": "Creative extras",
+          "ourValue": "Minimal extras for deterministic output",
+          "proprietaryValue": "Stickers, doodles, fonts, shadows, and text"
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Photo joining",
+          "ourValue": "Horizontal and vertical join modes can be first-class presets.",
+          "competitorValue": "PhotoJoiner is strongly associated with joining photos and collage grids.",
+          "takeaway": "This is a must-have mode."
+        },
+        {
+          "aspect": "Grid mode",
+          "ourValue": "Rows and columns can be explicit and testable.",
+          "competitorValue": "PhotoJoiner offers grids and templates.",
+          "takeaway": "TextFaker can match the practical grid need."
+        },
+        {
+          "aspect": "Text tools",
+          "ourValue": "Optional simple captions can be deterministic, but should not be required for v1.",
+          "competitorValue": "PhotoJoiner promotes fonts, text, doodles, and shadows.",
+          "takeaway": "Creative typography can wait."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser rendering avoids uploading personal images.",
+          "competitorValue": "PhotoJoiner is an online editor.",
+          "takeaway": "Local handling is the key difference."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warn for mismatched dimensions, empty slots, unsupported formats, and too-large canvases.",
+          "competitorValue": "Online collage editors usually focus on visual preview.",
+          "takeaway": "Validation makes output more predictable."
+        },
+        {
+          "aspect": "Automated tests",
+          "ourValue": "Fixture images can verify side-by-side dimensions exactly.",
+          "competitorValue": "Template editors are harder to verify objectively.",
+          "takeaway": "Photo joining is highly testable."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "PhotoJoiner is the closest name-level competitor for simple joining. TextFaker should include explicit horizontal and vertical join modes, not only decorative collage templates."
+          ],
+          "bullets": [
+            "Side-by-side preset.",
+            "Vertical stack preset.",
+            "Grid contact sheet preset.",
+            "Custom canvas size preset."
+          ]
+        },
+        {
+          "title": "Implementation guidance",
+          "paragraphs": [
+            "A deterministic joiner can calculate canvas size from source dimensions and selected mode. For social presets, calculate source crop or letterbox rectangles from target slots."
+          ],
+          "bullets": [
+            "Natural-size join mode for exact sum of widths or heights.",
+            "Fixed-canvas mode for social outputs.",
+            "Fit mode preserves full source image.",
+            "Fill mode crops and reports source crop rectangle."
+          ]
+        },
+        {
+          "title": "Demand evidence",
+          "paragraphs": [
+            "Public discussions include users asking for two photos side by side, multiple pictures in a bigger image, and vertical collages that do not get cropped by Instagram."
+          ],
+          "bullets": [
+            "Side-by-side requests map to horizontal join.",
+            "Instagram vertical issue maps to fixed aspect presets.",
+            "Large photo spread request maps to auto grid."
+          ]
+        },
+        {
+          "title": "Testing path",
+          "paragraphs": [
+            "Photo joining has the cleanest deterministic test path among collage workflows. A fixture test can know the exact output size before rendering."
+          ],
+          "bullets": [
+            "Two 100x50 images side by side produce predictable width and height plus gap.",
+            "Three 80x120 images stacked produce predictable height.",
+            "Grid preset reports expected rows, columns, and slot rectangles.",
+            "Exported Blob has selected MIME type and nonzero byte size."
+          ]
+        }
+      ]
+    }
+  ],
+  "previewImage": {
+    "src": "/tools/photo-collage-maker-preview.webp",
+    "alt": "Photo Collage Maker preview showing a browser-local collage layout with image tiles, crop handles, and export settings",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact square product preview for Photo Collage Maker: a clean mobile-friendly browser tool interface with a 2x2 and vertical photo collage canvas, visible crop boxes, spacing controls, output dimensions, download button, and small deterministic metadata badges for tile count and canvas size. Use realistic generic travel, food, portrait, and pet photo placeholders, not branded UI. Bright neutral background, crisp web app styling, high readability, no logos, no watermark."
+  },
+  "references": [
+    {
+      "label": "MDN CanvasRenderingContext2D.drawImage",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
+      "description": "Browser Canvas API reference for drawing decoded images into exact destination rectangles."
+    },
+    {
+      "label": "MDN HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting canvas results as downloadable image blobs."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API",
+      "description": "Browser-local file selection and reading APIs for handling user images without server upload."
+    },
+    {
+      "label": "Adobe Express Create Collages Help",
+      "url": "https://helpx.adobe.com/express/web/image-creation-and-editing/edit-images/create-collages.html",
+      "description": "Official product help showing mainstream collage workflows: upload images, shuffle layouts, crop, replace, and download."
+    },
+    {
+      "label": "Canva Photo Collage Maker",
+      "url": "https://www.canva.com/create/photo-collages/",
+      "description": "Official product page demonstrating broad consumer demand for online photo collage creation and downloadable results."
+    }
+  ],
+  "slug": "photo-collage-maker",
+  "title": "Photo Collage Maker Online - Create Photo Grids Locally"
+}

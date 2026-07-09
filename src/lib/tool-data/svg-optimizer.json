@@ -1,0 +1,109 @@
+{
+  "slug": "svg-optimizer",
+  "name": "SVG Optimizer",
+  "title": "SVG Optimizer Online - SVG Minifier and Compressor",
+  "description": "SVG Optimizer minifies pasted SVG code or an uploaded .svg file locally in your browser and returns optimized SVG text with before and after size savings.",
+  "keywords": [
+    "svg optimizer",
+    "svg minifier",
+    "svg compressor",
+    "optimize svg online",
+    "minify svg online",
+    "compress svg code",
+    "svgo online",
+    "svg minifier online",
+    "svg code optimizer",
+    "compress svg online"
+  ],
+  "cardDescription": "Paste SVG text or upload a .svg file, validate the <svg> root, and get browser-local minified SVG code with exact byte savings, copy, and download actions.",
+  "intro": [
+    "SVG Optimizer minifies SVG code locally in your browser after validating that the input is SVG/XML with an <svg> root.",
+    "Use this SVG minifier and SVG compressor to optimize SVG online, compare original and optimized byte sizes, copy the minified SVG, or download a smaller .svg file."
+  ],
+  "previewImage": {
+    "src": "/tools/svg-optimizer-preview.webp",
+    "alt": "SVG Optimizer preview showing minified SVG code and file size savings",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing SVG Optimizer turning a vector icon file into smaller copy-ready SVG code with before and after size cues. Scene/backdrop: a clean web developer workspace with a vector icon sketch card, small file-size chips, a code review panel with unreadable short markup texture, and a download cue. Subject: hands reviewing a compact browser-local result where an SVG icon becomes optimized text, with restrained green success accents and no brand UI. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, developer-focused. Composition/framing: square crop, compact hero preview, vector file and result cues visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light with neutral paper, graphite, and restrained green utility accents. Constraints: no logos, no watermark, no readable brand names, no exact competitor UI, no long readable code strings, no fake exact interface text. Avoid: generic person typing at a laptop, dark mood, distorted hands, gradients, decorative blobs, decorative orbs, and cybersecurity lock imagery."
+  },
+  "helperTitle": "Optimize and Minify SVG Code",
+  "helperSections": [
+    {
+      "title": "What this SVG optimizer changes",
+      "paragraphs": [
+        "The tool validates the pasted text or selected .svg file as SVG/XML, removes XML comments, trims XML declarations and doctypes, collapses whitespace between tags, and tightens simple tag spacing. It is designed for quick copy-ready SVG minification rather than a full build-pipeline configuration system.",
+        "After a valid optimization, the result shows original size, optimized size, bytes saved, and percent saved using UTF-8 byte counts. The optimized SVG text can be copied directly or downloaded as a new .svg file."
+      ],
+      "bullets": [
+        "Paste SVG markup when you are cleaning an inline icon or exported snippet.",
+        "Upload a .svg file when you want a smaller downloadable asset.",
+        "Copy-all includes labeled size metrics plus the optimized SVG text.",
+        "Empty input, invalid XML, a missing <svg> root, and unsupported files do not count as successful uses."
+      ]
+    },
+    {
+      "title": "Browser-local file handling",
+      "paragraphs": [
+        "SVG files can contain private labels, internal paths, comments, editor metadata, and design-system naming conventions. This tool reads the selected file in the browser and does not add a server route for optimization.",
+        "The upload path uses the browser File API to read text from one selected .svg file. The paste path works the same way after text is entered, so both workflows keep the SVG code on the device while the result is prepared."
+      ],
+      "bullets": [
+        "Supported upload: .svg files and browser-reported SVG/XML MIME types.",
+        "The optimized output is plain text until you copy or download it.",
+        "The download button creates a local Blob URL for the optimized SVG.",
+        "Large or malformed XML should be fixed in the source editor before retrying."
+      ]
+    },
+    {
+      "title": "Optimization is not sanitization",
+      "paragraphs": [
+        "Minifying SVG can make markup smaller, but it does not make untrusted SVG safe. SVG may still contain links, external references, scripts, event attributes, animation, style rules, or other content depending on the original file and how it is later embedded.",
+        "Do not paste or publish optimized SVG from an unknown source as trusted HTML. If security is the goal, use a dedicated SVG sanitizer and review the embedding context, content security policy, and image delivery method."
+      ],
+      "bullets": [
+        "This tool does not execute or inject the SVG into the page as inline markup.",
+        "No visual preview is required to produce the optimized text result.",
+        "Treat the output as smaller SVG code, not as a security-reviewed asset.",
+        "Review accessibility labels and title text before removing data from important icons."
+      ]
+    },
+    {
+      "title": "When to use a full SVGO workflow",
+      "paragraphs": [
+        "This page is best for one-off optimize SVG online and minify SVG online tasks. For a repository, icon library, or design system, a configured SVGO step can enforce the same rules across every SVG during build or CI.",
+        "Use a full SVG optimizer configuration when you need multipass optimization, plugin-level control, precision settings, batch folder processing, or team-reviewed rules for removing metadata, dimensions, fills, IDs, or accessibility elements."
+      ],
+      "bullets": [
+        "Browser tool: fast paste, upload, copy, and download for one SVG at a time.",
+        "Build tool: repeatable automation across many files.",
+        "Designer review: needed when optimization might change rendering or accessibility.",
+        "Security review: separate from size optimization."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "W3C SVG 2",
+      "url": "https://www.w3.org/TR/SVG2/",
+      "description": "Specification reference for SVG documents, elements, attributes, and XML-based vector graphics behavior."
+    },
+    {
+      "label": "MDN SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+      "description": "Developer reference for SVG concepts, elements, attributes, and browser behavior."
+    },
+    {
+      "label": "MDN DOMParser",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser",
+      "description": "Browser API reference for parsing SVG/XML text before processing it locally."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser File API reference for handling selected files without uploading them."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "data-matrix-reader",
+  "name": "Data Matrix Reader",
+  "title": "Data Matrix Reader Online - Decode Data Matrix Codes from Images",
+  "description": "Data Matrix Reader decodes Data Matrix and GS1 DataMatrix codes from selected images locally in your browser, showing copy-ready values, format details, decoder source, and GS1/FNC1 hints when detectable.",
+  "keywords": [
+    "Data Matrix reader",
+    "Data Matrix scanner from image",
+    "Data Matrix decoder online",
+    "read Data Matrix code from image",
+    "GS1 DataMatrix reader",
+    "ECC 200 Data Matrix decoder",
+    "Data Matrix barcode scanner",
+    "Data Matrix code reader online",
+    "scan Data Matrix from picture",
+    "browser Data Matrix decoder"
+  ],
+  "cardDescription": "Decode Data Matrix and GS1 DataMatrix codes from images in your browser with copy-ready results and GS1/FNC1 hints.",
+  "intro": [
+    "Data Matrix Reader scans selected images in your browser to decode Data Matrix and GS1 DataMatrix values without uploading the file.",
+    "Use this Data Matrix scanner from image files to read Data Matrix code from image input and get decoded values, decoder source, format details, and GS1/FNC1 hints when detectable."
+  ],
+  "previewImage": {
+    "src": "/tools/data-matrix-reader-preview.webp",
+    "alt": "Data Matrix Reader preview showing a browser-local Data Matrix scan result",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural.\nAsset type: compact square website tool preview image.\nPrimary request: a realistic 1:1 photo of a QA or logistics user using Data Matrix Reader to decode a Data Matrix ECC 200 code from a product or medical-device label image.\nScene/backdrop: practical packaging inspection desk with a printed label, a selected image thumbnail containing a crisp Data Matrix symbol, a thin scan frame, and a concise decoded result panel.\nSubject: human hands reviewing a label image with a Data Matrix-specific result showing decoded value, DATA_MATRIX format, decoder source, GS1/FNC1 hint, and copy-all cue.\nStyle/medium: high-quality editorial lifestyle photography, natural, trustworthy.\nComposition/framing: square crop, compact title-adjacent preview, tool/result visible, enough calm negative space, no oversized hero treatment.\nLighting/mood: soft natural light, practical and useful.\nColor palette: neutral UI-friendly colors with restrained teal and green accents tied to scanning and success states.\nConstraints: no logos, no watermark, no readable brand names, no QR finder squares, no UPC/EAN/linear barcode bars, no server/upload wording.\nAvoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs, and every image looking like a person typing at a computer."
+  },
+  "helperTitle": "Decode Data Matrix Codes From Images",
+  "helperSections": [
+    {
+      "title": "What this Data Matrix reader scans",
+      "paragraphs": [
+        "This page is focused on Data Matrix symbols rather than general barcode scanning. It is intended for product labels, healthcare and UDI-style marks, manufacturing parts, inventory tags, packaging proofs, and screenshots where a Data Matrix or GS1 DataMatrix symbol is visible.",
+        "The tool reads browser-decodable image pixels and returns each decoded value with the DATA_MATRIX format, decoder source, confidence when a browser provides it, raw byte length when available, image details, and GS1/FNC1 hints."
+      ],
+      "bullets": [
+        "Primary target: Data Matrix ECC 200 and GS1 DataMatrix images.",
+        "QR codes, UPC, EAN, Code 128, PDF417, and other barcode families belong on separate tools.",
+        "The copy icon in the success card copies every visible result as labeled lines.",
+        "A successful tool use is counted only after at least one Data Matrix code is decoded."
+      ]
+    },
+    {
+      "title": "Browser-local decoder path",
+      "paragraphs": [
+        "The implementation first checks whether the browser Barcode Detection API reports data_matrix as a supported format. When native Data Matrix support is not available or does not find a result, the tool tries a browser-side ZXing fallback configured for DATA_MATRIX.",
+        "This constrained decoder path keeps the workflow distinct from a broad barcode reader. It avoids turning a Data Matrix page into a QR, UPC, EAN, or Code 128 scanner."
+      ],
+      "bullets": [
+        "Selected images are decoded locally in the browser; no server decode route is added.",
+        "The fallback decoder is constrained to BarcodeFormat.DATA_MATRIX where possible.",
+        "No code found, unsupported file errors, and image decode failures do not consume a tool use.",
+        "Very large images are rejected before canvas scanning to avoid unreliable browser memory use."
+      ]
+    },
+    {
+      "title": "GS1 DataMatrix hints",
+      "paragraphs": [
+        "GS1 DataMatrix is Data Matrix used with GS1 Application Identifier syntax and FNC1 behavior. Browser decoders often expose only the final text, so the page treats GS1 detection as hints unless a visible marker is present.",
+        "The result keeps the raw decoded value unchanged and shows a readable escaped view for control characters. ASCII group separator characters are displayed as <GS> so variable-length GS1 fields are easier to notice."
+      ],
+      "bullets": [
+        "A preserved ]d2 symbology identifier is shown as strong GS1 DataMatrix evidence.",
+        "FNC1 separator characters are reported when they are visible in decoded text.",
+        "Common AI-like patterns such as 01 GTIN, 17 expiration date, 10 batch or lot, and 21 serial are labeled as hints, not full validation.",
+        "Use a dedicated GS1 validation system when regulatory or production acceptance depends on the result."
+      ]
+    },
+    {
+      "title": "How to improve a failed scan",
+      "paragraphs": [
+        "Data Matrix readers need enough clean module detail to distinguish the solid L-shaped finder edge and alternating clock track. Blur, glare, extreme perspective, low contrast, a cropped quiet zone, or a tiny symbol in a large image can prevent reliable decoding.",
+        "If no Data Matrix code is found, try a sharper original, crop closer to one symbol while leaving its white margin, straighten the label, avoid reflections, and confirm the code is Data Matrix rather than a QR code or PDF417 label."
+      ],
+      "bullets": [
+        "Use the full-resolution photo instead of a compressed chat or social preview.",
+        "Crop around one Data Matrix symbol when a label contains many codes.",
+        "Keep the full square symbol and quiet zone visible.",
+        "Use the existing Barcode Reader from Image for broad barcode formats and QR Code Decoder from Image for QR payload classification."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN BarcodeDetector API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector",
+      "description": "Documents the browser BarcodeDetector interface, rawValue output, format values, and supported-format discovery through getSupportedFormats()."
+    },
+    {
+      "label": "WICG Barcode Detection API specification",
+      "url": "https://wicg.github.io/shape-detection-api/#barcode-detection-api",
+      "description": "Specification source for the browser barcode detection API shape used by native BarcodeDetector implementations."
+    },
+    {
+      "label": "ZXing JS library",
+      "url": "https://github.com/zxing-js/library",
+      "description": "Open-source JavaScript barcode library used for the DATA_MATRIX-constrained browser fallback."
+    },
+    {
+      "label": "ZXing Data Matrix image example",
+      "url": "https://zxing-js.github.io/library/examples/datamatrix-image/",
+      "description": "ZXing JavaScript example showing browser-side Data Matrix decoding from an image file."
+    },
+    {
+      "label": "GS1 DataMatrix Guideline",
+      "url": "https://ref.gs1.org/guidelines/datamatrix/",
+      "description": "Official GS1 guidance for GS1 DataMatrix, Application Identifiers, FNC1 behavior, and symbology context."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

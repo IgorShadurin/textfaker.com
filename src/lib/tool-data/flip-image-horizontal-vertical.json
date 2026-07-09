@@ -1,0 +1,107 @@
+{
+  "slug": "flip-image-horizontal-vertical",
+  "name": "Flip Image Horizontal/Vertical",
+  "title": "Flip Image Horizontal/Vertical Online",
+  "description": "Flip Image Horizontal/Vertical mirrors JPG, PNG, WebP, AVIF, and BMP images in your browser with horizontal, vertical, and both-direction flip controls.",
+  "keywords": [
+    "flip image horizontal vertical",
+    "flip image horizontally online",
+    "flip image vertically online",
+    "mirror image online",
+    "flip photo online",
+    "horizontal image flip",
+    "vertical image flip",
+    "mirror photo left right"
+  ],
+  "cardDescription": "Mirror images locally with horizontal, vertical, or both-direction flips and download a fresh JPG, PNG, or WebP file.",
+  "intro": [
+    "Flip Image Horizontal/Vertical mirrors photos, screenshots, and graphics left-to-right or top-to-bottom without uploading the file.",
+    "Mirror image online by choosing an image, selecting horizontal flip, vertical flip, or both, picking JPG, PNG, or WebP output, and downloading the flipped file."
+  ],
+  "previewImage": {
+    "src": "/tools/flip-image-horizontal-vertical-preview.webp",
+    "alt": "Flip Image Horizontal/Vertical preview showing a person mirroring a photo on a laptop",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 photo of a person using Flip Image Horizontal/Vertical to mirror a photo left-to-right and download a flipped image. Scene/backdrop: clean modern desk with a laptop, a visible image before/after mirror preview, and simple horizontal, vertical, and both flip controls on screen. Subject: human hands using a laptop where a result panel shows original image, mirrored image, output format, dimensions, and download. Style/medium: high-quality editorial lifestyle photography, natural and trustworthy. Composition/framing: square crop, tool result visible, calm negative space, no oversized hero treatment. Lighting/mood: soft natural light. Color palette: neutral UI-friendly colors with restrained green, blue, and black accents. Constraints: no logos, no watermark, no readable brand names, no exact product UI, no fake competitor interface. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs."
+  },
+  "helperTitle": "Image Flip And Mirror Guide",
+  "helperSections": [
+    {
+      "title": "When to flip an image horizontally or vertically",
+      "paragraphs": [
+        "Horizontal image flip mirrors the picture left-to-right, which is useful for selfies, reversed product shots, scanned negatives, design mockups, and social previews where direction matters. Vertical image flip mirrors top-to-bottom, which is useful for upside-down scans, reflection-style graphics, texture work, and correcting images that were mirrored along the wrong axis.",
+        "This tool creates a new image with the pixels physically flipped. The downloaded file does not depend on hidden orientation metadata or a viewer-specific mirror setting."
+      ],
+      "bullets": [
+        "Use horizontal flip to swap left and right sides of a photo or graphic.",
+        "Use vertical flip to swap top and bottom sides of an image.",
+        "Use both when the image needs both mirror axes in one export.",
+        "Use PNG output for screenshots, graphics, transparency, or text-heavy images."
+      ]
+    },
+    {
+      "title": "How browser-local mirror export works",
+      "paragraphs": [
+        "The selected file is decoded locally by the browser, drawn to a canvas with the selected mirror transform, and exported as a new JPG, PNG, or WebP file. The original file is not uploaded to a server and is not modified on your device.",
+        "A flip keeps the same pixel width and height because the image is mirrored in place. The result is a fresh raster export, so browser canvas output normally strips original camera metadata, GPS tags, and editor-specific metadata."
+      ],
+      "bullets": [
+        "JPG and JPEG input default to JPEG output for broad compatibility.",
+        "PNG and BMP input default to PNG output for sharp graphics and text.",
+        "WebP input defaults to WebP output when browser encoding supports it.",
+        "AVIF can be flipped only when the browser can decode it through image APIs."
+      ]
+    },
+    {
+      "title": "Choosing the output format",
+      "paragraphs": [
+        "JPEG is usually the practical choice for ordinary photos because it works almost everywhere and keeps photographic files smaller than PNG. PNG is better for screenshots, transparent graphics, diagrams, logos, and images with sharp text. WebP is useful for modern websites and CMS workflows when the destination accepts it.",
+        "If the image has transparency and you choose JPEG, transparent pixels are drawn over a white background because JPEG does not support alpha transparency. Choose PNG or WebP when transparent areas must remain transparent."
+      ],
+      "bullets": [
+        "Choose JPEG for photos, profile pictures, marketplace uploads, and broad compatibility.",
+        "Choose PNG for screenshots, scans, UI captures, transparency, and crisp text.",
+        "Choose WebP for web pages and modern CMS workflows when accepted.",
+        "Keep the original file if you need untouched metadata or exact archival quality."
+      ]
+    },
+    {
+      "title": "Limits to know before downloading",
+      "paragraphs": [
+        "Canvas-based flipping is fast and practical for common still images, but it still depends on browser image decoding and memory limits. Very large camera images can fail on older phones or low-memory browsers, and animated image formats are treated as a single decoded frame rather than preserved as animation.",
+        "Because the output is newly encoded, file size can change even when the intended edit is only a mirror flip. For strict upload limits, flip first, then use a compressor or target-size tool on the flipped output."
+      ],
+      "bullets": [
+        "The tool counts only successful flipped downloads as value-producing uses.",
+        "Animated images are not preserved as animation.",
+        "Metadata may be removed by the fresh canvas export.",
+        "For print or archive workflows, inspect dimensions and output format before replacing the original."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN CanvasRenderingContext2D.scale",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/scale",
+      "description": "Browser API reference for scaling canvas drawing operations, including negative scale values used for mirroring."
+    },
+    {
+      "label": "MDN HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting flipped canvas pixels as image blobs."
+    },
+    {
+      "label": "MDN createImageBitmap",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap",
+      "description": "Browser API reference for decoding local image files before drawing to canvas."
+    },
+    {
+      "label": "MDN File API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File",
+      "description": "Browser API reference for user-selected local files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

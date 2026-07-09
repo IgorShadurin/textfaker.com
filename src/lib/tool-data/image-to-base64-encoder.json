@@ -1,0 +1,104 @@
+{
+  "slug": "image-to-base64-encoder",
+  "name": "Image to Base64 Encoder",
+  "title": "Image to Base64 Encoder Online - Convert Images to Data URIs",
+  "description": "Image to Base64 Encoder converts browser-readable image files into raw Base64 and full data:image/...;base64 Data URIs locally, with MIME type, length, and page-size impact details.",
+  "keywords": [
+    "image to base64 encoder",
+    "image to base64",
+    "image to data uri",
+    "data uri encoder",
+    "convert image to base64 online",
+    "image base64 converter",
+    "base64 image encoder",
+    "convert jpg to base64",
+    "convert png to base64",
+    "data image base64"
+  ],
+  "cardDescription": "Convert JPG, PNG, WebP, GIF, SVG, BMP, AVIF, and other browser-supported images into copy-ready Base64 and full Data URI strings without uploading files.",
+  "intro": [
+    "Image to Base64 Encoder converts a selected image into raw Base64 and a complete data:image/...;base64 Data URI without uploading the file.",
+    "Use this image to data URI encoder to copy a Base64 image string, inspect MIME type and length, and estimate the HTML or CSS size impact before embedding small inline assets."
+  ],
+  "previewImage": {
+    "src": "/tools/image-to-base64-encoder-preview.webp",
+    "alt": "Image to Base64 Encoder preview showing a local image converted into Base64 and a data URI",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing Image to Base64 Encoder turning a small local image file into copy-ready Base64 and a full data URI for web embedding. Scene/backdrop: a practical developer desk with a small image asset card, abstract MIME and length chips, short unreadable code-like texture, and copy-control symbols visible on a clean browser-local result panel. Subject: hands reviewing a browser-local result where a selected image becomes Base64 and data:image/...;base64 output, with a subtle page-size caution icon rather than readable warning text. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, developer-focused. Composition/framing: square crop, compact hero preview, result cues visible, enough calm negative space, no oversized hero treatment. Lighting/mood: soft natural light with restrained green and blue utility accents. Constraints: no logos, no watermark, no readable brand names, no readable book titles, no exact competitor UI, no long readable code strings, no readable body text, no fake exact product interface. Avoid: image compression visuals, format conversion before-and-after, dark mood, distorted hands, gradients, decorative blobs, and decorative orbs."
+  },
+  "helperTitle": "Encode Images to Base64 and Data URIs",
+  "helperSections": [
+    {
+      "title": "What the encoder outputs",
+      "paragraphs": [
+        "The tool reads the selected file with the browser FileReader API and returns the same bytes as a Base64 payload plus the complete data:image/...;base64 URI. It does not optimize, compress, resize, or redraw the image through canvas.",
+        "After a valid read, the result shows the detected or inferred MIME type, original file size, raw Base64 length, full Data URI length, and an estimated HTML/CSS text size so you can decide whether the image is small enough to inline."
+      ],
+      "bullets": [
+        "Raw Base64 is useful when another system asks for only the encoded payload.",
+        "The full Data URI is useful for an HTML img src or a CSS url(...) value.",
+        "Copy-all includes all visible labels plus both generated outputs.",
+        "Unsupported files, zero-byte files, and read failures do not count as successful uses."
+      ]
+    },
+    {
+      "title": "When Base64 image embedding helps",
+      "paragraphs": [
+        "Data URIs can be useful for very small icons, tiny placeholders, email snippets, quick prototypes, and self-contained examples where a separate image request is not worth managing. They are also handy when you need to paste an image value into a JSON field, CSS file, or documentation sample.",
+        "For normal photos, hero images, product images, and large graphics, a separate image file is usually better. Base64 text is larger than the original binary file and can make HTML, CSS, or JavaScript harder to cache and maintain."
+      ],
+      "bullets": [
+        "Best fit: small inline assets and short-lived examples.",
+        "Poor fit: large photos, gallery images, and files that should be cached independently.",
+        "Avoid using long Data URIs in critical CSS unless you have measured the page impact.",
+        "Keep the original file available when future editing, compression, or responsive images matter."
+      ]
+    },
+    {
+      "title": "Browser-local privacy model",
+      "paragraphs": [
+        "The image is selected and encoded in your browser. The tool does not add an upload endpoint, remote URL fetch, server-side image parser, or storage step for the selected file.",
+        "This local model is useful for private design assets, internal screenshots, brand files, and other images that should not be sent to a conversion service just to produce a Base64 string."
+      ],
+      "bullets": [
+        "Choose a local file or drag it into the upload area.",
+        "The browser returns the data URL after the FileReader read finishes.",
+        "The Base64 portion is split from the first comma in the data URI.",
+        "The usage counter is recorded only after the encoded output is valid."
+      ]
+    },
+    {
+      "title": "Supported files and limits",
+      "paragraphs": [
+        "The accept list includes common image files such as JPG, PNG, WebP, GIF, SVG, BMP, and AVIF. Actual decoding and file metadata can still depend on the current browser and the selected file's MIME information.",
+        "The tool is intentionally an encoder, not a compressor or converter. If the Data URI is too large, use an image optimizer or serve the image as a normal file instead of expecting Base64 to reduce size."
+      ],
+      "bullets": [
+        "File type is read from the browser-provided MIME type when available.",
+        "When the MIME type is missing, the extension is used to infer the data URI type.",
+        "Large files are rejected before encoding to avoid oversized strings in the browser.",
+        "SVG files are encoded as the selected SVG file bytes, not sanitized or rewritten."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN FileReader.readAsDataURL",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL",
+      "description": "Browser API documentation for reading a selected Blob or File as a Base64 data URL."
+    },
+    {
+      "label": "MDN Data URLs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs",
+      "description": "Reference for data: URLs and how inline data can be embedded in web documents."
+    },
+    {
+      "label": "MDN Image file type guide",
+      "url": "https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types",
+      "description": "Browser reference for common web image formats and compatibility context."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

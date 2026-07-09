@@ -1,0 +1,799 @@
+{
+  "slug": "passport-photo-size-checker",
+  "name": "Passport Photo Size Checker",
+  "title": "Passport Photo Size Checker Online",
+  "description": "Passport Photo Size Checker checks an uploaded passport or visa photo locally in your browser against selected pixel, aspect ratio, print size, DPI, file type, file size, and head-height rules before you upload or print it.",
+  "keywords": [
+    "passport photo size checker",
+    "passport photo dimensions checker",
+    "passport photo pixel size checker",
+    "2x2 passport photo checker",
+    "passport photo 600x600 checker",
+    "visa photo size checker",
+    "passport photo print size checker",
+    "passport photo requirements checker"
+  ],
+  "cardDescription": "Check passport photo dimensions, aspect ratio, file type, size, DPI, and head-height measurements locally before printing or uploading.",
+  "intro": [
+    "Passport Photo Size Checker helps you verify whether a photo matches common passport and visa size rules before you submit it online or print it.",
+    "Passport photo dimensions checker results show deterministic pass, review, or needs-changes notes for pixels, aspect ratio, file size, print size, DPI metadata, and optional chin-to-crown measurements."
+  ],
+  "previewImage": {
+    "src": "/tools/passport-photo-size-checker-preview.webp",
+    "alt": "Passport Photo Size Checker preview showing a browser-local size and head-measurement report for an uploaded ID photo",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Tool: Passport Photo Size Checker. Primary request: a realistic 1:1 editorial image of passport photo measurement before upload or print. Scene/backdrop: a practical travel document preparation desk with a phone photo, neutral ID portrait proof card, ruler marks, pixel dimension notes, and a browser-local result panel. Subject: hands reviewing size, aspect ratio, file size, DPI, and chin-to-crown measurement cues without any official seal, passport scan, flag, logo, or readable personal data. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy. Composition/framing: square crop, compact hero preview, result/workflow cue visible, no oversized hero treatment. Lighting/mood: soft natural light with restrained neutral accents. Constraints: no logos, no watermark, no readable brand names, no government branding, no fake exact personal data. Avoid: official documents, guarantees of approval, dark mood, distorted hands, gradients, decorative blobs, and decorative orbs."
+  },
+  "helperTitle": "Check Passport Photo Dimensions Before Submitting",
+  "helperSections": [
+    {
+      "title": "What this checker measures",
+      "paragraphs": [
+        "The checker focuses on requirements that can be measured locally from an image file. It separates numeric size checks from subjective passport-photo rules such as expression, lighting, shadows, clothing, recency, and final authority review.",
+        "After you choose a preset, the tool compares the decoded image with that preset and shows the exact reason each measurable rule passes, needs review, or needs changes."
+      ],
+      "bullets": [
+        "Pixel width and height for digital upload requirements.",
+        "Aspect ratio compared with the selected print or digital target.",
+        "MIME type, filename extension, and file size.",
+        "JPEG JFIF or PNG pHYs density metadata when present.",
+        "Calculated print size from DPI/PPI metadata.",
+        "Optional manual chin-to-crown measurement from two Y coordinates."
+      ]
+    },
+    {
+      "title": "Included presets",
+      "paragraphs": [
+        "The preset list is intentionally small and sourceable. It covers common U.S., UK, Canadian, and portal-style dimensions without claiming worldwide passport approval.",
+        "Use the result as a preflight report before uploading, printing, or asking a photo shop to adjust the file. Always follow the application form and the issuing authority when those instructions differ."
+      ],
+      "bullets": [
+        "US digital passport or visa photo: square JPEG, 600-1200 px, and 54 KB to 10 MB.",
+        "US printed passport photo: 2 x 2 inches with optional 1 to 1 3/8 inch head-height measurement.",
+        "UK printed passport photo: 35 x 45 mm with optional 29-34 mm crown-to-chin measurement.",
+        "UK digital passport photo: at least 600 x 750 px and 50 KB to 10 MB.",
+        "Canada printed passport photo: 50 x 70 mm with optional 31-36 mm face-height measurement.",
+        "India-style digital upload: exact 630 x 810 px portrait preset for portal troubleshooting."
+      ]
+    },
+    {
+      "title": "Privacy and local processing",
+      "paragraphs": [
+        "Passport and visa photos are identity images, so the working checker runs in the browser. The selected image is decoded locally for dimensions and density metadata; it is not uploaded to TextFaker for analysis.",
+        "Local checking is useful when you only need to diagnose why a file may be too small, not square, the wrong format, missing DPI metadata, or outside a file-size limit."
+      ],
+      "bullets": [
+        "Use the file picker or drag and drop on desktop.",
+        "Use the mobile browser file chooser for photos saved on your phone.",
+        "Copy the full report when you need to send exact dimensions to support, a photo shop, or a family member helping with an application.",
+        "Do not treat a pass result as official acceptance; this page checks measurable file facts only."
+      ]
+    },
+    {
+      "title": "How to measure head height",
+      "paragraphs": [
+        "Automatic face detection can be inconsistent across browsers and photos, so the first version uses manual marker numbers. Enter the Y coordinate for the top of the head and the Y coordinate for the chin, then recheck.",
+        "For percentage-based presets, the tool compares marker distance with total image height. For print-size presets, it maps the marker distance to the selected preset's physical photo height."
+      ],
+      "bullets": [
+        "Use any image editor, browser inspector, or crop tool that shows pixel coordinates.",
+        "Top of head means the crown or top of hair where the authority defines the measurement.",
+        "Chin means the bottom of the chin on the same vertical measurement line.",
+        "Leave the markers blank if you only need file size, pixel dimensions, aspect ratio, format, and DPI checks."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "U.S. Department of State passport photo guidance",
+      "url": "https://travel.state.gov/en/passports/apply/help/photos.html",
+      "description": "Official U.S. passport photo guidance covering photo size, rejection risks, and quality requirements."
+    },
+    {
+      "label": "U.S. Department of State visa photo requirements",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html",
+      "description": "Official U.S. visa photo requirements including 2 x 2 inch photos and head-height measurements."
+    },
+    {
+      "label": "U.S. Department of State digital image requirements",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html",
+      "description": "Official digital image requirements listing square aspect ratio, 600 x 600 minimum, 1200 x 1200 maximum, and JPEG format."
+    },
+    {
+      "label": "GOV.UK printed passport photo rules",
+      "url": "https://www.gov.uk/photos-for-passports/photo-requirements",
+      "description": "Official UK printed passport photo dimensions: 35 mm wide by 45 mm high, with crown-to-chin size between 29 mm and 34 mm."
+    },
+    {
+      "label": "Canada passport photo requirements",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
+      "description": "Official Canadian passport photo size rules: 50 mm wide by 70 mm high, with face height between 31 mm and 36 mm."
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "passport-photo-size-checker-vs-us-department-of-state-photo-tool",
+      "competitorName": "U.S. Department of State Photo Tool",
+      "competitorUrl": "https://tsg.phototool.state.gov/photo",
+      "category": "Government crop tools",
+      "competitorType": "Official U.S. crop helper",
+      "shortDescription": "Compare local size diagnostics with the official U.S. passport photo crop helper.",
+      "ourSummary": "Passport Photo Size Checker reads the selected file locally and reports measurable facts: pixels, aspect ratio, format, file size, density metadata, print size, and optional head-height numbers.",
+      "competitorSummary": "The State Department Photo Tool is an official crop helper for U.S. passport-photo workflows. It is authoritative for its narrow use case, but it is not a broad multi-country diagnostic checker.",
+      "conclusion": "Use TextFaker to diagnose file facts before upload or print; use the official tool when the U.S. paper or mail workflow specifically asks for that crop helper.",
+      "ourBestFor": [
+        "Checking exact file facts without uploading the image to a hosted editor.",
+        "Comparing one photo against several country and portal presets.",
+        "Copying a diagnostic report with the exact failed rule.",
+        "Reviewing density and print-size metadata before going to a printer."
+      ],
+      "competitorBestFor": [
+        "Applicants following the official U.S. crop workflow.",
+        "Users who need a government-provided composition template.",
+        "Paper or in-person workflows where the official helper is referenced."
+      ],
+      "comparisonRows": [
+        { "aspect": "Primary workflow", "ourValue": "Browser-local measurement report for prepared images.", "competitorValue": "Official U.S. crop helper for a specific application context.", "takeaway": "TextFaker diagnoses; the official tool crops." },
+        { "aspect": "Jurisdiction coverage", "ourValue": "U.S., UK, Canada, India-style, and other measurable presets can be compared.", "competitorValue": "Focused on U.S. passport-photo composition.", "takeaway": "TextFaker is broader for preflight checking." },
+        { "aspect": "File handling", "ourValue": "Designed to decode the file locally in the browser.", "competitorValue": "Runs as a hosted official government web tool.", "takeaway": "Local diagnostics are useful for sensitive identity photos." },
+        { "aspect": "Output", "ourValue": "Copyable pass, review, or needs-changes report with exact numbers.", "competitorValue": "Cropped photo workflow and composition aid.", "takeaway": "Choose by whether you need numbers or a crop aid." },
+        { "aspect": "Limits", "ourValue": "Does not promise official acceptance or judge subjective quality.", "competitorValue": "Authoritative but still limited to the official workflow it supports.", "takeaway": "Neither replaces the final issuing-authority decision." },
+        { "aspect": "Mobile troubleshooting", "ourValue": "Works as a compact upload and result flow for phone files.", "competitorValue": "Built around the official web crop experience.", "takeaway": "TextFaker is easier for quick file diagnostics." }
+      ],
+      "analysisSections": [
+        { "title": "Decision context", "paragraphs": ["The official U.S. tool is the right reference when a U.S. application flow directs users to crop a photo there. TextFaker answers a different question: what exactly is inside this file, and which measurable rule is causing trouble?"] },
+        { "title": "Numeric diagnostics", "paragraphs": ["TextFaker exposes dimensions, ratio, file type, file size, density metadata, calculated print size, and optional head-height math. Those outputs are deterministic and can be copied into a support conversation."] },
+        { "title": "Where the official tool still wins", "paragraphs": ["The government crop helper remains the better choice when the applicant needs an official U.S. composition workflow rather than a neutral measurement report."] },
+        { "title": "Privacy and setup", "paragraphs": ["A local checker is valuable when the photo contains sensitive identity information and the immediate need is only to verify size facts before deciding what to do next."] }
+      ],
+      "researchNotes": [
+        "The official State Department photo guidance lists 2 x 2 inch U.S. passport photos.",
+        "The U.S. digital image guidance gives square 600-1200 px JPEG constraints suitable for deterministic checks.",
+        "This comparison does not claim TextFaker is an official government approval service."
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-photoaid",
+      "competitorName": "PhotoAiD",
+      "competitorUrl": "https://photoaid.com/passport-photos",
+      "category": "Commercial passport photo services",
+      "competitorType": "AI and expert-checked passport photo service",
+      "shortDescription": "Compare a private local diagnostic checker with a commercial passport-photo creation and review service.",
+      "ourSummary": "TextFaker gives transparent measurements for a file the user already has, without turning the workflow into a paid photo package.",
+      "competitorSummary": "PhotoAiD provides passport-photo creation and validation-oriented services for many document types, including upload-based editing and review workflows.",
+      "conclusion": "Use TextFaker for local preflight diagnostics; use PhotoAiD when the deliverable is a finished edited passport photo service.",
+      "ourBestFor": ["Checking an existing file privately.", "Understanding exact size and format failures.", "Copying a report before asking for edits.", "Avoiding upload-based services for a simple measurement question."],
+      "competitorBestFor": ["Users who want a finished edited photo.", "People who prefer a guided commercial service.", "Applicants who value review-oriented workflows."],
+      "comparisonRows": [
+        { "aspect": "Primary workflow", "ourValue": "Measure and explain the selected file.", "competitorValue": "Create or validate a passport photo through a service workflow.", "takeaway": "The tools serve different stages." },
+        { "aspect": "Privacy", "ourValue": "Runs locally in the browser.", "competitorValue": "Requires uploading a photo to the service.", "takeaway": "Use TextFaker when local inspection is enough." },
+        { "aspect": "Output", "ourValue": "A diagnostic report.", "competitorValue": "A processed photo or service result.", "takeaway": "Choose based on whether you need an edited file." },
+        { "aspect": "Acceptance language", "ourValue": "Only reports measurable rule fit.", "competitorValue": "Uses validation and compliance-oriented service positioning.", "takeaway": "TextFaker is intentionally conservative." },
+        { "aspect": "Cost shape", "ourValue": "Free successful uses then a site-wide lifetime unlock.", "competitorValue": "Commercial passport-photo service pricing.", "takeaway": "A measurement-only workflow can be lighter." },
+        { "aspect": "Rule transparency", "ourValue": "Shows the exact threshold for every check.", "competitorValue": "Guided flow abstracts much of the rule handling.", "takeaway": "TextFaker is better for troubleshooting." }
+      ],
+      "analysisSections": [
+        { "title": "Checker versus service", "paragraphs": ["PhotoAiD is useful when the user wants someone or a system to produce a final compliant-looking photo. TextFaker is useful when the user already has a photo and needs exact numbers."] },
+        { "title": "Local file handling", "paragraphs": ["Passport photos are sensitive identity images. A local-only measurement step reduces exposure when no editing service is needed."] },
+        { "title": "Limits", "paragraphs": ["TextFaker does not remove backgrounds, retouch photos, or promise acceptance. It checks measurable constraints and explains the result."] },
+        { "title": "Best fit", "paragraphs": ["Use PhotoAiD for a guided commercial output; use TextFaker for a fast, copyable preflight report."] }
+      ],
+      "researchNotes": ["PhotoAiD is a passport-photo service, not just a dimension checker.", "The comparison distinguishes upload-based service workflows from local diagnostics.", "The TextFaker page should avoid acceptance guarantees."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-passport-photo-online",
+      "competitorName": "Passport-Photo.Online",
+      "competitorUrl": "https://passport-photo.online/",
+      "category": "Commercial passport photo services",
+      "competitorType": "Online passport photo maker",
+      "shortDescription": "Compare browser-local diagnostics with an online passport photo maker.",
+      "ourSummary": "TextFaker checks the file facts users can verify deterministically before uploading or printing.",
+      "competitorSummary": "Passport-Photo.Online is a guided passport-photo maker for creating document photos online.",
+      "conclusion": "TextFaker is the better fit for diagnosing one existing image; Passport-Photo.Online is better when the user wants a creation service.",
+      "ourBestFor": ["Existing-file checks.", "Pixel and file-size troubleshooting.", "Private local review.", "Copyable support notes."],
+      "competitorBestFor": ["Creating a new passport photo.", "Guided document selection.", "Users who want a ready-to-use service result."],
+      "comparisonRows": [
+        { "aspect": "Job", "ourValue": "Diagnostic checker.", "competitorValue": "Photo maker service.", "takeaway": "Different user moments." },
+        { "aspect": "File handling", "ourValue": "Local browser decoding.", "competitorValue": "Hosted upload workflow.", "takeaway": "Local checking is more private for simple diagnostics." },
+        { "aspect": "Measurements", "ourValue": "Exact dimensions, ratio, file size, DPI, and head-height math.", "competitorValue": "Guided output generation.", "takeaway": "TextFaker explains rule failures more directly." },
+        { "aspect": "Editing", "ourValue": "No editing or background changes.", "competitorValue": "Built around photo preparation.", "takeaway": "Use the service for finished photo creation." },
+        { "aspect": "Country scope", "ourValue": "Small sourceable preset list plus clear limits.", "competitorValue": "Broad document-oriented workflow.", "takeaway": "Breadth favors the service; transparency favors the checker." },
+        { "aspect": "Result type", "ourValue": "Copyable text report.", "competitorValue": "Processed photo service result.", "takeaway": "Choose by deliverable." }
+      ],
+      "analysisSections": [
+        { "title": "Workflow fit", "paragraphs": ["Passport-Photo.Online is designed to help create document photos. TextFaker deliberately stays narrower so users can understand the exact file problem."] },
+        { "title": "Transparency", "paragraphs": ["The local checker shows thresholds and measured values instead of hiding the reason a file may fail behind a service flow."] },
+        { "title": "Where the service wins", "paragraphs": ["Use a maker service when the photo needs background cleanup, crop assistance, or a polished final output."] },
+        { "title": "Where TextFaker wins", "paragraphs": ["Use TextFaker when the photo is already edited and the task is only verifying measurable constraints."] }
+      ],
+      "researchNotes": ["Passport-Photo.Online is a hosted photo maker.", "TextFaker does not replace editing or review services.", "Local decoding is a meaningful privacy distinction for identity images."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-idphoto4you",
+      "competitorName": "IDPhoto4You",
+      "competitorUrl": "https://www.idphoto4you.com/",
+      "category": "Online ID photo makers",
+      "competitorType": "Browser-based ID photo maker",
+      "shortDescription": "Compare a measurement-first checker with a web ID photo maker.",
+      "ourSummary": "TextFaker reports whether the image file matches selected measurable passport-photo rules.",
+      "competitorSummary": "IDPhoto4You helps users prepare printable ID photos through a guided web workflow.",
+      "conclusion": "Use TextFaker for measurement and troubleshooting; use IDPhoto4You when arranging or preparing printable ID photos is the main task.",
+      "ourBestFor": ["Fast local file checks.", "DPI and print-size troubleshooting.", "Copyable numeric reports.", "Verifying photos prepared elsewhere."],
+      "competitorBestFor": ["Creating printable ID photo layouts.", "Guided crop and output preparation.", "Users who need a maker rather than a checker."],
+      "comparisonRows": [
+        { "aspect": "Primary output", "ourValue": "Measurement report.", "competitorValue": "Prepared ID photo output.", "takeaway": "One checks, one prepares." },
+        { "aspect": "Local processing", "ourValue": "The selected image is decoded in the browser.", "competitorValue": "Web maker workflow centered on uploaded/processed photos.", "takeaway": "TextFaker is lighter for a private preflight." },
+        { "aspect": "Print size", "ourValue": "Shows calculated print size from density metadata.", "competitorValue": "Focuses on creating printable photos.", "takeaway": "The checker is better for diagnosing metadata mismatch." },
+        { "aspect": "Manual head measurement", "ourValue": "Supports deterministic Y-coordinate marker math.", "competitorValue": "Provides guided photo preparation tools.", "takeaway": "TextFaker keeps the measurement auditable." },
+        { "aspect": "Editing scope", "ourValue": "No crop export or print sheet creation.", "competitorValue": "Photo preparation workflow.", "takeaway": "Use the maker when a new output is needed." },
+        { "aspect": "Support handoff", "ourValue": "Copy all visible result lines.", "competitorValue": "Output is the prepared photo.", "takeaway": "TextFaker fits troubleshooting conversations." }
+      ],
+      "analysisSections": [
+        { "title": "Measurement-first use", "paragraphs": ["A checker is valuable before and after using any maker because it shows exactly what the current file contains."] },
+        { "title": "Print diagnostics", "paragraphs": ["DPI metadata and calculated physical size are common sources of confusion when a photo looks correct on screen but prints incorrectly."] },
+        { "title": "Maker workflow", "paragraphs": ["IDPhoto4You is more appropriate when the user wants to create or arrange printable photos rather than inspect an existing file."] },
+        { "title": "Recommendation", "paragraphs": ["Use both in sequence when needed: prepare in a maker, then verify measurable file facts locally."] }
+      ],
+      "researchNotes": ["IDPhoto4You is a web ID photo maker.", "TextFaker's core advantage is deterministic reporting.", "The comparison avoids claiming official acceptance."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-visafoto",
+      "competitorName": "Visafoto",
+      "competitorUrl": "https://visafoto.com/us-passport-photo",
+      "category": "Commercial visa and passport photo services",
+      "competitorType": "Passport and visa photo service",
+      "shortDescription": "Compare a local checker with a paid passport and visa photo preparation service.",
+      "ourSummary": "TextFaker checks dimensions, file size, format, density, and optional head-height measurements locally.",
+      "competitorSummary": "Visafoto provides passport and visa photo preparation flows for many document requirements.",
+      "conclusion": "TextFaker is better for quick diagnostics; Visafoto is better when a guided service should produce the final file.",
+      "ourBestFor": ["Private preflight checks.", "Explaining failed upload dimensions.", "Verifying output from another editor.", "Copying exact results."],
+      "competitorBestFor": ["Document-specific photo preparation.", "Users who want a service-generated output.", "Applicants with complex visa photo requirements."],
+      "comparisonRows": [
+        { "aspect": "Task", "ourValue": "Check existing image facts.", "competitorValue": "Prepare passport or visa photos.", "takeaway": "Checker versus service." },
+        { "aspect": "Privacy model", "ourValue": "Local browser check.", "competitorValue": "Hosted service workflow.", "takeaway": "Local is preferable when only measuring." },
+        { "aspect": "Country coverage", "ourValue": "Small verified preset set.", "competitorValue": "Many document flows.", "takeaway": "Service wins for breadth." },
+        { "aspect": "Explainability", "ourValue": "Every check lists measured and required values.", "competitorValue": "Guided output process.", "takeaway": "TextFaker is better for diagnosing why." },
+        { "aspect": "Output file", "ourValue": "No rewritten photo.", "competitorValue": "Prepared photo result.", "takeaway": "Use Visafoto for an edited output." },
+        { "aspect": "Automation", "ourValue": "Deterministic checks are testable.", "competitorValue": "Service results can involve broader preparation logic.", "takeaway": "TextFaker is more transparent." }
+      ],
+      "analysisSections": [
+        { "title": "Best use", "paragraphs": ["TextFaker works best before a user pays for editing or after they receive a file and need to verify the measurable dimensions."] },
+        { "title": "Where Visafoto wins", "paragraphs": ["A specialized service is stronger when users need final file generation across many document types."] },
+        { "title": "Diagnostic value", "paragraphs": ["Exact file-size and aspect-ratio reporting helps identify portal rejections without guessing."] },
+        { "title": "Limits", "paragraphs": ["The checker does not judge background color, facial expression, or final acceptance."] }
+      ],
+      "researchNotes": ["Visafoto is a document-photo preparation service.", "Document breadth and final output are service advantages.", "TextFaker is narrower and local."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-makepassportphoto",
+      "competitorName": "MakePassportPhoto",
+      "competitorUrl": "https://makepassportphoto.com/en/p/photo-for-united-states-passport",
+      "category": "Online passport photo makers",
+      "competitorType": "Passport photo maker and print-prep tool",
+      "shortDescription": "Compare TextFaker's local measurement report with MakePassportPhoto's creation workflow.",
+      "ourSummary": "TextFaker is a diagnostic checker for an already prepared file.",
+      "competitorSummary": "MakePassportPhoto helps users create passport photos for selected countries and print formats.",
+      "conclusion": "Use TextFaker when the question is whether this file meets measurable limits; use MakePassportPhoto when creating a print-ready passport photo is the goal.",
+      "ourBestFor": ["Existing-image diagnostics.", "DPI and file-size checks.", "Pre-upload support notes.", "Local privacy-sensitive review."],
+      "competitorBestFor": ["Passport photo creation.", "Print-prep layouts.", "Guided country selection."],
+      "comparisonRows": [
+        { "aspect": "Workflow", "ourValue": "Inspect file facts.", "competitorValue": "Generate passport photos.", "takeaway": "Different deliverables." },
+        { "aspect": "Print focus", "ourValue": "Calculates print size from metadata.", "competitorValue": "Prepares print-ready outputs.", "takeaway": "Use the maker for output generation." },
+        { "aspect": "File privacy", "ourValue": "Local browser analysis.", "competitorValue": "Hosted web preparation workflow.", "takeaway": "Local checking reduces unnecessary upload steps." },
+        { "aspect": "Result", "ourValue": "Pass, review, or needs-changes report.", "competitorValue": "Processed passport photo.", "takeaway": "TextFaker explains; maker outputs." },
+        { "aspect": "Subjective checks", "ourValue": "Not included in pass/fail.", "competitorValue": "Creation flow may guide visual compliance.", "takeaway": "TextFaker stays deterministic." },
+        { "aspect": "Troubleshooting", "ourValue": "Copyable labeled lines.", "competitorValue": "Photo preparation UI.", "takeaway": "TextFaker is better for support handoff." }
+      ],
+      "analysisSections": [
+        { "title": "When to choose TextFaker", "paragraphs": ["Choose TextFaker when the file already exists and you need clear numbers before uploading or printing."] },
+        { "title": "When to choose MakePassportPhoto", "paragraphs": ["Choose MakePassportPhoto when the user still needs a maker to crop or prepare the final photo."] },
+        { "title": "Print-size checks", "paragraphs": ["TextFaker can reveal when DPI metadata implies a physical size different from the selected preset."] },
+        { "title": "Boundary", "paragraphs": ["A deterministic checker is not a replacement for final human or authority review."] }
+      ],
+      "researchNotes": ["MakePassportPhoto is a passport-photo maker.", "The comparison focuses on measurement versus output generation.", "TextFaker keeps acceptance language conservative."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-123passportphoto",
+      "competitorName": "123PassportPhoto",
+      "competitorUrl": "https://www.123passportphoto.com/us-passport-photos.php",
+      "category": "Online passport photo makers",
+      "competitorType": "Passport photo creation tool",
+      "shortDescription": "Compare local file-rule checking with an online passport photo creation tool.",
+      "ourSummary": "TextFaker produces a copyable rule report from the selected image.",
+      "competitorSummary": "123PassportPhoto provides an online workflow for preparing passport photos.",
+      "conclusion": "Use TextFaker for exact diagnostics and 123PassportPhoto for photo preparation.",
+      "ourBestFor": ["Preflight checks.", "Upload rejection troubleshooting.", "Local checking.", "Exact measured values."],
+      "competitorBestFor": ["Photo preparation.", "Users who need a crop workflow.", "Passport-photo creation before printing."],
+      "comparisonRows": [
+        { "aspect": "Main output", "ourValue": "Measurement report.", "competitorValue": "Prepared passport photo.", "takeaway": "The output determines the choice." },
+        { "aspect": "Pixel rules", "ourValue": "Shows pass/fail with exact thresholds.", "competitorValue": "Guided through creation.", "takeaway": "TextFaker is clearer for diagnostics." },
+        { "aspect": "Print metadata", "ourValue": "Reads JFIF and PNG density metadata when present.", "competitorValue": "Focuses on preparing the photo.", "takeaway": "TextFaker is better for metadata troubleshooting." },
+        { "aspect": "Local processing", "ourValue": "Browser-local file analysis.", "competitorValue": "Hosted maker workflow.", "takeaway": "Local is lighter for one check." },
+        { "aspect": "Subjective quality", "ourValue": "Shown as a limit, not a pass/fail promise.", "competitorValue": "Maker may guide visual requirements.", "takeaway": "TextFaker is deliberately measurable only." },
+        { "aspect": "Support use", "ourValue": "Copy-all result text.", "competitorValue": "Prepared file workflow.", "takeaway": "TextFaker helps explain failures." }
+      ],
+      "analysisSections": [
+        { "title": "Checker role", "paragraphs": ["TextFaker is useful after any maker or editor because it reports what the final file actually contains."] },
+        { "title": "Maker role", "paragraphs": ["123PassportPhoto is better when the user has not yet created the photo at the required layout."] },
+        { "title": "Why numbers matter", "paragraphs": ["Many upload failures are caused by exact pixel, ratio, or file-size constraints rather than visual appearance alone."] },
+        { "title": "Recommendation", "paragraphs": ["Use a maker for output creation and TextFaker for local verification."] }
+      ],
+      "researchNotes": ["123PassportPhoto is a passport-photo maker.", "The diagnostic report is the differentiator.", "No official acceptance is claimed."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-cutout-pro-passport-photo-maker",
+      "competitorName": "Cutout.Pro Passport Photo Maker",
+      "competitorUrl": "https://www.cutout.pro/passport-photo-maker",
+      "category": "AI image editing services",
+      "competitorType": "AI passport photo maker",
+      "shortDescription": "Compare deterministic local checks with an AI passport photo maker.",
+      "ourSummary": "TextFaker measures file facts locally and reports exact thresholds.",
+      "competitorSummary": "Cutout.Pro Passport Photo Maker is an AI-oriented service for preparing passport and ID photos.",
+      "conclusion": "Use Cutout.Pro when AI editing is needed; use TextFaker when a prepared file only needs measurement.",
+      "ourBestFor": ["Checking final exported dimensions.", "Avoiding upload for diagnostics.", "Copying rule failures.", "DPI and file-size checks."],
+      "competitorBestFor": ["AI-assisted photo preparation.", "Background and crop workflows.", "Users who need editing, not just checking."],
+      "comparisonRows": [
+        { "aspect": "Core capability", "ourValue": "Measurement and rule checks.", "competitorValue": "AI photo preparation.", "takeaway": "Editing favors Cutout.Pro; diagnostics favor TextFaker." },
+        { "aspect": "File handling", "ourValue": "Local browser analysis.", "competitorValue": "Hosted AI workflow.", "takeaway": "Local is preferable before sharing identity photos." },
+        { "aspect": "Transparency", "ourValue": "Lists measured and required values.", "competitorValue": "AI workflow abstracts many steps.", "takeaway": "TextFaker is easier to audit." },
+        { "aspect": "Output", "ourValue": "No altered image.", "competitorValue": "Edited passport photo output.", "takeaway": "Only Cutout.Pro is a maker." },
+        { "aspect": "Determinism", "ourValue": "Numeric checks are repeatable.", "competitorValue": "AI editing can involve visual decisions.", "takeaway": "Automated tests fit TextFaker's scope." },
+        { "aspect": "Best sequence", "ourValue": "Verify after export.", "competitorValue": "Edit before export.", "takeaway": "The tools can be sequential." }
+      ],
+      "analysisSections": [
+        { "title": "AI editing versus measurement", "paragraphs": ["Cutout.Pro is stronger for visual preparation. TextFaker is stronger for verifying the output file's measurable constraints."] },
+        { "title": "Privacy", "paragraphs": ["A local measurement step can reduce unnecessary uploads when the user is only checking dimensions or file size."] },
+        { "title": "Transparency", "paragraphs": ["TextFaker shows exact thresholds, which is useful when an AI export still fails a portal."] },
+        { "title": "Recommendation", "paragraphs": ["Use the AI service for photo changes, then run a local measurement check before submission."] }
+      ],
+      "researchNotes": ["Cutout.Pro offers an AI passport photo maker.", "TextFaker does not perform AI editing.", "The comparison highlights output verification."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-fotor-passport-photo-maker",
+      "competitorName": "Fotor Passport Photo Maker",
+      "competitorUrl": "https://www.fotor.com/design/passport-photo-maker/",
+      "category": "Design and photo editing suites",
+      "competitorType": "Online design tool with passport photo maker",
+      "shortDescription": "Compare local passport-photo diagnostics with a broader online design and editing workflow.",
+      "ourSummary": "TextFaker is a narrow checker for measurable passport-photo rules.",
+      "competitorSummary": "Fotor offers a broader design and photo-editing platform with a passport photo maker workflow.",
+      "conclusion": "Use TextFaker for a fast rule report; use Fotor when broader editing and design tools are needed.",
+      "ourBestFor": ["Single-file diagnostics.", "Measurable rule transparency.", "Private browser-local checks.", "Support-ready copy output."],
+      "competitorBestFor": ["Editing photos.", "Design workflows.", "Users who want a broader creative platform."],
+      "comparisonRows": [
+        { "aspect": "Product scope", "ourValue": "Focused checker.", "competitorValue": "Broader design/photo editor.", "takeaway": "Fotor is larger; TextFaker is faster for one question." },
+        { "aspect": "Setup", "ourValue": "Open the page and choose a file.", "competitorValue": "Use an online editor workflow.", "takeaway": "TextFaker has less interface overhead." },
+        { "aspect": "Output", "ourValue": "Diagnostic text report.", "competitorValue": "Edited design/photo output.", "takeaway": "Only Fotor edits." },
+        { "aspect": "Privacy", "ourValue": "Local analysis.", "competitorValue": "Hosted editor workflow.", "takeaway": "Local checking is better for sensitive preflight." },
+        { "aspect": "Rules", "ourValue": "Exact threshold table and status rows.", "competitorValue": "Guided editing surface.", "takeaway": "TextFaker is clearer for failures." },
+        { "aspect": "Best fit", "ourValue": "Check a final export.", "competitorValue": "Create or adjust the photo.", "takeaway": "Use based on task stage." }
+      ],
+      "analysisSections": [
+        { "title": "Scope difference", "paragraphs": ["Fotor is a creative editing platform. TextFaker is intentionally small so the passport-photo size answer is immediate."] },
+        { "title": "When Fotor helps", "paragraphs": ["Use Fotor when the image needs editing, background work, or a design-oriented workflow."] },
+        { "title": "When TextFaker helps", "paragraphs": ["Use TextFaker to check whether the exported file has the right dimensions and constraints."] },
+        { "title": "Practical sequence", "paragraphs": ["Edit elsewhere, then verify locally before uploading or printing."] }
+      ],
+      "researchNotes": ["Fotor is a broader editing/design product.", "TextFaker does not compete on editing features.", "The comparison focuses on final-file verification."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-usps-passport-photo-services",
+      "competitorName": "USPS Passport Photo Services",
+      "competitorUrl": "https://www.usps.com/international/passports.htm",
+      "category": "In-person passport photo services",
+      "competitorType": "Post office photo service",
+      "shortDescription": "Compare local self-checking with an in-person passport photo service.",
+      "ourSummary": "TextFaker checks a digital file users already have before they upload, print, or visit a service counter.",
+      "competitorSummary": "USPS offers passport-related services, including photo services at participating locations.",
+      "conclusion": "Use TextFaker to diagnose a file yourself; use USPS services when you want an in-person photo appointment or official service counter workflow.",
+      "ourBestFor": ["Checking phone photos at home.", "Finding exact file problems.", "Preparing questions before a photo appointment.", "Verifying scans or digital copies."],
+      "competitorBestFor": ["In-person photo capture.", "Applicants who prefer staff assistance.", "People combining photo and passport service errands."],
+      "comparisonRows": [
+        { "aspect": "Workflow", "ourValue": "Self-service browser check.", "competitorValue": "In-person photo/service location.", "takeaway": "Convenience depends on whether you need staff help." },
+        { "aspect": "Output", "ourValue": "Measurement report.", "competitorValue": "Photo service result.", "takeaway": "TextFaker does not take the photo." },
+        { "aspect": "Speed", "ourValue": "Immediate for a file already on the device.", "competitorValue": "Depends on location and appointment/service availability.", "takeaway": "Local checking is faster for troubleshooting." },
+        { "aspect": "Privacy", "ourValue": "Local file decoding.", "competitorValue": "In-person handling of the photo process.", "takeaway": "Different trust models." },
+        { "aspect": "Measurements", "ourValue": "Exact pixels, ratio, format, file size, and print-size metadata.", "competitorValue": "Service handles photo capture/prep.", "takeaway": "TextFaker is better for digital-file questions." },
+        { "aspect": "Best use", "ourValue": "Before upload or print.", "competitorValue": "When outsourcing the photo capture.", "takeaway": "Use the in-person service when self-prep is not desired." }
+      ],
+      "analysisSections": [
+        { "title": "Self-check versus service counter", "paragraphs": ["USPS is useful when users want a person or location to handle the photo. TextFaker is useful when the file exists and the question is numeric."] },
+        { "title": "Digital troubleshooting", "paragraphs": ["A post office photo service may not answer why an online upload rejects a file. TextFaker can expose the exact dimensions and size."] },
+        { "title": "Where USPS wins", "paragraphs": ["Use in-person services when you do not want to manage capture, lighting, printing, or sizing yourself."] },
+        { "title": "Where TextFaker wins", "paragraphs": ["Use the local checker when you only need to inspect a phone photo, scan, or exported JPEG."] }
+      ],
+      "researchNotes": ["USPS passport pages cover passport-related services and photos.", "This is a service-channel comparison, not a software-only comparison.", "TextFaker is not an appointment or official service workflow."]
+    },
+    {
+      "slug": "passport-photo-size-checker-vs-walgreens-passport-photos",
+      "competitorName": "Walgreens Passport Photos",
+      "competitorUrl": "https://www.walgreens.com/topic/information/passport-policy.jsp",
+      "category": "Retail passport photo services",
+      "competitorType": "Retail photo service",
+      "shortDescription": "Compare a local measurement checker with a retail passport photo service.",
+      "ourSummary": "TextFaker checks file dimensions and constraints for a photo already on the user's device.",
+      "competitorSummary": "Walgreens offers retail passport photo services through store photo workflows.",
+      "conclusion": "Use TextFaker for quick digital diagnostics; use Walgreens when you want a retail service to take or prepare the photo.",
+      "ourBestFor": ["Checking an existing image.", "Pre-upload troubleshooting.", "DPI and file-size review.", "Copyable measurement reports."],
+      "competitorBestFor": ["Retail photo capture.", "Printed photo pickup.", "Users who prefer store assistance."],
+      "comparisonRows": [
+        { "aspect": "Service model", "ourValue": "Online local checker.", "competitorValue": "Retail photo service.", "takeaway": "Different channels." },
+        { "aspect": "File output", "ourValue": "No new image output.", "competitorValue": "Store-prepared photo product.", "takeaway": "Use retail for capture/printing." },
+        { "aspect": "Digital diagnostics", "ourValue": "Exact rules and measured values.", "competitorValue": "Service handles preparation.", "takeaway": "TextFaker is better for explaining digital rejections." },
+        { "aspect": "Privacy", "ourValue": "Image stays in the browser for the check.", "competitorValue": "Retail handling of photo workflow.", "takeaway": "Choose the trust model that fits." },
+        { "aspect": "Convenience", "ourValue": "Immediate if you have the file.", "competitorValue": "Convenient when a store visit is already planned.", "takeaway": "Context decides." },
+        { "aspect": "Acceptance", "ourValue": "No guarantee; measurable checks only.", "competitorValue": "Retail service may position around passport-photo prep.", "takeaway": "Final authority review still matters." }
+      ],
+      "analysisSections": [
+        { "title": "Digital-first use", "paragraphs": ["TextFaker is most useful when the photo is already on a phone or computer and the user wants to know whether the file is technically plausible."] },
+        { "title": "Retail service use", "paragraphs": ["Walgreens is a better choice when the user wants a store to capture and print the photo."] },
+        { "title": "Troubleshooting value", "paragraphs": ["The copyable report can help explain why a retail scan or exported file is not matching an online portal."] },
+        { "title": "Boundary", "paragraphs": ["The checker does not replace human review, retail services, or issuing-authority decisions."] }
+      ],
+      "researchNotes": ["Walgreens operates retail passport photo services.", "The comparison separates store service from digital diagnostics.", "No official acceptance guarantee is implied."]
+    }
+  ],
+  "openSourceAlternatives": [
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-photoaid",
+      "primaryKeyword": "Open Source Alternatives to PhotoAiD",
+      "proprietaryName": "PhotoAiD",
+      "proprietaryUrl": "https://photoaid.com/",
+      "category": "Commercial passport photo services",
+      "proprietaryType": "AI and expert-checked passport photo service",
+      "shortDescription": "A browser-local, standards-based alternative for checking exact passport photo file measurements before using a commercial service.",
+      "ourSummary": "Passport Photo Size Checker is browser-based and open-source-powered in the practical sense that it uses web standards and local file decoding for a focused measurement workflow; it is not presented as a full open-source replacement for a photo service.",
+      "proprietarySummary": "PhotoAiD is a commercial passport photo creation and validation-oriented service with upload-based workflows.",
+      "bestForOurTool": "Use TextFaker when the needed alternative is a local diagnostic report for one existing file.",
+      "bestForProprietaryTool": "Use PhotoAiD when the user wants a finished edited passport photo service rather than a measurement report.",
+      "researchNotes": ["PhotoAiD is broader than a checker.", "The alternative claim is limited to local measurement, not expert review.", "The TextFaker workflow does not claim full public-source parity."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Browser-based, standards-powered measurement workflow; not claimed as a fully open-source clone.", "proprietaryValue": "Commercial hosted service." },
+        { "label": "Deployment", "ourValue": "Runs in a browser with local file decoding.", "proprietaryValue": "Hosted upload-based workflow." },
+        { "label": "Pricing shape", "ourValue": "Free successful uses plus one lifetime unlock for all TextFaker tools.", "proprietaryValue": "Commercial passport photo service pricing." },
+        { "label": "Data control", "ourValue": "The image is measured locally for the checker workflow.", "proprietaryValue": "The photo is uploaded to the service." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Good replacement for numeric preflight checks.", "competitorValue": "Full passport photo service.", "takeaway": "Partial alternative only." },
+        { "aspect": "Source model", "ourValue": "Open web APIs and deterministic rules.", "competitorValue": "Proprietary service.", "takeaway": "TextFaker is more transparent for measurements." },
+        { "aspect": "Setup/deployment", "ourValue": "No app install or account required for the first successful use.", "competitorValue": "Hosted service flow.", "takeaway": "TextFaker is lighter." },
+        { "aspect": "Feature parity", "ourValue": "Matches size, ratio, format, file-size, density, and marker math checks.", "competitorValue": "Creation, validation messaging, and service output.", "takeaway": "Not full parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No edited output.", "competitorValue": "Prepared photo output.", "takeaway": "Use PhotoAiD for final editing." },
+        { "aspect": "Data control", "ourValue": "Local measurement of sensitive identity image.", "competitorValue": "Upload required.", "takeaway": "Local wins for diagnostics." },
+        { "aspect": "Migration path", "ourValue": "Move only the pre-check step to TextFaker.", "competitorValue": "Keep service for final photo creation.", "takeaway": "Migration is partial and practical." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["The realistic alternative is a standards-based browser workflow for exact measurements, not a replacement for PhotoAiD's full service."] },
+        { "title": "Feature parity and limits", "paragraphs": ["TextFaker covers deterministic file checks. It does not provide expert review, background editing, or a guaranteed accepted output."] },
+        { "title": "Data, setup, and pricing", "paragraphs": ["Local decoding means fewer identity-photo uploads for simple diagnostics. The access model is a free-use gate followed by a lifetime site unlock."] },
+        { "title": "Where PhotoAiD still wins", "paragraphs": ["PhotoAiD remains stronger when the user wants the service to create or validate a final document photo."] },
+        { "title": "Migration guidance", "paragraphs": ["Use TextFaker before paying for a service or after receiving an exported file to verify measurable constraints."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-passport-photo-online",
+      "primaryKeyword": "Open Source Alternatives to Passport Photo Online",
+      "proprietaryName": "Passport Photo Online",
+      "proprietaryUrl": "https://passport-photo.online/",
+      "category": "Commercial passport photo services",
+      "proprietaryType": "Online passport photo maker",
+      "shortDescription": "Use a local measurement checker as a narrow alternative to a hosted passport photo maker when no editing is needed.",
+      "ourSummary": "TextFaker offers browser-local file diagnostics using web standards and transparent preset rules.",
+      "proprietarySummary": "Passport Photo Online is a hosted document-photo creation service.",
+      "bestForOurTool": "Use TextFaker when an existing file only needs measurable size verification.",
+      "bestForProprietaryTool": "Use Passport Photo Online when a guided photo maker should produce the final image.",
+      "researchNotes": ["The service is a maker, not just a checker.", "TextFaker is a partial alternative for diagnostics.", "Local file handling is the main data-control signal."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Standards-based browser workflow with visible rule thresholds.", "proprietaryValue": "Hosted proprietary service." },
+        { "label": "Deployment", "ourValue": "Runs on the tool page without installing software.", "proprietaryValue": "Online service workflow." },
+        { "label": "Pricing shape", "ourValue": "Free successful uses and lifetime unlock.", "proprietaryValue": "Commercial document-photo service." },
+        { "label": "Data control", "ourValue": "Checks the selected image locally.", "proprietaryValue": "Upload-based preparation." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Replaces measurement and troubleshooting.", "competitorValue": "Creates document photos.", "takeaway": "Partial replacement only." },
+        { "aspect": "Source model", "ourValue": "Open browser APIs and typed presets.", "competitorValue": "Proprietary maker.", "takeaway": "TextFaker is more auditable." },
+        { "aspect": "Setup/deployment", "ourValue": "No install.", "competitorValue": "Hosted service.", "takeaway": "Both are web-based, but TextFaker is smaller." },
+        { "aspect": "Feature parity", "ourValue": "Measurable checks only.", "competitorValue": "Guided photo creation.", "takeaway": "No editing parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No exported edited photo.", "competitorValue": "Prepared output.", "takeaway": "Maker still wins for output." },
+        { "aspect": "Data control", "ourValue": "Local diagnostic step.", "competitorValue": "Hosted upload.", "takeaway": "TextFaker reduces exposure for checks." },
+        { "aspect": "Migration path", "ourValue": "Use for preflight or post-export checks.", "competitorValue": "Use for creation.", "takeaway": "Split the workflow by task." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker is a narrow standards-based alternative for users who only need file measurements."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It does not crop, retouch, or create a final photo. It reports whether the current file matches measurable rules."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["Local file decoding and a small UI make the checker useful before deciding whether to use a commercial maker."] },
+        { "title": "Where the proprietary tool still wins", "paragraphs": ["Use the maker when photo preparation is still required."] },
+        { "title": "Migration guidance", "paragraphs": ["Move measurement checks to TextFaker and keep the maker only for editing or output generation."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-visafoto",
+      "primaryKeyword": "Open Source Alternatives to Visafoto",
+      "proprietaryName": "Visafoto",
+      "proprietaryUrl": "https://visafoto.com/",
+      "category": "Commercial visa and passport photo services",
+      "proprietaryType": "Document photo preparation service",
+      "shortDescription": "A local browser checker can replace the diagnostic slice of Visafoto when users already have a prepared image.",
+      "ourSummary": "TextFaker exposes deterministic preset checks without uploading the identity image for analysis.",
+      "proprietarySummary": "Visafoto is a hosted service for preparing passport and visa photos across many document requirements.",
+      "bestForOurTool": "Use TextFaker for exact local checks against the included presets.",
+      "bestForProprietaryTool": "Use Visafoto for broad document-photo preparation and final output generation.",
+      "researchNotes": ["Visafoto's breadth is a service advantage.", "TextFaker's alternative fit is local diagnostics.", "Do not claim worldwide preset coverage."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Open web standards and visible preset thresholds.", "proprietaryValue": "Commercial hosted service." },
+        { "label": "Deployment", "ourValue": "Runs locally in the browser.", "proprietaryValue": "Hosted upload workflow." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial service model." },
+        { "label": "Data control", "ourValue": "Local measurement.", "proprietaryValue": "Upload for preparation." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Good for checking a final file.", "competitorValue": "Good for preparing many document types.", "takeaway": "Different scope." },
+        { "aspect": "Source model", "ourValue": "Transparent rules.", "competitorValue": "Proprietary service.", "takeaway": "Checker is more inspectable." },
+        { "aspect": "Setup/deployment", "ourValue": "Browser page.", "competitorValue": "Hosted service.", "takeaway": "Both web-based, but TextFaker avoids service flow." },
+        { "aspect": "Feature parity", "ourValue": "Dimensions, ratio, file size, format, density, markers.", "competitorValue": "Photo preparation across documents.", "takeaway": "No full parity." },
+        { "aspect": "Editing/export parity", "ourValue": "None.", "competitorValue": "Prepared output.", "takeaway": "Visafoto wins for editing." },
+        { "aspect": "Data control", "ourValue": "Sensitive image stays local for the check.", "competitorValue": "Uploaded for service processing.", "takeaway": "TextFaker is better for private diagnostics." },
+        { "aspect": "Migration path", "ourValue": "Use before or after a service export.", "competitorValue": "Use for final preparation.", "takeaway": "Partial migration." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker can replace the measurement step, not Visafoto's full preparation service."] },
+        { "title": "Feature parity and limits", "paragraphs": ["The checker covers only deterministic requirements and excludes subjective quality decisions."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["The main advantage is local identity-photo checking with a copyable result."] },
+        { "title": "Where Visafoto still wins", "paragraphs": ["Use Visafoto when a broad document-photo service or final file is needed."] },
+        { "title": "Migration guidance", "paragraphs": ["Keep service workflows for creation and use TextFaker for preflight diagnostics."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-persofoto",
+      "primaryKeyword": "Open Source Alternatives to PersoFoto",
+      "proprietaryName": "PersoFoto",
+      "proprietaryUrl": "https://www.persofoto.com/lexicon/passport-photo-generator/",
+      "category": "Online passport photo generators",
+      "proprietaryType": "Passport photo generator",
+      "shortDescription": "Use a browser-local checker when the PersoFoto-style generation step is unnecessary.",
+      "ourSummary": "TextFaker provides transparent measurements for an existing passport photo.",
+      "proprietarySummary": "PersoFoto offers passport photo generator information and service-oriented workflows.",
+      "bestForOurTool": "Use TextFaker to verify an exported or scanned photo locally.",
+      "bestForProprietaryTool": "Use PersoFoto when generation or service guidance is required.",
+      "researchNotes": ["PersoFoto is a generator/service category competitor.", "TextFaker is not a generator.", "Alternative scope is measurement-only."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Standards-based browser checker.", "proprietaryValue": "Proprietary service/generator." },
+        { "label": "Deployment", "ourValue": "No install; local check.", "proprietaryValue": "Hosted workflow." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial service context." },
+        { "label": "Data control", "ourValue": "Image stays local for measurement.", "proprietaryValue": "Service workflows may require upload." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Checks existing files.", "competitorValue": "Generator/service workflow.", "takeaway": "Partial alternative." },
+        { "aspect": "Source model", "ourValue": "Transparent browser APIs.", "competitorValue": "Proprietary workflow.", "takeaway": "TextFaker is more auditable for checks." },
+        { "aspect": "Setup/deployment", "ourValue": "Tool page only.", "competitorValue": "Hosted generator.", "takeaway": "TextFaker is lighter." },
+        { "aspect": "Feature parity", "ourValue": "Measurable rule checks.", "competitorValue": "Generation guidance.", "takeaway": "No generator parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No export.", "competitorValue": "Generator output/service.", "takeaway": "PersoFoto wins for creation." },
+        { "aspect": "Data control", "ourValue": "Local check.", "competitorValue": "Hosted service model.", "takeaway": "TextFaker is better for private inspection." },
+        { "aspect": "Migration path", "ourValue": "Use for post-generation verification.", "competitorValue": "Use for generation.", "takeaway": "Split tasks." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker is an alternative only for the measurement and verification slice."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It does not create passport photos or guide a full service flow."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["Local checking is useful when users already have an output file."] },
+        { "title": "Where PersoFoto still wins", "paragraphs": ["Use PersoFoto for generation or service-oriented preparation."] },
+        { "title": "Migration guidance", "paragraphs": ["Verify generated photos locally before submitting or printing."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-idphoto4you",
+      "primaryKeyword": "Open Source Alternatives to IDPhoto4You",
+      "proprietaryName": "IDPhoto4You",
+      "proprietaryUrl": "https://www.idphoto4you.com/",
+      "category": "Online ID photo makers",
+      "proprietaryType": "ID photo maker",
+      "shortDescription": "A local checker can replace IDPhoto4You only for final-file measurement and print-size diagnostics.",
+      "ourSummary": "TextFaker uses local browser decoding to report passport-photo file facts.",
+      "proprietarySummary": "IDPhoto4You is a web tool for preparing ID photos.",
+      "bestForOurTool": "Use TextFaker to check an exported file without uploading it to another maker.",
+      "bestForProprietaryTool": "Use IDPhoto4You when arranging or preparing ID photos is still required.",
+      "researchNotes": ["IDPhoto4You is a maker.", "TextFaker is a checker.", "Print-size metadata is an important differentiator."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Browser standards and explicit rule table.", "proprietaryValue": "Hosted maker workflow." },
+        { "label": "Deployment", "ourValue": "Runs in the browser locally.", "proprietaryValue": "Web maker." },
+        { "label": "Pricing shape", "ourValue": "Free uses and lifetime unlock.", "proprietaryValue": "Service/maker model." },
+        { "label": "Data control", "ourValue": "Local file measurement.", "proprietaryValue": "Photo preparation workflow." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Final-file diagnostics.", "competitorValue": "ID photo preparation.", "takeaway": "Partial fit." },
+        { "aspect": "Source model", "ourValue": "Visible deterministic rules.", "competitorValue": "Proprietary maker.", "takeaway": "TextFaker explains checks." },
+        { "aspect": "Setup/deployment", "ourValue": "No setup.", "competitorValue": "Hosted maker.", "takeaway": "Both are accessible; TextFaker is narrower." },
+        { "aspect": "Feature parity", "ourValue": "File measurements only.", "competitorValue": "Preparation tools.", "takeaway": "No full parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No export.", "competitorValue": "Prepared photo output.", "takeaway": "Maker wins for output." },
+        { "aspect": "Data control", "ourValue": "Local browser check.", "competitorValue": "Preparation workflow handles photo.", "takeaway": "Local is useful for diagnostics." },
+        { "aspect": "Migration path", "ourValue": "Use after creating a file.", "competitorValue": "Use to create the file.", "takeaway": "Sequential use is realistic." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker is a small alternative for measurement, not a maker replacement."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It cannot arrange print sheets or crop output; it checks the resulting image."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["Local measurement helps avoid another upload for a simple file-fact question."] },
+        { "title": "Where IDPhoto4You still wins", "paragraphs": ["Use the maker for preparation and print layout tasks."] },
+        { "title": "Migration guidance", "paragraphs": ["Keep maker workflows for creation and use TextFaker as the verification step."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-aipassportphotos",
+      "primaryKeyword": "Open Source Alternatives to AiPassportPhotos",
+      "proprietaryName": "AiPassportPhotos",
+      "proprietaryUrl": "https://www.aipassportphotos.com/",
+      "category": "AI passport photo services",
+      "proprietaryType": "AI passport photo maker",
+      "shortDescription": "Use local deterministic checks as an alternative to AI passport-photo services when no AI editing is needed.",
+      "ourSummary": "TextFaker measures image facts and rule fit locally.",
+      "proprietarySummary": "AiPassportPhotos is an AI-oriented passport and ID photo service.",
+      "bestForOurTool": "Use TextFaker for final-file checks and privacy-sensitive diagnostics.",
+      "bestForProprietaryTool": "Use AiPassportPhotos for AI-assisted creation or editing.",
+      "researchNotes": ["AI services solve a broader editing problem.", "TextFaker intentionally avoids subjective AI checks.", "The alternative fit is deterministic verification."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Open web APIs and explicit rules.", "proprietaryValue": "Proprietary AI service." },
+        { "label": "Deployment", "ourValue": "Local browser check.", "proprietaryValue": "Hosted AI workflow." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial AI service." },
+        { "label": "Data control", "ourValue": "No upload for measurement.", "proprietaryValue": "Upload required for AI processing." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Measurement-only replacement.", "competitorValue": "AI creation service.", "takeaway": "Not full replacement." },
+        { "aspect": "Source model", "ourValue": "Deterministic browser standards.", "competitorValue": "Proprietary AI.", "takeaway": "TextFaker is more transparent." },
+        { "aspect": "Setup/deployment", "ourValue": "No install.", "competitorValue": "Hosted AI service.", "takeaway": "TextFaker has less setup." },
+        { "aspect": "Feature parity", "ourValue": "Size and file checks.", "competitorValue": "AI editing and generation.", "takeaway": "AI service wins for editing." },
+        { "aspect": "Editing/export parity", "ourValue": "No edited export.", "competitorValue": "Prepared output.", "takeaway": "No parity." },
+        { "aspect": "Data control", "ourValue": "Local identity-photo check.", "competitorValue": "Hosted upload.", "takeaway": "Local wins for diagnostics." },
+        { "aspect": "Migration path", "ourValue": "Use to verify AI exports.", "competitorValue": "Use to create AI output.", "takeaway": "Keep both roles distinct." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker is not an AI editor; it is an alternative to the measurement step."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It avoids subjective face and background judgments, keeping results deterministic."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["Local checks are useful before deciding to upload a sensitive image to AI processing."] },
+        { "title": "Where AiPassportPhotos still wins", "paragraphs": ["Use AI services when background or crop editing is the desired output."] },
+        { "title": "Migration guidance", "paragraphs": ["Use TextFaker before upload or after export to check measurable constraints."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-cutout-pro",
+      "primaryKeyword": "Open Source Alternatives to Cutout.Pro",
+      "proprietaryName": "Cutout.Pro",
+      "proprietaryUrl": "https://www.cutout.pro/passport-photo-maker",
+      "category": "AI image editing services",
+      "proprietaryType": "AI passport photo maker",
+      "shortDescription": "A local checker can replace the file-verification slice of Cutout.Pro after an AI export.",
+      "ourSummary": "TextFaker is a browser-local verification workflow for measurable passport-photo constraints.",
+      "proprietarySummary": "Cutout.Pro offers AI-powered image editing and passport photo preparation.",
+      "bestForOurTool": "Use TextFaker to verify a file before or after AI editing.",
+      "bestForProprietaryTool": "Use Cutout.Pro when AI editing or background work is required.",
+      "researchNotes": ["Cutout.Pro's AI editing is outside TextFaker scope.", "TextFaker's alternative fit is post-export verification.", "Local processing is the data-control benefit."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Standards-based checker with visible logic.", "proprietaryValue": "Proprietary AI service." },
+        { "label": "Deployment", "ourValue": "Runs in the browser.", "proprietaryValue": "Hosted AI workflow." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial AI service." },
+        { "label": "Data control", "ourValue": "Local measurement.", "proprietaryValue": "Uploaded image processing." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Verification after export.", "competitorValue": "AI editing.", "takeaway": "Partial fit." },
+        { "aspect": "Source model", "ourValue": "Transparent web standards.", "competitorValue": "Proprietary AI.", "takeaway": "Different openness profiles." },
+        { "aspect": "Setup/deployment", "ourValue": "Tool page only.", "competitorValue": "Hosted editor.", "takeaway": "Checker is lighter." },
+        { "aspect": "Feature parity", "ourValue": "Measurable checks.", "competitorValue": "AI preparation.", "takeaway": "No full parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No export.", "competitorValue": "Edited output.", "takeaway": "Cutout.Pro wins for editing." },
+        { "aspect": "Data control", "ourValue": "Local check.", "competitorValue": "Hosted processing.", "takeaway": "TextFaker wins when checking only." },
+        { "aspect": "Migration path", "ourValue": "Move final QA to TextFaker.", "competitorValue": "Keep AI editing in Cutout.Pro.", "takeaway": "Partial migration is realistic." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker is a verification alternative, not an AI-editing alternative."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It covers exact file constraints and excludes background removal or face-quality judgments."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["Use local checks when the file does not need AI processing."] },
+        { "title": "Where Cutout.Pro still wins", "paragraphs": ["Use Cutout.Pro for visual edits and automated photo preparation."] },
+        { "title": "Migration guidance", "paragraphs": ["Verify AI outputs locally before submission."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-epassportphoto",
+      "primaryKeyword": "Open Source Alternatives to ePassportPhoto",
+      "proprietaryName": "ePassportPhoto",
+      "proprietaryUrl": "https://epassportphoto.com/",
+      "category": "Online passport photo makers",
+      "proprietaryType": "Passport photo maker",
+      "shortDescription": "Use TextFaker as a local measurement alternative when ePassportPhoto-style output creation is not needed.",
+      "ourSummary": "TextFaker checks the current file's measurable passport-photo constraints locally.",
+      "proprietarySummary": "ePassportPhoto provides online passport photo creation workflows.",
+      "bestForOurTool": "Use TextFaker for local checks of an existing file.",
+      "bestForProprietaryTool": "Use ePassportPhoto for creating or preparing the photo output.",
+      "researchNotes": ["ePassportPhoto is a creation workflow.", "TextFaker is a diagnostic workflow.", "Partial alternative language is required."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Open web standards and explicit presets.", "proprietaryValue": "Proprietary maker service." },
+        { "label": "Deployment", "ourValue": "Browser-local check.", "proprietaryValue": "Hosted maker." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial service context." },
+        { "label": "Data control", "ourValue": "No upload for the measurement step.", "proprietaryValue": "Online photo preparation workflow." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Preflight and QA checks.", "competitorValue": "Photo creation.", "takeaway": "Partial only." },
+        { "aspect": "Source model", "ourValue": "Transparent rules.", "competitorValue": "Proprietary service.", "takeaway": "TextFaker is auditable." },
+        { "aspect": "Setup/deployment", "ourValue": "No install.", "competitorValue": "Hosted workflow.", "takeaway": "TextFaker is lighter." },
+        { "aspect": "Feature parity", "ourValue": "File facts and marker math.", "competitorValue": "Creation workflow.", "takeaway": "No full parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No edited output.", "competitorValue": "Prepared photo output.", "takeaway": "Maker wins for output." },
+        { "aspect": "Data control", "ourValue": "Local checking.", "competitorValue": "Hosted preparation.", "takeaway": "Local wins for diagnostics." },
+        { "aspect": "Migration path", "ourValue": "Use after any maker export.", "competitorValue": "Use for creation.", "takeaway": "Keep task boundaries clear." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["The alternative is only the verification slice of the workflow."] },
+        { "title": "Feature parity and limits", "paragraphs": ["TextFaker does not crop, arrange, or print; it checks exact file values."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["The local workflow is useful before sharing a sensitive identity photo."] },
+        { "title": "Where ePassportPhoto still wins", "paragraphs": ["Use the maker when the final output still needs to be created."] },
+        { "title": "Migration guidance", "paragraphs": ["Use TextFaker as the final QA step for measurable constraints."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-photogov",
+      "primaryKeyword": "Open Source Alternatives to PhotoGov",
+      "proprietaryName": "PhotoGov",
+      "proprietaryUrl": "https://photogov.net/",
+      "category": "Passport photo services",
+      "proprietaryType": "Online passport photo service",
+      "shortDescription": "A local file checker can replace the diagnostic part of PhotoGov-style passport photo workflows.",
+      "ourSummary": "TextFaker provides transparent file measurements for passport and visa photo troubleshooting.",
+      "proprietarySummary": "PhotoGov is an online passport photo service.",
+      "bestForOurTool": "Use TextFaker when you need exact file diagnostics.",
+      "bestForProprietaryTool": "Use PhotoGov when you want a service to prepare the photo.",
+      "researchNotes": ["PhotoGov is service-oriented.", "TextFaker checks, not prepares.", "This is a partial alternative."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Standards-based local checker.", "proprietaryValue": "Proprietary service." },
+        { "label": "Deployment", "ourValue": "Runs in the browser.", "proprietaryValue": "Hosted service." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial service model." },
+        { "label": "Data control", "ourValue": "Local measurement.", "proprietaryValue": "Hosted photo workflow." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "File measurement replacement.", "competitorValue": "Passport photo service.", "takeaway": "Partial replacement." },
+        { "aspect": "Source model", "ourValue": "Visible thresholds.", "competitorValue": "Proprietary service.", "takeaway": "TextFaker is transparent." },
+        { "aspect": "Setup/deployment", "ourValue": "No install.", "competitorValue": "Hosted workflow.", "takeaway": "Both are web-accessible." },
+        { "aspect": "Feature parity", "ourValue": "Size checks only.", "competitorValue": "Service preparation.", "takeaway": "No full parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No export.", "competitorValue": "Prepared output.", "takeaway": "Service wins for output." },
+        { "aspect": "Data control", "ourValue": "Local browser check.", "competitorValue": "Hosted handling.", "takeaway": "TextFaker is better for private diagnostics." },
+        { "aspect": "Migration path", "ourValue": "Use for preflight.", "competitorValue": "Use for final service.", "takeaway": "Partial migration only." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["Use TextFaker as a local, standards-powered checker, not as a replacement for a full photo service."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It checks measurable rules and leaves visual compliance to the user or authority."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["The value is fast local inspection of a sensitive image."] },
+        { "title": "Where PhotoGov still wins", "paragraphs": ["Use PhotoGov when a prepared output service is desired."] },
+        { "title": "Migration guidance", "paragraphs": ["Move preflight checks to TextFaker and keep service use for final preparation."] }
+      ]
+    },
+    {
+      "slug": "passport-photo-size-checker-open-source-alternatives-to-rushmyphoto",
+      "primaryKeyword": "Open Source Alternatives to RushMyPhoto",
+      "proprietaryName": "RushMyPhoto",
+      "proprietaryUrl": "https://rushmyphoto.com/",
+      "category": "Passport photo services",
+      "proprietaryType": "Online passport photo service",
+      "shortDescription": "Use local measurements as a lightweight alternative before ordering or using a passport photo service.",
+      "ourSummary": "TextFaker checks exact dimensions, file size, format, density, and marker measurements locally.",
+      "proprietarySummary": "RushMyPhoto is a passport photo service focused on preparing photos for users.",
+      "bestForOurTool": "Use TextFaker when the immediate need is a technical file report.",
+      "bestForProprietaryTool": "Use RushMyPhoto when the user wants the service to prepare the final photo.",
+      "researchNotes": ["RushMyPhoto is a service workflow.", "TextFaker is a measurement workflow.", "Local checks can happen before service purchase."],
+      "alternativeSignals": [
+        { "label": "Source and openness", "ourValue": "Browser standards and explicit rule checks.", "proprietaryValue": "Proprietary service." },
+        { "label": "Deployment", "ourValue": "Local browser page.", "proprietaryValue": "Hosted service workflow." },
+        { "label": "Pricing shape", "ourValue": "Free uses plus lifetime unlock.", "proprietaryValue": "Commercial service pricing." },
+        { "label": "Data control", "ourValue": "File remains local for checking.", "proprietaryValue": "Photo is handled by service workflow." }
+      ],
+      "comparisonRows": [
+        { "aspect": "Alternative fit", "ourValue": "Pre-service file diagnostics.", "competitorValue": "Service-created photo.", "takeaway": "Partial fit." },
+        { "aspect": "Source model", "ourValue": "Transparent standards-based checks.", "competitorValue": "Proprietary service.", "takeaway": "TextFaker is clearer for measurements." },
+        { "aspect": "Setup/deployment", "ourValue": "No install.", "competitorValue": "Hosted ordering/service workflow.", "takeaway": "Checker is lighter." },
+        { "aspect": "Feature parity", "ourValue": "Measurable constraints only.", "competitorValue": "Photo preparation service.", "takeaway": "No service parity." },
+        { "aspect": "Editing/export parity", "ourValue": "No edited export.", "competitorValue": "Prepared final photo.", "takeaway": "RushMyPhoto wins for output." },
+        { "aspect": "Data control", "ourValue": "Local identity-photo check.", "competitorValue": "Service handles the photo.", "takeaway": "Local wins when checking is enough." },
+        { "aspect": "Migration path", "ourValue": "Use to decide whether service help is needed.", "competitorValue": "Use when service output is needed.", "takeaway": "Use TextFaker first." }
+      ],
+      "analysisSections": [
+        { "title": "Open-source alternative fit", "paragraphs": ["TextFaker can replace the question 'does this file meet measurable requirements?' before using a service."] },
+        { "title": "Feature parity and limits", "paragraphs": ["It does not replace final photo preparation, printing, or service delivery."] },
+        { "title": "Data/control/setup/pricing", "paragraphs": ["A local check avoids sharing the image when the file is already technically correct."] },
+        { "title": "Where RushMyPhoto still wins", "paragraphs": ["Use RushMyPhoto when convenience and a prepared final photo are the priority."] },
+        { "title": "Migration guidance", "paragraphs": ["Check locally first, then choose a service only if the file needs more work."] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "favicon-app-icon-pack-generator",
+  "name": "Favicon App Icon Pack Generator",
+  "title": "Favicon App Icon Pack Generator Online",
+  "description": "Favicon App Icon Pack Generator creates favicon.ico, PNG favicon sizes, Apple Touch icon, web manifest icons, manifest JSON, and favicon HTML tags locally in your browser.",
+  "keywords": [
+    "favicon app icon pack generator",
+    "favicon generator",
+    "app icon generator",
+    "generate favicon.ico",
+    "apple touch icon generator",
+    "pwa icon generator",
+    "web app manifest icons",
+    "favicon html tags",
+    "favicon pack generator"
+  ],
+  "cardDescription": "Generate favicon.ico, Apple Touch icon, correctly sized web manifest icons, manifest.webmanifest, browserconfig.xml, and copy-ready HTML tags from one source image.",
+  "intro": [
+    "Favicon App Icon Pack Generator turns one source image into deployable favicon, Apple Touch, and PWA app icon files without uploading it.",
+    "Use this favicon generator and app icon generator to create favicon.ico, correctly sized web app manifest icons, favicon HTML tags, clear filenames, copy-ready snippets, and a ZIP download."
+  ],
+  "previewImage": {
+    "src": "/tools/favicon-app-icon-pack-generator-preview.webp",
+    "alt": "Favicon App Icon Pack Generator preview showing web icon files and manifest snippets generated from one source image",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing Favicon App Icon Pack Generator creating a web favicon and app icon pack from one clean source artwork. Scene/backdrop: a practical web launch desk with icon-size cards, a phone home-screen preview, small browser tab favicon cues, and compact manifest/file cards. Subject: hands reviewing generated favicon.ico, Apple Touch icon, and PWA icon outputs with a clear download pack cue, no readable brand names. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, developer-focused. Composition/framing: square crop, compact hero preview, result cues visible, enough calm negative space, no oversized hero treatment. Lighting/mood: soft natural light with neutral surfaces and restrained teal and green utility accents. Constraints: no logos, no watermark, no readable brand names, no exact competitor UI, no long readable code strings, no fake exact product interface. Avoid: Open Graph preview cards, social-media size checker boards, dark mood, distorted hands, gradients, decorative blobs, and decorative orbs."
+  },
+  "helperTitle": "Favicon and App Icon Pack Guide",
+  "helperSections": [
+    {
+      "title": "What the generator creates",
+      "paragraphs": [
+        "The tool decodes the selected PNG, JPEG, WebP, or practical SVG in the browser, center-crops it to a square, and renders the icon sizes with Canvas. It creates favicon.ico with 16, 32, and 48 px PNG entries, separate PNG favicons, apple-touch-icon.png, web manifest icons at 72, 96, 128, 144, 152, 192, 384, and 512 px, a maskable 512 px icon, mstile-150x150.png, manifest.webmanifest, browserconfig.xml, and a text file with HTML tags.",
+        "The output is designed for a normal website or PWA public folder. Download the ZIP, place the files at the path used in the snippet settings, then paste the generated link and meta tags into the document head."
+      ],
+      "bullets": [
+        "favicon.ico is included for classic browser and desktop shortcut compatibility.",
+        "favicon-16x16.png, favicon-32x32.png, and favicon-48x48.png are included for explicit PNG favicon references.",
+        "apple-touch-icon.png is generated at 180 x 180 px for iOS home-screen use.",
+        "android-chrome-72x72.png through android-chrome-512x512.png are listed in the web app manifest with purpose any.",
+        "maskable-icon-512x512.png is listed with purpose maskable when maskable metadata is enabled.",
+        "mstile-150x150.png is referenced by browserconfig.xml for legacy Microsoft tile support."
+      ]
+    },
+    {
+      "title": "Source image quality",
+      "paragraphs": [
+        "Small favicons are unforgiving. Start with a simple square source, strong silhouette, clear contrast, and enough transparent or solid padding that the mark still reads at 16 x 16 px.",
+        "A 512 x 512 px or larger source gives the generator enough pixels for the largest PWA icon while still downscaling to favicon sizes. Non-square images are accepted, but the tool center-crops them, so important artwork near an edge can be removed."
+      ],
+      "bullets": [
+        "Use simple artwork instead of detailed screenshots or full photos.",
+        "Keep a transparent or solid-color margin around the main mark.",
+        "Check 16 px and 32 px outputs before shipping because tiny details can blur.",
+        "Use a transparent PNG when the favicon should sit cleanly on different browser themes."
+      ]
+    },
+    {
+      "title": "Maskable icons and safe zones",
+      "paragraphs": [
+        "Maskable PWA icons let platforms crop the icon into circles, rounded rectangles, squircles, and other platform masks. The generated maskable icon adds padding over the selected background color so the central artwork is less likely to be clipped.",
+        "The manifest marks the normal 72, 96, 128, 144, 152, 192, 384, and 512 px files as purpose any and the padded 512 px file as purpose maskable. Keep critical shapes, letters, and logos inside the center safe area before relying on maskable metadata."
+      ],
+      "bullets": [
+        "Rounded platform masks can hide corners and outer edges.",
+        "Letterforms and thin strokes need more padding than abstract shapes.",
+        "Use the background color setting to match the intended app launch surface.",
+        "Keep manifest icon paths in sync with where the files are actually deployed."
+      ]
+    },
+    {
+      "title": "Browser-local privacy model and limits",
+      "paragraphs": [
+        "The selected image is processed locally with browser APIs. The tool does not need a server route, remote image proxy, or upload endpoint to generate the icon files and snippets.",
+        "SVG support depends on whether the browser can decode the SVG safely into an image. SVGs with script, event handlers, external resource links, unsupported fonts, or complex filters may be rejected or fail to decode before any successful use is counted."
+      ],
+      "bullets": [
+        "Invalid files, empty files, decode failures, too-small sources, and unsupported SVGs do not consume a use.",
+        "A successful use is recorded only after icon blobs are generated and access allows the result.",
+        "The ZIP is stored only as an in-browser Blob for download.",
+        "The generator creates icon files and snippets; it does not audit an existing website or check live deployment."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN Web app manifest",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Manifest",
+      "description": "Official MDN reference for web app manifests, manifest deployment, and icon-related manifest members."
+    },
+    {
+      "label": "MDN manifest icons member",
+      "url": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/icons",
+      "description": "Reference for manifest icon objects, sizes, type, and purpose values such as any and maskable."
+    },
+    {
+      "label": "MDN Canvas API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "description": "Browser API reference for drawing and resizing images locally with the canvas element."
+    },
+    {
+      "label": "Chrome maskable icon audit",
+      "url": "https://developer.chrome.com/docs/lighthouse/pwa/maskable-icon-audit",
+      "description": "Chrome documentation explaining why PWAs should include maskable icon metadata."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

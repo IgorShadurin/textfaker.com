@@ -1,0 +1,2889 @@
+{
+  "slug": "instagram-grid-splitter",
+  "name": "Instagram Grid Splitter",
+  "title": "Instagram Grid Splitter Online - Split Photos Into Feed Grid Tiles",
+  "description": "Instagram Grid Splitter cuts one image into numbered Instagram-ready tiles locally in your browser, with grid presets, crop boxes, dimensions, posting order, and downloadable PNG or JPG files.",
+  "keywords": [
+    "instagram grid splitter",
+    "split photo for instagram grid",
+    "instagram puzzle feed maker",
+    "instagram 3x3 grid maker",
+    "split image into instagram posts",
+    "instagram carousel splitter",
+    "instagram tile maker",
+    "instagram feed grid cutter",
+    "instagram mosaic maker",
+    "crop image for instagram grid",
+    "instagram profile grid tiles"
+  ],
+  "cardDescription": "Split one uploaded image into numbered Instagram grid tiles with browser-local cropping, exact dimensions, posting order, and downloadable files.",
+  "intro": [
+    "Instagram Grid Splitter turns one photo or design into a clean set of numbered tiles for Instagram profile grids, puzzle feeds, and swipeable panorama-style layouts.",
+    "Upload an image, choose rows and columns, preview the crop math, then download the slices without sending the file to a server."
+  ],
+  "previewImage": {
+    "src": "/tools/instagram-grid-splitter-preview.webp",
+    "alt": "Instagram Grid Splitter preview showing one photo divided into social post tiles",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact 1:1 preview for the TextFaker tool named Instagram Grid Splitter. Show a clean browser-local image workflow: a square canvas with a vivid travel or lifestyle photo overlaid by a precise 3-column grid, with several numbered slice tiles fanning slightly beside it and a small download/check indicator. The image should communicate deterministic splitting, crop boxes, tile order, mobile-friendly social creation, and local processing. Use a polished modern utility style with crisp UI panels, realistic image texture, clear grid lines, and no brand logos or Instagram trademark graphics. Keep any visible interface text minimal and generic, such as 3x3, 1080, PNG, ZIP, but avoid long readable copy. Center the tool concept so it remains legible at thumbnail size. Use balanced colors, not a monochrome purple, beige, or dark slate theme. No people, no fake social media app chrome, no watermarks, no copyrighted UI marks, no illegible dense text, no Markdown, no code."
+  },
+  "helperTitle": "Split Images for Instagram Grids",
+  "helperSections": [
+    {
+      "title": "Choose the grid size",
+      "paragraphs": [
+        "Start with common layouts such as 3 x 1, 3 x 2, and 3 x 3, or enter custom rows and columns for larger mosaics. The tool shows the final tile count before export so creators know exactly how many posts they are preparing."
+      ],
+      "bullets": [
+        "Show total slices, columns, rows, and per-tile output size.",
+        "Support square and portrait-oriented presets for current Instagram posting workflows.",
+        "Warn when the selected grid exceeds practical posting limits or creates very small tiles."
+      ]
+    },
+    {
+      "title": "Control the crop",
+      "paragraphs": [
+        "A grid splitter is only useful when the joins line up. The crop step exposes exact source coordinates, fit mode, output aspect ratio, and safe-area guides so text, faces, and logos are not accidentally cut at tile boundaries."
+      ],
+      "bullets": [
+        "Offer cover, contain with padding, and exact-crop modes.",
+        "Display crop box x, y, width, and height in source pixels.",
+        "Report whether the crop divides evenly into the selected rows and columns.",
+        "Let users choose PNG for sharp graphics or JPG/WebP for smaller photo exports when supported."
+      ]
+    },
+    {
+      "title": "Download in posting order",
+      "paragraphs": [
+        "Instagram grids usually need to be uploaded in a specific sequence so the final profile view reads correctly. The download bundle should name files with both tile position and recommended posting order."
+      ],
+      "bullets": [
+        "Generate filenames such as tile-r3-c1-post-01.png for bottom-left-first grid posting.",
+        "Provide a ZIP download and individual tile downloads.",
+        "Show a simple upload-order list that can be copied or checked by tests.",
+        "Include optional carousel order for left-to-right panorama posts."
+      ]
+    },
+    {
+      "title": "Keep the workflow private",
+      "paragraphs": [
+        "Because the source image can contain unreleased campaigns, personal photos, or client creative, the splitter should run fully in the browser using image decoding, canvas drawing, Blob exports, and optional ZIP generation on the client side."
+      ],
+      "bullets": [
+        "Do not upload source images or generated tiles.",
+        "Show source filename, MIME type, input dimensions, output dimensions, and generated file sizes.",
+        "Clear object URLs and canvas buffers when the user removes the image."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Instagram Help Center - Image resolution of photos you share on Instagram",
+      "url": "https://help.instagram.com/1631821640426723/",
+      "description": "Official Instagram guidance on photo width and accepted aspect-ratio range for uploaded photos."
+    },
+    {
+      "label": "Instagram Help Center - Share a post with multiple photos or videos",
+      "url": "https://help.instagram.com/269314186824048/",
+      "description": "Official Instagram guidance noting that the selected orientation affects every item in a multi-photo post."
+    },
+    {
+      "label": "MDN - CanvasRenderingContext2D.drawImage()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
+      "description": "Browser API reference for drawing source image regions into canvas tiles."
+    },
+    {
+      "label": "MDN - HTMLCanvasElement.toBlob()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "description": "Browser API reference for exporting canvas output as downloadable image Blob files."
+    },
+    {
+      "label": "MDN - URL.createObjectURL()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static",
+      "description": "Browser API reference for creating local download and preview URLs from generated files."
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "instagram-grid-splitter-vs-postcron-imagesplitter",
+      "competitorName": "Postcron ImageSplitter",
+      "competitorUrl": "https://postcron.com/image-splitter/en/",
+      "category": "Social image splitter",
+      "competitorType": "Free web tool from a social media product company",
+      "shortDescription": "Postcron ImageSplitter is an online tool for slicing images into Instagram-style grids and collages.",
+      "ourSummary": "TextFaker Instagram Grid Splitter focuses on browser-local processing, mobile-friendly controls, deterministic crop math, visible tile metadata, and ZIP or individual file downloads with clear upload order.",
+      "competitorSummary": "Postcron ImageSplitter is positioned directly around Instagram grids and uses a guided upload-and-split workflow for common image formats, with a file-size limit stated on the page.",
+      "conclusion": "Postcron is a direct benchmark for search intent. TextFaker is useful because it making privacy, exact crop rectangles, validation messages, and automated-testable outputs more explicit.",
+      "ourBestFor": [
+        "Privacy-conscious creators who do not want their source image uploaded",
+        "Users who need exact tile dimensions and crop boxes",
+        "QA-friendly workflows where output filenames, counts, and MIME types must be predictable"
+      ],
+      "competitorBestFor": [
+        "Users who want a familiar Instagram-grid wizard",
+        "Creators already comfortable with a simple upload-first splitter",
+        "People who only need a quick split without detailed validation"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Processing model",
+          "ourValue": "Runs locally in the browser and states that the source image is not uploaded.",
+          "competitorValue": "The page presents an online upload workflow and does not make browser-local processing the central promise.",
+          "takeaway": "TextFaker emphasizes privacy clarity."
+        },
+        {
+          "aspect": "Layout presets",
+          "ourValue": "Includes 3x1, 3x2, 3x3, 3x4, carousel strip, and custom row-column presets.",
+          "competitorValue": "Marketed for Instagram grids and collage splitting with a guided splitter workflow.",
+          "takeaway": "TextFaker matches common presets and expose the exact selected grid."
+        },
+        {
+          "aspect": "Deterministic outputs",
+          "ourValue": "Should report source size, normalized canvas size, tile width, tile height, row, column, crop x, crop y, and output filename for every tile.",
+          "competitorValue": "Focuses on creating grid images rather than exposing a machine-readable crop report.",
+          "takeaway": "TextFaker is easier to test and audit."
+        },
+        {
+          "aspect": "Mobile workflow",
+          "ourValue": "Should use large touch targets, drag-and-drop plus file picker, and single-column controls on small screens.",
+          "competitorValue": "Usable as a web page, but the research page does not emphasize mobile-specific validation details.",
+          "takeaway": "Mobile creators need predictable browser behavior."
+        },
+        {
+          "aspect": "Upload order",
+          "ourValue": "Should label every tile with Instagram posting order from bottom-right to top-left for profile mosaics, plus left-to-right order for carousel strips.",
+          "competitorValue": "Focused on slicing the image; order guidance is less central in the visible source text.",
+          "takeaway": "Posting order is a high-value differentiator."
+        },
+        {
+          "aspect": "Validation messages",
+          "ourValue": "Warns when source dimensions are too small for 1080 px tiles, when dimensions are not evenly divisible, or when a crop will be applied.",
+          "competitorValue": "Page states supported formats and a file-size limit, but not a detailed validation contract.",
+          "takeaway": "TextFaker can reduce failed or blurry results."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "This competitor targets the same job: slicing one image into Instagram grid pieces. Public discussions show that users ask for simple ways to split images into equal squares and avoid manual Photoshop or Lightroom workflows."
+          ],
+          "bullets": [
+            "Strong direct intent match",
+            "Useful for creators, brands, photographers, and social managers",
+            "Demand includes both profile mosaics and carousel panoramas"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "TextFaker decodes the image with browser APIs, optionally center-crop or pad to the chosen target ratio, then draw each tile to canvas using exact integer crop rectangles."
+          ],
+          "bullets": [
+            "Expose per-tile crop boxes",
+            "Generate ordered filenames",
+            "Offer PNG and JPEG output where browser support allows",
+            "Create a ZIP with a manifest JSON or CSV"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "A direct splitter can feel generic unless the page makes exactness visible. TextFaker should make tile count, crop behavior, and warnings first-class results rather than hiding them behind the download button."
+          ],
+          "bullets": [
+            "Browser-local privacy promise",
+            "Download manifest",
+            "Automated validation fields",
+            "Posting-order labels"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Automated tests can use a fixture image with known dimensions, choose a 3x3 grid, and verify that nine outputs are generated with expected dimensions and crop origins."
+          ],
+          "bullets": [
+            "Assert tile count",
+            "Assert crop x and y values",
+            "Assert filename order",
+            "Assert validation warnings for uneven dimensions"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Postcron is a direct competitor because its page explicitly says it can slice an image for Instagram grids and collages.",
+        "Adobe and Reddit discussions show users still seek manual or tool-based solutions for exact Instagram splitting.",
+        "A TextFaker implementation should avoid aesthetic scoring and instead return deterministic geometry and downloadable artifacts."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-my-social-boutique-instagram-grid-maker",
+      "competitorName": "My Social Boutique Instagram Grid Maker",
+      "competitorUrl": "https://mysocialboutique.co/instagram-grid-maker/",
+      "category": "Social image splitter",
+      "competitorType": "Free online creator tool",
+      "shortDescription": "My Social Boutique offers a browser-based Instagram grid, carousel, puzzle, and TikTok banner maker.",
+      "ourSummary": "TextFaker should provide a narrower but more testable image-splitting workflow with local browser processing, exact tile geometry, and validation that creators can trust before posting.",
+      "competitorSummary": "My Social Boutique emphasizes quick creation of engaging Instagram grids and carousels, with downloads and no extra app installation.",
+      "conclusion": "My Social Boutique is strong for creator-friendly positioning. TextFaker can differentiate by being less marketing-led and more precise about dimensions, crop boxes, and privacy.",
+      "ourBestFor": [
+        "Users who need predictable tile dimensions before posting",
+        "Creators who want a lightweight utility rather than a broader social design flow",
+        "People testing outputs with deterministic values"
+      ],
+      "competitorBestFor": [
+        "Creators looking for a simple Instagram grid or puzzle maker",
+        "Users who want a social-media-specific interface",
+        "People who value quick visual creation over technical detail"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Split one image into verified Instagram grid or carousel tiles with visible math.",
+          "competitorValue": "Create Instagram grids, carousels, puzzles, and TikTok banners in seconds.",
+          "takeaway": "Competitor is broader; TextFaker is more exact."
+        },
+        {
+          "aspect": "Privacy posture",
+          "ourValue": "Should explicitly run image decoding and splitting locally in the browser.",
+          "competitorValue": "Page emphasizes no app installation, but local-only processing is not the main visible promise.",
+          "takeaway": "TextFaker should make no-upload behavior a headline feature."
+        },
+        {
+          "aspect": "Output evidence",
+          "ourValue": "Should show tile count, dimensions, crop rectangles, output format, and ZIP contents.",
+          "competitorValue": "Focuses on downloading split images for social use.",
+          "takeaway": "TextFaker can provide more verifiable output details."
+        },
+        {
+          "aspect": "Preset coverage",
+          "ourValue": "Should cover profile grids, carousel strips, and custom rows or columns.",
+          "competitorValue": "Supports grid, carousel, puzzle, and TikTok banner use cases.",
+          "takeaway": "Preset breadth is table stakes for this category."
+        },
+        {
+          "aspect": "Mobile experience",
+          "ourValue": "Should be responsive and optimized for phone file pickers and thumb controls.",
+          "competitorValue": "Avoids installing an extra app, implying web access for casual users.",
+          "takeaway": "Both target app-free convenience; TextFaker should test mobile layout explicitly."
+        },
+        {
+          "aspect": "Failure handling",
+          "ourValue": "Should produce clear validation for unsupported formats, tiny images, uneven splits, and memory limits.",
+          "competitorValue": "The page communicates a simple creation flow more than detailed failure states.",
+          "takeaway": "Clear validation reduces creator frustration."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "The tool category is creator-facing and non-technical. Users want a fast way to turn one visual into multiple posts without installing a mobile app or learning professional design software."
+          ],
+          "bullets": [
+            "Instagram grids",
+            "Carousel panoramas",
+            "Puzzle feed graphics",
+            "TikTok banner-adjacent layouts"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "Use file input, image decode, optional target aspect setup, canvas tile rendering, and deterministic output naming. Keep controls minimal: rows, columns, output format, fit mode, background color for padding, and download mode."
+          ],
+          "bullets": [
+            "Rows and columns are numeric inputs",
+            "Fit mode is crop or pad",
+            "Padding color has a visible swatch and HEX value",
+            "Download can be individual files or ZIP"
+          ]
+        },
+        {
+          "title": "Content Strategy",
+          "paragraphs": [
+            "The comparison page should be clear that TextFaker is a utility, not a full social media design studio. That positioning avoids overpromising template, scheduling, or brand-kit features."
+          ],
+          "bullets": [
+            "Emphasize exactness",
+            "Avoid aesthetic claims",
+            "Explain upload order",
+            "Show example dimensions"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Use known image fixtures to verify 1x3 carousel and 3x3 profile-grid behavior. Validate that padding mode changes crop boxes to full-source use and adds a deterministic canvas background."
+          ],
+          "bullets": [
+            "Verify 3 output files for 1x3",
+            "Verify 9 output files for 3x3",
+            "Verify no fractional crop boxes",
+            "Verify invalid rows or columns show errors"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "My Social Boutique proves that the market uses terms such as grid, carousel, puzzle, and banner in one image-splitting workflow.",
+        "The competitor's no-extra-app positioning supports a TextFaker mobile browser tool.",
+        "TextFaker should make deterministic dimensions and validation the core differentiator."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-designhub-instagram-grid-maker",
+      "competitorName": "DesignHub Instagram Grid Maker",
+      "competitorUrl": "https://designhub.co/instagram-grid-maker/",
+      "category": "Social image splitter",
+      "competitorType": "Free online image splitter",
+      "shortDescription": "DesignHub provides an online image splitter for Instagram grids and carousels with no signup and mobile-responsive claims.",
+      "ourSummary": "TextFaker matches no-signup convenience while adding browser-local guarantees, transparent geometry, and a strict validation contract for every generated tile.",
+      "competitorSummary": "DesignHub explains how to split images into carousel layouts or mosaic grids, including choosing rows and columns and downloading the resulting images.",
+      "conclusion": "DesignHub is one of the clearest adjacent benchmarks because it addresses grids, carousels, custom layouts, and mobile use. TextFaker should compete on measurable output transparency and privacy.",
+      "ourBestFor": [
+        "Users who want a privacy-first local splitter",
+        "Creators who need exact output dimensions and crop warnings",
+        "Automated QA around generated image outputs"
+      ],
+      "competitorBestFor": [
+        "Users who want a free no-signup web splitter",
+        "People following step-by-step Instagram grid instructions",
+        "Mobile browser users who need a quick social export"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Signup and access",
+          "ourValue": "Should be free to use in-browser without account creation.",
+          "competitorValue": "States no signup and free use on the tool page.",
+          "takeaway": "No-signup access is expected in this market."
+        },
+        {
+          "aspect": "Mobile support",
+          "ourValue": "Should be intentionally responsive and testable on common phone widths.",
+          "competitorValue": "States that the splitter is fully responsive and works on mobile devices.",
+          "takeaway": "TextFaker must not treat mobile as optional."
+        },
+        {
+          "aspect": "Image size guidance",
+          "ourValue": "Should validate against Instagram-friendly tile targets and explain if the source is too small.",
+          "competitorValue": "Mentions recommended dimensions and accepts any image dimension for the grid maker.",
+          "takeaway": "TextFaker can provide stronger numeric feedback."
+        },
+        {
+          "aspect": "Layout controls",
+          "ourValue": "Rows, columns, profile-grid mode, carousel mode, crop or pad, and output format should be explicit inputs.",
+          "competitorValue": "Instructions describe choosing rows and columns for carousels and mosaics.",
+          "takeaway": "Core controls are well-established."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Should make local browser processing part of the product contract.",
+          "competitorValue": "The page is an online tool and does not foreground a no-upload technical guarantee in the visible source text.",
+          "takeaway": "Privacy is a plausible TextFaker advantage."
+        },
+        {
+          "aspect": "Machine-readable result",
+          "ourValue": "Should offer copyable JSON or CSV manifest with slice count, crop boxes, dimensions, and filenames.",
+          "competitorValue": "The competitor focuses on visual downloads and simple usage instructions.",
+          "takeaway": "A manifest gives TextFaker a stronger deterministic testing story."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "DesignHub's FAQ-style content mirrors likely user questions: how to split into carousel slides, how to create a mosaic grid, what dimensions are best, and whether the tool works on phones."
+          ],
+          "bullets": [
+            "Creator education demand",
+            "Mobile browser demand",
+            "No-signup demand",
+            "Custom rows and columns demand"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "The TextFaker UI exposes enough settings to cover these common questions without becoming a full design suite. A concise result table can show every generated tile."
+          ],
+          "bullets": [
+            "Tile index",
+            "Row and column",
+            "Crop box",
+            "Output dimensions",
+            "Download action"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "DesignHub already covers the high-level user journey well. TextFaker's comparison page focuses on local processing, deterministic output details, and privacy-sensitive image handling."
+          ],
+          "bullets": [
+            "No upload required",
+            "Exact math visible",
+            "Validation messages are copyable",
+            "ZIP manifest included"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "The deterministic path is straightforward: load a generated 3240x3240 fixture, split 3x3, and assert each tile is 1080x1080 with crop origins increasing by 1080 pixels."
+          ],
+          "bullets": [
+            "Expected crop boxes are exact integers",
+            "Expected filenames include posting order",
+            "Expected ZIP entry count equals rows times columns",
+            "Expected warning count is zero for divisible fixtures"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "DesignHub's page is unusually useful for requirements because it explicitly mentions rows, columns, mobile use, and no signup.",
+        "A TextFaker implementation does not rely on visual inspection to prove success; it shows exact dimensions and crop boxes.",
+        "Public forum sources show that wrong crops and seams are real user problems."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-carouselmaker-instagram-image-splitter",
+      "competitorName": "CarouselMaker Instagram Image Splitter",
+      "competitorUrl": "https://carouselmaker.co/en/tools/free-instagram-image-splitter",
+      "category": "Carousel and grid image splitter",
+      "competitorType": "Free web tool tied to a carousel creation product",
+      "shortDescription": "CarouselMaker offers a free Instagram image splitter and grid maker for grids, carousels, and custom layouts.",
+      "ourSummary": "TextFaker should provide a standalone local splitter with deterministic tile output, clear Instagram profile versus carousel modes, and no dependency on a broader carousel-generation workflow.",
+      "competitorSummary": "CarouselMaker positions its splitter as a no-signup way to split images into Instagram grids, carousels, or custom layouts.",
+      "conclusion": "CarouselMaker validates the carousel side of the demand. TextFaker should clearly distinguish profile mosaic ordering from carousel left-to-right ordering.",
+      "ourBestFor": [
+        "Users who need exact tile files rather than a broader content builder",
+        "People splitting sensitive or unpublished campaign images locally",
+        "Automated testing of crop geometry and output files"
+      ],
+      "competitorBestFor": [
+        "Creators already making carousel posts",
+        "Users who want a free online splitter with a simple upload flow",
+        "People exploring custom layout options quickly"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Mode clarity",
+          "ourValue": "Should separate profile-grid mode, which needs reverse posting order, from carousel mode, which needs slide order.",
+          "competitorValue": "Presents grids, carousels, and custom layouts as related splitting options.",
+          "takeaway": "Clear mode labels prevent posting mistakes."
+        },
+        {
+          "aspect": "Deterministic manifest",
+          "ourValue": "Should generate a manifest with tile index, slide order, profile posting order, crop box, and dimensions.",
+          "competitorValue": "The page emphasizes splitting and downloading rather than a formal manifest.",
+          "takeaway": "TextFaker can serve both creators and automated tests."
+        },
+        {
+          "aspect": "Local browser promise",
+          "ourValue": "Should run without uploading the original image to a server.",
+          "competitorValue": "The tool is web-based and no-signup, but the source text does not foreground local-only processing.",
+          "takeaway": "Privacy wording matters for unpublished social assets."
+        },
+        {
+          "aspect": "Custom layout support",
+          "ourValue": "Should allow custom rows and columns within tested browser memory limits.",
+          "competitorValue": "Advertises custom layouts alongside grid and carousel splitting.",
+          "takeaway": "Custom layouts are expected by advanced users."
+        },
+        {
+          "aspect": "Validation depth",
+          "ourValue": "Should validate file type, decode success, minimum output size, and divisibility behavior.",
+          "competitorValue": "The page accepts PNG, JPG, or JPEG in the visible upload prompt.",
+          "takeaway": "TextFaker should make constraints explicit."
+        },
+        {
+          "aspect": "Download options",
+          "ourValue": "Should provide per-tile downloads and a ZIP download with predictable names.",
+          "competitorValue": "The source describes a hassle-free image splitting workflow, with download implied by the tool use case.",
+          "takeaway": "Predictable downloads improve repeat workflows."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Instagram carousel panoramas and profile mosaics are adjacent but different workflows. The user discussions about pano posts show that creators can get confused when a two-slide split is easy but a three-slide split becomes troublesome."
+          ],
+          "bullets": [
+            "Carousel strip demand",
+            "Profile mosaic demand",
+            "Custom layout demand"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "TextFaker should present mode-specific defaults. Carousel mode can default to 1 row and 2 to 10 columns, while profile mode can default to 3 columns and 1 to 5 rows."
+          ],
+          "bullets": [
+            "Profile grid: rows by 3 columns",
+            "Carousel: 1 row by slide count",
+            "Custom: unrestricted row-column within limits",
+            "Ordering changes by mode"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The best differentiation is not more templates; it is making the output unambiguous. A user should know exactly which file to post first."
+          ],
+          "bullets": [
+            "Post order badges",
+            "Filename prefixes with order numbers",
+            "Optional on-image labels for preview only",
+            "Clean final images without labels"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "A 2160x1080 fixture split as 1x2 should produce two 1080x1080 files in left-to-right order. A 3240x3240 fixture split as 3x3 should produce nine profile tiles with reverse posting order metadata."
+          ],
+          "bullets": [
+            "Assert output dimensions",
+            "Assert order metadata",
+            "Assert file extension",
+            "Assert MIME type"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "CarouselMaker's positioning confirms that Instagram grid splitting and carousel splitting belong on the same tool page.",
+        "TextFaker should avoid ambiguous output ordering because public discussions show posting alignment is a recurring concern.",
+        "A local canvas implementation can produce deterministic crop boxes suitable for tests."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-pinetools-split-image",
+      "competitorName": "PineTools Split Image",
+      "competitorUrl": "https://pinetools.com/split-image",
+      "category": "General image splitter",
+      "competitorType": "General-purpose free web utility",
+      "shortDescription": "PineTools Split Image divides an image horizontally, vertically, or both by quantity or size.",
+      "ourSummary": "TextFaker should be more Instagram-specific, with social presets, posting order, profile-grid and carousel terminology, and Instagram-size validation layered over the same basic splitting job.",
+      "competitorSummary": "PineTools offers a broad image-splitting utility with controls for direction and generated piece quantities or sizes.",
+      "conclusion": "PineTools is a strong adjacent utility benchmark. TextFaker does not try to replace every generic split mode, but should make Instagram workflows much easier and less error-prone.",
+      "ourBestFor": [
+        "Instagram creators who need social presets and upload order",
+        "Users who want validation against Instagram-friendly dimensions",
+        "People who want local processing and download manifests"
+      ],
+      "competitorBestFor": [
+        "Users splitting images for general non-social use",
+        "People who need horizontal, vertical, or both-direction splitting by quantity or size",
+        "Users who prefer a broad utility over a social-specific flow"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Audience",
+          "ourValue": "Instagram creators, social managers, photographers, and small businesses.",
+          "competitorValue": "General image users who need to split images in several directions.",
+          "takeaway": "TextFaker should optimize terminology for Instagram."
+        },
+        {
+          "aspect": "Preset support",
+          "ourValue": "Instagram profile grid, carousel panorama, 3-column mosaic, and current image-size warnings.",
+          "competitorValue": "General split-by-direction and split-by-size options.",
+          "takeaway": "PineTools is flexible; TextFaker is guided."
+        },
+        {
+          "aspect": "Posting order",
+          "ourValue": "Should show exact file order for Instagram posting and carousel slides.",
+          "competitorValue": "General splitting does not inherently encode Instagram posting order.",
+          "takeaway": "Posting guidance is a social-specific advantage."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warns if generated tiles are below target size or if crop/pad is needed.",
+          "competitorValue": "The page describes choosing generated sizes or quantities, not Instagram-specific validation.",
+          "takeaway": "TextFaker can prevent low-resolution social posts."
+        },
+        {
+          "aspect": "Output metadata",
+          "ourValue": "Should expose crop rectangles and output dimensions in a table or manifest.",
+          "competitorValue": "Primarily a utility for generating split image pieces.",
+          "takeaway": "Both can split; TextFaker should explain the result better."
+        },
+        {
+          "aspect": "Scope",
+          "ourValue": "Focused on Instagram, with enough adjacent carousel support to cover common creator workflows.",
+          "competitorValue": "Broader image splitting across arbitrary needs.",
+          "takeaway": "Narrow scope can improve usability."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "PineTools proves that general image splitting is a common utility task. The Instagram-specific discussions show that users also need social context: correct grid dimensions, posting order, and avoiding seams."
+          ],
+          "bullets": [
+            "General split demand",
+            "Instagram-specific split demand",
+            "Need for exact equal pieces"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "TextFaker can reuse the same underlying row-column crop algorithm as a generic splitter but wrap it in Instagram-safe defaults and clearer result labels."
+          ],
+          "bullets": [
+            "Use rows and columns",
+            "Support exact pixel crop boxes",
+            "Support crop or pad fit mode",
+            "Generate output files in deterministic order"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The page does not claim to be the most flexible image splitter. It should claim to be the clearer Instagram grid and carousel splitter."
+          ],
+          "bullets": [
+            "Social presets",
+            "Upload order",
+            "Resolution checks",
+            "Mobile layout"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "A generic split algorithm is easy to test with synthetic color-block images. Tests can verify that the expected tile contains the expected source quadrant without human visual judgment by sampling pixels."
+          ],
+          "bullets": [
+            "Sample center pixel per tile",
+            "Verify dimensions",
+            "Verify crop origin",
+            "Verify count"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PineTools is adjacent rather than Instagram-specific, but it is a real competitor because users searching for image splitting may choose it.",
+        "TextFaker's advantage should be social workflow guidance, not just splitting capability.",
+        "The public Lightroom Reddit thread asking for equal squares aligns with the general splitting use case."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-canva-image-splitter",
+      "competitorName": "Canva Image Splitter",
+      "competitorUrl": "https://www.canva.com/apps/AAGRBT0C7xk/image-splitter",
+      "category": "Design-platform image splitter app",
+      "competitorType": "Canva app inside a cloud design platform",
+      "shortDescription": "Canva Image Splitter is an app that splits images into grid or carousel format and can batch add pieces to a Canva design.",
+      "ourSummary": "TextFaker should be a faster standalone utility for users who already have a finished image and only need local slicing, validation, and downloads.",
+      "competitorSummary": "Canva Image Splitter benefits from Canva's design environment and is suited to users who want to keep split pieces inside a broader design workflow.",
+      "conclusion": "Canva is hard to beat for integrated design editing, but TextFaker is simpler, local, deterministic, and easier to automate-test.",
+      "ourBestFor": [
+        "Users who already have a final source image",
+        "Privacy-sensitive unpublished campaign or personal photos",
+        "People who need exact downloadable tile files and metadata"
+      ],
+      "competitorBestFor": [
+        "Canva users who want to split images inside an existing design",
+        "Teams using templates, brand kits, or Canva collaboration",
+        "Creators who want grid pieces batch-added to a design canvas"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Workflow location",
+          "ourValue": "Standalone web utility focused on file-in, tiles-out.",
+          "competitorValue": "Runs as an app inside Canva's design ecosystem.",
+          "takeaway": "Canva is integrated; TextFaker is lightweight."
+        },
+        {
+          "aspect": "Editing breadth",
+          "ourValue": "Should avoid full design editing and focus on split controls, previews, and downloads.",
+          "competitorValue": "Can benefit from Canva templates, assets, and design editing around the split workflow.",
+          "takeaway": "TextFaker does not compete on full creative suite features."
+        },
+        {
+          "aspect": "Local processing",
+          "ourValue": "Should process the image locally in the browser and state this clearly.",
+          "competitorValue": "Part of a cloud design platform where account and design workflows may apply.",
+          "takeaway": "TextFaker can appeal to no-account, no-upload users."
+        },
+        {
+          "aspect": "Output files",
+          "ourValue": "Should download individual image files or ZIP directly with exact names.",
+          "competitorValue": "Can batch add split pieces to a Canva design according to the app page.",
+          "takeaway": "TextFaker is better for direct file export."
+        },
+        {
+          "aspect": "Deterministic report",
+          "ourValue": "Should expose tile dimensions, crop boxes, and validation messages.",
+          "competitorValue": "The app page focuses on grid or carousel splitting convenience.",
+          "takeaway": "TextFaker is more transparent."
+        },
+        {
+          "aspect": "Mobile friendliness",
+          "ourValue": "Should work in the phone browser without requiring a design-platform workflow.",
+          "competitorValue": "Canva has broad app and web availability but within Canva's interface.",
+          "takeaway": "TextFaker is quicker for one-off phone use."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Canva tutorials and app listings show that many creators use design platforms to make Instagram grid posts. That demand overlaps with TextFaker when the user only needs the final splitting step."
+          ],
+          "bullets": [
+            "Finished-image splitting",
+            "Canva-to-Instagram export cleanup",
+            "Carousel slicing",
+            "Profile mosaic preparation"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "The tool should intentionally stay narrow. Import, choose grid, choose fit mode, inspect output details, then download. Avoid adding template editing unless later data proves it is necessary."
+          ],
+          "bullets": [
+            "No account dependency",
+            "Direct local output",
+            "Simple controls",
+            "Visible result table"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "A comparison with Canva should acknowledge Canva's strength in design creation while positioning TextFaker as a utility for exact file generation."
+          ],
+          "bullets": [
+            "Lighter workflow",
+            "Local processing",
+            "Deterministic outputs",
+            "No design-suite overhead"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Use automated tests to confirm that the tool works without login, without network upload, and with stable file outputs from a fixed fixture."
+          ],
+          "bullets": [
+            "Intercept network requests in tests",
+            "Assert no upload endpoint is called",
+            "Assert tile count",
+            "Assert downloadable Blob MIME types"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Canva's official app page directly names grid and carousel splitting, making it a clear competitor despite being platform-based.",
+        "User discussions often mention Canva as a workaround for Instagram grid layouts, which supports demand among non-technical creators.",
+        "TextFaker does not claim Canva lacks features; it focuses on a different job-to-be-done."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-kapwing-instagram-grid-template",
+      "competitorName": "Kapwing Instagram Grid Template",
+      "competitorUrl": "https://www.kapwing.com/explore/instagram-grid-template",
+      "category": "Social design template",
+      "competitorType": "Online video and image editor template",
+      "shortDescription": "Kapwing's Instagram Grid Template helps users plan profile layouts and split or arrange photos for Instagram grids.",
+      "ourSummary": "TextFaker focuses on deterministic slicing and download artifacts, not template-based planning or cloud editing.",
+      "competitorSummary": "Kapwing provides an editable template workflow for visualizing an Instagram profile grid, arranging assets, and creating grid-style content.",
+      "conclusion": "Kapwing is better for broader creative composition. TextFaker is better for privacy-first, exact, repeatable splitting of an already finished image.",
+      "ourBestFor": [
+        "Creators with one finished image to cut into tiles",
+        "Users who need deterministic crop coordinates and output files",
+        "People avoiding account-based editing workflows"
+      ],
+      "competitorBestFor": [
+        "Users planning a full Instagram profile layout",
+        "Creators who want templates, stock assets, and editing tools",
+        "Teams comfortable using an online editor"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary workflow",
+          "ourValue": "Upload one image locally, split it, validate output, and download tiles.",
+          "competitorValue": "Use an editable template to plan and create Instagram grid content.",
+          "takeaway": "TextFaker is an output utility; Kapwing is a creative editor."
+        },
+        {
+          "aspect": "Planning features",
+          "ourValue": "Includes only enough preview to confirm tile order and crop behavior.",
+          "competitorValue": "Designed to help users arrange and rearrange posts on a profile grid.",
+          "takeaway": "Kapwing is stronger for planning multiple posts."
+        },
+        {
+          "aspect": "Output precision",
+          "ourValue": "Should show exact crop boxes and tile dimensions for each generated file.",
+          "competitorValue": "Template page emphasizes visual arrangement and ease of grid creation.",
+          "takeaway": "TextFaker is more numeric and testable."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Should explicitly keep source image processing local in the browser.",
+          "competitorValue": "Kapwing operates as an online editor service.",
+          "takeaway": "Local processing is a differentiator."
+        },
+        {
+          "aspect": "Social presets",
+          "ourValue": "Includes profile and carousel splitting modes with upload-order labels.",
+          "competitorValue": "Instagram profile grid template is social-specific and layout-oriented.",
+          "takeaway": "Both target Instagram, but with different depth."
+        },
+        {
+          "aspect": "Automation",
+          "ourValue": "Should have stable DOM result fields for tests to assert dimensions, counts, and messages.",
+          "competitorValue": "Template editing is more visual and interactive, less suited to deterministic utility testing.",
+          "takeaway": "TextFaker should be built for reliable verification."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Kapwing confirms that users care about how a profile grid looks before posting. TextFaker should cover the narrower moment where the user has a source image and needs exact files."
+          ],
+          "bullets": [
+            "Profile preview demand",
+            "Post arrangement demand",
+            "Split-photo demand"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "A lightweight preview grid is enough. The deterministic result table should be as important as the visual preview because automated tests and users both need exact facts."
+          ],
+          "bullets": [
+            "Preview grid",
+            "Tile metadata table",
+            "ZIP download",
+            "Copy manifest"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The comparison should be neutral: Kapwing is stronger for planning and editing; TextFaker is stronger for private local utility output."
+          ],
+          "bullets": [
+            "No template library needed",
+            "No stock media needed",
+            "No account needed for local splitting",
+            "No human aesthetic judgment required"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Automated tests can ignore the visual preview and assert the underlying result data. Pixel sampling can confirm that each tile came from the expected source region."
+          ],
+          "bullets": [
+            "Assert metadata JSON",
+            "Assert Blob count",
+            "Assert crop boxes",
+            "Assert preview labels"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Kapwing's page says users can split photos into a grid for Instagram and resize posts as they arrange them.",
+        "This is adjacent demand for profile planning, but TextFaker should stay focused on tile generation.",
+        "Forum demand around alignment and seams supports exact crop reporting."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-fotor-photo-grid-maker",
+      "competitorName": "Fotor Photo Grid Maker",
+      "competitorUrl": "https://www.fotor.com/features/photo-grid-maker/",
+      "category": "Photo grid and collage maker",
+      "competitorType": "Online and mobile photo editing platform",
+      "shortDescription": "Fotor Photo Grid Maker creates photo grids and collages for Instagram, Facebook, print, and other uses.",
+      "ourSummary": "TextFaker does not compete with Fotor's collage and template breadth; it should provide a precise split-one-image-into-many-files utility for Instagram grids and carousels.",
+      "competitorSummary": "Fotor emphasizes templates, collage creation, stickers, text, filters, and downloads across web and mobile apps.",
+      "conclusion": "Fotor is adjacent because it owns photo-grid search intent, but it is more about creating one composed grid image than exporting ordered Instagram mosaic tiles.",
+      "ourBestFor": [
+        "Users splitting a finished image into separate Instagram posts",
+        "People who need exact per-tile dimensions and crop boxes",
+        "Creators who want a lightweight local tool"
+      ],
+      "competitorBestFor": [
+        "Users designing collages from multiple photos",
+        "Creators who want templates, stickers, text, and filters",
+        "People who want web plus mobile app editing"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Output goal",
+          "ourValue": "Multiple ordered tile files for Instagram posting.",
+          "competitorValue": "A composed photo grid or collage image with editing options.",
+          "takeaway": "The tools solve related but different grid jobs."
+        },
+        {
+          "aspect": "Input model",
+          "ourValue": "Primarily one source image, optionally cropped or padded before splitting.",
+          "competitorValue": "Often multiple photos arranged into templates or layouts.",
+          "takeaway": "TextFaker is simpler and more exact."
+        },
+        {
+          "aspect": "Editing features",
+          "ourValue": "Minimal editing: fit mode, background color, output format, and grid layout.",
+          "competitorValue": "Includes templates, stickers, text, filters, and broader photo-editing options.",
+          "takeaway": "Fotor is stronger for design creation."
+        },
+        {
+          "aspect": "Deterministic validation",
+          "ourValue": "Should show dimensions, tile count, crop boxes, and warnings.",
+          "competitorValue": "Focused on creative layout and export formats rather than detailed split geometry.",
+          "takeaway": "TextFaker is more auditable."
+        },
+        {
+          "aspect": "Mobile support",
+          "ourValue": "Browser-first mobile-friendly utility.",
+          "competitorValue": "Fotor says its photo grid app is available for iPhone and Android, and the tool works on PC and mobile workflows.",
+          "takeaway": "Fotor has strong mobile reach; TextFaker should avoid requiring app install."
+        },
+        {
+          "aspect": "Instagram specificity",
+          "ourValue": "Includes Instagram profile-grid and carousel-specific order and size guidance.",
+          "competitorValue": "Mentions Instagram and other social media, but as part of a broader grid maker.",
+          "takeaway": "TextFaker should be more specialized."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Fotor validates broad demand for photo grids and Instagram visual presentation. TextFaker addresses a narrower demand shown in public support threads: split one image into exact equal parts for posting."
+          ],
+          "bullets": [
+            "Photo grid demand",
+            "Social sharing demand",
+            "Creator mobile demand"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "Do not add collage templates at first. The deterministic image-splitting use case is enough: one input image becomes N output files with exact metadata."
+          ],
+          "bullets": [
+            "Single-image upload",
+            "Rows and columns",
+            "Crop or pad",
+            "Per-tile downloads"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The comparison page should frame Fotor as creative and TextFaker as operational. This avoids trying to match a full editing suite."
+          ],
+          "bullets": [
+            "Fotor for collages",
+            "TextFaker for tile files",
+            "Fotor for templates",
+            "TextFaker for local precision"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Testing uses local fixtures and check that no template decisions are required. Output correctness is numeric and pixel-based."
+          ],
+          "bullets": [
+            "No visual taste assertions",
+            "Verify generated image dimensions",
+            "Verify crop-box math",
+            "Verify validation messages"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Fotor's official page mentions Instagram grids, social media sharing, templates, and mobile apps.",
+        "Because Fotor is collage-oriented, it is adjacent rather than a pure splitter competitor.",
+        "TextFaker should target the export-tile gap rather than the design-template space."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-photosplit-for-instagram",
+      "competitorName": "PhotoSplit for Instagram",
+      "competitorUrl": "https://apps.apple.com/us/app/photosplit-for-instagram/id1210179946",
+      "category": "Mobile Instagram grid splitter",
+      "competitorType": "iOS mobile app",
+      "shortDescription": "PhotoSplit for Instagram is an iOS app for slicing photos into grid layouts and posting them to Instagram.",
+      "ourSummary": "TextFaker offers app-free mobile browser splitting with clear layout presets, downloadable files, and deterministic metadata instead of an installed-app workflow.",
+      "competitorSummary": "PhotoSplit's App Store listing says it can slice photos into 1x2, 1x3, 2x3, 3x3, 4x3, and 5x3 grids while keeping high resolution and quality.",
+      "conclusion": "PhotoSplit proves mobile app demand for this exact job. TextFaker is the no-install, browser-local alternative.",
+      "ourBestFor": [
+        "Users who do not want to install an app",
+        "Desktop and Android users who still need the workflow",
+        "People who want visible crop data and downloadable ZIP files"
+      ],
+      "competitorBestFor": [
+        "iPhone users who prefer a dedicated grid-splitting app",
+        "Users who want direct Instagram-oriented mobile posting",
+        "People who like preset mobile app workflows"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform",
+          "ourValue": "Browser-based and should work on desktop, tablet, and mobile.",
+          "competitorValue": "Native iOS app distributed through the App Store.",
+          "takeaway": "TextFaker is cross-platform."
+        },
+        {
+          "aspect": "Install requirement",
+          "ourValue": "No install required beyond a modern browser.",
+          "competitorValue": "Requires installing the app.",
+          "takeaway": "Browser access reduces friction for one-off use."
+        },
+        {
+          "aspect": "Layout presets",
+          "ourValue": "Includes the same common grid presets plus carousel strips and custom layouts.",
+          "competitorValue": "Lists 1x2, 1x3, 2x3, 3x3, 4x3, and 5x3 grid options.",
+          "takeaway": "Preset parity is important."
+        },
+        {
+          "aspect": "Output metadata",
+          "ourValue": "Should expose dimensions, crop boxes, order, and validation messages.",
+          "competitorValue": "App listing emphasizes slicing and posting, not machine-readable output details.",
+          "takeaway": "TextFaker is more transparent."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Local browser processing can be explicit and testable.",
+          "competitorValue": "Native app processing may feel convenient, but the listing is not a detailed technical privacy spec for crop generation.",
+          "takeaway": "TextFaker should document local processing clearly."
+        },
+        {
+          "aspect": "File handling",
+          "ourValue": "Should download tiles as files or ZIP for use anywhere.",
+          "competitorValue": "Positioned around posting split images to Instagram from the app workflow.",
+          "takeaway": "TextFaker can support broader file reuse."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "A dedicated App Store product for this task shows that creators value mobile grid splitting enough to install apps. Public Reddit threads asking for tools confirm ongoing demand beyond one app."
+          ],
+          "bullets": [
+            "Mobile creator demand",
+            "Preset grid demand",
+            "Direct Instagram workflow demand"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "TextFaker's mobile web interface should feel close to an app: large buttons, minimal scrolling, progress state, and immediate downloads or share-sheet-compatible Blob outputs where supported."
+          ],
+          "bullets": [
+            "Touch-first controls",
+            "Responsive preview",
+            "Download All button",
+            "Per-tile order labels"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "The main difference should be no-install access and deterministic transparency. Native app convenience is real, so the browser version must be fast and obvious."
+          ],
+          "bullets": [
+            "No app install",
+            "Cross-platform",
+            "Local processing",
+            "Output manifest"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Mobile viewport tests should verify that controls are visible, no labels overlap, and the result table can be used without horizontal scrolling for core fields."
+          ],
+          "bullets": [
+            "Test 390 px viewport",
+            "Assert visible file input",
+            "Assert visible rows and columns controls",
+            "Assert download buttons render after split"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "PhotoSplit's official listing gives concrete layout presets that TextFaker should consider matching.",
+        "The App Store source supports demand among general iOS users, not developers.",
+        "TextFaker should provide comparable mobile convenience without requiring installation."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-grid-maker-android",
+      "competitorName": "Grid Maker",
+      "competitorUrl": "https://play.google.com/store/apps/details?hl=en_US&id=com.wrongturn.ninecutforinstagram",
+      "category": "Mobile Instagram grid splitter",
+      "competitorType": "Android mobile app",
+      "shortDescription": "Grid Maker is an Android app for cropping photos into many 2-column and 3-column grid layouts and sharing them to Instagram.",
+      "ourSummary": "TextFaker should provide a browser-based alternative with no installation, deterministic tile geometry, and support for both Android and non-Android users.",
+      "competitorSummary": "The Google Play listing describes cropping large photos or panoramas into high-resolution square pictures across many grid sizes and sharing them to Instagram.",
+      "conclusion": "The Android app ecosystem confirms direct consumer demand. TextFaker can compete on no-install access, local browser privacy, and output transparency.",
+      "ourBestFor": [
+        "Users who need a quick browser tool on any platform",
+        "Creators who want exact crop-box and filename data",
+        "People who prefer downloadable files over app sharing flows"
+      ],
+      "competitorBestFor": [
+        "Android users who prefer a dedicated app",
+        "People making many 2-column or 3-column grid layouts",
+        "Users who want app-mediated sharing to Instagram"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Platform reach",
+          "ourValue": "Modern browser across desktop and mobile platforms.",
+          "competitorValue": "Android app through Google Play.",
+          "takeaway": "TextFaker can cover more devices."
+        },
+        {
+          "aspect": "Grid variety",
+          "ourValue": "Should support common 3-column Instagram grids, 2-column variants, carousel strips, and custom row-column inputs.",
+          "competitorValue": "Lists many 3-column and 2-column grid layouts.",
+          "takeaway": "Mobile apps set expectations for preset variety."
+        },
+        {
+          "aspect": "Output type",
+          "ourValue": "Download image files or ZIP with deterministic names.",
+          "competitorValue": "App listing emphasizes crop and share to Instagram.",
+          "takeaway": "TextFaker is better for file management."
+        },
+        {
+          "aspect": "Deterministic detail",
+          "ourValue": "Should show exact tile dimensions, crop boxes, and validation messages.",
+          "competitorValue": "App listing emphasizes high-resolution square pictures rather than detailed crop reporting.",
+          "takeaway": "TextFaker is more audit-friendly."
+        },
+        {
+          "aspect": "Install and permissions",
+          "ourValue": "No app install; browser file access is initiated by the user.",
+          "competitorValue": "Requires app installation and platform permissions as applicable.",
+          "takeaway": "Browser utility reduces commitment."
+        },
+        {
+          "aspect": "Instagram profile changes",
+          "ourValue": "Should allow square and rectangle-safe presets or safe-zone warnings as Instagram display behavior changes.",
+          "competitorValue": "The listing focuses on square grid pictures and many grid counts.",
+          "takeaway": "TextFaker should be adaptable to changing profile previews."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "The Android listing uses language that matches public forum demand: split large photos or panoramas into multiple high-resolution pieces for Instagram."
+          ],
+          "bullets": [
+            "Panorama splitting",
+            "Large photo grid splitting",
+            "Android creator workflow"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "Preset chips can cover app-like layouts while retaining a custom mode. Each preset should map to explicit row and column numbers that tests can verify."
+          ],
+          "bullets": [
+            "3x1 through 3x5 presets",
+            "2x1 through 2x3 presets",
+            "Custom rows and columns",
+            "Carousel mode"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker does not try to own app-store sharing flows. It should generate clean files and clear order instructions that work anywhere."
+          ],
+          "bullets": [
+            "Download instead of direct share dependency",
+            "Manifest instead of hidden app state",
+            "No install",
+            "Cross-platform"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "A preset regression suite can iterate every preset and assert that output count equals rows times columns and that each tile has the expected dimensions."
+          ],
+          "bullets": [
+            "Preset matrix tests",
+            "Invalid input tests",
+            "Small image warning tests",
+            "ZIP entry tests"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The Android competitor provides concrete evidence that users want many Instagram grid sizes, not only 3x3.",
+        "Public Reddit discussions about pano posts align with the app's panorama-splitting claim.",
+        "TextFaker includes custom layout support while keeping tests deterministic."
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-vs-imagen-ai-ig-grid-maker",
+      "competitorName": "Imagen AI IG Grid Maker",
+      "competitorUrl": "https://imagen-ai.com/tools/ig-grid-maker/",
+      "category": "Instagram grid splitter",
+      "competitorType": "Free online AI-branded creator utility",
+      "shortDescription": "Imagen AI IG Grid Maker splits a picture into Instagram grid posts with layout choices and downloadable pieces.",
+      "ourSummary": "TextFaker should provide a non-AI, privacy-first utility that exposes exact output metadata and avoids implying subjective or generative enhancement.",
+      "competitorSummary": "Imagen AI's tool page offers drag-and-drop image input, 3x1 through 3x4 layout choices, grid generation, downloadable pieces, and a posting-order tip.",
+      "conclusion": "Imagen AI is a close product-shape competitor. TextFaker matches its simple layout flow while being more explicit about local processing, validation, and per-tile geometry.",
+      "ourBestFor": [
+        "Users who want exact local splitting rather than AI-branded creation",
+        "People who need crop-box reports and validation messages",
+        "Creators requiring repeatable output from the same source image"
+      ],
+      "competitorBestFor": [
+        "Users who want a simple drag-and-drop grid splitter",
+        "Creators choosing from common 3-column layout presets",
+        "People who appreciate built-in posting-order tips"
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Layout presets",
+          "ourValue": "Includes 3x1, 3x2, 3x3, 3x4, carousel, and custom layouts.",
+          "competitorValue": "Visible presets include 3x1, 3x2, 3x3, and 3x4.",
+          "takeaway": "Preset parity is achievable."
+        },
+        {
+          "aspect": "Posting order guidance",
+          "ourValue": "Should label every file with profile posting order and carousel order where relevant.",
+          "competitorValue": "Page includes a tip to upload from the last piece to the first piece.",
+          "takeaway": "Order guidance is a proven need."
+        },
+        {
+          "aspect": "AI positioning",
+          "ourValue": "Should stay deterministic and not use AI for the split operation.",
+          "competitorValue": "Hosted on an AI-branded site but the visible splitter task is deterministic image slicing.",
+          "takeaway": "TextFaker can emphasize repeatability."
+        },
+        {
+          "aspect": "Output details",
+          "ourValue": "Should show crop boxes, dimensions, and filenames for every piece.",
+          "competitorValue": "Shows generated grid pieces and download all, based on the source text.",
+          "takeaway": "TextFaker can expose more underlying facts."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Should state source images are processed locally in the browser.",
+          "competitorValue": "The page presents an upload/drop zone; local-only behavior is not the central visible promise.",
+          "takeaway": "Privacy clarity can differentiate."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warns about small inputs, unsupported image types, and uneven crops or padding.",
+          "competitorValue": "The visible interface focuses on upload, layout, generate, and download.",
+          "takeaway": "Validation improves reliability."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "Demand Fit",
+          "paragraphs": [
+            "Imagen AI's grid maker confirms that users expect a very simple sequence: upload, choose layout, generate, download, then post in the right order."
+          ],
+          "bullets": [
+            "Drag-and-drop expectation",
+            "3-column grid presets",
+            "Download-all expectation",
+            "Posting-order guidance"
+          ]
+        },
+        {
+          "title": "Implementation Direction",
+          "paragraphs": [
+            "TextFaker can mirror the simple workflow but include a result table under the preview. The split operation must remain deterministic and local."
+          ],
+          "bullets": [
+            "Select layout",
+            "Choose fit mode",
+            "Generate tiles",
+            "Download ZIP",
+            "Inspect manifest"
+          ]
+        },
+        {
+          "title": "Differentiation",
+          "paragraphs": [
+            "TextFaker's comparison should stress measurable outputs rather than AI or aesthetic improvement. That fits the existing TextFaker pattern of browser-local deterministic tools."
+          ],
+          "bullets": [
+            "No subjective scoring",
+            "No generative modification",
+            "Exact crop math",
+            "Repeatable output"
+          ]
+        },
+        {
+          "title": "Testing Notes",
+          "paragraphs": [
+            "Tests can verify all preset buttons update the expected rows and columns, then split a fixture image and compare the resulting metadata table against expected values."
+          ],
+          "bullets": [
+            "Preset click tests",
+            "Metadata tests",
+            "Download count tests",
+            "Warning tests"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Imagen AI's visible tool UI provides a compact benchmark for the minimum viable control set.",
+        "Its posting-order tip supports including upload order as first-class output in TextFaker.",
+        "TextFaker should avoid AI terminology because the tool's value is deterministic splitting."
+      ]
+    }
+  ],
+  "openSourceAlternatives": [
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-photosplit",
+      "primaryKeyword": "Open Source Alternatives to PhotoSplit",
+      "proprietaryName": "PhotoSplit",
+      "proprietaryUrl": "https://apps.apple.com/us/app/photosplit-for-instagram/id1210179946",
+      "category": "Social image grid splitter",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A browser-based Instagram grid splitter can offer PhotoSplit-style grid outputs without requiring an installed mobile app or account-linked posting workflow.",
+      "ourSummary": "TextFaker processes the selected image locally in the browser, let users choose square, 4:5, or custom tile ratios, and return deterministic tile dimensions, crop boxes, posting order, individual downloads, and ZIP output.",
+      "proprietarySummary": "PhotoSplit is a mobile app focused on slicing photos into preset Instagram grid layouts such as 1x2, 1x3, 2x3, 3x3, 4x3, and 5x3, with direct posting flows.",
+      "bestForOurTool": "Users who want private browser-local splitting, desktop or mobile web access, repeatable output metadata, and downloadable files without connecting Instagram.",
+      "bestForProprietaryTool": "Users who prefer an installed app with direct Instagram sharing and a mobile-first workflow.",
+      "researchNotes": [
+        "Public Instagram and photography discussions show users want exported tiles they can post themselves, especially when apps degrade quality or ask for login access.",
+        "PhotoSplit's official listings establish demand for preset grid layouts and tall rectangle support, which should inform TextFaker presets.",
+        "Implementation should avoid claiming TextFaker is open source; the safer positioning is browser-based and open-source-powered when using Canvas, ZIP, and image decoding libraries."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Privacy model",
+          "ourValue": "Local browser processing; images do not need to be uploaded to a service.",
+          "proprietaryValue": "Installed app workflow; privacy depends on platform and app behavior."
+        },
+        {
+          "label": "Deterministic outputs",
+          "ourValue": "Shows rows, columns, tile width, tile height, crop boxes, export MIME, file names, and ZIP count.",
+          "proprietaryValue": "Emphasizes visual grid creation and direct posting, with less testable metadata on listing pages."
+        },
+        {
+          "label": "Platform access",
+          "ourValue": "Works in modern mobile and desktop browsers.",
+          "proprietaryValue": "Separate iOS and Android app listings."
+        },
+        {
+          "label": "Automation fit",
+          "ourValue": "Can expose values in DOM for tests: slice count, dimensions, validation status, and download file names.",
+          "proprietaryValue": "Native app behavior is harder to test from a web test suite."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Grid presets",
+          "ourValue": "Include 1x3 carousel, 2x3, 3x3, 3x4, 3x5, custom rows and columns, square and portrait tile ratios.",
+          "competitorValue": "PhotoSplit lists preset grid options including 1x2, 1x3, 2x3, 3x3, 4x3, and 5x3.",
+          "takeaway": "Match the common presets while adding transparent crop math."
+        },
+        {
+          "aspect": "Output transparency",
+          "ourValue": "Display exact crop rectangles and generated tile dimensions before download.",
+          "competitorValue": "PhotoSplit markets high-resolution grid splitting but the listing does not describe crop-box reporting.",
+          "takeaway": "Deterministic reporting differentiates the browser tool and supports automated tests."
+        },
+        {
+          "aspect": "Download workflow",
+          "ourValue": "Download individual tiles or a ZIP with numbered posting order.",
+          "competitorValue": "PhotoSplit emphasizes posting directly to Instagram after slicing.",
+          "takeaway": "Manual export solves the user-reported concern about apps posting on behalf of the user."
+        },
+        {
+          "aspect": "Mobile behavior",
+          "ourValue": "Responsive controls, touch-safe crop preview, and local processing status messages.",
+          "competitorValue": "Native app interface optimized for mobile devices.",
+          "takeaway": "The browser tool must be mobile-friendly to compete with app-store alternatives."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warn when source dimensions are too small for the chosen output, when file decode fails, or when selected rows and columns exceed memory limits.",
+          "competitorValue": "App listings focus on ease of use rather than explicit validation details.",
+          "takeaway": "Validation messages create reliable, testable behavior and reduce bad exports."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Use a generated test image, choose 3 columns by 3 rows, assert 9 image blobs and exact crop boxes covering the source with no gaps or overlaps.",
+          "competitorValue": "Native app and marketplace pages do not provide a test harness.",
+          "takeaway": "A local deterministic implementation is well suited to TextFaker's automated tool verification."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Users want a simple way to turn one image into a profile grid or carousel sequence while preserving quality and keeping control over posting. Public discussions specifically mention manual export, no login requirement, new rectangular grid behavior, and seamless panorama slices."
+          ],
+          "bullets": [
+            "Support 3, 6, 9, 12, and 15-tile Instagram-style layouts.",
+            "Return posting order so users do not have to infer reverse upload order.",
+            "Show crop boxes and tile sizes before download."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The tool is a strong fit for browser-local Canvas processing. The deterministic core is dividing a decoded bitmap into row and column rectangles, optionally first fitting or cropping the source to a target combined aspect ratio."
+          ],
+          "bullets": [
+            "Inputs: image file, rows, columns, tile aspect ratio, fit mode, output type, quality.",
+            "Outputs: generated blobs, ZIP count, exact file names, tile dimensions, crop rectangles, validation warnings.",
+            "Tests: synthetic image dimensions can verify slice counts, MIME types, names, and crop coverage without visual judgment."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against PhotoSplit, the TextFaker page should emphasize privacy, no install, no account posting, transparent dimensions, and export-first control rather than direct social publishing."
+          ],
+          "bullets": [
+            "Use language such as browser-based, local, and open-source-powered.",
+            "Do not describe TextFaker itself as open source unless that is separately proven.",
+            "Mention that Instagram behavior can change, so dimensions are shown explicitly instead of hidden behind presets."
+          ]
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Demand is supported by consumer-facing app listings and public discussions from Instagram, photography, and Adobe communities. The recurring problem is not image editing in general; it is producing correctly ordered, high-quality, separated files for Instagram's grid and carousel surfaces."
+          ],
+          "bullets": [
+            "A Reddit user asked for a free or cheap app that exports files rather than posting on their behalf.",
+            "Another Reddit user asked how to handle rectangular grid previews after older square-split catalogs no longer aligned.",
+            "Adobe users ask how to split one image into separate files and how to avoid seams in Instagram panoramas."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-canva-image-splitter",
+      "primaryKeyword": "Open Source Alternatives to Canva Image Splitter",
+      "proprietaryName": "Canva Image Splitter",
+      "proprietaryUrl": "https://www.canva.com/apps/AAGRBT0C7xk/image-splitter",
+      "category": "Design-platform image splitter",
+      "proprietaryType": "Design platform app",
+      "shortDescription": "A TextFaker Instagram Grid Splitter can cover Canva Image Splitter's grid and carousel export use case with a focused, no-design-suite workflow.",
+      "ourSummary": "The browser tool should accept a finished design or photo, split it locally into Instagram-ready tiles, and expose exact output data such as crop boxes, dimensions, and generated file names.",
+      "proprietarySummary": "Canva Image Splitter is a Canva app that helps split an image into grid or carousel format and batch-add it into a Canva design for social posting.",
+      "bestForOurTool": "Users who already have an image and only need exact slices, ZIP downloads, privacy, and deterministic export metadata.",
+      "bestForProprietaryTool": "Users who are already designing inside Canva and want splitting integrated into their Canva project workflow.",
+      "researchNotes": [
+        "Canva's official app page confirms the grid and carousel use case, while YouTube tutorials around Canva image splitting indicate creators look for this workflow inside design tools.",
+        "Public discussions show users also need a lightweight export-only workflow, especially when they do not want another app or account-linked posting step.",
+        "The TextFaker alternative does not compete on Canva's broader design canvas; it should compete on focused local splitting and verifiable output."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Workflow scope",
+          "ourValue": "Single-purpose splitter for uploaded finished images.",
+          "proprietaryValue": "Embedded Canva app inside a broader design editor."
+        },
+        {
+          "label": "Local processing",
+          "ourValue": "Target browser-local crop and export with no server upload requirement.",
+          "proprietaryValue": "Runs within Canva's platform environment."
+        },
+        {
+          "label": "Output proof",
+          "ourValue": "Tile table with rows, columns, dimensions, crop boxes, MIME, and file names.",
+          "proprietaryValue": "Convenience-oriented batch add to design workflow."
+        },
+        {
+          "label": "Mobile friendliness",
+          "ourValue": "Responsive web controls for upload, preset selection, and download.",
+          "proprietaryValue": "Depends on Canva app experience and account context."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Primary job",
+          "ourValue": "Split one uploaded image into downloadable Instagram grid or carousel tiles.",
+          "competitorValue": "Split an image into a grid or carousel format inside Canva and batch add it to a design.",
+          "takeaway": "TextFaker should keep the workflow shorter for users who only need files."
+        },
+        {
+          "aspect": "Account dependency",
+          "ourValue": "No account should be needed for local processing and downloads.",
+          "competitorValue": "Canva workflows generally occur inside the Canva platform.",
+          "takeaway": "No-login export is a meaningful alternative for quick one-off jobs."
+        },
+        {
+          "aspect": "Deterministic data",
+          "ourValue": "Expose computed rectangles and final pixel sizes in a results table.",
+          "competitorValue": "Marketplace copy focuses on design convenience rather than numeric export validation.",
+          "takeaway": "Numeric transparency supports SEO differentiation and automated tests."
+        },
+        {
+          "aspect": "Best output format",
+          "ourValue": "PNG, JPEG, and ZIP exports with stable naming such as tile-03-row-1-col-3.png.",
+          "competitorValue": "Canva emphasizes moving split images into designs, not necessarily standalone ZIP behavior.",
+          "takeaway": "Download-first output helps creators schedule or post manually."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Show warnings for images below recommended combined dimensions and unsupported file types.",
+          "competitorValue": "Canva listing does not expose detailed validation behavior.",
+          "takeaway": "Validation should be part of the TextFaker feature set, not an afterthought."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Use a 3240 by 4050 fixture, choose 3x3 portrait preset, assert 9 outputs of 1080 by 1350 and matching file names.",
+          "competitorValue": "Canva app behavior is platform-bound and less directly accessible to TextFaker tests.",
+          "takeaway": "TextFaker can make the same basic output easy to verify."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Creators often design in Canva but still need a clean way to split the final exported artwork into postable grid or carousel pieces. A focused tool can reduce the number of steps after the design is finished."
+          ],
+          "bullets": [
+            "Upload final PNG/JPG/WebP from any editor.",
+            "Choose Instagram grid or carousel preset.",
+            "Download ordered slices as individual files or ZIP."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "A local Canvas implementation can match the common grid math without integrating with a design platform. The page should highlight exact dimensions and posting order instead of template editing."
+          ],
+          "bullets": [
+            "Calculate combined canvas aspect ratio from rows, columns, and tile ratio.",
+            "Offer cover, contain with padding, and manual crop offsets.",
+            "Persist no image data beyond the browser session."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Position the page as a lightweight alternative for users who do not need Canva's full editor. The comparison should be respectful: Canva is better for creating the design, TextFaker is better for quick private splitting and verifiable files."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The official Canva app page proves marketplace demand for image splitting inside a mainstream design product. Public Reddit and Adobe support discussions show the same need outside Canva: users ask for exported tiles, quality preservation, and guidance after grid layout changes."
+          ],
+          "bullets": [
+            "Creator tutorials mention splitting images for Instagram grids in Canva.",
+            "Forum users ask for equal slices and separate files.",
+            "Instagram users ask for tools that do not degrade quality or force posting access."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-grid-post",
+      "primaryKeyword": "Open Source Alternatives to Grid Post",
+      "proprietaryName": "Grid Post",
+      "proprietaryUrl": "https://apps.apple.com/us/app/grid-post-grids-photo-crop/id1192303985",
+      "category": "Instagram grid and panorama maker",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A browser-based grid splitter can provide Grid Post-style layouts while making every crop and output file explicit and testable.",
+      "ourSummary": "TextFaker should support profile grids, panoramas, and carousel strips with deterministic row and column splitting, local processing, and clear export order.",
+      "proprietarySummary": "Grid Post is a mobile app for splitting and cropping large photos into Instagram grids, panoramas, carousels, collages, puzzle grids, and profile layouts.",
+      "bestForOurTool": "Users who want a private web tool with precise file outputs and no app installation.",
+      "bestForProprietaryTool": "Users who want a dedicated mobile app with creative templates, collage features, and app-native sharing.",
+      "researchNotes": [
+        "Grid Post's official listing confirms broad demand for 3x1, 3x2, 3x3, 3x4, 3x5 and carousel or panorama layouts.",
+        "Public user feedback emphasizes export quality, no login, and posting order, all of which are strong differentiators for a TextFaker page.",
+        "TextFaker focuses on slice generation and validation rather than recreating collage or feed-planning features."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Feature breadth",
+          "ourValue": "Focused splitting, crop math, export, and validation.",
+          "proprietaryValue": "Broader mobile creator app with grids, panoramas, carousels, collages, and puzzle layouts."
+        },
+        {
+          "label": "Install requirement",
+          "ourValue": "No install for modern browsers.",
+          "proprietaryValue": "Installed iOS or Android app."
+        },
+        {
+          "label": "Export confidence",
+          "ourValue": "Preview plus numeric tile metadata and ZIP manifest.",
+          "proprietaryValue": "App listing promises grid creation but does not describe machine-readable output metadata."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local image handling should be a core promise.",
+          "proprietaryValue": "Depends on app permissions and platform storage access."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Layout support",
+          "ourValue": "3x1 through 3x5, 1xN carousel, custom rows and columns, square or portrait tile presets.",
+          "competitorValue": "Grid Post lists custom grid maker presets including 3x1, 3x2, 3x3, 3x4, and 3x5.",
+          "takeaway": "TextFaker can match key structural layouts with more transparent output math."
+        },
+        {
+          "aspect": "Creative extras",
+          "ourValue": "Minimal editing: crop, padding, output type, quality.",
+          "competitorValue": "Grid Post includes collage, puzzle, and professional-quality design claims.",
+          "takeaway": "Grid Post is stronger for creative decoration; TextFaker should win on utility and accuracy."
+        },
+        {
+          "aspect": "Posting workflow",
+          "ourValue": "Provide ordered downloads and posting-order labels.",
+          "competitorValue": "Grid Post is designed around uploading to Instagram from the app workflow.",
+          "takeaway": "Manual ordered export addresses users who prefer to post themselves."
+        },
+        {
+          "aspect": "Quality checks",
+          "ourValue": "Warn when requested tile size will be below a recommended target.",
+          "competitorValue": "Grid Post markets professional-quality designs but does not expose validation rules in the listing.",
+          "takeaway": "A deterministic quality warning can be tested and trusted."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Assert that a 3x5 preset produces 15 files and that the combined crop rectangles cover the exact selected source region.",
+          "competitorValue": "Native app outputs are not directly testable in the web project.",
+          "takeaway": "The browser implementation fits TextFaker's verification model."
+        },
+        {
+          "aspect": "Device fit",
+          "ourValue": "Mobile web layout with large preset buttons and touch-safe crop handles.",
+          "competitorValue": "Native mobile UI.",
+          "takeaway": "Mobile usability is required because most source photos are on phones."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Grid Post users are trying to make a single image read as a larger profile mosaic or a swipeable panorama. The pain points are output ordering, avoiding accidental crop surprises, and keeping image quality high."
+          ],
+          "bullets": [
+            "Show upload order labels such as post 9 first for a 3x3 profile grid.",
+            "Expose final pixel dimensions for each tile.",
+            "Make ZIP export preserve order in filenames."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The core implementation is deterministic: decode, normalize orientation if possible, fit or crop to a combined target rectangle, then slice the rectangle into equal tiles. The UI can stay practical and compact."
+          ],
+          "bullets": [
+            "Use Canvas or OffscreenCanvas when available.",
+            "Use JSZip or equivalent open-source library for ZIP export.",
+            "Use predictable file naming for automated download checks."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against Grid Post, emphasize that TextFaker is not a feed-design app. It is a local utility for creators who already know what image they want and need reliable slices."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Grid Post's official app listings, plus Reddit and Adobe support discussions, show that this is a recurring non-developer task. Users ask for app recommendations, export-only workflows, and fixes for new Instagram grid aspect ratios."
+          ],
+          "bullets": [
+            "Use public discussion quotes only as summarized demand, not as unsupported platform facts.",
+            "Cite official app pages for competitor capability claims.",
+            "Keep Instagram-size guidance linked to official or clearly labeled support sources."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-panoraspilt",
+      "primaryKeyword": "Open Source Alternatives to PanoraSplit",
+      "proprietaryName": "PanoraSplit",
+      "proprietaryUrl": "https://apps.apple.com/us/app/panorasplit-for-instagram/id1463280209",
+      "category": "Panorama carousel splitter",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "TextFaker can offer a PanoraSplit alternative for users who want to cut wide photos into carousel slides locally in the browser.",
+      "ourSummary": "The tool includes a carousel mode where users choose 2 to 10 slides, define overlap or no-overlap slicing, and download ordered image files with exact slide dimensions.",
+      "proprietarySummary": "PanoraSplit is a mobile app that splits panoramas into multiple Instagram-ready images and lets users preview the swipeable panorama before posting.",
+      "bestForOurTool": "Photographers and creators who want no-install panorama splitting, local processing, exact slide dimensions, and ZIP export.",
+      "bestForProprietaryTool": "Users who prefer a native mobile panorama app with quick preview and sharing to social media.",
+      "researchNotes": [
+        "The Reddit photography discussion about IG split image tools specifically mentions panorama posts and tools that broke after grid changes, showing ongoing demand among photographers.",
+        "PanoraSplit's official app listings prove that panorama-specific splitting is a recognized app-store category.",
+        "The TextFaker page includes both profile-grid mode and carousel-panorama mode because users may search either phrase."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Carousel focus",
+          "ourValue": "Dedicated 1-row carousel preset with 2 to 10 slide count and exact slide dimensions.",
+          "proprietaryValue": "PanoraSplit focuses on swipeable panorama creation."
+        },
+        {
+          "label": "Browser access",
+          "ourValue": "No mobile app installation; can run on desktop or phone browser.",
+          "proprietaryValue": "Mobile app distributed through app stores."
+        },
+        {
+          "label": "Output metadata",
+          "ourValue": "Shows slide number, source crop x/y/width/height, output width/height, and filename.",
+          "proprietaryValue": "Listing emphasizes preview and high-resolution quality."
+        },
+        {
+          "label": "Testability",
+          "ourValue": "Automated tests can verify slide count and crop coordinates for a wide fixture image.",
+          "proprietaryValue": "App-store workflow is not suited to project-level browser tests."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Panorama mode",
+          "ourValue": "1 row by N columns preset, optionally square, 4:5, or source-height slide ratios.",
+          "competitorValue": "PanoraSplit lets users split photos into multiple images for swipeable panoramas.",
+          "takeaway": "The TextFaker feature should directly name panorama carousel splitting."
+        },
+        {
+          "aspect": "Preview",
+          "ourValue": "Show a simple ordered slide strip and numeric table.",
+          "competitorValue": "PanoraSplit says users can preview the swipeable panorama before posting.",
+          "takeaway": "Preview is expected, but numeric export data is the differentiator."
+        },
+        {
+          "aspect": "Quality",
+          "ourValue": "Do not upscale by default; warn if slide width is below a target threshold.",
+          "competitorValue": "PanoraSplit claims high-resolution quality in official listings.",
+          "takeaway": "Quality should be framed as measurable dimensions and export settings."
+        },
+        {
+          "aspect": "Download",
+          "ourValue": "Individual slide downloads and ZIP manifest ordered left to right.",
+          "competitorValue": "PanoraSplit is designed for social sharing from a mobile app.",
+          "takeaway": "Download-first behavior supports scheduling tools and manual posting."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "For a 5000 by 1000 source and 5-slide no-overlap carousel, assert five 1000 by 1000 crops or chosen target-ratio crop rectangles.",
+          "competitorValue": "Native app output details are opaque from the listing.",
+          "takeaway": "The deterministic crop model is straightforward to verify."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Process the panorama image locally in-browser.",
+          "competitorValue": "App privacy depends on installed app permissions and platform disclosure.",
+          "takeaway": "Privacy is a core reason to prefer a browser-based utility."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Panorama users do not want Instagram to crop away detail. They want a wide image split into clean carousel slides that feel continuous when swiped."
+          ],
+          "bullets": [
+            "Support no-overlap carousel splitting for exact continuity.",
+            "Optionally support a small overlap setting for safer edge alignment if needed.",
+            "Show source crop coordinates so seams are explainable."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "Carousel splitting is simpler than profile-grid splitting because it is usually one row. Deterministic crop math and named downloads can make the experience predictable."
+          ],
+          "bullets": [
+            "Slide count should be a bounded numeric input.",
+            "The result exposes first and last crop boundaries.",
+            "Validation should catch images that are too small or too narrow for the selected mode."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Position against PanoraSplit as a private web alternative for photographers and creators who need files, not a native posting flow."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public photography discussions ask for split-image tools for panorama Instagram posts, and official PanoraSplit listings describe the same swipeable panorama job."
+          ],
+          "bullets": [
+            "Demand language centers on preserving important details.",
+            "Users also ask for tools that account for updated grid behavior.",
+            "The TextFaker version should keep dimensions visible to reduce platform-crop surprises."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-griddy",
+      "primaryKeyword": "Open Source Alternatives to Griddy",
+      "proprietaryName": "Griddy",
+      "proprietaryUrl": "https://apps.apple.com/gb/app/griddy-split-photo-grid-posts/id1114106704",
+      "category": "Instagram grid layout app",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A browser-based alternative to Griddy can focus on custom rows, exact slices, and ZIP export for Instagram grid layouts.",
+      "ourSummary": "TextFaker should support predefined and custom layouts, including larger row counts, while displaying memory-safe limits and deterministic output counts.",
+      "proprietarySummary": "Griddy is an iOS app for splitting photos into Instagram grid layouts, with predefined layouts such as 1x3, 2x3, 3x3, and 4x3, and options up to 10 rows.",
+      "bestForOurTool": "Users who want a flexible web splitter with exact dimensions, a results table, and downloads from any modern browser.",
+      "bestForProprietaryTool": "Users who want an installed iOS app dedicated to Instagram feed layouts and quick mobile posting.",
+      "researchNotes": [
+        "Griddy's official listing shows demand for larger layouts, including up to 10 rows or 30 posts.",
+        "The Adobe and Reddit discussions show users need separate output files and posting guidance, which a web tool can expose directly.",
+        "Implementation should define safe max rows and columns so tests can assert validation messages for excessive grids."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Custom layout range",
+          "ourValue": "Custom rows and columns with explicit maximums and validation.",
+          "proprietaryValue": "Griddy listing advertises layouts up to 10 rows."
+        },
+        {
+          "label": "Output packaging",
+          "ourValue": "ZIP export plus individual files.",
+          "proprietaryValue": "Mobile app save/share workflow."
+        },
+        {
+          "label": "Transparency",
+          "ourValue": "Tile table and crop boxes.",
+          "proprietaryValue": "Visual layout selection emphasized."
+        },
+        {
+          "label": "Cross-device",
+          "ourValue": "Mobile and desktop browser.",
+          "proprietaryValue": "iOS app listing."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Large grids",
+          "ourValue": "Support larger grids within browser memory limits and show validation when limits are exceeded.",
+          "competitorValue": "Griddy advertises options up to 10 rows and 30 posts.",
+          "takeaway": "TextFaker includes large-grid capability but be explicit about limits."
+        },
+        {
+          "aspect": "Presets",
+          "ourValue": "1x3, 2x3, 3x3, 4x3, plus custom rows/columns.",
+          "competitorValue": "Griddy lists 1x3, 2x3, 3x3, and 4x3 presets.",
+          "takeaway": "Core preset coverage is table stakes."
+        },
+        {
+          "aspect": "Result certainty",
+          "ourValue": "Display tile count and dimensions before export.",
+          "competitorValue": "App listing focuses on ease and visual results.",
+          "takeaway": "Numeric certainty differentiates utility pages from app-store creative tools."
+        },
+        {
+          "aspect": "File order",
+          "ourValue": "Offer profile posting order and natural reading order naming modes.",
+          "competitorValue": "Griddy listing does not detail file naming.",
+          "takeaway": "Ordering is a user pain point and should be first-class."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "For 4x3, assert 12 tiles, stable filename order, and crop rectangles with no gaps.",
+          "competitorValue": "Native app outputs are not available to site tests.",
+          "takeaway": "A web implementation supports deterministic regression tests."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No upload required when implemented with browser-local Canvas.",
+          "competitorValue": "Installed app access depends on device photo permissions.",
+          "takeaway": "Local web processing is a useful privacy signal."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Some creators want larger feed mosaics, not only the classic 3x3. Larger layouts increase the need for exact ordering and reliable file names because a single misplaced tile breaks the grid."
+          ],
+          "bullets": [
+            "Show both tile number and row/column position.",
+            "Provide reverse posting order for profile grids.",
+            "Allow CSV or copied manifest if easy within existing patterns."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The same slicing engine can cover Griddy-style larger layouts. The main implementation risk is memory, so the UI should cap megapixels and tile counts with deterministic warnings."
+          ],
+          "bullets": [
+            "Expose max tile count in validation.",
+            "Use object URLs carefully and revoke when replacing images.",
+            "Compress ZIP output only after all blobs are generated."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against Griddy, TextFaker should be framed as an export utility with precise metadata rather than a mobile aesthetic app."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Griddy's app listing proves the commercial category for grid-splitting apps, while community discussions prove that users care about exports, quality, and evolving Instagram grid ratios."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-grid-instagram-photo-split",
+      "primaryKeyword": "Open Source Alternatives to Grid Instagram Photo Split",
+      "proprietaryName": "Grid Instagram Photo Split",
+      "proprietaryUrl": "https://apps.apple.com/ba/app/grid-instagram-photo-split/id1491172411",
+      "category": "Instagram grid and panorama splitter",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A TextFaker alternative can provide the same basic grid and panorama splitting with no install and more transparent posting-order guidance.",
+      "ourSummary": "The browser tool shows where to start and end posting, generate numbered tiles, and include an output table for rows, columns, crop boxes, and file sizes.",
+      "proprietarySummary": "Grid Instagram Photo Split is an iOS app for splitting images into squares for social networks or panorama posts, with review snippets praising its grid options and upload-order guidance.",
+      "bestForOurTool": "Users who want a quick web workflow with exact output files and transparent ordering.",
+      "bestForProprietaryTool": "Users who like a native app that guides them through posting on Instagram.",
+      "researchNotes": [
+        "The app listing's user-review snippets mention ease of use, many options, and showing where to start and end uploading pictures, which validates posting-order as an important feature.",
+        "Reddit users ask for similar export-first behavior without quality loss or account login, reinforcing TextFaker's positioning.",
+        "The implementation should make posting order deterministic and visible in both preview labels and file names."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Posting order",
+          "ourValue": "Explicit natural order and Instagram profile posting order modes.",
+          "proprietaryValue": "App listing highlights start and end upload guidance in review snippets."
+        },
+        {
+          "label": "No install",
+          "ourValue": "Browser-based.",
+          "proprietaryValue": "Installed iOS app."
+        },
+        {
+          "label": "Output table",
+          "ourValue": "Dimensions, crop boxes, file names, and blob sizes.",
+          "proprietaryValue": "Visual app workflow."
+        },
+        {
+          "label": "Source privacy",
+          "ourValue": "Local processing target.",
+          "proprietaryValue": "App permission model."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Upload guidance",
+          "ourValue": "Show tile labels like post first, post last, row, and column.",
+          "competitorValue": "Listing indicates the app shows where to start and end uploading pictures.",
+          "takeaway": "Posting-order guidance should be included in the MVP."
+        },
+        {
+          "aspect": "Grid options",
+          "ourValue": "Common presets plus custom rows and columns.",
+          "competitorValue": "Listing says the app has many grid options.",
+          "takeaway": "Custom layout support prevents preset gaps."
+        },
+        {
+          "aspect": "Panorama support",
+          "ourValue": "1-row carousel mode for panorama posts.",
+          "competitorValue": "Listing mentions panorama post creation.",
+          "takeaway": "The tool uses both grid and panorama vocabulary."
+        },
+        {
+          "aspect": "Download control",
+          "ourValue": "Files are downloaded and named for manual posting.",
+          "competitorValue": "App listing focuses on sharing masterpieces in a few clicks.",
+          "takeaway": "Manual control addresses privacy and scheduling needs."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Use a 3x1 test, assert three output files and labels for correct posting order.",
+          "competitorValue": "App behavior is not accessible to project tests.",
+          "takeaway": "Posting-order labels can be automated."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warn when an unsupported image cannot decode or when layout creates non-integer output dimensions unless cropping is adjusted.",
+          "competitorValue": "Listing does not specify validation details.",
+          "takeaway": "Validation messaging improves reliability."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Grid posts fail when the user uploads tiles in the wrong order. The competitor's own review snippets suggest start/end guidance is a valued feature."
+          ],
+          "bullets": [
+            "Add prominent order numbers on preview tiles.",
+            "Include file names that sort in upload order.",
+            "Provide a one-click copy of posting instructions."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "Posting-order guidance is deterministic and easy to test. It can be calculated from row and column indices without any visual judgment."
+          ],
+          "bullets": [
+            "For Instagram profile grids, bottom-right tile is commonly posted first for a left-to-right final profile view.",
+            "Make order mode explicit instead of assuming a single universal workflow.",
+            "Expose labels in accessible text for automated tests."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "TextFaker is useful because it making the hidden rules visible: crop area, order, and dimensions are shown before export."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The official app listing and public Reddit threads both point to the same need: users want a simple splitter that creates correctly ordered, high-quality files."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-grd-photo-split-for-instagram",
+      "primaryKeyword": "Open Source Alternatives to GRD Photo Split for Instagram",
+      "proprietaryName": "GRD Photo Split for Instagram",
+      "proprietaryUrl": "https://apps.apple.com/us/app/grid-photo-split-for-instagram/id1482629672",
+      "category": "Instagram feed grid app",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A browser-local splitter can replace GRD's basic up-to-9-photo grid workflow for users who want downloadable outputs without app installation.",
+      "ourSummary": "TextFaker focuses on up-to-9 and custom grid splits, camera-roll-independent downloads, and exact result reporting in the browser.",
+      "proprietarySummary": "GRD Photo Split for Instagram is an app for creating personalized Instagram feeds, panoramic or giant square photos, cutting photos into up to 9 square pictures, saving to camera roll, and posting to Instagram.",
+      "bestForOurTool": "Users who need a fast browser page to split a photo into 3, 6, or 9 tiles and verify the exact result.",
+      "bestForProprietaryTool": "Users who prefer an iOS app that saves directly to camera roll and posts to Instagram.",
+      "researchNotes": [
+        "GRD's official listing confirms the classic up-to-9-square use case and no-signup messaging.",
+        "A TextFaker alternative can go beyond app listing copy by returning measurable output details for QA and deterministic tests.",
+        "Public discussions show users specifically seek exportable files and quality preservation, making a download-first web flow relevant."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Classic 9-grid",
+          "ourValue": "3x3 preset with exact tile dimensions and posting order.",
+          "proprietaryValue": "Cuts photos into up to 9 square pictures."
+        },
+        {
+          "label": "Account requirement",
+          "ourValue": "No account needed for local tool use.",
+          "proprietaryValue": "Listing says no signup or account required for the app."
+        },
+        {
+          "label": "Storage target",
+          "ourValue": "Browser downloads and ZIP.",
+          "proprietaryValue": "Saves grid to camera roll."
+        },
+        {
+          "label": "Verification",
+          "ourValue": "DOM-readable output metadata for automated tests.",
+          "proprietaryValue": "App-store listing focuses on user-facing creation."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "9-tile workflow",
+          "ourValue": "3x3 preset with optional square or portrait tile ratio.",
+          "competitorValue": "GRD cuts photos into up to 9 square pictures.",
+          "takeaway": "The TextFaker MVP must nail the classic 9-grid use case."
+        },
+        {
+          "aspect": "Download location",
+          "ourValue": "Downloads to browser as individual images or ZIP.",
+          "competitorValue": "GRD saves to camera roll.",
+          "takeaway": "Browser downloads are better for desktop scheduling and content operations."
+        },
+        {
+          "aspect": "Posting",
+          "ourValue": "Provide labels and order guide; user posts manually.",
+          "competitorValue": "GRD advertises seamless posting to Instagram.",
+          "takeaway": "Manual posting is a benefit for users avoiding third-party posting access."
+        },
+        {
+          "aspect": "Precision",
+          "ourValue": "Shows source crop, output dimensions, and generated byte sizes.",
+          "competitorValue": "Listing does not describe numeric precision reports.",
+          "takeaway": "Precision is the differentiator."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Use a square fixture and assert 3x3 creates nine equal square tiles with stable names.",
+          "competitorValue": "Native app is not part of TextFaker tests.",
+          "takeaway": "The classic case can be regression-tested easily."
+        },
+        {
+          "aspect": "File formats",
+          "ourValue": "Support browser-decodable PNG, JPG, WebP, AVIF where possible; export PNG or JPEG.",
+          "competitorValue": "Listing does not detail supported input formats.",
+          "takeaway": "Explicit format support improves user trust."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Many users still search for the simple result: split one picture into nine pieces so the Instagram profile shows one large image."
+          ],
+          "bullets": [
+            "Provide a default 3x3 square preset.",
+            "Warn about newer rectangular grid preview considerations.",
+            "Let users switch to 4:5 or custom ratio when needed."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The 3x3 case is deterministic and can be the initial default. More advanced presets should reuse the same engine."
+          ],
+          "bullets": [
+            "Keep default output dimensions equal across all tiles.",
+            "If source dimensions are not divisible, compute a target crop that avoids fractional tile pixels.",
+            "Show whether the tool cropped or padded the source."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against GRD, TextFaker should be positioned as a direct, private, browser-based way to get the tile files with no native app dependency."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Public app-store listings and community threads confirm that the 9-tile Instagram grid is a known user task, while recent discussions about rectangular grids suggest the tool does not be square-only."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-croppy",
+      "primaryKeyword": "Open Source Alternatives to Croppy",
+      "proprietaryName": "Croppy",
+      "proprietaryUrl": "https://play.google.com/store/apps/details?id=com.tenetstudio.croppic",
+      "category": "Instagram grid and no-crop photo app",
+      "proprietaryType": "Mobile app",
+      "shortDescription": "A TextFaker alternative can focus on Croppy's Instagram grid and nine-cut use case while leaving no-crop decorative editing to broader photo apps.",
+      "ourSummary": "The tool offers nine-cut, swipeable grid, and profile-grid modes with local browser splitting, quality controls, and measurable output validation.",
+      "proprietarySummary": "Croppy is an Android app that offers Instagram grids, square no-crop photo editing, nine-cut for Instagram, swipeable grids, and direct upload-oriented flows.",
+      "bestForOurTool": "Users who want deterministic grid slices, no app install, and explicit dimensions rather than a general social-photo editor.",
+      "bestForProprietaryTool": "Users who want an Android app combining grid splitting with square no-crop editing and social sharing.",
+      "researchNotes": [
+        "Croppy's official listing uses terms like Instagram grids, nine cut, swipeable grids, and save without losing quality, matching common search language.",
+        "TextFaker includes these user terms in page copy but make quality concrete through output dimensions and file-size reporting.",
+        "Community discussions about quality degradation make objective dimension and format reporting important."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Scope",
+          "ourValue": "Focused splitter with validation.",
+          "proprietaryValue": "Grid splitter plus square no-crop photo editor."
+        },
+        {
+          "label": "Quality evidence",
+          "ourValue": "Report output dimensions, MIME type, quality setting, and blob size.",
+          "proprietaryValue": "Listing claims saving without losing quality."
+        },
+        {
+          "label": "Platform",
+          "ourValue": "Web browser on mobile and desktop.",
+          "proprietaryValue": "Android app."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local processing target without upload.",
+          "proprietaryValue": "Installed app permissions apply."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Nine-cut support",
+          "ourValue": "3x3 preset with explicit tile order and equal dimensions.",
+          "competitorValue": "Croppy lists nine-cut for Instagram.",
+          "takeaway": "This is a required preset."
+        },
+        {
+          "aspect": "Swipeable grids",
+          "ourValue": "Carousel mode for 1xN slices.",
+          "competitorValue": "Croppy lists swipeable grids.",
+          "takeaway": "One engine can cover both profile grids and swipeable posts."
+        },
+        {
+          "aspect": "No-crop editing",
+          "ourValue": "Offer padding/fit mode only when needed for tile ratio.",
+          "competitorValue": "Croppy includes square no-crop editing.",
+          "takeaway": "TextFaker does not overbuild decorative editing."
+        },
+        {
+          "aspect": "Quality",
+          "ourValue": "Quality is shown through pixels, output type, and warnings.",
+          "competitorValue": "Croppy claims no quality loss in listing copy.",
+          "takeaway": "Objective reporting is stronger than generic quality claims."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Assert quality slider changes JPEG output type and that tile dimensions remain stable.",
+          "competitorValue": "Native app behavior is not accessible from web tests.",
+          "takeaway": "Output checks can be deterministic."
+        },
+        {
+          "aspect": "Mobile use",
+          "ourValue": "Large touch targets and direct save/download controls.",
+          "competitorValue": "Native Android app optimized for phone galleries.",
+          "takeaway": "Mobile web polish is necessary."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Croppy-style users want quick social-media transformations from phone photos: nine-cut grids, swipeable posts, and sometimes no-crop padding."
+          ],
+          "bullets": [
+            "Keep grid splitting as the primary action.",
+            "Include fit modes only when they affect deterministic output.",
+            "Avoid aesthetic filters that make automated validation subjective."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The splitter can cover nine-cut and swipeable modes with the same row/column model. Output validation can be rendered as text and data attributes."
+          ],
+          "bullets": [
+            "Input decode status.",
+            "Selected crop rectangle.",
+            "Generated tile count.",
+            "Per-tile dimensions and file sizes."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against Croppy, emphasize a private browser workflow and measurable exports instead of a broader Android editing app."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Croppy's official app page proves mobile demand for nine-cut and grid posts. Public Reddit users add the requirement that exports does not degrade quality or require social login."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-designhub-instagram-grid-maker",
+      "primaryKeyword": "Open Source Alternatives to DesignHub Instagram Grid Maker",
+      "proprietaryName": "DesignHub Instagram Grid Maker",
+      "proprietaryUrl": "https://designhub.co/instagram-grid-maker/",
+      "category": "Online Instagram grid splitter",
+      "proprietaryType": "Web app",
+      "shortDescription": "TextFaker can compete with DesignHub's web grid maker by offering local, deterministic splitting with a testable result table and open-source-powered implementation.",
+      "ourSummary": "The TextFaker version lets users upload an image, choose rows and columns, pick PNG or JPEG, and download individual files or a ZIP while showing exact computed dimensions.",
+      "proprietarySummary": "DesignHub's Instagram Grid Maker is an online tool for splitting images into Instagram grids, carousels, or custom layouts, with rows, columns, JPG/PNG output, individual downloads, ZIP download, and mobile responsiveness.",
+      "bestForOurTool": "Users who want a TextFaker-hosted browser utility with transparent validation and local-first processing.",
+      "bestForProprietaryTool": "Users who already use DesignHub resources or want its published dimension recommendations and guided workflow.",
+      "researchNotes": [
+        "DesignHub is an especially close comparison because it is also a web tool and explicitly supports rows, columns, format choice, individual downloads, ZIP, and mobile use.",
+        "TextFaker must differentiate on local processing, deterministic testability, and open-source-powered browser APIs rather than claiming to be open source.",
+        "DesignHub's page lists both square and newer grid dimensions, reinforcing the need for preset dimension guidance."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Direct competitor type",
+          "ourValue": "Browser-based local splitter for TextFaker users.",
+          "proprietaryValue": "Online web grid maker."
+        },
+        {
+          "label": "Output modes",
+          "ourValue": "Individual files, ZIP, file manifest, crop boxes.",
+          "proprietaryValue": "Individual and ZIP downloads are described."
+        },
+        {
+          "label": "Dimensions",
+          "ourValue": "Show recommended and actual generated dimensions side by side.",
+          "proprietaryValue": "Publishes recommended grid dimensions for square and newer layouts."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Expose all output facts in deterministic UI text or data attributes.",
+          "proprietaryValue": "User-facing web workflow with less emphasis on automated verification."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Rows and columns",
+          "ourValue": "Custom rows and columns with hard validation limits.",
+          "competitorValue": "DesignHub lets users choose rows and columns for grids or carousels.",
+          "takeaway": "TextFaker must support custom layout selection."
+        },
+        {
+          "aspect": "Format output",
+          "ourValue": "PNG and JPEG exports with MIME and extension verification.",
+          "competitorValue": "DesignHub describes JPG or PNG output.",
+          "takeaway": "Format choice is expected for this category."
+        },
+        {
+          "aspect": "ZIP download",
+          "ourValue": "ZIP download plus individual downloads and a manifest summary.",
+          "competitorValue": "DesignHub offers individual or all-together ZIP downloads.",
+          "takeaway": "ZIP is required to be competitive."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Responsive mobile workflow with touch-safe controls.",
+          "competitorValue": "DesignHub says the tool is responsive and works on mobile browsers.",
+          "takeaway": "Mobile support is table stakes for web competitors."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Verify a 3x4 preset returns 12 files and that output table matches generated blob dimensions.",
+          "competitorValue": "DesignHub page is not part of TextFaker's test suite.",
+          "takeaway": "TextFaker can make its own deterministic guarantees visible."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "State and implement browser-local processing where images stay on device.",
+          "competitorValue": "DesignHub says no software or sign-up; page copy does not prove local-only processing in the cited snippet.",
+          "takeaway": "Local processing should be clearly implemented and stated."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "DesignHub's page shows that users want a no-install web splitter for grids, carousels, and puzzle layouts, including mobile use and ZIP downloads."
+          ],
+          "bullets": [
+            "Rows and columns must be obvious controls.",
+            "Recommended dimensions should be visible before upload.",
+            "Downloads should be available as ZIP and individual tiles."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "This is the closest web-tool benchmark. TextFaker matches the core flow but add a stronger deterministic output report."
+          ],
+          "bullets": [
+            "Results table: tile, row, column, x, y, width, height, file name, file size.",
+            "Validation: source too small, unsupported format, memory limit, non-integer tile warning.",
+            "Regression tests: fixture image, preset selection, output metadata assertions."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against DesignHub, the page can credibly emphasize local browser processing, repeatable validation, and simple focused controls."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "DesignHub's own tool page validates broad web demand, and public Reddit threads show why users compare options: quality, login, grid updates, and correct order."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-my-social-boutique-grid-maker",
+      "primaryKeyword": "Open Source Alternatives to My Social Boutique Grid Maker",
+      "proprietaryName": "My Social Boutique Grid Maker",
+      "proprietaryUrl": "https://mysocialboutique.co/instagram-grid-maker/",
+      "category": "Social media grid maker",
+      "proprietaryType": "Web app",
+      "shortDescription": "A TextFaker alternative can provide a focused, local splitter for Instagram grids, carousels, puzzles, and TikTok banner-style splits.",
+      "ourSummary": "TextFaker should keep the scope centered on local image slicing and deterministic outputs rather than social strategy or templates.",
+      "proprietarySummary": "My Social Boutique's Grid Maker is an online image splitter for Instagram grids, carousels, puzzle graphics, and TikTok banners that lets users upload an image and create split outputs.",
+      "bestForOurTool": "Users who need a quick private splitter with exact files, clear dimensions, and no broader social-media service workflow.",
+      "bestForProprietaryTool": "Users who already use My Social Boutique's social media resources and want a guided creator workflow.",
+      "researchNotes": [
+        "The official page confirms demand for grid, carousel, puzzle, and TikTok banner splitting in a creator-oriented web tool.",
+        "TextFaker should prioritize Instagram-specific grid and carousel behavior first, but the engine can later support adjacent social split workflows.",
+        "Public user discussions reinforce that users want tools that adapt to platform layout changes, not just static square splitting."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Creator use cases",
+          "ourValue": "Instagram grid, carousel, and custom image split outputs.",
+          "proprietaryValue": "Instagram grid, carousel, puzzle, and TikTok banner maker positioning."
+        },
+        {
+          "label": "Processing model",
+          "ourValue": "Local browser processing target.",
+          "proprietaryValue": "Online web tool."
+        },
+        {
+          "label": "Result detail",
+          "ourValue": "Exact tile dimensions, crop boxes, file names, and validation messages.",
+          "proprietaryValue": "Guided split-image flow."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Fully deterministic output table for automation.",
+          "proprietaryValue": "User-facing visual workflow."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Grid and carousel",
+          "ourValue": "Rows and columns with grid and carousel presets.",
+          "competitorValue": "My Social Boutique describes Instagram grid and carousel creation.",
+          "takeaway": "Core use cases overlap strongly."
+        },
+        {
+          "aspect": "Puzzle graphics",
+          "ourValue": "Treat puzzle graphics as a source image split into exact tiles.",
+          "competitorValue": "My Social Boutique positions the tool for puzzle graphics.",
+          "takeaway": "No special puzzle editor is needed for the initial TextFaker version."
+        },
+        {
+          "aspect": "Adjacent platforms",
+          "ourValue": "Start with Instagram; architecture can support custom ratios for TikTok banners later.",
+          "competitorValue": "Page mentions TikTok banner maker as part of the tool positioning.",
+          "takeaway": "Custom rows, columns, and ratios keep the implementation extensible."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Show precise warnings and deterministic values.",
+          "competitorValue": "Page copy focuses on ease and social use cases.",
+          "takeaway": "TextFaker should compete on clarity and reliability."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Select a custom 2x3 split and assert six files with exact crop rectangles.",
+          "competitorValue": "External web tool behavior is not part of TextFaker verification.",
+          "takeaway": "Custom split behavior is easy to automate."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "No server upload required when using Canvas-based local processing.",
+          "competitorValue": "Online tool; cited copy does not establish a local-only model.",
+          "takeaway": "Privacy can be a clear differentiator."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "Social creators often start with a finished Canva or image design and need it split into a puzzle feed or carousel. They care about speed, mobile access, and avoiding broken layouts after platform changes."
+          ],
+          "bullets": [
+            "Support image upload from phone gallery.",
+            "Offer preset and custom split modes.",
+            "Show recommended combined source dimensions."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The same deterministic splitter can serve grids, carousels, and puzzle graphics because all are row/column crops from a source image."
+          ],
+          "bullets": [
+            "Keep tile ratio selectable.",
+            "Use same export pipeline for all modes.",
+            "Do not require visual judgment in tests."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against My Social Boutique, TextFaker should be an exact local utility rather than a broader social-content destination."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The competitor page and user forums together show consumer demand for grid makers, while public discussions reveal frustration around quality, login requirements, and changing Instagram crop behavior."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-carouselmaker",
+      "primaryKeyword": "Open Source Alternatives to CarouselMaker",
+      "proprietaryName": "CarouselMaker",
+      "proprietaryUrl": "https://carouselmaker.co/en/tools/free-instagram-image-splitter",
+      "category": "Instagram carousel and grid tool",
+      "proprietaryType": "Web app",
+      "shortDescription": "TextFaker can offer a local, deterministic alternative to CarouselMaker's image splitter for grids, carousels, and custom layouts.",
+      "ourSummary": "The tool lets users choose grid or carousel mode, generate downloadable outputs locally, and expose file-level metadata for every slice.",
+      "proprietarySummary": "CarouselMaker's free Instagram Image Splitter lets users upload PNG, JPG, or JPEG images and split them into Instagram grids, carousels, or custom layouts without sign-up.",
+      "bestForOurTool": "Users who want no-upload local processing, output verification, and a TextFaker-style utility page.",
+      "bestForProprietaryTool": "Users who want a web tool tied to a carousel-generation product ecosystem.",
+      "researchNotes": [
+        "CarouselMaker's official page validates the exact search intent: free Instagram image splitter, grid maker, carousel, custom layouts, no sign-up.",
+        "A TextFaker page can use similar user vocabulary while emphasizing local browser execution and deterministic validation.",
+        "Because CarouselMaker's broader product is carousel generation, TextFaker should stay focused on image slicing rather than content generation."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Input types",
+          "ourValue": "Browser-decodable images such as PNG, JPG, WebP, and AVIF where supported.",
+          "proprietaryValue": "CarouselMaker lists PNG, JPG, and JPEG upload."
+        },
+        {
+          "label": "Layout types",
+          "ourValue": "Grid, carousel, and custom rows and columns.",
+          "proprietaryValue": "Grid, carousel, and custom layouts."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser processing target.",
+          "proprietaryValue": "Online product page does not establish local-only processing in cited copy."
+        },
+        {
+          "label": "Result metadata",
+          "ourValue": "Per-tile dimensions, crop boxes, MIME, extension, and file size.",
+          "proprietaryValue": "Tool page focuses on hassle-free splitting."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "No sign-up",
+          "ourValue": "No account needed for local browser splitting.",
+          "competitorValue": "CarouselMaker states no sign-up is required.",
+          "takeaway": "No-sign-up is expected, not enough by itself."
+        },
+        {
+          "aspect": "Formats",
+          "ourValue": "Support common browser-readable formats and export PNG/JPEG.",
+          "competitorValue": "CarouselMaker lists PNG, JPG, and JPEG inputs.",
+          "takeaway": "TextFaker is broader if browser decoding allows it."
+        },
+        {
+          "aspect": "Custom layouts",
+          "ourValue": "Custom rows and columns with visible max limits.",
+          "competitorValue": "CarouselMaker mentions custom layouts.",
+          "takeaway": "Custom splitting should be in the MVP."
+        },
+        {
+          "aspect": "Output verification",
+          "ourValue": "Exact result metadata and validation messages.",
+          "competitorValue": "Page copy emphasizes user-friendly splitting.",
+          "takeaway": "Verification is the stronger TextFaker differentiator."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "For a 1x4 carousel, assert four outputs and left-to-right crop boxes.",
+          "competitorValue": "External web behavior is not part of local tests.",
+          "takeaway": "Carousel mode can be tested without visual review."
+        },
+        {
+          "aspect": "Download workflow",
+          "ourValue": "ZIP and individual downloads with deterministic file names.",
+          "competitorValue": "Page states split images can be downloaded, with details focused on ease.",
+          "takeaway": "File naming should be explicit in TextFaker copy and UI."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "CarouselMaker targets users who want a simple Instagram image splitter without sign-up. The same users may prefer a local tool when working with unreleased campaign images or personal photos."
+          ],
+          "bullets": [
+            "Emphasize that files can remain on device.",
+            "Show exact output count before generating downloads.",
+            "Provide carousel and grid presets in one control."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "A local implementation can produce the same structural outputs while also displaying the computed data that tests can assert."
+          ],
+          "bullets": [
+            "Results should be deterministic for a fixed image and settings.",
+            "ZIP file names should sort in posting order.",
+            "Validation should appear before attempting large exports."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against CarouselMaker, TextFaker should be framed as a precise local utility, not a carousel content generator."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "The official competitor page plus public Reddit posts about panorama and grid splitting show practical consumer demand for this exact workflow."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-imagesplitter",
+      "primaryKeyword": "Open Source Alternatives to ImageSplitter",
+      "proprietaryName": "ImageSplitter",
+      "proprietaryUrl": "https://postcron.com/image-splitter/en/",
+      "category": "Online image splitter for Instagram grids",
+      "proprietaryType": "Web app",
+      "shortDescription": "A TextFaker alternative can cover ImageSplitter's Instagram grid slicing use case with local browser processing and stronger deterministic reporting.",
+      "ourSummary": "TextFaker should slice uploaded images into Instagram grids, report each tile's exact crop and dimensions, and allow ZIP download with ordered names.",
+      "proprietarySummary": "Postcron's ImageSplitter is a web tool that lets users upload images and automatically slice them to create Instagram grids and collages, with common image-format support and a stated 10 MB maximum upload size.",
+      "bestForOurTool": "Users who want local processing, no server upload, modern mobile usability, and exact export metadata.",
+      "bestForProprietaryTool": "Users who are comfortable uploading to an online tool and want a simple Instagram grid wizard tied to a social media product brand.",
+      "researchNotes": [
+        "ImageSplitter is an older, highly relevant web competitor because it explicitly names Instagram grids and slicing images for profile collages.",
+        "Its upload-size framing suggests TextFaker should define client-side file and megapixel limits transparently.",
+        "Community support threads asking how to export separate slices from Photoshop reinforce the need for a simple web utility."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Upload model",
+          "ourValue": "Local file read and Canvas processing in the browser.",
+          "proprietaryValue": "Web upload wizard with stated file-size limits."
+        },
+        {
+          "label": "Instagram use case",
+          "ourValue": "Grid, carousel, and custom split presets.",
+          "proprietaryValue": "Instagram grids and collages."
+        },
+        {
+          "label": "Output details",
+          "ourValue": "Crop rectangles, dimensions, file names, and ZIP count.",
+          "proprietaryValue": "Automatic slicing workflow."
+        },
+        {
+          "label": "Validation",
+          "ourValue": "Client-side decode, size, format, and memory messages.",
+          "proprietaryValue": "Upload file-size and format constraints."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "Instagram grid slicing",
+          "ourValue": "Dedicated presets and custom splits.",
+          "competitorValue": "ImageSplitter says it slices images to create Instagram grid collages.",
+          "takeaway": "The category match is direct."
+        },
+        {
+          "aspect": "File limits",
+          "ourValue": "Use clear local limits based on decode size and memory, not only upload size.",
+          "competitorValue": "ImageSplitter page states a maximum file size of 10 MB.",
+          "takeaway": "Client-side tools should communicate both file and pixel limits."
+        },
+        {
+          "aspect": "Output visibility",
+          "ourValue": "Display a complete tile manifest.",
+          "competitorValue": "ImageSplitter emphasizes automatic slicing.",
+          "takeaway": "Manifest output differentiates TextFaker."
+        },
+        {
+          "aspect": "Privacy",
+          "ourValue": "Images remain in the browser when implemented locally.",
+          "competitorValue": "ImageSplitter's cited page is an online uploader workflow.",
+          "takeaway": "Privacy is a major alternative angle."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Assert format validation for a supported PNG and an unsupported file, plus correct tile count for 3x2.",
+          "competitorValue": "External service behavior is not deterministic inside TextFaker tests.",
+          "takeaway": "Validation and slicing both have testable paths."
+        },
+        {
+          "aspect": "Mobile",
+          "ourValue": "Design for phone uploads and touch controls.",
+          "competitorValue": "Web tool, but cited copy does not focus on mobile responsiveness.",
+          "takeaway": "Mobile-friendly implementation matters for creator photos."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "ImageSplitter users want a wizard that turns one image into an Instagram grid without manually using Photoshop guides or slices."
+          ],
+          "bullets": [
+            "Keep upload, split, download flow short.",
+            "Explain source image requirements in concrete pixels.",
+            "Return separate files with unambiguous names."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "This is a strong fit for a deterministic local image tool. The crop math can be verified entirely through dimensions and coordinates."
+          ],
+          "bullets": [
+            "Use file signature or browser decode errors for validation.",
+            "Avoid server-side upload endpoints.",
+            "Generate ZIP only after all tile blobs are available."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against ImageSplitter, TextFaker should emphasize privacy and transparency: no upload, no black-box slicing, and a visible manifest."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "Postcron's web tool page, Adobe community questions about exporting sliced images, and Reddit app-recommendation threads all point to demand for automatic splitting into separate files."
+          ],
+          "bullets": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram-grid-splitter-open-source-alternatives-to-pinetools-split-image",
+      "primaryKeyword": "Open Source Alternatives to PineTools Split Image",
+      "proprietaryName": "PineTools Split Image",
+      "proprietaryUrl": "https://pinetools.com/split-image",
+      "category": "General online image splitter",
+      "proprietaryType": "Web app",
+      "shortDescription": "TextFaker can provide an Instagram-specific alternative to PineTools' general split-image utility, with social presets and posting-order output.",
+      "ourSummary": "The tool includes general row/column splitting but package it around Instagram grid and carousel workflows, including recommended ratios, ordered file names, and validation.",
+      "proprietarySummary": "PineTools Split Image is a general online image splitter that can split an image horizontally, vertically, or both by size or quantity.",
+      "bestForOurTool": "Users whose goal is Instagram-ready output, not generic image chopping.",
+      "bestForProprietaryTool": "Users who need a broad-purpose image splitter for arbitrary horizontal, vertical, or both-direction splits.",
+      "researchNotes": [
+        "PineTools proves that general image splitting is a known web-tool category, but Instagram users need additional social-specific guidance.",
+        "Public Instagram and photography threads show the missing layer: correct dimensions, profile-grid changes, panorama carousel order, and quality-preserving export.",
+        "The TextFaker implementation should still support custom split counts, but the page title and presets should be Instagram-first."
+      ],
+      "alternativeSignals": [
+        {
+          "label": "Specificity",
+          "ourValue": "Instagram grid, carousel, and posting-order presets.",
+          "proprietaryValue": "General horizontal, vertical, or both-direction splitting."
+        },
+        {
+          "label": "Output metadata",
+          "ourValue": "Tile manifest with row, column, crop box, output size, and file name.",
+          "proprietaryValue": "General split controls by quantity or size."
+        },
+        {
+          "label": "Privacy",
+          "ourValue": "Local browser processing target.",
+          "proprietaryValue": "Online tool; cited page does not establish local-only processing."
+        },
+        {
+          "label": "Testing",
+          "ourValue": "Preset-based assertions for social layouts.",
+          "proprietaryValue": "General-purpose external tool."
+        }
+      ],
+      "comparisonRows": [
+        {
+          "aspect": "General splitting",
+          "ourValue": "Custom rows and columns for arbitrary grids.",
+          "competitorValue": "PineTools splits horizontally, vertically, or both by sizes or quantity.",
+          "takeaway": "TextFaker can cover the useful generic subset."
+        },
+        {
+          "aspect": "Instagram guidance",
+          "ourValue": "Provide 3x3, 3x4, 1x3 carousel, square and portrait presets, and posting order.",
+          "competitorValue": "PineTools is not Instagram-specific in the cited page.",
+          "takeaway": "Social-specific guidance is the main advantage."
+        },
+        {
+          "aspect": "Download naming",
+          "ourValue": "Names includes order, row, and column.",
+          "competitorValue": "PineTools page does not detail Instagram posting filenames.",
+          "takeaway": "File naming solves a real user workflow issue."
+        },
+        {
+          "aspect": "Validation",
+          "ourValue": "Warn about small source images relative to recommended Instagram tile sizes.",
+          "competitorValue": "General splitter page focuses on split mechanics.",
+          "takeaway": "Instagram-size validation makes the output more useful."
+        },
+        {
+          "aspect": "Testing path",
+          "ourValue": "Use a generic 2x2 split test and an Instagram 3x3 preset test.",
+          "competitorValue": "External web tool cannot serve as a local test oracle.",
+          "takeaway": "Both generic and Instagram modes can be verified."
+        },
+        {
+          "aspect": "Audience",
+          "ourValue": "Creators, marketers, photographers, and social managers.",
+          "competitorValue": "Anyone needing image splitting.",
+          "takeaway": "Narrower audience makes page copy and controls clearer."
+        }
+      ],
+      "analysisSections": [
+        {
+          "title": "User Problem",
+          "paragraphs": [
+            "A generic image splitter can produce pieces, but Instagram users also need tile ratios, upload order, and source-size guidance. Without those, a technically correct split can still fail as a social post."
+          ],
+          "bullets": [
+            "Use Instagram-first preset labels.",
+            "Show final grid preview and manifest.",
+            "Include profile-grid and carousel modes."
+          ]
+        },
+        {
+          "title": "Implementation Fit",
+          "paragraphs": [
+            "The underlying logic is a general splitter with Instagram presets layered on top. This keeps the implementation small while meeting specific user intent."
+          ],
+          "bullets": [
+            "Rows and columns are core state.",
+            "Preset buttons simply set rows, columns, tile ratio, and order mode.",
+            "All visible values can be tested as text."
+          ]
+        },
+        {
+          "title": "Positioning",
+          "paragraphs": [
+            "Against PineTools, TextFaker does not claim to be a universal image editor. It should be a social-grid splitter that also supports custom splits."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Demand Evidence",
+          "paragraphs": [
+            "PineTools validates general split demand, while Instagram Reddit and Adobe Community posts validate the extra social-specific requirements."
+          ],
+          "bullets": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "svg-metadata-remover",
+  "name": "SVG Metadata Remover",
+  "title": "SVG Metadata Remover Online - Remove SVG Metadata and Comments",
+  "description": "SVG Metadata Remover removes SVG metadata, XML comments, editor traces, XML declarations, and doctypes from pasted SVG text or uploaded .svg files locally in your browser.",
+  "keywords": [
+    "SVG Metadata Remover",
+    "remove SVG metadata",
+    "SVG comment remover",
+    "remove comments from SVG",
+    "clean SVG metadata",
+    "SVG metadata cleaner",
+    "remove SVG editor metadata",
+    "browser-local SVG cleanup",
+    "remove SVG metadata element",
+    "remove SVG comments online"
+  ],
+  "cardDescription": "Clean pasted or uploaded SVG files locally by removing metadata elements, comments, doctypes, XML declarations, and safe editor-specific traces without treating the file as a compressor.",
+  "intro": [
+    "SVG Metadata Remover cleans pasted SVG text or an uploaded .svg file by removing comments, metadata blocks, XML declarations, doctypes, and safe editor-specific metadata in your browser.",
+    "Use this SVG comment remover to remove comments from SVG, clean SVG metadata, and get copy-ready cleaned SVG text with exact removal counts and byte-size changes."
+  ],
+  "previewImage": {
+    "src": "/tools/svg-metadata-remover-preview.webp",
+    "alt": "SVG Metadata Remover preview showing cleaned SVG code with comments and metadata removed",
+    "width": 960,
+    "height": 960,
+    "sourcePrompt": "Generate a 960x960 WebP-ready square product preview for a web tool called SVG Metadata Remover. Depict a polished, compact browser-local utility UI: a left text area with source SVG containing symbolic XML comment lines, a metadata block, XML declaration, doctype, and editor namespace hints fading out; a right text area showing cleaned SVG text with preserved title and desc indicators. Add small metric chips for comments, metadata, bytes, copy, and download icons, but keep text minimal and legible. The design should feel like a serious developer utility: clean white and graphite base, restrained teal and amber accents, subtle grid alignment, no decorative gradients, no stock imagery, no mascots. Emphasize cleanup, privacy, copy, and download, not file-size compression. Avoid rendering or executing SVG artwork; represent SVG as code and safe file handling only."
+  },
+  "helperTitle": "SVG Metadata Remover Help",
+  "helperSections": [
+    {
+      "title": "What this SVG metadata cleaner removes",
+      "paragraphs": [
+        "The tool removes metadata-oriented SVG markup while leaving drawing geometry, viewBox, paths, fills, gradients, masks, symbols, links, IDs, and ARIA attributes alone. It is cleanup for source handoff and review, not a minifier or compressor.",
+        "Default cleanup removes XML comments, <metadata> elements, XML declarations, doctypes, and common editor metadata elements or attributes when they are clearly namespaced as editor or metadata data."
+      ],
+      "bullets": [
+        "Comments removed is counted from XML comment nodes.",
+        "Metadata elements removed is counted from <metadata> elements.",
+        "Editor metadata counts include safe namespaced traces such as Inkscape or Sodipodi attributes.",
+        "Original size, cleaned size, bytes removed, and percent removed use UTF-8 byte counts."
+      ]
+    },
+    {
+      "title": "Paste or upload validation",
+      "paragraphs": [
+        "Paste SVG text directly or choose a single .svg file. The browser parses the input as SVG/XML, rejects parser errors, and requires the document root to be an <svg> element before a cleaned output is produced.",
+        "Empty input, unsupported uploads, invalid XML, and XML without an SVG root do not count as successful tool uses. A use is recorded only after valid cleaned SVG output is ready."
+      ],
+      "bullets": [
+        "Supported upload: one .svg file up to 2 MB.",
+        "The SVG contents are read locally in the browser.",
+        "No server route is needed for the cleanup.",
+        "Malformed SVG should be fixed in the source editor before retrying."
+      ]
+    },
+    {
+      "title": "Accessibility-related title and desc",
+      "paragraphs": [
+        "<title> and <desc> are not treated as ordinary editor metadata by default. They can provide accessible names and descriptions for meaningful SVG graphics, so the tool preserves both unless you deliberately uncheck those options.",
+        "If you remove <title> or <desc>, the result may be less understandable to assistive technology users. Use removal only for decorative SVGs or when the accessible name and description are supplied somewhere else."
+      ],
+      "bullets": [
+        "Preserve <title> is checked by default.",
+        "Preserve <desc> is checked by default.",
+        "Removed accessibility elements are counted separately from metadata elements.",
+        "Review important icons and diagrams before shipping cleaned SVG."
+      ]
+    },
+    {
+      "title": "Output and copy actions",
+      "paragraphs": [
+        "After a successful cleanup, the green result card confirms that the cleaned SVG is ready and includes a copy icon for all visible result text. The full cleaned SVG remains below the card for review, direct copying, and download.",
+        "Copy-all includes labeled lines for file name, removed comments, removed metadata elements, editor metadata counts, accessibility removals, XML declaration and doctype removal, byte sizes, percent removed, and the cleaned SVG text."
+      ],
+      "bullets": [
+        "Use Copy SVG when you only need the cleaned markup.",
+        "Use Download .svg to save a browser-created file.",
+        "Byte savings are reported as a measurement, not as an optimization promise.",
+        "The output is kept as text rather than injected as inline SVG markup."
+      ]
+    },
+    {
+      "title": "Cleanup is not security sanitization",
+      "paragraphs": [
+        "Removing SVG metadata and comments does not make an unknown SVG safe. SVG files can still contain links, external references, scripts, event attributes, animation, styles, embedded images, or visible text that require separate review.",
+        "Use a dedicated SVG sanitizer and a safe embedding policy when security is the goal. This page is for removing metadata, removing comments from SVG, and cleaning editor residue before code review, handoff, or sharing."
+      ],
+      "bullets": [
+        "The tool avoids inline preview injection of untrusted SVG.",
+        "Metadata cleanup is different from sanitizing active content.",
+        "License or attribution comments may be removed; keep required notices elsewhere.",
+        "Use SVG Optimizer separately when you want minification or compression."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "W3C SVG 2 Document Structure",
+      "url": "https://www.w3.org/TR/SVG2/struct.html",
+      "description": "Specification reference for SVG document structure, the <svg> root, descriptive elements, metadata, and foreign namespaces."
+    },
+    {
+      "label": "MDN SVG metadata element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/metadata",
+      "description": "Browser documentation for the SVG <metadata> element and structured metadata content."
+    },
+    {
+      "label": "MDN SVG title element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title",
+      "description": "Browser documentation explaining the SVG <title> element as an accessibility-related short description."
+    },
+    {
+      "label": "MDN SVG desc element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/desc",
+      "description": "Browser documentation explaining the SVG <desc> element as an accessibility-related long description."
+    },
+    {
+      "label": "MDN DOMParser parseFromString",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString",
+      "description": "Browser API reference for parsing SVG/XML text and detecting parser errors."
+    },
+    {
+      "label": "MDN XMLSerializer serializeToString",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/XMLSerializer/serializeToString",
+      "description": "Browser API reference for serializing a cleaned XML DOM tree back into SVG text."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

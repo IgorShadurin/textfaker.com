@@ -1,0 +1,114 @@
+{
+  "slug": "animated-image-frame-counter",
+  "name": "Animated Image Frame Counter",
+  "title": "Animated Image Frame Counter Online",
+  "description": "Animated Image Frame Counter counts frames in GIF, APNG, animated WebP, and supported animated AVIF files locally in your browser, then reports animation status, timing, type, dimensions, and copy-ready results.",
+  "keywords": [
+    "animated image frame counter",
+    "GIF frame counter",
+    "APNG frame counter",
+    "animated WebP frame counter",
+    "animated AVIF frame counter",
+    "count GIF frames online",
+    "check animated PNG frames",
+    "WebP animation duration checker",
+    "animated image duration checker",
+    "browser local frame counter"
+  ],
+  "cardDescription": "Count frames, timing, dimensions, and animation status for GIF, APNG, animated WebP, and supported animated AVIF files without uploading them.",
+  "intro": [
+    "Animated Image Frame Counter checks an uploaded animated image in your browser and reports how many frames it can successfully detect.",
+    "Use it to inspect GIF, APNG, animated WebP, and practical animated AVIF files before optimizing, replacing, documenting, or debugging motion assets."
+  ],
+  "previewImage": {
+    "src": "/tools/animated-image-frame-counter-preview.webp",
+    "alt": "Animated Image Frame Counter preview showing animation frames inspected on a motion asset board",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Use case: photorealistic-natural. Asset type: compact square website tool preview image. Primary request: a realistic 1:1 editorial image showing Animated Image Frame Counter used to inspect frames in an animated image. Scene/backdrop: a motion asset review table with a flipbook strip, small storyboard cards, timeline tick marks, file-type tags for GIF APNG WebP AVIF, and a compact frame-count result card. Subject: human hands arranging animation frame thumbnails and checking a clean browser-style result panel with frame count, duration, and loop cues. Style/medium: high-quality editorial lifestyle photography, natural, trustworthy, practical. Composition/framing: square crop, tool result and frame-strip workflow visible, enough calm negative space, no oversized hero treatment. Lighting/mood: soft natural light with restrained green and blue accents. Constraints: no logos, no watermark, no readable brand names, no exact competitor UI, no fake exact text beyond generic short labels. Avoid: dark mood, stock-photo exaggeration, distorted hands, gradients, decorative blobs, every image looking like a person typing at a computer."
+  },
+  "helperTitle": "Animated Image Frame Counting Guide",
+  "helperSections": [
+    {
+      "title": "What the counter reports",
+      "paragraphs": [
+        "The tool separates file detection from successful animation detection. A static image can be identified and explained without consuming a successful tool use, while an animated result shows frame count, format, duration, loop signal, dimensions, timing coverage, and parser warnings.",
+        "This makes the result useful for asset inventories, bug reports, creative handoff, ad QA, performance cleanup, and debugging animated images that behave differently across browsers or optimizers."
+      ],
+      "bullets": [
+        "GIF results count image descriptor frames and read Graphic Control Extension delays.",
+        "APNG results read acTL and fcTL chunks, declared frame count, loop count, and frame delays.",
+        "Animated WebP results read VP8X animation flags, ANIM loop data, and ANMF frame chunks.",
+        "AVIF sequence results are counted only when browser-local ISO BMFF timing and sample tables are readable."
+      ]
+    },
+    {
+      "title": "Format-specific details",
+      "paragraphs": [
+        "GIF delay values are stored in hundredths of a second, so the interface normalizes them to milliseconds while preserving timing warnings for zero-delay frames. APNG delay values use numerator and denominator fields, with a zero denominator treated as 100 as specified by the APNG format.",
+        "Animated WebP stores frames in ANMF chunks with one-millisecond duration fields. AVIF animation is more container-heavy, so the parser looks for AVIF sequence brands and readable sample tables instead of guessing from a file extension."
+      ],
+      "bullets": [
+        "A one-frame GIF, PNG, WebP, or AVIF is reported as static.",
+        "A malformed APNG can show a warning when declared frame count and fcTL count disagree.",
+        "An animated WebP with an animation flag but no readable ANMF chunks is marked as limited.",
+        "An AVIF sequence with unreadable sample data is marked as limited instead of inventing a frame count."
+      ]
+    },
+    {
+      "title": "How to use the result",
+      "paragraphs": [
+        "Start with frame count and total duration, then check average delay and warnings. A high frame count can explain large file size, slow previews, or poor upload performance, while zero or missing frame delays can explain inconsistent playback between browsers or editors.",
+        "Use the copy button when you need to send the result to a designer, developer, support ticket, or optimization checklist. The copied summary includes status, format, frame count, dimensions, duration, loop count, warnings, and parser signals."
+      ],
+      "bullets": [
+        "Use frame count to decide whether to simplify an animation before export.",
+        "Use duration and average delay to compare animation timing after optimization.",
+        "Use parser warnings to catch malformed or partially readable animation files.",
+        "Use static status to confirm that a file extension does not necessarily mean animation is present."
+      ]
+    },
+    {
+      "title": "Limits and privacy",
+      "paragraphs": [
+        "The file is parsed locally in the browser, and the tool reads container bytes rather than uploading the asset. A 100 MB limit prevents very large motion files from freezing the page while still allowing practical animated image checks.",
+        "Frame counting is format parsing, not visual decoding of every pixel. The tool can count readable container frames and timing signals, but it does not guarantee that every decoder, browser, or social network will play a malformed animation exactly the same way."
+      ],
+      "bullets": [
+        "Unsupported formats and parser errors do not consume successful tool use.",
+        "Static files do not consume successful tool use.",
+        "Animation frame count is a diagnostic signal, not a full visual quality review.",
+        "For video containers such as MP4 or MOV, use a video-specific tool instead of an animated image counter."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "GIF89a Specification",
+      "url": "https://giflib.sourceforge.net/gifstandard/GIF89a.html",
+      "description": "Defines the GIF data stream, image descriptors, extensions, and Graphic Control Extension delay behavior used for GIF animation parsing."
+    },
+    {
+      "label": "APNG Specification",
+      "url": "https://wiki.mozilla.org/APNG_Specification",
+      "description": "Defines APNG acTL, fcTL, and fdAT chunks, including frame count, loop count, frame dimensions, and delay fields."
+    },
+    {
+      "label": "WebP Container Specification",
+      "url": "https://developers.google.com/speed/webp/docs/riff_container",
+      "description": "Official WebP RIFF container documentation describing VP8X, ANIM, and ANMF chunks for animated WebP files."
+    },
+    {
+      "label": "AVIF Specification Overview",
+      "url": "https://aomedia.org/specifications/avif/",
+      "description": "Alliance for Open Media page linking to the AV1 Image File Format specification and implementation resources."
+    },
+    {
+      "label": "MDN Image File Type Guide",
+      "url": "https://developer.mozilla.org/docs/Web/Media/Guides/Formats/Image_types",
+      "description": "Developer reference summarizing browser-relevant image formats, including GIF, APNG, WebP, and AVIF animation support context."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}

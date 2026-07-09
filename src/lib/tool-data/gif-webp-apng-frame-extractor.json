@@ -1,0 +1,121 @@
+{
+  "slug": "gif-webp-apng-frame-extractor",
+  "name": "GIF/WebP/APNG Frame Extractor",
+  "title": "GIF/WebP/APNG Frame Extractor Online",
+  "description": "GIF/WebP/APNG Frame Extractor extracts frames from animated GIF, WebP, and APNG files locally in your browser, showing frame count, timing, dimensions, and downloadable PNG previews.",
+  "keywords": [
+    "gif frame extractor",
+    "webp frame extractor",
+    "apng frame extractor",
+    "animated png frame extractor",
+    "extract frames from gif",
+    "extract frames from webp",
+    "extract frames from apng",
+    "gif to png frames",
+    "animated image frame extractor",
+    "browser frame extractor",
+    "download gif frames",
+    "png frame previews"
+  ],
+  "cardDescription": "Extract PNG frames from GIF, animated WebP, and APNG files in your browser with frame timing, dimensions, previews, downloads, and copy-ready results.",
+  "intro": [
+    "GIF/WebP/APNG Frame Extractor turns an animated image into individual PNG frame previews without uploading the file.",
+    "Drop in a GIF, animated WebP, or APNG to see decoded frames, per-frame timing, canvas dimensions, total duration, and download links for inspection or reuse."
+  ],
+  "previewImage": {
+    "src": "/tools/gif-webp-apng-frame-extractor-preview.webp",
+    "alt": "GIF/WebP/APNG Frame Extractor preview showing extracted animated image frames and timing details",
+    "width": 900,
+    "height": 900,
+    "sourcePrompt": "Compact 1:1 product preview for a browser-local animated image frame extractor. Show a clean software interface with an uploaded animated image being split into several PNG frame thumbnails, each labeled with frame number and milliseconds. Include subtle format chips for GIF, WebP, and APNG, a small dimensions readout, and download/copy result controls. The visual should communicate real frame extraction, timing, and previews without using brand logos or proprietary screenshots. Style should match a practical TextFaker tool preview: crisp, modern, high contrast, legible at small size, minimal decoration, no marketing hero layout."
+  },
+  "helperTitle": "Extract Animated Image Frames Locally",
+  "helperSections": [
+    {
+      "title": "What the extractor reports",
+      "paragraphs": [
+        "The tool treats frame extraction as successful only when at least one frame is decoded and rendered into a PNG preview. Successful results show the detected format, pixel dimensions, frame count, total duration, extracted frame count, and a preview grid with download actions.",
+        "The copy button creates a structured text report with file size, format, frame timing, frame dimensions, PNG output names, warnings, and parser signals. That makes the result useful for QA tickets, animation handoff notes, and debugging motion assets."
+      ],
+      "bullets": [
+        "Static files are explained as normal non-consuming outcomes.",
+        "Unsupported files and decode errors do not count as successful uses.",
+        "Very large animations are capped to keep the browser tab responsive.",
+        "Each extracted frame is exported as a browser-generated PNG link."
+      ]
+    },
+    {
+      "title": "Supported animation formats",
+      "paragraphs": [
+        "The extractor supports GIF, animated WebP, and APNG or animated PNG files. It uses browser ImageDecoder when available to decode actual visual frames, then uses lightweight parser checks to explain the detected animation type and timing metadata.",
+        "GIF timing comes from Graphic Control Extension delay values, animated WebP uses RIFF animation chunks such as ANIM and ANMF, and APNG uses acTL and fcTL chunks for animation control and frame timing."
+      ],
+      "bullets": [
+        "GIF files are checked for image descriptor frames and per-frame delays.",
+        "WebP files are checked for VP8X animation flags and ANMF frame chunks.",
+        "APNG files are checked for acTL and fcTL chunks before extraction.",
+        "AVIF and video containers are intentionally outside this tool's scope."
+      ]
+    },
+    {
+      "title": "Privacy and usage counting",
+      "paragraphs": [
+        "The workflow runs in the browser with File, ArrayBuffer, ImageDecoder, canvas, and object URLs. Source files and generated PNG frame previews are not uploaded by the tool UI.",
+        "A successful use is recorded only after at least one PNG frame is actually produced. Choosing a static image, trying an unsupported file, or hitting a parser or decoder error does not consume the free tool use."
+      ],
+      "bullets": [
+        "Generated object URLs are cleared when the file is reset or replaced.",
+        "The page reports browser support issues instead of pretending every decoder can extract every format.",
+        "Use the frame counter tool when you only need counts and timing without PNG extraction.",
+        "Use video-specific tools for MOV, MP4, WebM, and other video containers."
+      ]
+    },
+    {
+      "title": "How to use extracted frames",
+      "paragraphs": [
+        "Start by checking frame count and total duration, then review individual delays. A high frame count can explain large file size, slow preview behavior, or poor upload performance in social and design tools.",
+        "Download individual PNG frames when you need a still asset, thumbnail, bug reproduction frame, or before-and-after comparison. Copy the full report when you need to document timing and dimensions without attaching every extracted image."
+      ],
+      "bullets": [
+        "Use timestamps to locate the frame that matches a visual bug.",
+        "Use PNG frame sizes to estimate how heavy extracted still assets will be.",
+        "Use warnings to spot malformed timing or partial parser coverage.",
+        "Regenerate or optimize the source animation when many frames have unnecessary repeated content."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "MDN ImageDecoder API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/ImageDecoder",
+      "description": "Documents the ImageDecoder interface used for image decoding, including animated image frame access patterns."
+    },
+    {
+      "label": "W3C WebCodecs specification",
+      "url": "https://www.w3.org/TR/webcodecs/",
+      "description": "Defines ImageDecoder, ImageTrack, ImageDecodeResult, and the WebCodecs image decoding model."
+    },
+    {
+      "label": "Google WebP container specification",
+      "url": "https://developers.google.com/speed/webp/docs/riff_container",
+      "description": "Describes the RIFF-based WebP container, including ANIM and ANMF chunks used by animated WebP files."
+    },
+    {
+      "label": "W3C PNG Specification Third Edition",
+      "url": "https://www.w3.org/TR/png-3/",
+      "description": "Specifies PNG as a format for static and animated raster images, including APNG concepts in the current recommendation."
+    },
+    {
+      "label": "Mozilla APNG specification notes",
+      "url": "https://wiki.mozilla.org/APNG_Specification",
+      "description": "Details APNG animation chunks such as acTL, fcTL, and fdAT, useful for parser fallback behavior."
+    },
+    {
+      "label": "GIF89a specification",
+      "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+      "description": "Defines GIF89a blocks such as Graphic Control Extension and delay timing used by animated GIF files."
+    }
+  ],
+  "comparisons": [],
+  "openSourceAlternatives": []
+}
