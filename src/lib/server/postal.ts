@@ -13,8 +13,12 @@ type PostalEnvelope = {
   event?: string;
   uuid?: string;
   payload?: {
-    message?: { id?: string | number; to?: string };
-    original_message?: { id?: string | number; to?: string };
+    message?: { id?: string | number; to?: string; tag?: string | null };
+    original_message?: {
+      id?: string | number;
+      to?: string;
+      tag?: string | null;
+    };
     details?: string;
   };
 };
@@ -153,13 +157,20 @@ export async function recordPostalWebhook(envelope: PostalEnvelope) {
   const eventType = envelope.event?.trim() || "Unknown";
   const providerEventId = envelope.uuid?.trim();
   if (!providerEventId) return { handled: false };
-  const rawRecipient =
+  const message =
     eventType === "MessageBounced"
-      ? envelope.payload?.original_message?.to
-      : envelope.payload?.message?.to;
+      ? envelope.payload?.original_message
+      : envelope.payload?.message;
+  const messageTag = message?.tag?.trim() || "";
+  const expectedTagPrefix = `${
+    process.env.EMAIL_AUDIENCE?.trim() || "textfaker"
+  }-`;
+  if (!messageTag.startsWith(expectedTagPrefix)) {
+    return { handled: false, ignored: true };
+  }
+  const rawRecipient = message?.to;
   const recipient = normalizeEmailAddress(rawRecipient);
-  const rawMessageId =
-    envelope.payload?.message?.id ?? envelope.payload?.original_message?.id;
+  const rawMessageId = message?.id;
   const details = envelope.payload?.details?.trim().slice(0, 512) || null;
   let duplicate = false;
   try {
