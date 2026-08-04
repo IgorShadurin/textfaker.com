@@ -133,6 +133,22 @@ TextFaker uses Postal for lifecycle emails:
 
 For production, configure a signed Postal webhook and set `POSTAL_WEBHOOK_PUBLIC_KEY`. The planned-email processor should be protected with `EMAIL_SCHEDULER_SECRET`.
 
+### Manual marketing campaigns
+
+Run a dry check inside the Coolify application container before every campaign:
+
+```bash
+npm run email:marketing -- --all --campaign-id product-update-2026-08 --subject "A small TextFaker update" --text-base64 "$(printf %s 'Email body' | base64)" --dry-run
+```
+
+After reviewing the recipient count and content, replace `--dry-run` with
+`--confirm-send`. Each subscribed contact gets personal preference and
+one-click unsubscribe URLs. The campaign ID makes retries idempotent, and the
+script skips unsubscribed or suppressed contacts. The default pacing is one
+message every 10 seconds with at most 100 recipients per run. Configure
+`MARKETING_SEND_DELAY_MS` and `MARKETING_MAX_RECIPIENTS_PER_RUN` deliberately
+if a different limit is required.
+
 ## Tool Pages
 
 Tool data lives under `src/lib/tool-data`, and tool behavior should follow [docs/TOOLS.md](docs/TOOLS.md).

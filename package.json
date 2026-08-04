@@ -15,6 +15,7 @@
     "format:check": "prettier -c \"src/**/*.{ts,tsx,css,md}\"",
     "indexnow:submit": "tsx scripts/indexnow-submit.ts",
     "indexnow:submit:all": "tsx scripts/indexnow-submit.ts --all",
+    "email:marketing": "tsx scripts/send-marketing-email.ts",
     "tools:research": "tsx scripts/tools/research-tool.ts",
     "tools:generate-images": "tsx scripts/tools/generate-tool-images.ts",
     "tools:validate-research": "tsx scripts/tools/validate-tool-research.ts",
