@@ -8,6 +8,11 @@ type TestDefinition = {
 
 const tests: TestDefinition[] = [
   {
+    id: "email-content",
+    command: "tsx",
+    args: ["--test", "src/lib/server/email-content.test.ts"],
+  },
+  {
     id: "email-parser",
     command: "node",
     args: ["--test", "src/lib/server/email-reply-parser.test.js"],

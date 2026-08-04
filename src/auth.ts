@@ -82,6 +82,7 @@ export const authOptions: NextAuthOptions = {
 
       const [welcomeResult, followUpResult] = await Promise.allSettled([
         sendUserWelcomeEmail({
+          userId: user.id,
           email: user.email,
           name: user.name,
         }),

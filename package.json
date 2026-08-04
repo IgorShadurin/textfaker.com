@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
+    "start": "prisma migrate deploy && next start",
     "lint": "eslint .",
     "db:push": "prisma db push",
     "prisma:generate": "prisma generate",
@@ -55,7 +55,6 @@
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-icons": "^5.5.0",
-    "resend": "^6.9.4",
     "stripe": "^20.4.1",
     "tailwind-merge": "^3.4.0",
     "yaml": "^2.9.0"

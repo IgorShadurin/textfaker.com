@@ -3,10 +3,9 @@ import { PlannedEmailStatus, PlannedEmailType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { renderEmailTemplate } from "@/lib/server/email-templates";
 import {
-  getResendClient,
-  getResendFromEmail,
-  getResendReplyToEmail,
-} from "@/lib/server/resend";
+  assertPostalConfigured,
+  sendPostalMarketingEmail,
+} from "@/lib/server/postal";
 
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_BATCH_LIMIT = 50;
@@ -23,25 +22,17 @@ async function sendPlainTextEmail(input: {
   to: string;
   subject: string;
   text: string;
+  userId?: string;
+  name?: string | null;
 }) {
-  const resend = getResendClient();
-  const from = getResendFromEmail();
-  const replyTo = getResendReplyToEmail();
-
-  const { error } = await resend.emails.send({
-    from,
-    to: [input.to],
-    subject: input.subject,
-    text: input.text,
-    replyTo: replyTo ? [replyTo] : undefined,
+  return sendPostalMarketingEmail({
+    ...input,
+    replyTo: process.env.POSTAL_REPLY_TO_EMAIL?.trim() || undefined,
   });
-
-  if (error) {
-    throw new Error(error.message);
-  }
 }
 
 export async function sendUserWelcomeEmail(input: {
+  userId?: string;
   email: string | null | undefined;
   name: string | null | undefined;
 }) {
@@ -61,6 +52,8 @@ export async function sendUserWelcomeEmail(input: {
     to,
     subject: template.subject,
     text: template.body,
+    userId: input.userId,
+    name: input.name,
   });
 }
 
@@ -111,8 +104,7 @@ export function resolveEmailBatchLimit(rawValue: string | null): number {
 
 export async function processDuePlannedEmails(limit = DEFAULT_BATCH_LIMIT) {
   // Fail fast before claiming queue rows if email transport is misconfigured.
-  getResendClient();
-  getResendFromEmail();
+  assertPostalConfigured();
 
   const effectiveLimit = Math.min(Math.max(limit, 1), MAX_BATCH_LIMIT);
   const now = new Date();

@@ -40,6 +40,7 @@ model User {
   toolUsages        UserToolUsage[]
   payments          Payment[]
   plannedEmails     PlannedEmail[]
+  emailContacts     EmailContact[]
 }
 
 model PlannedEmail {
@@ -61,6 +62,43 @@ model PlannedEmail {
 
   @@index([status, scheduledFor])
   @@index([userId, createdAt])
+}
+
+model EmailContact {
+  id                    String    @id @default(uuid())
+  audience              String    @default("textfaker")
+  email                 String
+  userId                String?
+  name                  String?
+  marketingSubscribed   Boolean   @default(true)
+  subscribedAt          DateTime?
+  unsubscribedAt        DateTime?
+  consentSource         String?
+  preferenceToken       String    @unique @default(uuid())
+  suppressedAt          DateTime?
+  suppressionReason     String?
+  suppressionDetails    String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([audience, email])
+  @@index([userId])
+  @@index([audience, marketingSubscribed, suppressedAt])
+}
+
+model EmailDeliveryEvent {
+  id              String   @id @default(uuid())
+  provider        String
+  providerEventId String   @unique
+  eventType       String
+  recipient       String?
+  messageId       String?
+  details         String?
+  createdAt       DateTime @default(now())
+
+  @@index([provider, eventType, createdAt])
+  @@index([recipient, createdAt])
 }
 
 model Account {

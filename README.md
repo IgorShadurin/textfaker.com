@@ -78,15 +78,20 @@ npm test
 
 The app can run locally with the defaults in `.env.example`, but production features need real service credentials.
 
+The production start command applies checked-in Prisma migrations before starting Next.js.
+
 Common production variables:
 
 ```bash
 DATABASE_URL="file:./prisma/dev.db"
 AUTH_SECRET="change-me-to-a-long-random-secret"
-RESEND_API_KEY="re_xxxxxxxxxxxxxxxxxxxxxxxxx"
-RESEND_FROM_EMAIL="TextFaker <hello@updates.textfaker.com>"
-RESEND_REPLY_TO_EMAIL="support@textfaker.com"
-RESEND_WEBHOOK_SECRET="whsec_xxxxxxxxxxxxxxxxxxxxxxxxx"
+POSTAL_API_URL="https://postal-api.example.com"
+POSTAL_API_KEY="postal-server-api-key"
+POSTAL_FROM_EMAIL="TextFaker <hello@textfaker.com>"
+POSTAL_REPLY_TO_EMAIL="support@textfaker.com"
+POSTAL_WEBHOOK_PUBLIC_KEY="base64-encoded-public-key"
+EMAIL_AUDIENCE="textfaker"
+EMAIL_PREFERENCES_URL="https://mail.textfaker.com"
 EMAIL_SCHEDULER_SECRET="change-me-email-scheduler-secret"
 STRIPE_SECRET_KEY="sk_live_or_test_key"
 STRIPE_PRICE_ID="price_4_99_lifetime_access"
@@ -118,14 +123,15 @@ npm exec tsx -- tests/run-all-tests.ts --only <test-id>
 
 ## Email Workflow
 
-TextFaker supports optional Resend-powered lifecycle emails:
+TextFaker uses Postal for lifecycle emails:
 
 - A welcome email can be sent when a user registers.
 - A 24-hour follow-up email can be queued in the database.
-- Inbound replies can be received at `POST /api/resend/webhook`.
 - Due planned emails can be processed through `POST /api/emails/process`.
+- Signed delivery events are received at `POST /api/postal/webhook` and hard failures suppress future marketing sends.
+- Marketing messages include branded preference and one-click unsubscribe links on `mail.textfaker.com`.
 
-For production, configure Resend webhooks with `email.received` and set `RESEND_WEBHOOK_SECRET`. The planned-email processor should be protected with `EMAIL_SCHEDULER_SECRET`.
+For production, configure a signed Postal webhook and set `POSTAL_WEBHOOK_PUBLIC_KEY`. The planned-email processor should be protected with `EMAIL_SCHEDULER_SECRET`.
 
 ## Tool Pages
 
