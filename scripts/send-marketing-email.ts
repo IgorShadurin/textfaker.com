@@ -16,6 +16,19 @@ const MIN_DELAY_MS = 1_000;
 const MAX_DELAY_MS = 60_000;
 const DEFAULT_MAX_RECIPIENTS = 100;
 const ABSOLUTE_MAX_RECIPIENTS = 1_000;
+const CAMPAIGN_TEMPLATES = {
+  "product-update-2026-08": {
+    subject: "Ready to create something new with TextFaker?",
+    text: `Hi,
+
+We’ve made a few updates to TextFaker. If you have an idea for a new image or message mockup, now is a good time to try it.
+
+Create a new image: https://textfaker.com
+
+Thanks,
+The TextFaker team`,
+  },
+} as const;
 
 function option(args: string[], name: string): string | undefined {
   const index = args.indexOf(name);
@@ -138,14 +151,32 @@ async function main() {
     throw new Error("Pass exactly one of --all or --to EMAIL.");
   }
 
-  const subject = option(args, "--subject")?.trim() || "";
+  const templateName = option(args, "--template")?.trim();
+  const template = templateName
+    ? CAMPAIGN_TEMPLATES[templateName as keyof typeof CAMPAIGN_TEMPLATES]
+    : undefined;
+  if (templateName && !template) {
+    throw new Error(`Unknown campaign template: ${templateName}.`);
+  }
+  if (
+    template &&
+    (args.includes("--subject") ||
+      args.includes("--text") ||
+      args.includes("--text-base64"))
+  ) {
+    throw new Error(
+      "Do not combine --template with --subject, --text, or --text-base64."
+    );
+  }
+
+  const subject = template?.subject || option(args, "--subject")?.trim() || "";
   if (!subject || subject.length > 200) {
     throw new Error(
       "--subject is required and must be at most 200 characters."
     );
   }
-  const text = decodeText(args);
-  const campaign = campaignKey(option(args, "--campaign-id"));
+  const text = template?.text || decodeText(args);
+  const campaign = campaignKey(option(args, "--campaign-id") || templateName);
   const dryRun = args.includes("--dry-run");
   if (!dryRun && !args.includes("--confirm-send")) {
     throw new Error("Refusing to send without --confirm-send.");

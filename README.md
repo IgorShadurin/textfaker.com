@@ -154,6 +154,10 @@ same campaign ID automatically skips prior successful or in-progress sends.
 Configure `MARKETING_SEND_DELAY_MS` and `MARKETING_MAX_RECIPIENTS_PER_RUN` deliberately
 if a different limit is required.
 
+For an approved built-in campaign, `--template product-update-2026-08` replaces
+the subject, body, and matching campaign ID arguments. This keeps Coolify
+scheduled-task commands below its command-length limit.
+
 ## Tool Pages
 
 Tool data lives under `src/lib/tool-data`, and tool behavior should follow [docs/TOOLS.md](docs/TOOLS.md).
