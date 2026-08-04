@@ -7,6 +7,7 @@ import { prisma } from "../src/lib/prisma";
 import {
   ensureEmailContact,
   normalizeEmailAddress,
+  syncUserEmailContacts,
 } from "../src/lib/server/email-contacts";
 import { sendPostalMarketingEmail } from "../src/lib/server/postal";
 
@@ -63,6 +64,15 @@ function campaignKey(value: string | undefined): string {
     );
   }
   return normalized;
+}
+
+function optionalDate(value: string | undefined, name: string) {
+  if (!value) return undefined;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    throw new Error(`${name} must be a valid ISO date.`);
+  }
+  return parsed;
 }
 
 function deliveryId(campaign: string, contactId: string): string {
@@ -155,7 +165,25 @@ async function main() {
     ABSOLUTE_MAX_RECIPIENTS,
     "MARKETING_MAX_RECIPIENTS_PER_RUN"
   );
+  const batchSize = positiveInteger(
+    option(args, "--batch-size"),
+    maxRecipients,
+    1,
+    maxRecipients,
+    "--batch-size"
+  );
   const audience = process.env.EMAIL_AUDIENCE?.trim() || "textfaker";
+  const userCreatedBefore = optionalDate(
+    option(args, "--user-created-before"),
+    "--user-created-before"
+  );
+
+  if (sendAll) {
+    const sync = await syncUserEmailContacts();
+    console.log(
+      `[marketing] contact-sync scanned=${sync.scanned} created=${sync.created} updated=${sync.updated} skipped=${sync.skipped}`
+    );
+  }
 
   const contacts = to
     ? [
@@ -166,45 +194,92 @@ async function main() {
         }),
       ]
     : await prisma.emailContact.findMany({
-        where: { audience, marketingSubscribed: true, suppressedAt: null },
+        where: {
+          audience,
+          marketingSubscribed: true,
+          suppressedAt: null,
+          ...(userCreatedBefore
+            ? {
+                OR: [
+                  {
+                    user: {
+                      is: { createdAt: { lte: userCreatedBefore } },
+                    },
+                  },
+                  {
+                    userId: null,
+                    createdAt: { lte: userCreatedBefore },
+                  },
+                ],
+              }
+            : {}),
+        },
         orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-        take: maxRecipients + 1,
       });
 
   const eligible = contacts.filter(
     (contact) => contact.marketingSubscribed && !contact.suppressedAt
   );
-  if (sendAll && eligible.length > maxRecipients) {
-    throw new Error(
-      `Found more than ${maxRecipients} eligible recipients. Raise MARKETING_MAX_RECIPIENTS_PER_RUN deliberately before sending.`
-    );
-  }
   if (eligible.length === 0) {
-    throw new Error("No subscribed, non-suppressed recipients were found.");
+    console.log("[marketing] no subscribed, non-suppressed recipients found");
+    return;
   }
 
-  console.log(
-    `[marketing] campaign=${campaign} recipients=${eligible.length} delayMs=${delayMs} dryRun=${dryRun}`
+  const retryFailed = args.includes("--retry-failed");
+  const deliveryIds = eligible.map((contact) =>
+    deliveryId(campaign, contact.id)
   );
+  const existingDeliveries = await prisma.emailDeliveryEvent.findMany({
+    where: {
+      provider: "postal-campaign",
+      providerEventId: { in: deliveryIds },
+    },
+    select: { providerEventId: true, eventType: true },
+  });
+  const deliveryById = new Map(
+    existingDeliveries.map((delivery) => [
+      delivery.providerEventId,
+      delivery.eventType,
+    ])
+  );
+  const remaining = eligible.filter((contact) => {
+    const eventType = deliveryById.get(deliveryId(campaign, contact.id));
+    return !eventType || (retryFailed && eventType === "CampaignFailed");
+  });
+  const selected = remaining.slice(0, sendAll ? batchSize : 1);
+
+  console.log(
+    `[marketing] campaign=${campaign} eligible=${
+      eligible.length
+    } alreadyProcessed=${eligible.length - remaining.length} selected=${
+      selected.length
+    } remainingAfterBatch=${
+      remaining.length - selected.length
+    } delayMs=${delayMs} dryRun=${dryRun}`
+  );
+  if (selected.length === 0) {
+    console.log(`[marketing] campaign=${campaign} is complete`);
+    return;
+  }
   if (dryRun) return;
 
   let sent = 0;
   let skipped = 0;
   let failed = 0;
-  for (let index = 0; index < eligible.length; index += 1) {
-    const contact = eligible[index];
+  for (let index = 0; index < selected.length; index += 1) {
+    const contact = selected[index];
     const providerEventId = deliveryId(campaign, contact.id);
     const claimed = await claimDelivery({
       providerEventId,
       recipient: contact.email,
       campaign,
-      retryFailed: args.includes("--retry-failed"),
+      retryFailed,
     });
     if (!claimed) {
       skipped += 1;
       console.log(
         `[marketing] ${index + 1}/${
-          eligible.length
+          selected.length
         } skipped duplicate ${maskEmail(contact.email)}`
       );
       continue;
@@ -240,7 +315,7 @@ async function main() {
         });
       }
       console.log(
-        `[marketing] ${index + 1}/${eligible.length} ${
+        `[marketing] ${index + 1}/${selected.length} ${
           result.skipped ? "skipped" : "sent"
         } ${maskEmail(contact.email)}`
       );
@@ -255,13 +330,13 @@ async function main() {
         },
       });
       console.error(
-        `[marketing] ${index + 1}/${eligible.length} failed ${maskEmail(
+        `[marketing] ${index + 1}/${selected.length} failed ${maskEmail(
           contact.email
         )}: ${reason}`
       );
     }
 
-    if (index < eligible.length - 1) await sleep(delayMs);
+    if (index < selected.length - 1) await sleep(delayMs);
   }
 
   console.log(

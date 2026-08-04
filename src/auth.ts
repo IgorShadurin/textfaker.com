@@ -8,6 +8,7 @@ import {
   queueUser24HourFollowUpEmail,
   sendUserWelcomeEmail,
 } from "@/lib/server/email-workflows";
+import { ensureEmailContact } from "@/lib/server/email-contacts";
 import { sendTelegramNewUserRegistrationNotification } from "@/lib/server/telegram-notifications";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -72,6 +73,18 @@ export const authOptions: NextAuthOptions = {
     async createUser({ user }) {
       if (!user.id) {
         return;
+      }
+
+      if (user.email) {
+        await ensureEmailContact({
+          email: user.email,
+          userId: user.id,
+          name: user.name,
+          subscribedOnCreate: true,
+          consentSource: "user-registration",
+        }).catch((error) => {
+          console.error("[auth] Failed to create email contact", error);
+        });
       }
 
       await sendTelegramNewUserRegistrationNotification({

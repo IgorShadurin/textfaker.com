@@ -144,9 +144,14 @@ npm run email:marketing -- --all --campaign-id product-update-2026-08 --subject 
 After reviewing the recipient count and content, replace `--dry-run` with
 `--confirm-send`. Each subscribed contact gets personal preference and
 one-click unsubscribe URLs. The campaign ID makes retries idempotent, and the
-script skips unsubscribed or suppressed contacts. The default pacing is one
-message every 10 seconds with at most 100 recipients per run. Configure
-`MARKETING_SEND_DELAY_MS` and `MARKETING_MAX_RECIPIENTS_PER_RUN` deliberately
+script synchronizes registered users into the local audience before selecting
+recipients while preserving existing unsubscribes and suppressions. The default
+pacing is one message every 10 seconds with at most 100 recipients per run.
+Use `--batch-size` for smaller resumable batches and a fixed
+`--user-created-before` ISO timestamp for a scheduled campaign so accounts
+created after campaign approval are not added to that old campaign. Reusing the
+same campaign ID automatically skips prior successful or in-progress sends.
+Configure `MARKETING_SEND_DELAY_MS` and `MARKETING_MAX_RECIPIENTS_PER_RUN` deliberately
 if a different limit is required.
 
 ## Tool Pages

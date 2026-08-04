@@ -16,6 +16,7 @@ export async function ensureEmailContact(input: {
   userId?: string | null;
   name?: string | null;
   subscribedOnCreate?: boolean;
+  subscribedAt?: Date;
   consentSource?: string;
 }) {
   const email = normalizeEmailAddress(input.email);
@@ -35,11 +36,53 @@ export async function ensureEmailContact(input: {
       userId: input.userId || null,
       name: input.name?.trim().slice(0, 191) || null,
       marketingSubscribed: subscribed,
-      subscribedAt: subscribed ? now : null,
+      subscribedAt: subscribed ? input.subscribedAt ?? now : null,
       unsubscribedAt: subscribed ? null : now,
       consentSource: input.consentSource?.slice(0, 64) || null,
     },
   });
+}
+
+export async function syncUserEmailContacts() {
+  const users = await prisma.user.findMany({
+    where: { email: { not: null } },
+    select: { id: true, email: true, name: true, createdAt: true },
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+  });
+  const existingContacts = await prisma.emailContact.findMany({
+    where: { audience: audience() },
+    select: { email: true },
+  });
+  const existingEmails = new Set(
+    existingContacts.map((contact) => contact.email)
+  );
+
+  let created = 0;
+  let updated = 0;
+  let skipped = 0;
+  for (const user of users) {
+    const email = normalizeEmailAddress(user.email);
+    if (!email) {
+      skipped += 1;
+      continue;
+    }
+
+    await ensureEmailContact({
+      email,
+      userId: user.id,
+      name: user.name,
+      subscribedOnCreate: true,
+      subscribedAt: user.createdAt,
+      consentSource: "user-account-sync",
+    });
+    if (existingEmails.has(email)) updated += 1;
+    else {
+      existingEmails.add(email);
+      created += 1;
+    }
+  }
+
+  return { scanned: users.length, created, updated, skipped };
 }
 
 export async function findEmailContact(token: string) {
