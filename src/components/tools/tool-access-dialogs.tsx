@@ -84,16 +84,16 @@ export function ToolAccessDialogs({
               <p className="text-base font-semibold text-foreground">
                 Lifetime access for a one-time $4.99
               </p>
-              <div className="space-y-1.5">
-                <p className="inline-flex items-center gap-2 text-foreground">
+              <div className="flex flex-col items-start gap-1.5">
+                <p className="flex items-center gap-2 text-foreground">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   Unlimited tool uses
                 </p>
-                <p className="inline-flex items-center gap-2 text-foreground">
+                <p className="flex items-center gap-2 text-foreground">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   Pay once, no subscription
                 </p>
-                <p className="inline-flex items-center gap-2 text-foreground">
+                <p className="flex items-center gap-2 text-foreground">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   <a
                     href="/tools"
