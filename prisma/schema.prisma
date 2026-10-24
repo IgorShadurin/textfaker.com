@@ -206,3 +206,11 @@ model Payment {
 
   @@index([userId, createdAt])
 }
+
+// Durable daily notification counter; contains no email/name and no cascading relation.
+model RegistrationNotificationEvent {
+  userId String @id
+  day    String
+
+  @@index([day])
+}

@@ -1,3 +1,4 @@
+import { registrationMilestoneMessage } from "./registration-counter";
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN?.trim() ?? "";
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID?.trim() ?? "";
 const TELEGRAM_REGISTRATION_NOTIFICATIONS_ENABLED =
@@ -32,6 +33,7 @@ async function sendTelegramMessage(input: {
         disable_notification: input.disableNotification ?? false,
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(5_000),
     }
   );
 
@@ -45,6 +47,7 @@ async function sendTelegramMessage(input: {
 }
 
 export async function sendTelegramNewUserRegistrationNotification(input: {
+  dailyRegistrationCount?: number | null;
   userId: string;
   email: string | null | undefined;
   name: string | null | undefined;
@@ -57,7 +60,7 @@ export async function sendTelegramNewUserRegistrationNotification(input: {
     return;
   }
 
-  const message = [
+  const individualMessage = [
     `[${SITE_LABEL}] 👤 New User Registration`,
     "",
     `🆔 User ID: ${input.userId}`,
@@ -65,6 +68,11 @@ export async function sendTelegramNewUserRegistrationNotification(input: {
     `🙍 Name: ${input.name ?? "unknown"}`,
     `🕒 Timestamp: ${new Date().toISOString()}`,
   ].join("\n");
+
+  const message = process.env.TELEGRAM_REGISTRATION_NOTIFICATION_MODE === "daily_10"
+    ? registrationMilestoneMessage(SITE_LABEL, input.dailyRegistrationCount ?? null)
+    : individualMessage;
+  if (!message) return;
 
   try {
     await sendTelegramMessage({

@@ -1,3 +1,4 @@
+import { recordRegistration } from "@/lib/server/registration-counter";
 import type { Adapter } from "next-auth/adapters";
 import { getServerSession, type NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
@@ -87,7 +88,9 @@ export const authOptions: NextAuthOptions = {
         });
       }
 
+      const dailyRegistrationCount = await recordRegistration(user.id);
       await sendTelegramNewUserRegistrationNotification({
+        dailyRegistrationCount,
         userId: user.id,
         email: user.email,
         name: user.name,
