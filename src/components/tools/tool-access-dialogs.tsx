@@ -1,5 +1,6 @@
 "use client";
 
+import { LIFETIME_EXPORT_PRICE_DISPLAY } from "@/lib/pricing-constants";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -82,7 +83,7 @@ export function ToolAccessDialogs({
             <p>Your free tool use is used. Upgrade to keep generating.</p>
             <div className="rounded-lg border bg-muted/40 p-3 space-y-2">
               <p className="text-base font-semibold text-foreground">
-                Lifetime access for a one-time $4.99
+                Lifetime access for a one-time {LIFETIME_EXPORT_PRICE_DISPLAY}
               </p>
               <div className="flex flex-col items-start gap-1.5">
                 <p className="flex items-center gap-2 text-foreground">
@@ -119,7 +120,7 @@ export function ToolAccessDialogs({
               ) : (
                 <CreditCard className="w-4 h-4" />
               )}
-              Unlock Unlimited Access - $4.99
+              Unlock Unlimited Access - {LIFETIME_EXPORT_PRICE_DISPLAY}
             </Button>
           </DialogFooter>
         </DialogContent>

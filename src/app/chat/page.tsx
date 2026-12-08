@@ -1,6 +1,6 @@
 import { PageLayout } from "@/components/page-layout";
 import { AccountAccess } from "./access";
-import { PRICING_DISPLAY } from "@/lib/pricing-constants";
+import { LIFETIME_EXPORT_PRICE_DISPLAY } from "@/lib/pricing-constants";
 export const metadata = {
   title: "Conversation editor for ChatGPT and Claude | TextFaker",
   description:
@@ -43,7 +43,7 @@ export default function ChatPage() {
           <p>
             The website and chat share one guest export and one additional
             export after sign-in. A one-time{" "}
-            {PRICING_DISPLAY.CURRENT_PRICE_DISPLAY} purchase unlocks unlimited
+            {LIFETIME_EXPORT_PRICE_DISPLAY} purchase unlocks unlimited
             exports for your account. To apply an account to an existing guest
             connection, choose Manage connection in the editor.
           </p>

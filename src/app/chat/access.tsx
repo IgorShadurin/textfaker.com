@@ -1,7 +1,7 @@
 "use client";
 import { useToolAccess } from "@/components/tools/use-tool-access";
 import { TEXT_MESSAGE_GENERATOR_TOOL_SLUG } from "@/lib/tools";
-import { PRICING_DISPLAY } from "@/lib/pricing-constants";
+import { LIFETIME_EXPORT_PRICE_DISPLAY } from "@/lib/pricing-constants";
 export function AccountAccess() {
   const {
     accessSnapshot,
@@ -27,7 +27,7 @@ export function AccountAccess() {
         }
       >
         {accessSnapshot?.isAuthenticated
-          ? "Get lifetime exports · " + PRICING_DISPLAY.CURRENT_PRICE_DISPLAY
+          ? "Get lifetime exports · " + LIFETIME_EXPORT_PRICE_DISPLAY
           : "Sign in to TextFaker"}
       </button>
       <p role="status">{paymentNotice?.text}</p>

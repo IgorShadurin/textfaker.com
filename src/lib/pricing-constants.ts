@@ -39,3 +39,5 @@ export const PRICING_DISPLAY = {
   /** Period text display */
   PERIOD_TEXT_DISPLAY: PRICING.PERIOD_TEXT,
 } as const;
+
+export const LIFETIME_EXPORT_PRICE_DISPLAY = "$4.99";
