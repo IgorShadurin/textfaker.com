@@ -77,15 +77,15 @@ export function useToolAccess(toolSlug: string) {
     }, [toolSlug]);
 
   const recordToolUse =
-    useCallback(async (): Promise<ToolAccessSnapshot | null> => {
+    useCallback(async (exportId?: string): Promise<(ToolAccessSnapshot & {authorized:boolean}) | null> => {
       try {
         const response = await fetch("/api/tools/access/record", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(exportId ? {"idempotency-key":exportId}:{}) },
           body: JSON.stringify({ toolSlug }),
         });
         const data = (await response.json()) as
-          | ({ success: true } & ToolAccessSnapshot)
+          | ({ success: true; authorized:boolean } & ToolAccessSnapshot)
           | { success: false; error?: string };
 
         if (!response.ok || !data.success) {

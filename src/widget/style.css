@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@source "../components/text-message-preview.tsx";
+@source "../components/ui/editable-item.tsx";
+html {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  color: #242239;
+  background: #fbfaf8;
+  font-family: system-ui, sans-serif;
+}
+.editor {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.9fr) minmax(255px, 1.1fr);
+  max-width: 780px;
+  margin: auto;
+}
+.stage {
+  display: grid;
+  place-items: start center;
+  padding: 20px 10px;
+  background: #e8e5f1;
+}
+.device {
+  width: 384px;
+  zoom: 0.62;
+}
+.controls {
+  padding: 18px;
+  min-width: 0;
+}
+.controls h1 {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.controls label,
+.controls legend {
+  font-weight: 600;
+  font-size: 13px;
+}
+.controls label input {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+}
+.controls input,
+.controls textarea,
+.controls select,
+.controls button {
+  font: inherit;
+  border: 1px solid #c9c6d3;
+  border-radius: 8px;
+  background: white;
+  padding: 6px 9px;
+}
+.controls button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.controls button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.controls fieldset {
+  margin-top: 12px;
+}
+.controls .rows {
+  max-height: 300px;
+  overflow: auto;
+}
+.controls .options,
+.actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 3px 0;
+}
+.options input {
+  min-width: 0;
+  width: 70px;
+}
+.controls textarea {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+}
+.actions {
+  margin-top: 12px;
+}
+.controls .primary {
+  color: white;
+  background: #54439a;
+  border-color: #54439a;
+}
+.controls [role="status"] {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.controls .account {
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  padding: 4px 0;
+}
+@media (max-width: 550px) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    padding: 12px;
+  }
+  .device {
+    zoom: 0.42;
+  }
+  .controls {
+    padding: 12px 16px;
+  }
+  .controls .rows {
+    max-height: 170px;
+  }
+}

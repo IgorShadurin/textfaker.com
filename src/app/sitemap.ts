@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     // Main pages
+    {url: baseUrl + "/chat", changeFrequency: "monthly", priority: 0.8},
     {
       url: baseUrl,
       lastModified: currentDate,

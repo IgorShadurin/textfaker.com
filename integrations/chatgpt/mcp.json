@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "textfaker": {
+      "type": "streamable-http",
+      "url": "https://textfaker.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://textfaker.com/oauth/authorize",
+            "tokenUrl": "https://textfaker.com/oauth/token",
+            "registrationUrl": "https://textfaker.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

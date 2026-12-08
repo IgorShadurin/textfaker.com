@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { GenerationActorType } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
@@ -137,31 +138,6 @@ async function ensureAnonymousToolUsage(input: {
   });
 }
 
-async function ensureUserToolUsage(input: {
-  userId: string;
-  toolSlug: string;
-}) {
-  return prisma.userToolUsage.upsert({
-    where: {
-      userId_toolSlug: {
-        userId: input.userId,
-        toolSlug: input.toolSlug,
-      },
-    },
-    update: {
-      updatedAt: new Date(),
-    },
-    create: {
-      userId: input.userId,
-      toolSlug: input.toolSlug,
-    },
-    select: {
-      id: true,
-      useCount: true,
-    },
-  });
-}
-
 export async function getToolAccessSnapshot(input: {
   userId: string | null;
   anonymousCookieId: string;
@@ -170,7 +146,7 @@ export async function getToolAccessSnapshot(input: {
   assertKnownToolSlug(input.toolSlug);
 
   const anonymousVisitor = await ensureAnonymousVisitor(
-    input.anonymousCookieId
+    input.anonymousCookieId,
   );
 
   const [anonymousToolUsage, user] = await Promise.all([
@@ -202,168 +178,114 @@ export async function getToolAccessSnapshot(input: {
   });
 }
 
-export async function recordToolUse(input: {
+type ToolUse = {
   userId: string | null;
   anonymousCookieId: string;
   toolSlug: string;
-}): Promise<GenerationAccessSnapshot> {
-  assertKnownToolSlug(input.toolSlug);
+  exportId?: string;
+};
 
-  if (input.userId) {
-    const user = await prisma.user.findUnique({
-      where: { id: input.userId },
-      select: {
-        hasLifetimeAccess: true,
-        toolUsages: {
-          where: { toolSlug: input.toolSlug },
-          select: { useCount: true },
-          take: 1,
-        },
-      },
+export async function consumeToolUse(input: ToolUse) {
+  const { toolSlug, userId, anonymousCookieId } = input;
+  assertKnownToolSlug(toolSlug);
+  const exportKey = input.exportId
+    ? createHash("sha256")
+        .update(
+          JSON.stringify([
+            userId ? "user" : "guest",
+            userId || anonymousCookieId,
+            toolSlug,
+            input.exportId,
+          ]),
+        )
+        .digest("hex")
+    : null;
+  return prisma.$transaction(async (tx) => {
+    const visitor = await tx.anonymousVisitor.upsert({
+      where: { cookieId: anonymousCookieId },
+      create: { cookieId: anonymousCookieId },
+      update: { updatedAt: new Date() },
+      select: { id: true },
     });
-
-    if (!user) {
-      throw new Error("Authenticated user is missing in database");
-    }
-
-    const currentUseCount = user.toolUsages[0]?.useCount ?? 0;
-
-    if (
-      !user.hasLifetimeAccess &&
-      currentUseCount >= USER_FREE_GENERATION_LIMIT
-    ) {
-      return buildSnapshot({
-        toolSlug: input.toolSlug,
-        isAuthenticated: true,
-        anonymousToolUseCount: 0,
-        userToolUseCount: currentUseCount,
-        hasLifetimeAccess: false,
-      });
-    }
-
-    const updatedUserToolUsage = await prisma.$transaction(async (tx) => {
-      const updated = await tx.userToolUsage.upsert({
-        where: {
-          userId_toolSlug: {
-            userId: input.userId!,
-            toolSlug: input.toolSlug,
-          },
-        },
-        update: {
-          useCount: {
-            increment: 1,
-          },
-        },
-        create: {
-          userId: input.userId!,
-          toolSlug: input.toolSlug,
-          useCount: 1,
-        },
-        select: {
-          useCount: true,
-        },
-      });
-
-      if (input.toolSlug === TEXT_MESSAGE_GENERATOR_TOOL_SLUG) {
-        await tx.user.update({
-          where: { id: input.userId! },
-          data: {
-            generationCount: {
-              increment: 1,
+    const owner = userId
+      ? await tx.user.findUniqueOrThrow({
+          where: { id: userId },
+          select: { hasLifetimeAccess: true },
+        })
+      : null;
+    const usage = userId
+      ? await tx.userToolUsage.upsert({
+          where: { userId_toolSlug: { userId, toolSlug } },
+          update: {},
+          create: { userId, toolSlug },
+        })
+      : await tx.anonymousToolUsage.upsert({
+          where: {
+            anonymousVisitorId_toolSlug: {
+              anonymousVisitorId: visitor.id,
+              toolSlug,
             },
           },
+          update: {},
+          create: { anonymousVisitorId: visitor.id, toolSlug },
         });
-      }
-
-      await tx.generationEvent.create({
-        data: {
-          actorType: GenerationActorType.USER,
-          toolSlug: input.toolSlug,
-          userId: input.userId,
-          totalCountAfter: updated.useCount,
-        },
+    const snapshotAt = (count: number) =>
+      buildSnapshot({
+        toolSlug,
+        isAuthenticated: Boolean(userId),
+        anonymousToolUseCount: userId ? 0 : count,
+        userToolUseCount: userId ? count : 0,
+        hasLifetimeAccess: owner?.hasLifetimeAccess ?? false,
       });
-
-      return updated;
-    });
-
-    return buildSnapshot({
-      toolSlug: input.toolSlug,
-      isAuthenticated: true,
-      anonymousToolUseCount: 0,
-      userToolUseCount: updatedUserToolUsage.useCount,
-      hasLifetimeAccess: user.hasLifetimeAccess,
-    });
-  }
-
-  const anonymousVisitor = await ensureAnonymousVisitor(
-    input.anonymousCookieId
-  );
-  const anonymousToolUsage = await ensureAnonymousToolUsage({
-    anonymousVisitorId: anonymousVisitor.id,
-    toolSlug: input.toolSlug,
-  });
-
-  if (anonymousToolUsage.useCount >= ANONYMOUS_FREE_GENERATION_LIMIT) {
-    return buildSnapshot({
-      toolSlug: input.toolSlug,
-      isAuthenticated: false,
-      anonymousToolUseCount: anonymousToolUsage.useCount,
-      userToolUseCount: 0,
-      hasLifetimeAccess: false,
-    });
-  }
-
-  const updatedAnonymousToolUsage = await prisma.$transaction(async (tx) => {
-    const updated = await tx.anonymousToolUsage.update({
-      where: {
-        anonymousVisitorId_toolSlug: {
-          anonymousVisitorId: anonymousVisitor.id,
-          toolSlug: input.toolSlug,
-        },
-      },
-      data: {
-        useCount: {
-          increment: 1,
-        },
-      },
-      select: {
-        useCount: true,
-      },
-    });
-
-    if (input.toolSlug === TEXT_MESSAGE_GENERATOR_TOOL_SLUG) {
-      await tx.anonymousVisitor.update({
-        where: {
-          id: anonymousVisitor.id,
-        },
-        data: {
-          generationCount: {
-            increment: 1,
-          },
-        },
+    const snapshot = snapshotAt(usage.useCount);
+    if (
+      exportKey &&
+      (await tx.generationEvent.findUnique({
+        where: { exportKey },
+        select: { id: true },
+      }))
+    )
+      return { authorized: true, snapshot };
+    if (snapshot.access !== "allowed") return { authorized: false, snapshot };
+    const increment = { increment: 1 };
+    if (userId) {
+      await tx.userToolUsage.update({
+        where: { id: usage.id },
+        data: { useCount: increment },
       });
+      if (toolSlug === TEXT_MESSAGE_GENERATOR_TOOL_SLUG)
+        await tx.user.update({
+          where: { id: userId },
+          data: { generationCount: increment },
+        });
+    } else {
+      await tx.anonymousToolUsage.update({
+        where: { id: usage.id },
+        data: { useCount: increment },
+      });
+      if (toolSlug === TEXT_MESSAGE_GENERATOR_TOOL_SLUG)
+        await tx.anonymousVisitor.update({
+          where: { id: visitor.id },
+          data: { generationCount: increment },
+        });
     }
-
     await tx.generationEvent.create({
       data: {
-        actorType: GenerationActorType.ANONYMOUS,
-        toolSlug: input.toolSlug,
-        anonymousVisitorId: anonymousVisitor.id,
-        totalCountAfter: updated.useCount,
+        actorType: userId
+          ? GenerationActorType.USER
+          : GenerationActorType.ANONYMOUS,
+        toolSlug,
+        userId,
+        anonymousVisitorId: userId ? null : visitor.id,
+        totalCountAfter: usage.useCount + 1,
+        exportKey,
       },
     });
-
-    return updated;
+    return { authorized: true, snapshot: snapshotAt(usage.useCount + 1) };
   });
-
-  return buildSnapshot({
-    toolSlug: input.toolSlug,
-    isAuthenticated: false,
-    anonymousToolUseCount: updatedAnonymousToolUsage.useCount,
-    userToolUseCount: 0,
-    hasLifetimeAccess: false,
-  });
+}
+export async function recordToolUse(input: ToolUse) {
+  return (await consumeToolUse(input)).snapshot;
 }
 
 export async function getGenerationAccessSnapshot(input: {

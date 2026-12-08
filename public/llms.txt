@@ -192,3 +192,8 @@ Created by Ihar Shaduryn, also known as Igor Shadurin, a software engineer build
 - [GitHub](https://github.com/IgorShadurin/): Public projects and repositories.
 - [CV, professional experience and projects](https://github.com/IgorShadurin/IgorShadurin/blob/main/EXPERIENCE.md): The existing GitHub career profile.
 - [Portfolio](https://shadurin.com/): Current projects and their links.
+
+## Chat integrations
+
+- [Conversation editor for ChatGPT and Claude](https://textfaker.com/chat) — edit fictional messages by hand and export a PNG using the website allowance.
+- [Remote MCP endpoint](https://textfaker.com/mcp) — Streamable HTTP with OAuth and automatic client registration.

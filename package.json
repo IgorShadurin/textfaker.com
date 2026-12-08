@@ -23,15 +23,18 @@
     "test": "tsx tests/run-all-tests.ts",
     "postinstall": "prisma generate",
     "preinstall": "node scripts/check-node-version.cjs",
-    "prebuild": "node scripts/check-node-version.cjs",
-    "prestart": "node scripts/check-node-version.cjs",
-    "predev": "node scripts/check-node-version.cjs",
+    "prebuild": "node scripts/check-node-version.cjs && npm run widget:build",
+    "prestart": "node scripts/check-node-version.cjs && node scripts/backup-before-mcp.mjs",
+    "predev": "node scripts/check-node-version.cjs && npm run widget:build",
     "runtime:check": "node scripts/check-node-version.cjs",
     "test:runtime": "node --test tests/node-runtime.test.mjs",
-    "pretest": "npm run test:runtime"
+    "pretest": "npm run test:runtime",
+    "widget:build": "node scripts/build-widget.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.1",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@noble/hashes": "^2.2.0",
     "@prisma/adapter-better-sqlite3": "^7.5.0",
     "@prisma/client": "^7.5.0",
@@ -65,7 +68,8 @@
     "react-icons": "^5.5.0",
     "stripe": "^20.4.1",
     "tailwind-merge": "^3.4.0",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
@@ -75,6 +79,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.1.4",
     "prisma": "^7.5.0",
@@ -86,5 +91,10 @@
   },
   "engines": {
     "node": ">=24.22.1 <25"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    }
   }
 }

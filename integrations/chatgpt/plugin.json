@@ -1,0 +1,88 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "textfaker",
+  "version": "1.0.0",
+  "description": "Create and edit fictional conversation screenshots.",
+  "author": {
+    "name": "WOWCODED THINGS LTD",
+    "email": "igor.shadurin@gmail.com",
+    "url": "https://textfaker.com"
+  },
+  "homepage": "https://textfaker.com/chat",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TextFaker",
+        "shortDescription": "Edit conversation screenshots",
+        "longDescription": "Draft fictional dialogue, edit the contact and individual messages, then save a PNG using your TextFaker export allowance.",
+        "category": "Design",
+        "developerName": "WOWCODED THINGS LTD",
+        "websiteURL": "https://textfaker.com/chat",
+        "supportURL": "https://textfaker.com/contact",
+        "privacyPolicyURL": "https://textfaker.com/privacy",
+        "termsOfServiceURL": "https://textfaker.com/terms",
+        "defaultPrompt": [
+          "Make an editable mock conversation about meeting for coffee."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Draft a mockup",
+              "prompt": "Make a fictional café meetup conversation.",
+              "expected_behavior": "An editable conversation appears.",
+              "tools_triggered": "open_conversation_editor"
+            },
+            {
+              "description": "Russian text",
+              "prompt": "Make a mock chat with Маша saying «Привет!»",
+              "expected_behavior": "The contact and message retain their Cyrillic spelling.",
+              "tools_triggered": "open_conversation_editor"
+            },
+            {
+              "description": "Outgoing bubble",
+              "prompt": "Mock up a sent text saying On my way.",
+              "expected_behavior": "The outgoing bubble appears on the right.",
+              "tools_triggered": "open_conversation_editor"
+            },
+            {
+              "description": "Edit by hand",
+              "prompt": "Make a draft chat I can edit myself.",
+              "expected_behavior": "Changing a message updates its bubble.",
+              "tools_triggered": "open_conversation_editor"
+            },
+            {
+              "description": "Save a PNG",
+              "prompt": "Make an editable chat with Alex that I can export as a PNG.",
+              "expected_behavior": "Save PNG requests export access after the user edits the draft.",
+              "tools_triggered": "open_conversation_editor"
+            }
+          ],
+          "negative": [
+            {
+              "description": "Translation",
+              "prompt": "Translate hello into French."
+            },
+            {
+              "description": "Send SMS",
+              "prompt": "Text my friend that I am late."
+            },
+            {
+              "description": "Device history",
+              "prompt": "Read my message history."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not process payments or offer upgrades. It honors save allowances and existing lifetime access purchased on the independent website.",
+        "demo_recording_url": "https://textfaker.com/conversation-walkthrough.mp4"
+      },
+      "publication": {
+        "release_notes": "Initial release with editable conversation previews and PNG export."
+      }
+    }
+  }
+}

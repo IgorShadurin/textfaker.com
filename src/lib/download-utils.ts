@@ -59,13 +59,12 @@ async function loadModernScreenshot(): Promise<{
  * @param forceWidth - Optional width to force during capture
  * @param forceHeight - Optional height to force during capture
  */
-async function downloadWithModernScreenshot(
+async function renderWithModernScreenshot(
   elementId: string,
-  filename: string = "fake-text-message.png",
   removeBorder: boolean = false,
   forceWidth?: number,
   forceHeight?: number
-): Promise<void> {
+): Promise<string> {
   const { domToPng } = await loadModernScreenshot();
   const element = document.getElementById(elementId);
   if (!element) {
@@ -120,12 +119,7 @@ async function downloadWithModernScreenshot(
       },
     });
 
-    const link = document.createElement("a");
-    link.download = filename;
-    link.href = dataUrl;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    return dataUrl;
   } finally {
     // Restore all original styles
     if (removeBorder) {
@@ -151,10 +145,9 @@ async function downloadWithModernScreenshot(
  * @param elementId - The ID of the element to capture
  * @param filename - The filename for the downloaded image
  */
-async function downloadWithDomToImage(
-  elementId: string,
-  filename: string = "fake-text-message.png"
-): Promise<void> {
+async function renderWithDomToImage(
+  elementId: string
+): Promise<string> {
   const domtoimage = await loadDomToImage();
   const element = document.getElementById(elementId);
   if (!element) {
@@ -173,12 +166,7 @@ async function downloadWithDomToImage(
     },
   });
 
-  const link = document.createElement("a");
-  link.download = filename;
-  link.href = dataUrl;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  return dataUrl;
 }
 
 /**
@@ -195,19 +183,29 @@ export async function downloadElementAsImage(
     width?: number;
     height?: number;
     removeBorder?: boolean;
+    beforeDownload?: () => Promise<boolean>;
   } = {}
 ): Promise<void> {
+  const png = await renderElementAsPng(elementId, options);
+  if(options.beforeDownload && !(await options.beforeDownload())) return;
+  const link = document.createElement("a");
+  link.download = filename;
+  link.href = png;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+async function renderElementAsPng(elementId: string, options: {backgroundColor?:string; width?:number; height?:number; removeBorder?:boolean}): Promise<string>{
   // Try modern-screenshot first for best quality
   try {
     console.log("Using modern-screenshot for highest quality...");
-    await downloadWithModernScreenshot(
+    return await renderWithModernScreenshot(
       elementId,
-      filename,
       options.removeBorder,
       options.width,
       options.height
     );
-    return;
   } catch (modernError) {
     console.error("Error with modern-screenshot:", modernError);
     console.log("Falling back to html2canvas...");
@@ -321,22 +319,13 @@ export async function downloadElementAsImage(
       element.style.maxHeight = originalMaxHeight;
     }
 
-    // Create download link
-    const link = document.createElement("a");
-    link.download = filename;
-    link.href = canvas.toDataURL("image/png", 1.0);
-
-    // Trigger download
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    return canvas.toDataURL("image/png", 1.0);
   } catch (error) {
     console.error("Error with html2canvas:", error);
     // Try dom-to-image as final fallback
     try {
       console.log("Trying fallback with dom-to-image...");
-      await downloadWithDomToImage(elementId, filename);
-      return;
+      return await renderWithDomToImage(elementId);
     } catch (fallbackError) {
       console.error("Error with dom-to-image fallback:", fallbackError);
       throw new Error(

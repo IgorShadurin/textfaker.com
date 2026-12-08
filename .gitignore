@@ -46,3 +46,5 @@ next-env.d.ts
 # local SQLite databases
 prisma/*.db
 prisma/*.db-journal
+
+/public/conversation-widget/

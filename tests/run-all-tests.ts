@@ -7,6 +7,7 @@ type TestDefinition = {
 };
 
 const tests: TestDefinition[] = [
+  { id: "conversation-access", command: "tsx", args: ["--test", "tests/conversation-access.test.ts"] },
   { id: "registration-counter", command: "tsx", args: ["--test", "tests/registration-counter.test.ts"] },
   {
     id: "email-content",

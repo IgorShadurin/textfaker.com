@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     "pinterest:rich_pin": "true",
     "theme-color": "#f59e0b",
     "document:type": "Privacy Policy",
-    "document:last_updated": "2025-01-21",
+    "document:last_updated": "2026-12-08",
   },
 };
 
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-muted-foreground md:text-lg text-center">
-            Last updated: January 21, 2025
+            Last updated: December 8, 2026
           </p>
 
           <div className="mt-10 md:mt-16 space-y-8 prose dark:prose-invert max-w-none">
@@ -138,6 +138,11 @@ export default function PrivacyPage() {
                 <li>Ensure the security and integrity of our services</li>
                 <li>Comply with legal obligations and protect our rights</li>
               </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold">Chat connections and conversation screenshots</h2>
+              <p>When you open the conversation editor through a chat service, that service sends your draft contact name and messages to TextFaker to prepare the preview. Manual edits and PNG rendering happen in the widget. If you download through the chat service, it receives the exported image. TextFaker stores OAuth connection records and export counts associated with your browser or account. Choose Manage connection in the widget to disconnect.</p>
             </section>
 
             <section>

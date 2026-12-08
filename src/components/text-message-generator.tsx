@@ -668,14 +668,22 @@ export function TextMessageGenerator({ className }: TextMessageGeneratorProps) {
       const TARGET_HEIGHT = 835; // iPhone 16 Pro height from sizing config
 
       // Start actual download with forced dimensions
+      let authorized = false;
       await downloadElementAsImage(elementId, filename, {
+        beforeDownload: async () => {
+          const result = await recordToolUse();
+          if (!result) throw new Error("Could not check export access");
+          authorized = result.authorized;
+          if (!authorized && result.access === "needs_login") setShowLoginRequiredModal(true);
+          if (!authorized && result.access === "needs_payment") setShowPaymentRequiredModal(true);
+          return authorized;
+        },
         removeBorder: true,
         width: TARGET_WIDTH,
         height: TARGET_HEIGHT,
       });
 
-      // Persist generation count in DB after successful image creation.
-      await recordToolUse();
+      if (!authorized) return;
 
       // Track successful download
       trackDownload(filename, navigator.userAgent);

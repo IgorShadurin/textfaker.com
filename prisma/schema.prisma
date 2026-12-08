@@ -23,6 +23,7 @@ enum PlannedEmailStatus {
 }
 
 model User {
+  mcpGrants         McpGrant[]
   id                String            @id @default(cuid())
   name              String?
   email             String?           @unique
@@ -151,6 +152,7 @@ model AnonymousVisitor {
 }
 
 model GenerationEvent {
+  exportKey         String? @unique
   id                String            @id @default(cuid())
   actorType         GenerationActorType
   toolSlug          String            @default("fake-text-message")
@@ -213,4 +215,22 @@ model RegistrationNotificationEvent {
   day    String
 
   @@index([day])
+}
+
+model McpGrant {
+  id                String @id @default(cuid())
+  clientId          String
+  redirectUri       String
+  challenge         String
+  codeHash          String? @unique
+  accessHash        String? @unique
+  refreshHash       String? @unique
+  accessExpires     DateTime
+  expires           DateTime
+  anonymousCookieId String
+  userId            String?
+  user              User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([anonymousCookieId])
+  @@index([expires])
 }

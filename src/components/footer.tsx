@@ -116,6 +116,7 @@ export function Footer() {
           </div>
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">TextFaker</h3>
+            <Link href="/chat" className="text-sm underline">Conversation editor for ChatGPT and Claude</Link>
             <p className="text-sm text-muted-foreground">
               Free fake text message generator for creating realistic iPhone and
               Android text messages.
