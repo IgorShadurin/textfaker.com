@@ -13,6 +13,15 @@ import {
   IMESSAGE_COLORS,
 } from "@/lib/imessage-sizes";
 
+const initials = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+  : null;
+
+function contactInitial(name: string) {
+  const first = initials?.segment(name).containing(0)?.segment ?? Array.from(name)[0] ?? "";
+  return first.toUpperCase();
+}
+
 interface Message {
   id: string;
   text: string;
@@ -252,7 +261,7 @@ export function TextMessagePreview({
             />
           ) : (
             <span style={{ fontSize: sizingConfig ? "1.17rem" : "0.875rem" }}>
-              {recipientName.charAt(0).toUpperCase()}
+              {contactInitial(recipientName)}
             </span>
           )}
         </div>
@@ -310,6 +319,7 @@ export function TextMessagePreview({
             className="inline-flex items-center"
           >
             <h4
+              dir="auto"
               className="font-semibold"
               style={
                 sizingConfig
@@ -469,7 +479,7 @@ export function TextMessagePreview({
                     borderBottomLeftRadius: message.isSent ? "18px" : "6px",
                   }}
                 >
-                  <p className="whitespace-pre-wrap">{message.text}</p>
+                  <p dir="auto" className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.text}</p>
                 </div>
               </EditableItem>
               <EditableItem
@@ -481,6 +491,7 @@ export function TextMessagePreview({
                 className="inline-block"
               >
                 <p
+                  dir="auto"
                   className={`text-xs mt-1 px-1 ${
                     message.isSent ? "text-right" : "text-left"
                   }`}

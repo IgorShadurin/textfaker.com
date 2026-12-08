@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "TextFaker",
         "shortDescription": "Edit conversation screenshots",
-        "longDescription": "Draft fictional dialogue, edit the contact and individual messages, then save a PNG using your TextFaker export allowance.",
+        "longDescription": "Draft fictional dialogue in English or another language, edit the contact and individual messages, then save a PNG using your TextFaker export allowance.",
         "category": "Design",
         "developerName": "WOWCODED THINGS LTD",
         "websiteURL": "https://textfaker.com/chat",
@@ -81,7 +81,29 @@
         "demo_recording_url": "https://textfaker.com/conversation-walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "Initial release with editable conversation previews and PNG export."
+        "release_notes": "Initial release with editable conversation previews and PNG export.",
+        "translations": {
+          "ru-RU": {
+            "subtitle": "Редактор скриншотов переписки",
+            "description": "Создайте вымышленный диалог на нужном языке. Измените имя собеседника, текст реплик и время отправки, проверьте результат и сохраните переписку в PNG."
+          },
+          "fr-FR": {
+            "subtitle": "Créez une conversation fictive",
+            "description": "Rédigez un dialogue fictif dans la langue de votre choix. Modifiez le nom du contact, le texte des messages et les horaires, puis enregistrez la conversation au format PNG."
+          },
+          "es-ES": {
+            "subtitle": "Crea un chat ficticio",
+            "description": "Escribe un diálogo ficticio en el idioma que elijas. Edita el nombre del contacto, los mensajes y sus horas, revisa la vista previa y guarda la conversación en formato PNG."
+          },
+          "de-DE": {
+            "subtitle": "Fiktive Chats gestalten",
+            "description": "Erstelle einen fiktiven Chat in der Sprache deiner Wahl. Bearbeite den Kontaktnamen, die Nachrichten und die Uhrzeiten. Prüfe die Vorschau und speichere den Chat als PNG."
+          },
+          "ja-JP": {
+            "subtitle": "架空の会話を画像にする",
+            "description": "好きな言語で架空の会話を作れます。相手の名前、メッセージ、送信時刻を編集し、プレビューを確認してPNG形式で保存します。"
+          }
+        }
       }
     }
   }

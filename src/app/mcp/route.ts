@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
     {
       title: "Design a conversation screenshot",
       description:
-        "Open a fictional conversation mockup for the user to edit by hand and export as a PNG. Preserve their words and language. This tool creates a preview only.",
+        "Open a fictional conversation mockup for the user to edit by hand and export as a PNG. Keep supplied names and dialogue exactly as written. When drafting new dialogue, use the requested language, then the conversation language, with English as the fallback. This tool creates a preview only.",
       inputSchema: {
         recipient: z.string().min(1).max(64),
         messages: z
