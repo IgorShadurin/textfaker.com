@@ -25,7 +25,7 @@
           "Make an editable mock conversation about meeting for coffee."
         ],
         "logo": "./assets/logo.png",
-        "composerIcon": "./assets/logo.png"
+        "composerIcon": "./assets/composer.png"
       },
       "review": {
         "test_cases": {

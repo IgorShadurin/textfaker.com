@@ -9,4 +9,5 @@ with ZipFile(output, "w", ZIP_DEFLATED) as archive:
     for name in ("plugin.json", "mcp.json"):
         archive.write(project / "integrations" / "chatgpt" / name, name)
     archive.write(project / "public" / "bubbles-512.png", "assets/logo.png")
+    archive.write(project / "integrations" / "chatgpt" / "assets" / "composer.png", "assets/composer.png")
 print(output)
