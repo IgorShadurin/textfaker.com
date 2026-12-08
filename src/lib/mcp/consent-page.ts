@@ -16,7 +16,8 @@ export function consentPage(title: string, body: string) {
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "no-store",
-        "Referrer-Policy": "no-referrer",
+        // Keep Origin on same-site consent POSTs and omit referrers to other sites.
+        "Referrer-Policy": "same-origin",
         "X-Frame-Options": "DENY",
         "Content-Security-Policy":
           "default-src 'none'; style-src 'unsafe-inline'; form-action https: http://localhost:*; frame-ancestors 'none'; base-uri 'none'",
